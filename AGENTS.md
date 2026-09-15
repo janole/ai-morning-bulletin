@@ -82,11 +82,33 @@ These cost real time to rediscover. Do not "clean them up".
 - `app/(site)/` — the archive index at `/`. Plain React + CSS modules, no theme.
   Design freely; it is deliberately plain until the visual direction is settled.
 - `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs`.
+- `app/(article)/` — long-form articles at `/articles/<slug>`. The shipped design.
+- `app/(design-*)/` — candidate article designs, listed at `/design`.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
+- `articles/*.md` — long-form pieces, generated; authored MDX, not escaped.
 - `scripts/import-bulletins.mjs` — the vault-to-repo copy. See **Content** above.
 - `site.config.ts` — name, description, repository, footer, `noindex`. Edit this,
   not the layouts.
 - `site-base-path.mjs` — deployment URL derivation. Covered by tests; change with care.
+
+### Article design variants
+
+More than one article design can exist at once. A variant owns everything visual and
+shares only `app/(article)/article-source.ts`, which is data — so two designs never
+constrain each other, and deleting the folder deletes the variant.
+
+To add one, create `app/(design-<name>)/` containing:
+
+- `layout.tsx` — a root layout rendering `<html>` and `<body>`. Next permits one per
+  route group only while no `app/layout.tsx` exists; do not add one.
+- `design/<name>/[slug]/page.tsx` — reads `readArticle`/`readArticles`, compiles the
+  body with `compileMdx`, renders it with `MDXRemote`.
+- Its own stylesheet and its own `PullQuote`, `Figure` and `Note`. Article MDX calls
+  all three by name, so every variant must supply all three. Duplication is intended:
+  a shared component would make the first design's choices binding on the next.
+
+Render every field the contract carries — kicker, title, subtitle, excerpt, date,
+body, sources, tags — or the variant is not comparable to the others.
 
 ## Style
 
