@@ -16,5 +16,6 @@ export default withNextra({
     basePath: resolveBasePath(),
     env: {
         NEXT_PUBLIC_SITE_URL: resolveSiteUrl(),
+        NEXT_PUBLIC_BASE_PATH: resolveBasePath(),
     },
 });

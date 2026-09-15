@@ -1,0 +1,422 @@
+/* The article reading surface. Self-contained like the landing page: it shares no
+   stylesheet with the docs theme, so the whole look can be replaced by editing the
+   token block below. Light on purpose — a 2,000-word read is not a list. */
+
+.body
+{
+    --paper: #fcfbf8;
+    --ink: #17160f;
+    --ink-soft: #3b3931;
+    --ink-muted: #75716a;
+    --rule: #e3dfd5;
+    --rule-strong: #c7c2b5;
+    --accent: #9c2b1d;
+    --tint: #f4f1e7;
+
+    --serif: ui-serif, Georgia, "Iowan Old Style", "Source Serif Pro", "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Every band is `34rem + 1.5rem padding a side`, which only lands on the prose grid's
+   34rem text column if the padding is inside the max-width. Without this the header
+   sits 24px left of the body copy and reads as a mistake. */
+.body *,
+.body *::before,
+.body *::after
+{
+    box-sizing: border-box;
+}
+
+/* ---- furniture ---------------------------------------------------------- */
+
+.masthead
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    /* 34rem text column + 1.5rem padding a side: every band on the page shares
+       one left edge with the body copy. */
+    max-width: 37rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.masthead a
+{
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.masthead a:hover
+{
+    color: var(--accent);
+}
+
+.mastheadMuted
+{
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+/* ---- header ------------------------------------------------------------- */
+
+.header
+{
+    max-width: 37rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 8vh, 4.5rem) 1.5rem 0;
+}
+
+.kicker
+{
+    margin: 0 0 1rem;
+    font-family: var(--sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.title
+{
+    margin: 0;
+    font-size: clamp(2.125rem, 5.5vw, 3.375rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+}
+
+/* The dek. Sans against the serif hed so the two read as different registers rather
+   than as a headline that ran long. */
+.subtitle
+{
+    margin: 1rem 0 0;
+    font-family: var(--sans);
+    font-size: clamp(1rem, 2vw, 1.1875rem);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+}
+
+.standfirst
+{
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.125rem, 2.3vw, 1.375rem);
+    line-height: 1.48;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+}
+
+.dateline
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+}
+
+/* ---- body --------------------------------------------------------------- */
+
+/* Named grid lines give the MDX a text column plus two escape hatches: `wide` for
+   illustrations that should breathe, `full` for edge-to-edge. Every direct child
+   lands in `text` unless it opts out, so MDX authors write plain markdown. */
+.prose
+{
+    display: grid;
+    grid-template-columns:
+        [full-start] minmax(1.5rem, 1fr)
+        [wide-start] minmax(0, 5rem)
+        [text-start] minmax(0, 34rem) [text-end]
+        minmax(0, 5rem) [wide-end]
+        minmax(1.5rem, 1fr) [full-end];
+    padding: clamp(2rem, 5vh, 3rem) 0 0;
+    font-size: 1.1875rem;
+    line-height: 1.68;
+}
+
+.prose > *
+{
+    grid-column: text;
+}
+
+.prose > .wide
+{
+    grid-column: wide;
+}
+
+.prose > .full
+{
+    grid-column: full;
+}
+
+.prose p
+{
+    margin: 0 0 1.4em;
+    text-wrap: pretty;
+}
+
+.prose > h2
+{
+    margin: 2.5em 0 0.6em;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+}
+
+.prose > h3
+{
+    margin: 2em 0 0.5em;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.prose a
+{
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.prose a:hover
+{
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+.prose ul,
+.prose ol
+{
+    margin: 0 0 1.4em;
+    padding-left: 1.4em;
+}
+
+.prose li
+{
+    margin-bottom: 0.5em;
+}
+
+.prose strong
+{
+    font-weight: 700;
+}
+
+.prose code
+{
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background: var(--tint);
+    font-family: var(--mono);
+    font-size: 0.85em;
+}
+
+.prose hr
+{
+    margin: 3em auto;
+    width: 4rem;
+    border: 0;
+    border-top: 1px solid var(--rule-strong);
+}
+
+/* A plain markdown `>` quote: a quiet block rule, distinct from the display
+   PullQuote so an author can use both without them competing. `:not([class])` is
+   what keeps them apart — PullQuote renders a blockquote too, and without this it
+   inherits the rule and the indent on top of its own display styling. */
+.prose blockquote:not([class])
+{
+    margin: 0 0 1.4em;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--rule-strong);
+    color: var(--ink-soft);
+    font-style: italic;
+}
+
+.prose blockquote:not([class]) p:last-child
+{
+    margin-bottom: 0;
+}
+
+/* ---- footer ------------------------------------------------------------- */
+
+.footer
+{
+    max-width: 37rem;
+    margin: clamp(3rem, 8vh, 5rem) auto 0;
+    padding: 0 1.5rem clamp(3rem, 8vh, 5rem);
+}
+
+.footerSection
+{
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.footerHeading
+{
+    margin: 0 0 1rem;
+    font-family: var(--sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.sources
+{
+    margin: 0 0 2.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.sources li
+{
+    margin-bottom: 0.75rem;
+    padding-left: 1.25rem;
+    text-indent: -1.25rem;
+}
+
+.sources a
+{
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.18em;
+}
+
+.sources a:hover
+{
+    color: var(--accent);
+}
+
+.sourceMeta
+{
+    color: var(--ink-muted);
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+}
+
+.tags
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag
+{
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+/* ---- index -------------------------------------------------------------- */
+
+.index
+{
+    max-width: 37rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 8vh, 4.5rem) 1.5rem;
+}
+
+.indexTitle
+{
+    margin: 0 0 2.5rem;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.indexList
+{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.indexItem
+{
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--rule);
+}
+
+.indexDate
+{
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+.indexHeadline
+{
+    display: block;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    text-wrap: balance;
+}
+
+.indexHeadline:hover
+{
+    color: var(--accent);
+}
+
+.indexExcerpt
+{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+}

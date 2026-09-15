@@ -1,0 +1,122 @@
+/* Display blocks an article can use inside its MDX. Tokens come from the article
+   surface (`article.module.css`), so these inherit whatever the reading theme is. */
+
+/* ---- pull quote --------------------------------------------------------- */
+
+.pullQuote
+{
+    margin: 2.5rem 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    text-align: center;
+}
+
+.pullQuoteText
+{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+}
+
+.pullQuoteCite
+{
+    display: block;
+    margin-top: 0.875rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+/* ---- figure ------------------------------------------------------------- */
+
+.figure
+{
+    margin: 2.5rem 0;
+}
+
+.figureFrame
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: #fff;
+}
+
+.figureCaption
+{
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+}
+
+.figureCredit
+{
+    color: var(--rule-strong);
+}
+
+/* ---- note --------------------------------------------------------------- */
+
+.note
+{
+    margin: 2rem 0;
+    padding: 1.25rem 1.375rem;
+    border-left: 3px solid var(--rule-strong);
+    background: var(--tint);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.note p
+{
+    margin: 0 0 0.75em;
+}
+
+.note p:last-child
+{
+    margin-bottom: 0;
+}
+
+/* The one place an article gets to raise its voice; reserved for the claim the
+   piece would lose its point without. */
+.noteKey
+{
+    border-left-color: var(--accent);
+}
+
+.noteCaution
+{
+    border-left-color: #b58a1b;
+    background: #faf5e6;
+}
+
+.noteLabel
+{
+    display: block;
+    margin-bottom: 0.625rem;
+    font-family: var(--sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.noteKey .noteLabel
+{
+    color: var(--accent);
+}

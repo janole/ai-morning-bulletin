@@ -58,6 +58,27 @@
     text-wrap: pretty;
 }
 
+/* Crosses a root-layout boundary, so this navigates with a full page load — the
+   article surface has its own <html>. Fine here; it is one link, not a tab bar. */
+.heroLink
+{
+    margin: 1.75rem 0 0;
+    font-size: 0.9375rem;
+}
+
+.heroLink a
+{
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.15em;
+}
+
+.heroLink a:hover
+{
+    border-bottom-color: var(--ink);
+}
+
 .section
 {
     padding: clamp(2.5rem, 7vh, 4rem) 0;

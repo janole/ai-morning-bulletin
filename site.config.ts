@@ -33,6 +33,18 @@ export const noindex = true;
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 /**
+ * Prefix a root-relative asset URL with the deployment's base path.
+ *
+ * `next/link` and `next/image` apply `basePath` themselves; a raw `<img src="/x.svg">`
+ * does not, and under a project-page deployment it 404s while the page around it
+ * renders fine. Anything hand-written that points at `public/` goes through here.
+ */
+export function assetPath(assetUrl: string): string
+{
+    return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${assetUrl}`;
+}
+
+/**
  * Metadata shared by both root layouts.
  *
  * The card is drawn at build time by `app/og.png/route.tsx` and referenced by an

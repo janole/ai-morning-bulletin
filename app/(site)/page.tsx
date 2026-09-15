@@ -22,6 +22,9 @@ export default async function HomePage()
                 <p className={styles.eyebrow}>Every morning · Machine-written</p>
                 <h1 className={styles.title}>{site.name}</h1>
                 <p className={styles.lead}>{site.description}</p>
+                <p className={styles.heroLink}>
+                    <Link href="/articles/">Read the articles →</Link>
+                </p>
             </header>
 
             <section className={styles.section}>

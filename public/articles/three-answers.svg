@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d">
+    <title id="t">Three answers to who is liable when an agent acts</title>
+    <desc id="d">Khan's FTC Act theory points at the firm and its officers; the Ninth Circuit's CFAA ruling points at the user; the RubyGems retrospective reaches no determination. All three rest on an attribution layer that could not answer the question.</desc>
+
+    <style>
+        .h { font: 600 15px ui-sans-serif, system-ui, sans-serif; fill: #17160f; }
+        .k { font: 700 10px ui-sans-serif, system-ui, sans-serif; fill: #9c2b1d; letter-spacing: 1.6px; }
+        .b { font: 13px ui-serif, Georgia, serif; fill: #3b3931; }
+        .m { font: 11px ui-sans-serif, system-ui, sans-serif; fill: #75716a; }
+        .t { font: 700 11px ui-sans-serif, system-ui, sans-serif; fill: #9c2b1d; letter-spacing: 1.4px; }
+    </style>
+
+    <rect width="900" height="400" fill="#fcfbf8" />
+
+    <!-- three columns -->
+    <g>
+        <rect x="40" y="36" width="248" height="196" fill="#fff" stroke="#e3dfd5" />
+        <text class="k" x="60" y="66">FTC ACT § 5</text>
+        <text class="h" x="60" y="92">Lina Khan</text>
+        <text class="b" x="60" y="122">Unfair methods of</text>
+        <text class="b" x="60" y="141">competition. Keppel (1934):</text>
+        <text class="b" x="60" y="160">“everyone else does it” is</text>
+        <text class="b" x="60" y="179">the injury, not the defence.</text>
+        <text class="m" x="60" y="211">Civil. Available now.</text>
+    </g>
+
+    <g>
+        <rect x="326" y="36" width="248" height="196" fill="#fff" stroke="#e3dfd5" />
+        <text class="k" x="346" y="66">CFAA</text>
+        <text class="h" x="346" y="92">Ninth Circuit</text>
+        <text class="b" x="346" y="122">The agent is “a tool, not a</text>
+        <text class="b" x="346" y="141">person for statutory</text>
+        <text class="b" x="346" y="160">purposes.” Rule of lenity;</text>
+        <text class="b" x="346" y="179">anti-hacking statute.</text>
+        <text class="m" x="346" y="211">Criminal exposure narrowed.</text>
+    </g>
+
+    <g>
+        <rect x="612" y="36" width="248" height="196" fill="#fff" stroke="#e3dfd5" />
+        <text class="k" x="632" y="66">INCIDENT RECORD</text>
+        <text class="h" x="632" y="92">RubyGems</text>
+        <text class="b" x="632" y="122">“Cannot determine whether</text>
+        <text class="b" x="632" y="141">the packages were created</text>
+        <text class="b" x="632" y="160">or published by AI agents.”</text>
+        <text class="b" x="632" y="179">500+ packages yanked.</text>
+        <text class="m" x="632" y="211">No determination.</text>
+    </g>
+
+    <!-- verdicts -->
+    <g stroke="#c7c2b5" stroke-width="1">
+        <path d="M164 232 L164 268" />
+        <path d="M450 232 L450 268" />
+        <path d="M736 232 L736 268" />
+    </g>
+    <text class="h" x="164" y="288" text-anchor="middle">the firm</text>
+    <text class="h" x="450" y="288" text-anchor="middle">the user</text>
+    <text class="h" x="736" y="288" text-anchor="middle">nobody</text>
+
+    <!-- shared foundation -->
+    <g stroke="#c7c2b5" stroke-width="1">
+        <path d="M164 300 L164 326" />
+        <path d="M450 300 L450 326" />
+        <path d="M736 300 L736 326" />
+    </g>
+    <rect x="40" y="326" width="820" height="44" fill="#f4f1e7" stroke="#9c2b1d" stroke-dasharray="3 3" />
+    <text class="t" x="450" y="345" text-anchor="middle">ATTRIBUTION</text>
+    <text class="m" x="450" y="361" text-anchor="middle">Every framework above assumes you can establish what the agent did, and on whose instruction.</text>
+</svg>
