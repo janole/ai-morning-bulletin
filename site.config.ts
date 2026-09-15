@@ -8,27 +8,26 @@ import type { Metadata } from "next";
  */
 export const site = {
     /** Wordmark in the navbar and the `%s — <name>` metadata template. */
-    name: "Nextra Template",
+    name: "AI Morning Bulletin",
     /** Default `<title>` for the landing page. */
-    title: "Nextra Template — landing, blog and docs",
-    description: "A Nextra site that deploys to GitHub Pages out of the box.",
+    title: "AI Morning Bulletin",
+    description: "A daily, machine-written digest of what happened in AI.",
     /** Repository behind the "edit this page" and project links. */
-    repository: "https://github.com/janole/nextra-template",
+    repository: "https://github.com/janole/ai-morning-bulletin",
     /** Footer line; keep it short. */
     footer: `© ${new Date().getFullYear()} Jan Ole Suhr`,
 } as const;
 
 /**
- * Which themed surfaces this site ships.
+ * Ask search engines to stay away.
  *
- * A flag only controls what the landing page advertises — `pnpm run init` flips it
- * *and* deletes the corresponding `content/` directory. Flipping it by hand leaves
- * the pages reachable by URL, which is occasionally what you want.
+ * A GitHub Pages URL is reachable the moment the workflow succeeds — there is no
+ * separate "publish" step to hold back. Until the Impressum and the
+ * Datenschutzerklärung are up, this meta tag is the only thing standing between
+ * "the build is green" and "a German-operated news site is published". Flip it to
+ * `false` as part of launching, not before.
  */
-export const surfaces = {
-    docs: true,
-    blog: true,
-};
+export const noindex = true;
 
 /** Absolute site URL, derived at build time (see `site-base-path.mjs`). */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -42,6 +41,9 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:300
  */
 export const sharedMetadata: Metadata = {
     metadataBase: new URL(siteUrl),
+    // A `robots.txt` cannot do this job: under a project-page basePath it would be
+    // served at /<repo>/robots.txt, and crawlers only read the one at the origin root.
+    robots: noindex ? { index: false, follow: false } : undefined,
     openGraph: {
         siteName: site.name,
         type: "website",

@@ -1,56 +1,42 @@
 import Link from "next/link";
 
-import { site, surfaces } from "../../site.config";
+import { site } from "../../site.config";
+import { formatBulletinDate, listBulletins } from "./bulletin-list";
 import styles from "./landing.module.css";
 
-const SURFACES = [
-    {
-        enabled: true,
-        name: "Landing",
-        route: "/",
-        text: "Plain React and CSS modules, with no theme in the way. This page — replace it.",
-    },
-    {
-        enabled: surfaces.blog,
-        name: "Blog",
-        route: "/blog",
-        text: "Posts as MDX. The listing is generated from the page map, so there is no index to maintain.",
-    },
-    {
-        enabled: surfaces.docs,
-        name: "Docs",
-        route: "/docs",
-        text: "Sidebar, table of contents and full-text search, from the stock Nextra docs theme.",
-    },
-].filter((surface) => surface.enabled);
-
-/** Landing page — the unthemed surface. Built to be thrown away and rewritten. */
-export default function LandingPage()
+/**
+ * Archive index for `/`.
+ *
+ * Deliberately plain: whether the front page is the latest bulletin or a paginated
+ * archive is an open design question, and pagination and tag pages land separately.
+ * A flat reverse-chronological list commits to neither and keeps every entry one
+ * click away in the meantime.
+ */
+export default async function HomePage()
 {
+    const bulletins = await listBulletins();
+
     return (
         <main className={styles.page}>
-            <section className={styles.hero}>
-                <p className={styles.eyebrow}>Nextra · Next.js · GitHub Pages</p>
+            <header className={styles.hero}>
+                <p className={styles.eyebrow}>Every morning · Machine-written</p>
                 <h1 className={styles.title}>{site.name}</h1>
                 <p className={styles.lead}>{site.description}</p>
-                <nav className={styles.actions}>
-                    {surfaces.docs && <Link className={`${styles.action} ${styles.actionPrimary}`} href="/docs">Read the docs</Link>}
-                    {surfaces.blog && <Link className={styles.action} href="/blog">Blog</Link>}
-                    {site.repository && <a className={styles.action} href={site.repository}>GitHub</a>}
-                </nav>
-            </section>
+            </header>
 
             <section className={styles.section}>
-                <ul className={styles.surfaces}>
-                    {SURFACES.map((surface) => (
-                        <li key={surface.name} className={styles.surface}>
-                            <h2 className={styles.surfaceName}>
-                                {surface.name} <span className={styles.surfaceRoute}>{surface.route}</span>
-                            </h2>
-                            <p className={styles.surfaceText}>{surface.text}</p>
+                <h2 className={styles.sectionHeading}>
+                    Archive <span className={styles.count}>{bulletins.length} editions</span>
+                </h2>
+                <ol className={styles.list}>
+                    {bulletins.map((bulletin) => (
+                        <li key={bulletin.route} className={styles.item}>
+                            <time className={styles.date} dateTime={bulletin.date}>{formatBulletinDate(bulletin.date)}</time>
+                            <Link href={bulletin.route} className={styles.headline}>{bulletin.headline}</Link>
+                            {bulletin.description && <p className={styles.description}>{bulletin.description}</p>}
                         </li>
                     ))}
-                </ul>
+                </ol>
             </section>
 
             <footer className={styles.footer}>{site.footer}</footer>

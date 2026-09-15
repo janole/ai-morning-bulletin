@@ -1,7 +1,10 @@
 # AGENTS.md
 
-A Nextra site with three surfaces — landing, blog, docs — that deploys to GitHub
-Pages as a static export.
+AI Morning Bulletin — an archive of a daily, machine-written AI news digest,
+built on Nextra and deployed to GitHub Pages as a static export. Generated from
+the `janole/nextra-template` template.
+
+One bulletin per day lives at `/YYYY-MM-DD/`; `/` is the archive index.
 
 ## Quality Gate
 
@@ -13,10 +16,30 @@ pnpm run ok  # => build + typecheck + lint:fix + test
 
 For documentation-only changes, do not run the full gate by default.
 
+## Content
+
+`content/*.mdx` is **generated, not authored**. The bulletins are written elsewhere,
+one per morning, and copied in by `pnpm run import` (`scripts/import-bulletins.mjs`),
+which also regenerates `content/_meta.js`. Editing a bulletin page by hand is a change
+the next import silently discards — fix the source, then re-import.
+
+The import is one-directional by design: the source directory is a database-synced
+document store that must never be built from, checked out into, or written back to.
+
 ## Known traps
 
 These cost real time to rediscover. Do not "clean them up".
 
+- **`noindex` in `site.config.ts` is a legal interlock, not a preference.** A GitHub
+  Pages URL is live the moment the workflow succeeds; there is no separate publish
+  step to hold back. Until the Impressum and Datenschutzerklärung are up, that meta
+  tag is the only thing keeping a German-operated news site from being *published*.
+  A `robots.txt` cannot substitute: under a project-page `basePath` it would be
+  served at `/<repo>/robots.txt` and crawlers only read the one at the origin root.
+- **Bulletin prose is escaped for MDX at import time** (`escapeMdx`). Nextra runs
+  `.md` and `.mdx` through the same pipeline, where a bare `<` or `{` in prose is a
+  JSX opener — "priced at &lt;half the cost" fails the build. The escape deliberately
+  skips code spans and fences, where those characters are meant literally.
 - **The `zod` overrides in `package.json` are load-bearing.** `nextra@4.6.1`
   declares `zod: ^4.1.12`, and on a newer zod every page fails to render with
   `Invalid input: expected nonoptional, received undefined → at children` — an
@@ -30,10 +53,10 @@ These cost real time to rediscover. Do not "clean them up".
   to override; do not edit `next.config.mjs`.
 - **The catch-all route is `[...mdxPath]`, not `[[...mdxPath]]`.** Nextra's own
   starter uses the optional form, which also matches `/` and would collide with
-  the landing page's root layout.
+  the archive index's root layout.
 - **There is no `app/layout.tsx`.** `app/(site)` and `app/(content)` are separate
-  root layouts, which is what keeps the docs theme's stylesheet off the landing
-  page. Adding a shared root layout defeats that.
+  root layouts, which is what keeps the docs theme's stylesheet off the archive
+  index. Adding a shared root layout defeats that.
 - **`fetch-depth: 0` in the workflows** feeds Nextra's "Last updated" line. At the
   default depth of 1 every page claims the deploy commit's date.
 - **An empty `site.repository` used to fail the whole build** with nothing but
@@ -50,10 +73,13 @@ These cost real time to rediscover. Do not "clean them up".
 
 ## Layout
 
-- `app/(site)/` — landing page. Plain React + CSS modules, no theme. Design freely.
-- `app/(content)/` — docs and blog, rendered by `nextra-theme-docs`.
-- `content/docs/**`, `content/blog/**` — MDX; `_meta.js` sets order and labels.
-- `site.config.ts` — name, description, repository, footer. Edit this, not the layouts.
+- `app/(site)/` — the archive index at `/`. Plain React + CSS modules, no theme.
+  Design freely; it is deliberately plain until the visual direction is settled.
+- `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs`.
+- `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
+- `scripts/import-bulletins.mjs` — the vault-to-repo copy. See **Content** above.
+- `site.config.ts` — name, description, repository, footer, `noindex`. Edit this,
+  not the layouts.
 - `site-base-path.mjs` — deployment URL derivation. Covered by tests; change with care.
 
 ## Style
