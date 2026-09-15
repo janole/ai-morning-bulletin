@@ -1,14 +1,57 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compileMdx } from "nextra/compile";
 import { MDXRemote } from "nextra/mdx-remote";
+import type { ReactNode } from "react";
 
-import { formatArticleDate, readArticle, readArticles } from "../../../../(article)/article-source";
+import { site } from "../../../../../site.config";
+import { type Article, formatArticleDate, readArticle, readArticles } from "../../../../(article)/article-source";
 import styles from "../../../swiss.module.css";
 import { swissComponents } from "../../../swiss-blocks";
 
 export function generateStaticParams()
 {
     return readArticles().map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata>
+{
+    const { slug } = await props.params;
+    const article = readArticle(slug);
+
+    return article ? { title: article.title, description: article.excerpt } : {};
+}
+
+/** Word count of the raw body — MDX tags are stripped, markdown syntax is not; close enough for a label. */
+function countWords(body: string): number
+{
+    return body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+}
+
+function Label({ children, className }: { children: ReactNode; className?: string })
+{
+    return <p className={[styles.label, styles.paren, className].filter(Boolean).join(" ")}>{children}</p>;
+}
+
+function Sources({ sources }: { sources: Article["sources"] })
+{
+    return (
+        <section className={`${styles.grid} ${styles.sources}`}>
+            <Label>Sources</Label>
+            <ol className={styles.sourceList}>
+                {sources.map((source) => (
+                    <li className={styles.source} key={source.url}>
+                        <span className={styles.sourceTitle}>
+                            <a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a>
+                        </span>
+                        <span className={styles.sourcePublisher}>{source.publisher}</span>
+                        <span className={styles.sourceDate}>{source.date}</span>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    );
 }
 
 /** The same article as `/articles/<slug>`, rendered by the Swiss variant. */
@@ -23,39 +66,70 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
     }
 
     const compiled = await compileMdx(article.body, { filePath: `articles/${slug}.md` });
+    const words = countWords(article.body);
 
     return (
         <main className={styles.page}>
-            <p className={styles.label}>Analysis</p>
-            <h1 className={styles.title}>{article.title}</h1>
-            {article.subtitle && <p className={styles.subtitle}>{article.subtitle}</p>}
-            <hr className={styles.rule} />
-            <p className={styles.label}>
-                <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
-            </p>
-            {article.excerpt && <p className={styles.subtitle}>{article.excerpt}</p>}
-            <hr className={styles.rule} />
+            <nav className={styles.masthead}>
+                <Link className={styles.wordmark} href="/">{site.name}</Link>
+                <span className={`${styles.label} ${styles.mastheadLinks}`}>
+                    <Link href="/articles/">Articles</Link>
+                    <span className={styles.paren}>Design — Swiss</span>
+                </span>
+            </nav>
 
-            <div className={styles.prose}>
-                <MDXRemote compiledSource={compiled} components={swissComponents} />
+            <article>
+                <header className={styles.header}>
+                    <div className={`${styles.grid} ${styles.meta}`}>
+                        <Label className={styles.kicker}>Analysis</Label>
+                        <p className={styles.label}>
+                            <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+                        </p>
+                        <p className={`${styles.label} ${styles.metaRight}`}>
+                            {words.toLocaleString("en-GB")} words · {Math.max(1, Math.round(words / 220))} min
+                        </p>
+                    </div>
+
+                    <h1 className={article.title.length > 32 ? `${styles.title} ${styles.titleLong}` : styles.title}>{article.title}</h1>
+                    <hr className={styles.ruleStrong} />
+
+                    {article.subtitle && (
+                        <div className={`${styles.grid} ${styles.dek}`}>
+                            <Label>Argument</Label>
+                            <p className={styles.subtitle}>{article.subtitle}</p>
+                        </div>
+                    )}
+
+                    <div className={`${styles.grid} ${styles.standfirst}`}>
+                        <div>
+                            {article.excerpt && <Label>Standfirst</Label>}
+                            <p className={styles.micro}>Written by an AI agent, reviewed before publication.</p>
+                        </div>
+                        {article.excerpt && <p className={styles.excerpt}>{article.excerpt}</p>}
+                    </div>
+                </header>
+
+                <div className={`${styles.grid} ${styles.prose}`}>
+                    <MDXRemote compiledSource={compiled} components={swissComponents} />
+                </div>
+
+                <footer className={styles.footer}>
+                    {article.sources.length > 0 && <Sources sources={article.sources} />}
+                    {article.tags.length > 0 && (
+                        <section className={`${styles.grid} ${styles.tags}`}>
+                            <Label>Tags</Label>
+                            <ul className={`${styles.label} ${styles.tagList}`}>
+                                {article.tags.map((tag) => <li className={styles.tag} key={tag}>{tag}</li>)}
+                            </ul>
+                        </section>
+                    )}
+                </footer>
+            </article>
+
+            <div className={`${styles.label} ${styles.colophon}`}>
+                <span>{site.name}</span>
+                <span>{site.footer}</span>
             </div>
-
-            <hr className={styles.rule} />
-            <footer>
-                {article.sources.length > 0 && (
-                    <>
-                        <p className={styles.label}>Sources</p>
-                        <ol>
-                            {article.sources.map((source) => (
-                                <li key={source.url}>
-                                    <a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a>
-                                </li>
-                            ))}
-                        </ol>
-                    </>
-                )}
-                {article.tags.length > 0 && <p className={styles.label}>{article.tags.join(" · ")}</p>}
-            </footer>
         </main>
     );
 }
