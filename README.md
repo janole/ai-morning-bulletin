@@ -7,6 +7,10 @@ published as a static archive: `/` lists every edition, `/YYYY-MM-DD/` is one of
 `site.config.ts` keeps it out of search indexes until the Impressum and
 Datenschutzerklärung are in place. Do not announce the URL before flipping it.
 
+The repository is private; the **site is not**. GitHub serves a Pages site from a
+private repository to anyone with the URL — private publishing needs an organization
+on Enterprise Cloud. The repository setting hides the source, nothing more.
+
 ```bash
 pnpm install
 pnpm run import  # copy bulletins in from the source directory

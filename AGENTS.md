@@ -36,6 +36,12 @@ These cost real time to rediscover. Do not "clean them up".
   tag is the only thing keeping a German-operated news site from being *published*.
   A `robots.txt` cannot substitute: under a project-page `basePath` it would be
   served at `/<repo>/robots.txt` and crawlers only read the one at the origin root.
+- **The repository being private does NOT make the site private.** A Pages site
+  published from a private repository is still publicly reachable on the internet —
+  privately published Pages ("access control") requires an *organization* on GitHub
+  Enterprise Cloud and is not available to individual accounts at all. Private repo
+  means the *source* is hidden; anyone with the URL still reads every bulletin.
+  Do not relax `noindex` on the strength of the repository setting.
 - **Bulletin prose is escaped for MDX at import time** (`escapeMdx`). Nextra runs
   `.md` and `.mdx` through the same pipeline, where a bare `<` or `{` in prose is a
   JSX opener — "priced at &lt;half the cost" fails the build. The escape deliberately
