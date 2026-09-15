@@ -9,6 +9,7 @@ import { site } from "../../../../../site.config";
 import { type Article, formatArticleDate, readArticle, readArticles } from "../../../../(article)/article-source";
 import styles from "../../../swiss.module.css";
 import { swissComponents } from "../../../swiss-blocks";
+import { SwissTypePanel } from "../../../swiss-type-panel";
 
 export function generateStaticParams()
 {
@@ -75,6 +76,7 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                 <span className={`${styles.label} ${styles.mastheadLinks}`}>
                     <Link href="/articles/">Articles</Link>
                     <span className={styles.paren}>Design — Swiss</span>
+                    <SwissTypePanel />
                 </span>
             </nav>
 

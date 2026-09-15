@@ -35,6 +35,19 @@
     --measure: 35rem;
     --hairline: 1px;
 
+    /* -- display scale ------------------------------------------------------ */
+    /* The hed and dek are the only type whose size is a design *choice* rather than a
+       function of reading; the panel drives these four live. Scale multiplies the whole
+       clamp, so the min, the viewport term and the cap move together and the responsive
+       behaviour survives any setting. Tracking is separate and not derivable from scale:
+       -0.045em is correct at 166px and visibly cramped at 60px, so a smaller preset must
+       relax it rather than just shrink. */
+    --title-scale: 1;
+    --title-weight: 600;
+    --title-tracking: -0.045em;
+    --dek-scale: 1;
+    --dek-weight: 500;
+
     /* The shared track list. Named lines let every block say which tracks it spans
        (`rail-start / text-end`) without knowing how many columns there are — on a
        phone the same names all sit on one track and every span collapses for free. */
@@ -246,10 +259,10 @@
 {
     margin: clamp(1.25rem, 3vw, 2.25rem) 0 0 -0.04em;
     font-family: var(--display);
-    font-size: clamp(2.75rem, 13vw, 12rem);
-    font-weight: 600;
+    font-size: calc(clamp(2.75rem, 13vw, 12rem) * var(--title-scale));
+    font-weight: var(--title-weight);
     line-height: 0.92;
-    letter-spacing: -0.045em;
+    letter-spacing: var(--title-tracking);
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
@@ -258,8 +271,7 @@
    three or four lines instead of filling a whole screen with type. */
 .titleLong
 {
-    font-size: clamp(2.5rem, 9.5vw, 8.5rem);
-    letter-spacing: -0.04em;
+    font-size: calc(clamp(2.5rem, 9.5vw, 8.5rem) * var(--title-scale));
 }
 
 .header .ruleStrong
@@ -279,8 +291,8 @@
     max-width: 56rem;
     margin: 0;
     font-family: var(--display);
-    font-size: clamp(1.5rem, 3.4vw, 3rem);
-    font-weight: 500;
+    font-size: calc(clamp(1.5rem, 3.4vw, 3rem) * var(--dek-scale));
+    font-weight: var(--dek-weight);
     line-height: 1.08;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -746,4 +758,165 @@
     gap: 0.5rem 2rem;
     padding: 1.25rem 0 3rem;
     border-top: var(--hairline) solid var(--rule);
+}
+
+/* ---- type panel (experiment scaffolding, not part of the design) ---------- */
+
+/* Deliberately built from the page's own vocabulary — hairlines, caps labels, no radius
+   — so it reads as a tool laid on the page rather than a widget from another universe.
+   It leaves with the variant: when a design wins, its numbers move into the token block
+   above and both this section and swiss-type-panel.tsx are deleted. */
+
+.typeToggle
+{
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.typeToggle::before
+{
+    content: "(";
+}
+
+.typeToggle::after
+{
+    content: ")";
+}
+
+.typeToggle:hover,
+.typeToggle[aria-expanded="true"]
+{
+    color: var(--accent);
+}
+
+.typePanel
+{
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 20;
+    width: 17rem;
+    max-width: calc(100vw - 3rem);
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    padding: 0.875rem 1rem 1rem;
+    background: var(--paper);
+    border: 2px solid var(--rule-strong);
+
+    /* The toggle lives in the masthead, so this subtree inherits `.label` — uppercase at
+       0.14em. Reset it here: the panel opts into that treatment per element instead. */
+    font-family: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ink);
+}
+
+.typeHead
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: var(--hairline) solid var(--rule);
+}
+
+.typeClose
+{
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.typeClose:hover
+{
+    color: var(--accent);
+}
+
+.typePresets
+{
+    display: flex;
+    gap: 0;
+    margin: 0.875rem 0 1rem;
+}
+
+.typePreset
+{
+    flex: 1;
+    padding: 0.5rem 0;
+    background: none;
+    border: var(--hairline) solid var(--rule-strong);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.typePreset + .typePreset
+{
+    border-left: 0;
+}
+
+.typePresetActive
+{
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.typeField
+{
+    display: block;
+    margin-bottom: 0.875rem;
+}
+
+.typeFieldHead
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.typeValue
+{
+    font-size: 0.75rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.typeField input
+{
+    display: block;
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.typeNote
+{
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    text-wrap: pretty;
 }
