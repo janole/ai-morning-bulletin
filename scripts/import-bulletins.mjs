@@ -37,6 +37,14 @@ function parseArgv(argv)
     return args;
 }
 
+/** Apply `transform` to the prose of `markdown`, leaving fenced code blocks verbatim. */
+function outsideFences(markdown, transform)
+{
+    return markdown.split(/(^```[\s\S]*?^```$)/m)
+        .map((chunk, index) => index % 2 === 1 ? chunk : transform(chunk))
+        .join("");
+}
+
 /**
  * Make markdown safe to compile as MDX.
  *
@@ -48,25 +56,32 @@ function parseArgv(argv)
  */
 export function escapeMdx(markdown)
 {
-    // Split on fences first so an indented `<` inside a code block survives verbatim.
-    return markdown.split(/(^```[\s\S]*?^```$)/m).map((chunk, index) =>
-    {
-        if (index % 2 === 1)
-        {
-            return chunk;
-        }
-
+    return outsideFences(markdown, (chunk) =>
         // Odd indices are inline code spans, which MDX leaves alone as well.
-        return chunk.split(/(`+[^`]*`+)/).map((part, inner) =>
-        {
-            if (inner % 2 === 1)
-            {
-                return part;
-            }
+        chunk.split(/(`+[^`]*`+)/).map((part, inner) =>
+            inner % 2 === 1 ? part : part.replace(/</g, "&lt;").replace(/\{/g, "&#123;"),
+        ).join(""));
+}
 
-            return part.replace(/</g, "&lt;").replace(/\{/g, "&#123;");
-        }).join("");
-    }).join("");
+/**
+ * Drop the decorative emoji the vault puts in front of every section heading.
+ *
+ * They are wayfinding for a long document read top to bottom at 6am; on the site the
+ * same glyphs land in the navbar, the table of contents and the `<title>`, where they
+ * read as clutter. Stripped here rather than in the generator so the vault copy keeps
+ * them — the morning read and the published archive are allowed to differ.
+ *
+ * Leading-only, so an emoji carrying meaning inside a headline survives.
+ */
+export function stripHeadingEmoji(markdown)
+{
+    // U+FE0F and U+200D are the variation selector and the zero-width joiner that bind a
+    // multi-codepoint emoji together. Without them the base glyph goes and the invisible
+    // tail stays, which is worse than leaving the emoji in: a heading with a hidden prefix.
+    const glyph = "[\\p{Extended_Pictographic}\\p{Emoji_Modifier}\\uFE0F\\u200D]";
+    const leading = new RegExp(`^(#{1,6}[^\\S\\n]+)(?:${glyph}+[^\\S\\n]*)+`, "gmu");
+
+    return outsideFences(markdown, (chunk) => chunk.replace(leading, "$1"));
 }
 
 /**
@@ -89,7 +104,7 @@ export function rewriteFrontMatter(source, date)
     // `type: note` is vault taxonomy; it means nothing here and Nextra would carry it.
     const kept = frontMatter.split("\n").filter((line) => !/^type:/.test(line));
 
-    return `---\n${kept.join("\n")}\ndate: ${date}\n---\n${escapeMdx(body)}`;
+    return `---\n${kept.join("\n")}\ndate: ${date}\n---\n${escapeMdx(stripHeadingEmoji(body))}`;
 }
 
 /** `content/_meta.js` listing every bulletin newest first, labelled by date. */

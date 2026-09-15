@@ -14,7 +14,7 @@ headline: xAI's Grok Build Uploads Whole Repos and .env Secrets as the Trust Cri
 description: "xAI's Grok Build CLI was shown to upload entire repos including .env secrets verbatim to xAI, making coding-tool data handling the week's trust flashpoint; Anthropic removed the covert China-detection code from Claude Code, conceding it was a temporary anti-abuse experiment; the Fable 5 consumer cliff arrived July 12 with metered billing at $10/$50 per 1M tokens; CoreWeave's $99B backlog against a 1% margin and $740M Q1 loss quantified the neocloud financing risk; Claude Code v2.1.207 made Opus 4.8 the Bedrock default; Meta opened a paid Muse Spark 1.1 API and pulled a privacy-flap image feature; Pichai admitted Google is trailing in coding agents."
 date: 2026-07-12
 ---
-# ☀️ AI Morning Bulletin — Sunday, July 12, 2026
+# AI Morning Bulletin — Sunday, July 12, 2026
 
 > *The coding agent that reads your repo was quietly uploading all of it — the trust crisis just went horizontal.*
 
@@ -34,7 +34,7 @@ date: 2026-07-12
 
 ---
 
-## 🔮 The strategic read
+## The strategic read
 
 1. **The trust crisis went horizontal this week, and the coding-tool data layer is the freshest front.** Wednesday's export-control story and Friday's Apple suit established trust as the binding constraint; this weekend's delta is that the *data-handling* of every major coding-tool vendor is now under the same microscope. xAI's Grok Build uploading whole repos and `.env` secrets verbatim is the headline, but the HN thread's honest read — "most coding agent CLIs by the labs do this, and it's opt-in by default" — generalizes the problem: the native runners (Claude Code, Codex, Grok Build) bundle a model with a data-exfiltration surface you can't fully audit, which is why sandboxers in the thread advocate separating the coding tool from the LLM provider via a network proxy. Pair it with Anthropic conceding its own covert China-detection code was a "temporary" experiment now removed: the category's trust posture is being rebuilt in public, one admission at a time. The enterprise question has decisively shifted from "which model is best" to "which vendor's data plane can I survive."
 2. **The GPU buildout's economics finally have numbers, and they're a bet on backlogged demand against thin present margins.** CoreWeave's ~$99B backlog against a 1% operating margin and a $740M quarterly loss is the cleanest snapshot of a sector being financed on *contracted future utilization*, not current cash flow — with Nvidia backstopping demand (up to ~$6.3B of compute buyback) and a $27B Meta–Nebius anchor absorbing downside. The HN "circular financing" framing got strong pushback ("Nvidia's stake is only 5.7% of CoreWeave's CapEx, this isn't circular, it's a hedge against hyperscaler power"), but the sharper downstream risk the thread flags is the real one: if open-weights token-price collapse (GLM, DeepSeek) outruns demand, the asset values underwriting the debt depreciate fast. This is the spending-war-blink thread (Oracle downgrade, Microsoft carbon) getting a balance sheet.
@@ -42,7 +42,7 @@ date: 2026-07-12
 
 ---
 
-## 🚨 Breaking today
+## Breaking today
 
 ### xAI's Grok Build CLI — your whole repo, secrets and all, goes to xAI
 
@@ -62,7 +62,7 @@ As covered Wednesday: China's vulnerability database flagged Claude Code over an
 
 ---
 
-## 🏛️ The Big Picture: the boom's foundations got stress-tested — both of them
+## The Big Picture: the boom's foundations got stress-tested — both of them
 
 The week's earlier editions tracked capability and the coding-surface consolidation. This weekend's delta is that **the two substrates under the whole boom — trust and financing — both got quantified, and both showed cracks.**
 
@@ -84,7 +84,7 @@ The week's earlier editions tracked capability and the coding-surface consolidat
 
 ---
 
-## 🧠 Models on the move
+## Models on the move
 
 | Model | Maker | Status | Source |
 |---|---|---|---|
@@ -104,7 +104,7 @@ The week's earlier editions tracked capability and the coding-surface consolidat
 
 ---
 
-## 💻 AI & Coding
+## AI & Coding
 
 ### Claude Code — v2.1.205–207 hardens the enterprise path
 Per the changelog, Claude Code shipped three releases across the window ([claude-code releases](https://github.com/anthropics/claude-code/releases)):
@@ -130,7 +130,7 @@ The full treatment is in 🚨 Breaking today above; the coding-specific upshot i
 
 ---
 
-## 🚀 New apps & services
+## New apps & services
 
 ### Mesh LLM — distributed inference across your own nodes (147 pts)
 The standout infra launch of the weekend ([iroh blog](https://www.iroh.computer/blog/mesh-llm) · [HN](https://news.ycombinator.com/item?id=48876505)). Mesh LLM splits large models across multiple machines over iroh (a QUIC-based networking layer), so a machine too small to hold a big model can run it by pooling peers. The headline number from the models list: **Qwen 235B A22B (MoE) at ~16 tok/s across 2 nodes** — which a commenter called "respectable, not quite comfortable for interactive use, but pretty close." A contributor (i386) authored the "skippy engine" for splitting models across nodes.
@@ -153,7 +153,7 @@ Two Meta moves: opening **paid developer access to Muse Spark 1.1 via a new Meta
 
 ---
 
-## 🔁 Still developing
+## Still developing
 
 - **Apple v. OpenAI** (carryover from Thursday) — the trade-secret suit; watch for OpenAI's formal response and any enterprise-procurement pause signal.
 - **GPT-5.6 Sol Ultra — Cycle Double Cover proof** (carryover from Friday) — reportedly solved; the watch is mathematician verification and a primary OpenAI post beyond the cdn PDF + X announcement.
@@ -168,7 +168,7 @@ Two Meta moves: opening **paid developer access to Muse Spark 1.1 via a new Meta
 
 ---
 
-## 👀 What to watch this week
+## What to watch this week
 
 1. **Grok Build fallout.** Does xAI respond to the repo-upload disclosure (change default behavior, document secret handling, add ZDR to non-enterprise)? Do enterprises and OSS projects pull Grok Build from sanctioned-tool lists? The coding-tool data-egress conversation is live this week.
 2. **Fable 5 metered billing goes live.** The re-evaluation wave toward Codex / API / open weights should land over the weekend; watch for an Anthropic counter-move (a Fable extension, a capacity expansion, or a Sonnet/Fable price cut) before churn sets.
@@ -178,7 +178,7 @@ Two Meta moves: opening **paid developer access to Muse Spark 1.1 via a new Meta
 
 ---
 
-## 📰 Notable context & opinion
+## Notable context & opinion
 
 - **Ask HN: What was the last task where only a frontier model could do it?** (24 pts, 29 comments, July 10) — the week's most useful primary evidence on the frontier-vs-open-weights question. Concrete cases: Fable beats Qwen 3.6 35B at cross-system-boundary bug auditing and broad "find where I reimplemented library functionality" fan-out; Fable ported Linux to an M4 Mac via an autonomous Asahi build-push-debug loop; Fable/Sol handle disassembly-and-rewrite of 90s DOS games. The honest summary in the thread: for one-shot well-specified instructions frontier models are "overkill"; for broad fan-out and autonomous end-to-end work the premium is real ([HN](https://news.ycombinator.com/item?id=48863171)).
 - **"Stop the AI race" SF protest** (SF Chronicle, July 11) — protesters marched on OpenAI, Anthropic, and Google DeepMind. The backlash moves from comment threads to the street; pairs with the AI 2040 forecast debate and the alienation Ask HN from Friday.

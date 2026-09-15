@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { escapeMdx, rewriteFrontMatter } from "./import-bulletins.mjs";
+import { escapeMdx, rewriteFrontMatter, stripHeadingEmoji } from "./import-bulletins.mjs";
 
 describe("escapeMdx", () =>
 {
@@ -29,6 +29,41 @@ describe("escapeMdx", () =>
     it("escapes prose on both sides of a fence", () =>
     {
         expect(escapeMdx("a < b\n\n```\nc < d\n```\n\ne < f")).toBe("a &lt; b\n\n```\nc < d\n```\n\ne &lt; f");
+    });
+});
+
+describe("stripHeadingEmoji", () =>
+{
+    it("drops a leading emoji and the space after it", () =>
+    {
+        expect(stripHeadingEmoji("## 🧠 The Big Picture")).toBe("## The Big Picture");
+    });
+
+    it("leaves no invisible tail behind on a variation-selector emoji", () =>
+    {
+        expect(stripHeadingEmoji("## 🏛️ Policy & Regulation")).toBe("## Policy & Regulation");
+    });
+
+    it("drops a run of several leading emoji", () =>
+    {
+        expect(stripHeadingEmoji("# 🚨 🔴 Breaking")).toBe("# Breaking");
+    });
+
+    it("keeps an emoji that is part of the headline rather than decoration", () =>
+    {
+        expect(stripHeadingEmoji("## The 🧠 in the machine")).toBe("## The 🧠 in the machine");
+    });
+
+    it("leaves emoji outside headings alone, including the insider-take callout", () =>
+    {
+        expect(stripHeadingEmoji("> 💡 **Insider take** — 🧠 stays.")).toBe("> 💡 **Insider take** — 🧠 stays.");
+    });
+
+    it("leaves a hash inside fenced code alone", () =>
+    {
+        const fenced = "```sh\n# 🧠 not a heading\n```";
+
+        expect(stripHeadingEmoji(fenced)).toBe(fenced);
     });
 });
 

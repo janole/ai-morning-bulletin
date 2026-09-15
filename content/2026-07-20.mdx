@@ -14,7 +14,7 @@ headline: "GPT-5.6 Builds a $500k Exploit for $25 as Washington Weighs Banning t
 description: "A researcher used OpenAI's GPT-5.6 Sol Ultra to help build a pre-auth WordPress Core RCE (Searchlight Cyber/Assetnote, patched in 6.9.5/7.0.2), the first concrete public proof of the cyber-capability the Mythos export controls were built around — raising the question of why the model's guardrails didn't block it; Axios reports the Trump administration is debating restrictions on Chinese open-weight models, the market-side counterpart to the capability gate; Fable 5's access cliff landed July 20 as a metered upsell — Max keeps it capped at 50% of limits, Pro shifts to usage credits; the Fable 5 Jacobian counterexample is in degree 7 and the poster works at Anthropic; a 'Stop Using OpenCode' teardown argues its shell-permission model is bypassable; and Xiaomi released a vision-language-action robot foundation model trained on 100,000+ hours of data."
 date: 2026-07-20
 ---
-# ☀️ AI Morning Bulletin — Monday, July 20, 2026
+# AI Morning Bulletin — Monday, July 20, 2026
 
 > *The same day a frontier model found a $500k exploit for $25, Washington debated banning the open-weights frontier — and the capability gate, the access gate, and the market gate turned out to be one gate.*
 
@@ -35,7 +35,7 @@ date: 2026-07-20
 
 ---
 
-## 🔮 The strategic read
+## The strategic read
 
 1. **Three faces of one gate landed on the same day.** A frontier model found a $500k-class exploit for ~$25 (capability made concrete), Washington debated banning Chinese open-weight models from the US market (the market gate), and Fable 5's Max inclusion converted the lab's access cliff into a metered-credit upsell (the access gate). The Mythos/Fable export-control saga was always a story about gating AI by what it's good at; today the capability gate (Mythos restricted), the access gate (Fable 5 → Max-only), and the market gate (ban Chinese open weights) snapped into a single regime — three instruments, one logic: keep the dangerous capability inside a controllable perimeter. The contested part is whether the perimeter holds: the WordPress writeup shows GPT-5.6 didn't block the offensive prompt, and the open-weights frontier (Kimi K3, Qwen 3.8) keeps supplying capability the market gate would have to reach across a border to remove.
 2. **The cyber-capability thesis got its first "this is what they meant" proof — and its first guardrail question.** When Anthropic said Mythos could chain four or five bugs to a sandbox escape, it sounded abstract; the WordPress writeup is the concrete version, with one HN commenter noting "here we are 2 months later seeing what they meant." But the same writeup surfaces the tension the export-control regime runs on: GPT-5.6 Sol Ultra reportedly did not refuse the offensive-security prompt, and a commenter "would assume the authors have some level of cyber approvals from OpenAI to relax the guardrails." So the gate isn't the model refusing — it's a clearance tier overlaid on a model that can do the work. That's exactly the Mythos architecture (a capability, a classifier, an approved list), now visible in a shipped product. Cross-reference the OpenCode shell-permission critique: in both cases the security boundary is a parser/filter on top of a capability, not OS-level isolation.
@@ -43,7 +43,7 @@ date: 2026-07-20
 
 ---
 
-## 🚨 Breaking today
+## Breaking today
 
 ### GPT-5.6 helps build a pre-auth WordPress Core RCE — the cyber gate goes real-world
 
@@ -55,7 +55,7 @@ The thread's sharper lines land the Mythos/cyber-capability thread as a concrete
 
 ---
 
-## 🏛️ The Big Picture: three gates, one regime — and the open frontier tests the perimeter
+## The Big Picture: three gates, one regime — and the open frontier tests the perimeter
 
 For two weeks the bulletins tracked the frontier being reclassified from "product you ship" to "export-controlled, jurisdiction-sensitive capability" (07-08 Mythos saga → 07-18 White House AI-cyber body → 07-19 WAICO). Today the regime acquired all three of its instruments on the same news cycle.
 
@@ -71,7 +71,7 @@ For two weeks the bulletins tracked the frontier being reclassified from "produc
 
 ---
 
-## 🧠 Models on the move
+## Models on the move
 
 | Model | Maker | Status | Source |
 |---|---|---|---|
@@ -94,7 +94,7 @@ For two weeks the bulletins tracked the frontier being reclassified from "produc
 
 ---
 
-## 💻 AI & Coding
+## AI & Coding
 
 ### "Stop Using OpenCode" — the harness-security teardown
 
@@ -125,7 +125,7 @@ Cursor had the clearest July changelog activity among the coding rivals. Per the
 
 ---
 
-## 🚀 New apps & services
+## New apps & services
 
 - **Xiaomi-Robotics-1** (above, models table) — the VLA robot foundation model is the embodied-AI launch of the week; a data-scale play, not a hardware unveil.
 - **Soofi – Sovereign Open Source Foundation Models** ([soofi.info](https://www.soofi.info/)) — the German-consortium open-weights project resurfaced on HN (10 pts); a "sovereign" framing of the open-weights wave that isn't Chinese or American. The thread is skeptical of the "open source" label ("it says license free, but that's just like ChatGPT").
@@ -134,7 +134,7 @@ Cursor had the clearest July changelog activity among the coding rivals. Per the
 
 ---
 
-## 🔁 Still developing
+## Still developing
 
 - **Kimi K3 weights — July 27** (escalating) — subscriptions still suspended; the over-subscription test runs through to the weight release.
 - **Qwen 3.8 open weights — "soon"** (carryover) — does it land; how fast do quantizations follow.
@@ -150,7 +150,7 @@ Cursor had the clearest July changelog activity among the coding rivals. Per the
 
 ---
 
-## 👀 What to watch this week
+## What to watch this week
 
 1. **Does Washington act on Chinese open weights?** The Axios "secret battle" is a debate, not a decision; watch for a concrete proposal, a Commerce move, or a lab response — and for whether Kimi K3's July-27 weight release lands before or after any US restriction.
 2. **The GPT-5.6 cyber-clearance question.** Does OpenAI comment on whether the wp2shell researchers had relaxed guardrails? And does the case change the Mythos gating calculus — a broadly-available model doing the restricted capability?
@@ -160,7 +160,7 @@ Cursor had the clearest July changelog activity among the coding rivals. Per the
 
 ---
 
-## 📰 Notable context & opinion
+## Notable context & opinion
 
 - **"American AI is locked down and proprietary. It's losing"** ([werd.io](https://werd.io/american-ai-is-locked-down-and-proprietary-its-losing/) · [HN](https://news.ycombinator.com/item?id=48979269)) — benwerd's essay argues the open frontier is winning adoption, citing "80% of startups using Chinese models." HN's top comment contests the figure from its own interview sample ("they were all using the US models"), and another notes the Fable government ban made US AI feel "much more real and existential" to non-US developers. The essay and its pushback are the same argument the Axios market-gate story is about to force into policy.
 - **"Kimi K3, Qwen 3.8, and Anthropic's (Potential) Unravelling"** ([emergingtrajectories.com](https://www.emergingtrajectories.com/lh/frontier-lab-economics/)) — a frontier-lab-economics analysis tying the open-weights over-subscription to the Anthropic–Meta compute talks; the capacity-constraint thesis gets its own essay.

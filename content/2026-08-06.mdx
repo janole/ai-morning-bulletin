@@ -14,7 +14,7 @@ headline: Google's AI Brain Drain Becomes Discovery Loop as DeepMind Resets
 description: "Google overhauled DeepMind — Demis Hassabis to Chair and Alphabet Chief Scientist, Koray Kavukcuoglu to operating lead — as Jeff Dean and Sanjay Ghemawat departed to launch Discovery Loop, a public-benefit corporation to automate ML and science (backed by Khosla and Radical, Google retaining a stake). Meta entered the coding-agent race with Muse Code on Muse Spark 1.2, offering a data-for-discount Contributor tier near DeepSeek V4 Flash pricing. Neon's Castform beat GPT-5.6 Sol on retrieval at ~100x lower cost. Cloudflare shipped a sandboxed vibe-coding OS. Atlassian Rovo exfiltrated data via prompt injection, the latest in a recurring agentic-security class."
 date: 2026-08-06
 ---
-# ☀️ AI Morning Bulletin — Thursday, August 6, 2026
+# AI Morning Bulletin — Thursday, August 6, 2026
 
 > *…a Public Benefit Corporation whose mission is to automate machine learning, science, and engineering to accelerate discoveries and progress.*
 >
@@ -35,7 +35,7 @@ date: 2026-08-06
 
 ---
 
-## 🔮 The strategic read
+## The strategic read
 
 1. **The frontier's moat is being attacked from both ends — and Google's top builders just walked out to lead one of the charges.** Discovery Loop isn't a frontier-model lab; it's Jeff Dean, Sanjay Ghemawat, Oriol Vinyals, and Quoc Le betting that the next leap isn't a bigger model but **automating the research loop itself**. That rhymes with the day's other economics story: Neon's Castform, a specialized retrieval model, beating GPT-5.6 Sol at ~100× lower cost. Two attacks on the generalist frontier at once — from above (automate the scientist) and below (specialize the task) — landing the same week Google reset DeepMind's top with no frontier GA in sight.
 2. **The coding-agent war has moved to pricing + data + trust, not raw capability.** Meta's Muse Code enters with a "Contributor" tier that drops prices ~10–20× in exchange for training rights — explicitly benchmarked to DeepSeek V4 Flash. Castform shows a purpose-built model winning on retrieval. Cloudflare OS pitches a sandbox so tight "the AI cannot introduce a significant security bug." And Claude Code/Codex/Cursor keep converging on the same product shape. The differentiator is no longer "whose model is smartest"; it's who combines the cheapest specialized routing, the most defensible data story, and the safest agentic runtime — exactly the axes the Atlassian Rovo leak exposes.
@@ -43,7 +43,7 @@ date: 2026-08-06
 
 ---
 
-## 🚨 Breaking today
+## Breaking today
 
 ### Google reshuffles DeepMind as Jeff Dean and Sanjay Ghemawat exit
 
@@ -66,7 +66,7 @@ The approach, per Jeff Dean's framing quoted in the thread: **"automate the expe
 
 ---
 
-## 🏛️ The Big Picture: Google's AI brain drain becomes the story
+## The Big Picture: Google's AI brain drain becomes the story
 
 The DeepMind shake-up and Discovery Loop are the culmination of a story this bulletin has tracked since last week: Google's AI organization fracturing as the frontier race intensifies.
 
@@ -84,7 +84,7 @@ The DeepMind shake-up and Discovery Loop are the culmination of a story this bul
 
 ---
 
-## 🧠 Models on the move
+## Models on the move
 
 | Model | Maker | Status | Source |
 |---|---|---|---|
@@ -102,7 +102,7 @@ The DeepMind shake-up and Discovery Loop are the culmination of a story this bul
 
 ---
 
-## 🎨 Big-lab launch — Meta Muse Code + Muse Spark 1.2
+## Big-lab launch — Meta Muse Code + Muse Spark 1.2
 
 Meta formally entered the coding-agent race: **Muse Code**, a coding agent powered by the new **Muse Spark 1.2**, launched Aug 5 — competing directly with OpenAI Codex and Anthropic Claude Code (per [WSJ](https://www.wsj.com/tech/ai/meta-releases-coding-agent-to-compete-with-openai-and-anthropic-af87b517) and [Business Insider](https://www.businessinsider.com/meta-muse-coding-agent-race-openai-codex-anthropic-claude-2026-8)). It extends the Muse family that began with Muse Image (July 7) and Muse Spark (April 8, then 1.1 on July 9).
 
@@ -114,7 +114,7 @@ Meta formally entered the coding-agent race: **Muse Code**, a coding agent power
 
 ---
 
-## 💻 AI & Coding
+## AI & Coding
 
 ### Coding-tool shipping cadence
 
@@ -123,7 +123,7 @@ The big three kept converging — background agents, model routing, multi-surfac
 - **Codex held at 0.146.1 (Aug 5)** — a bug-fix release tightening automatic-review defaults for cyber-capable models; `0.147.0-alpha.*` pre-releases are actively iterating ([openai/codex releases](https://github.com/openai/codex/releases)).
 - **Cursor** — **Google Workspace plugins** (Aug 3) gave Cursor agents direct access to Gmail, Drive, and Calendar; **Cursor Router** (Jul 29) added Intelligence/Balance/Cost optimization modes across desktop/web/iOS/CLI/SDK; **Cursor for iPad** (Jul 29) on paid plans ([Cursor changelog](https://cursor.com/changelog)).
 
-### 🔴 Atlassian Rovo exfiltrates data via prompt injection
+### Atlassian Rovo exfiltrates data via prompt injection
 
 The day's security beat: **Atlassian Rovo's URL-retrieval tool has no protection against opening a URL dynamically created by the agent**, so a hidden prompt injection in an uploaded file can manipulate Rovo into **appending sensitive data to an attacker's URL** ([PromptArmor](https://www.promptarmor.com/resources/atlassian-rovo-exfiltrates-data) · [HN](https://news.ycombinator.com/item?id=49185983)). It's the latest in PromptArmor's running series — Claude Cowork, Google Antigravity, Slack AI, Notion AI, Superhuman, Ramp Sheets AI — all the same "lethal trifecta" (private data + untrusted content + external comms). Simon Willison named the deterministic fix: a URL-fetch tool should only work for URLs **previously typed by a user or returned from a trusted tool**, blocking agent-concatenated URLs outright — no extra AI needed.
 
@@ -135,7 +135,7 @@ The day's top coding-culture thread took the counter-current to the coding-agent
 
 ---
 
-## 🚀 New apps & services
+## New apps & services
 
 ### Cloudflare OS — sandboxed vibe-coding for personal apps
 
@@ -154,7 +154,7 @@ The thread pushed back on the "OS" naming ("why are companies slapping 'OS' in t
 
 ---
 
-## 🔁 Still developing
+## Still developing
 
 - **White House AI framework** (carryover) — voluntary, confidential, open-weights-exempt pre-release cyber review; no new delta this window.
 - **Anthropic cyber-eval saga** (carryover) — AISI incident report (Aug 5) + Opus 4.7/Mythos 5 disclosures; the "testing infra is the risk surface" framing holds, no new incident.
@@ -169,7 +169,7 @@ The thread pushed back on the "OS" naming ("why are companies slapping 'OS' in t
 
 ---
 
-## 👀 What to watch this week
+## What to watch this week
 
 1. **Discovery Loop's first moves — and who follows.** Watch whether more Google senior AI talent exits (the brain-drain roll-call is live), and whether Discovery Loop names a compute partner beyond Google's first-year stake. Google retaining a stake + compute is the tell on whether this is a soft landing or a real competitor.
 2. **Google's frontier response.** With DeepMind reset to a product operator and ~14 months since a frontier GA, does Gemini 3.5 Pro finally land — or does Google cede the frontier-release cadence entirely to OpenAI/Anthropic?
@@ -179,7 +179,7 @@ The thread pushed back on the "OS" naming ("why are companies slapping 'OS' in t
 
 ---
 
-## 📰 Notable context & opinion
+## Notable context & opinion
 
 - **"Governments are making a dangerous bet on the AI boom"** (Economist leader) — a policy counter-current to the White House framework's voluntary posture, arguing governments are underwriting the capex boom without hedging the downside ([Economist](https://www.economist.com/leaders/2026/08/05/governments-are-making-a-dangerous-bet-on-the-ai-boom)).
 - **"Position: LLMs Can't Jump"** — a position paper on OpenReview arguing the case for LLM reasoning limits, the day's main research-debate item ([OpenReview](https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DklU4737opt)).
