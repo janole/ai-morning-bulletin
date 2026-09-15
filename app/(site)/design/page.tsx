@@ -12,6 +12,7 @@ import styles from "../landing.module.css";
  */
 const VARIANTS = [
     { id: "broadsheet", name: "Broadsheet", href: (slug: string) => `/articles/${slug}/`, note: "Shipped. Light paper, serif body, newspaper hierarchy." },
+    { id: "swiss", name: "Swiss", href: (slug: string) => `/design/swiss/${slug}/`, note: "Oversized grotesk on white, hairline rules, asymmetric grid." },
     { id: "v2", name: "Variant 2", href: (slug: string) => `/design/v2/${slug}/`, note: "Unstyled canvas awaiting a design." },
 ];
 
