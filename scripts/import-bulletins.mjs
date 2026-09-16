@@ -64,22 +64,22 @@ export function escapeMdx(markdown)
 }
 
 /**
- * Drop the decorative emoji the vault puts in front of every section heading.
+ * Drop the decorative emoji the vault puts in front of headings and blockquote callouts.
  *
  * They are wayfinding for a long document read top to bottom at 6am; on the site the
  * same glyphs land in the navbar, the table of contents and the `<title>`, where they
  * read as clutter. Stripped here rather than in the generator so the vault copy keeps
  * them — the morning read and the published archive are allowed to differ.
  *
- * Leading-only, so an emoji carrying meaning inside a headline survives.
+ * Leading-only, so an emoji carrying meaning inside a headline or quote survives.
  */
-export function stripHeadingEmoji(markdown)
+export function stripLeadingEmoji(markdown)
 {
     // U+FE0F and U+200D are the variation selector and the zero-width joiner that bind a
     // multi-codepoint emoji together. Without them the base glyph goes and the invisible
-    // tail stays, which is worse than leaving the emoji in: a heading with a hidden prefix.
+    // tail stays, which is worse than leaving the emoji in: a heading or quote with a hidden prefix.
     const glyph = "[\\p{Extended_Pictographic}\\p{Emoji_Modifier}\\uFE0F\\u200D]";
-    const leading = new RegExp(`^(#{1,6}[^\\S\\n]+)(?:${glyph}+[^\\S\\n]*)+`, "gmu");
+    const leading = new RegExp(`^((?:#{1,6}|>+)[^\\S\\n]+)(?:${glyph}+[^\\S\\n]*)+`, "gmu");
 
     return outsideFences(markdown, (chunk) => chunk.replace(leading, "$1"));
 }
@@ -104,7 +104,7 @@ export function rewriteFrontMatter(source, date)
     // `type: note` is vault taxonomy; it means nothing here and Nextra would carry it.
     const kept = frontMatter.split("\n").filter((line) => !/^type:/.test(line));
 
-    return `---\n${kept.join("\n")}\ndate: ${date}\n---\n${escapeMdx(stripHeadingEmoji(body))}`;
+    return `---\n${kept.join("\n")}\ndate: ${date}\n---\n${escapeMdx(stripLeadingEmoji(body))}`;
 }
 
 /** `content/_meta.js` listing every bulletin newest first, labelled by date. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { escapeMdx, rewriteFrontMatter, stripHeadingEmoji } from "./import-bulletins.mjs";
+import { escapeMdx, rewriteFrontMatter, stripLeadingEmoji } from "./import-bulletins.mjs";
 
 describe("escapeMdx", () =>
 {
@@ -32,38 +32,48 @@ describe("escapeMdx", () =>
     });
 });
 
-describe("stripHeadingEmoji", () =>
+describe("stripLeadingEmoji", () =>
 {
     it("drops a leading emoji and the space after it", () =>
     {
-        expect(stripHeadingEmoji("## 🧠 The Big Picture")).toBe("## The Big Picture");
+        expect(stripLeadingEmoji("## 🧠 The Big Picture")).toBe("## The Big Picture");
     });
 
     it("leaves no invisible tail behind on a variation-selector emoji", () =>
     {
-        expect(stripHeadingEmoji("## 🏛️ Policy & Regulation")).toBe("## Policy & Regulation");
+        expect(stripLeadingEmoji("## 🏛️ Policy & Regulation")).toBe("## Policy & Regulation");
     });
 
     it("drops a run of several leading emoji", () =>
     {
-        expect(stripHeadingEmoji("# 🚨 🔴 Breaking")).toBe("# Breaking");
+        expect(stripLeadingEmoji("# 🚨 🔴 Breaking")).toBe("# Breaking");
     });
 
     it("keeps an emoji that is part of the headline rather than decoration", () =>
     {
-        expect(stripHeadingEmoji("## The 🧠 in the machine")).toBe("## The 🧠 in the machine");
+        expect(stripLeadingEmoji("## The 🧠 in the machine")).toBe("## The 🧠 in the machine");
     });
 
-    it("leaves emoji outside headings alone, including the insider-take callout", () =>
+    it("strips a leading emoji from a blockquote callout, keeping emoji inside the text", () =>
     {
-        expect(stripHeadingEmoji("> 💡 **Insider take** — 🧠 stays.")).toBe("> 💡 **Insider take** — 🧠 stays.");
+        expect(stripLeadingEmoji("> 💡 **Insider take** — 🧠 stays.")).toBe("> **Insider take** — 🧠 stays.");
+    });
+
+    it("strips a leading pin emoji from a blockquote backdrop line", () =>
+    {
+        expect(stripLeadingEmoji("> 📌 This is the backdrop.")).toBe("> This is the backdrop.");
+    });
+
+    it("leaves a blockquote without a leading emoji alone", () =>
+    {
+        expect(stripLeadingEmoji("> *The labs asked the government to slow the race.*")).toBe("> *The labs asked the government to slow the race.*");
     });
 
     it("leaves a hash inside fenced code alone", () =>
     {
         const fenced = "```sh\n# 🧠 not a heading\n```";
 
-        expect(stripHeadingEmoji(fenced)).toBe(fenced);
+        expect(stripLeadingEmoji(fenced)).toBe(fenced);
     });
 });
 
