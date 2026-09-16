@@ -31,3 +31,10 @@
 {
     clear: both;
 }
+
+/* A flat edition's breadcrumb repeats the date now carried by its dateline.
+   Leave breadcrumbs intact for content without a bulletin heading. */
+article:has([data-bulletin-heading]) > .nextra-breadcrumb
+{
+    display: none;
+}

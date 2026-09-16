@@ -83,8 +83,12 @@ than two class names a surface pastes together because `grid` and `prose` are us
 apart — every rule under `prose` places its element on a named line that `grid` defines —
 and because the container is what an MDX seam has to hand a renderer.
 
-`blocks.tsx` is the authored set — `PullQuote`, `Figure`, `Note`. Article MDX calls all
-three by name, so a theme must export all three or its articles will not compile.
+`blocks.tsx` exports the authored set — `PullQuote`, `Figure`, `Note` — and the Markdown
+`BlockQuote` renderer. Article MDX calls the authored three by name, so a theme must export
+all three or its articles will not compile. Both quote kinds share a ruled block with a
+geometric quotation mark in the rail; a pull quote differs in type size, not structure.
+Swiss surfaces opt into `swissComponents` explicitly; the global MDX mapping supplies only
+the authored defaults, so element styles cannot leak into competing designs.
 
 Their CSS lives in `prose.module.css` too, not in a stylesheet of its own. The blocks are
 placed by `.prose > .pullQuote`, `.prose > .figure`, `.prose > .note`, and a selector
@@ -324,6 +328,13 @@ Do not work around this document silently. A surface that quietly writes a raw h
 a missing token costs more than the token would have, and the cost lands on someone else.
 
 ### Revisions
+
+**Element mappings must be chosen by the surface.** A quotation mark in the rail needs
+markup, not only a CSS rule. Adding `BlockQuote` to the global MDX map would also place its
+Swiss classes inside every competing article design and defeat their plain-blockquote
+selectors. The global map now carries authored defaults only; Swiss surfaces pass the
+full `swissComponents` set. Bulletin datelines and headline selection remain surface-owned
+and use frontmatter at render time, never edits to generated content.
 
 **`prose` belongs to layer 4 entirely.** The first extraction read `prose` off the layer-2
 list, moved the container class into the primitives, and left all twenty-seven element rules

@@ -1,0 +1,37 @@
+/* Bulletin furniture inside the Nextra shell. The MDX h1 keeps Swiss prose type;
+   its edition metadata is a separate ruled band rather than part of the headline. */
+.body
+{
+    --prose-space-before: 1.5rem;
+}
+
+.body .dateline
+{
+    grid-column: rail-start / aside-end;
+    align-items: baseline;
+    padding: 0.875rem 0;
+    margin-bottom: 1.5rem;
+    border-top: var(--hairline) solid var(--rule-strong);
+    border-bottom: var(--hairline) solid var(--rule);
+}
+
+.edition
+{
+    color: var(--accent);
+}
+
+.dateline time
+{
+    grid-column: text-start / aside-end;
+}
+
+.body .headline
+{
+    margin-bottom: 2rem;
+}
+
+/* The opening quote supplies the rule under the headline, without a doubled border. */
+.body .headline + blockquote
+{
+    margin-top: 0;
+}

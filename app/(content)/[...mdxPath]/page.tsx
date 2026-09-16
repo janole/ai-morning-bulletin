@@ -1,7 +1,11 @@
 import { generateStaticParamsFor, importPage } from "nextra/pages";
 import { useMDXComponents as getDocsMDXComponents } from "nextra-theme-docs";
+import type { ComponentProps } from "react";
 
+import { swissComponents } from "../../../theme/swiss/blocks";
 import { Prose } from "../../../theme/swiss/prose";
+import styles from "../bulletin.module.css";
+import { BulletinHeading } from "../bulletin-heading";
 
 // A REQUIRED catch-all, not the optional `[[...mdxPath]]` Nextra's own starter uses:
 // the optional form also matches "/", which would collide with the landing page in
@@ -28,12 +32,23 @@ export default async function Page(props: { params: Promise<{ mdxPath: string[] 
 {
     const params = await props.params;
     const { default: MDXContent, ...rest } = await importPage(params.mdxPath);
+    const date = "date" in rest.metadata ? rest.metadata.date : undefined;
+    const headline = "headline" in rest.metadata ? rest.metadata.headline : undefined;
 
     return (
         <DocsShell {...rest}>
             <div className="docs-shell-body">
-                <Prose>
-                    <MDXContent {...props} params={params} />
+                <Prose className={styles.body}>
+                    <MDXContent
+                        {...props}
+                        params={params}
+                        components={{
+                            ...swissComponents,
+                            h1: (headingProps: ComponentProps<"h1">) => (
+                                <BulletinHeading {...headingProps} date={date} headline={headline} />
+                            ),
+                        }}
+                    />
                 </Prose>
             </div>
         </DocsShell>

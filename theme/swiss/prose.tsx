@@ -10,7 +10,7 @@ import styles from "./prose.module.css";
  * line that `grid` defines, so `prose` applied on its own stacks the rail labels on top
  * of the text instead of beside it.
  */
-export function Prose({ children }: { children: ReactNode })
+export function Prose({ children, className }: { children: ReactNode; className?: string })
 {
-    return <div className={`${primitives.grid} ${styles.prose}`}>{children}</div>;
+    return <div className={[primitives.grid, styles.prose, className].filter(Boolean).join(" ")}>{children}</div>;
 }

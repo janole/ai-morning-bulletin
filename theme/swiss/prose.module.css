@@ -16,7 +16,7 @@
 .prose
 {
     counter-reset: section figure;
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: var(--prose-space-before, clamp(2.5rem, 6vw, 4.5rem));
     font-family: var(--text);
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -279,26 +279,6 @@
     }
 }
 
-/* A plain markdown `>` quote — a source quoted in line. Set in the display face at
-   medium weight so it reads as a different voice without italics, and kept off the
-   PullQuote's styling by `:not([class])`: PullQuote renders a blockquote too. */
-.prose blockquote:not([class])
-{
-    margin: 0 0 1.5em;
-    padding-left: 1.25rem;
-    border-left: var(--hairline) solid var(--ink);
-    font-family: var(--display);
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-}
-
-.prose blockquote:not([class]) p:last-child
-{
-    margin-bottom: 0;
-}
-
 /* End mark. The one place the accent is a shape rather than a rule or a label. */
 .prose::after
 {
@@ -327,32 +307,114 @@
     padding-top: 0.125rem;
 }
 
+/* ---- quotes -------------------------------------------------------------- */
+
+/* Both quote kinds use the section-heading grid: mark in the rail, words in the
+   reading column. Only the pull quote's type is louder. */
+.prose > .quote
+{
+    grid-column: rail-start / text-end;
+    grid-template-columns: var(--block-cols);
+    margin: 2.75rem 0;
+}
+
+/* Extra breathing room for a stacked mobile mark and for a pull quote's caption. */
+.quote
+{
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.875rem;
+    margin: 1.5rem 0;
+    padding-top: 1rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+
+/* Sized off the rail's own furniture, not off the quote: the mark is the section
+   numeral's neighbour, so it holds its size while the quoted type changes. */
+.quoteMark
+{
+    width: clamp(1.5rem, 2.4vw, 2rem);
+    height: auto;
+    margin-top: 0.3rem;
+    color: var(--ink);
+    fill: currentColor;
+}
+
+.quoteBody
+{
+    min-width: 0;
+}
+
+.quoteBody > :last-child
+{
+    margin-bottom: 0;
+}
+
+/* A quote inside a quote has no rail to put a mark in — it already sits in the reading
+   column — so it stacks, the same way every quote does on a phone. `1em` keeps a third
+   level from compounding into something smaller than the body copy. */
+.quoteBody .quote
+{
+    margin-bottom: 0;
+    font-size: 1em;
+}
+
+.quoteBody .quote .quoteMark
+{
+    width: 1.25rem;
+    margin-top: 0;
+}
+
+/* Modestly larger, and that is the whole difference. A display-scale pull quote in the
+   reading column is a second headline competing with the section it sits under. */
 .prose > .pullQuote
 {
-    grid-column: rail-start / aside-end;
-    max-width: 66rem;
-    margin: 3rem 0;
-    padding: 1rem 0 1.5rem;
-    border-top: 2px solid var(--accent);
-    border-bottom: var(--hairline) solid var(--rule);
+    margin: 3.25rem 0;
 }
 
 .pullQuoteText
 {
-    grid-column: -2;
     margin: 0;
-    font-family: var(--display);
-    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
+    font-size: clamp(1.375rem, 2.6vw, 1.875rem);
     font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.035em;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
 .pullQuoteText p
 {
+    margin: 0 0 0.5em;
+}
+
+.pullQuoteText p:last-child
+{
+    margin-bottom: 0;
+}
+
+/* The authored `cite` is a caption, not a URL: it names what is being quoted, so it goes
+   under the words in the reading column rather than into the rail. `-2` is the last
+   column line, which is the reading column on a wide screen and the only one on a phone;
+   the space above it is the block's row gap, the same gap the mark takes when it stacks. */
+.quoteCite
+{
+    grid-column: -2;
     margin: 0;
 }
+
+@media (max-width: 44rem)
+{
+    .quoteMark
+    {
+        margin-top: 0;
+    }
+}
+
+/* ---- figure and note ----------------------------------------------------- */
 
 .prose > .figure
 {
