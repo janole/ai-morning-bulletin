@@ -53,15 +53,23 @@
     display: none;
 }
 
-/* `primitives.label`, restated: a pseudo-element cannot carry the class. */
+/* A quote body has no measure of its own because the reading column supplies one; the
+   dek spans past that column to share the dateline's edge, so it states the measure. */
+.body .headline + blockquote > div
+{
+    max-width: var(--measure);
+}
+
+/* `primitives.label` in shape, a step larger and heavier: it labels the header's own
+   line, not a block inside the body. A pseudo-element cannot carry the class. */
 .body .headline + blockquote::before
 {
     content: "Summary";
     font-family: var(--text);
-    font-size: 0.6875rem;
-    font-weight: 500;
+    font-size: 0.8125rem;
+    font-weight: 600;
     line-height: 1.5;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-muted);
 }
