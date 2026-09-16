@@ -1,6 +1,7 @@
 import { generateStaticParamsFor, importPage } from "nextra/pages";
+import { useMDXComponents as getDocsMDXComponents } from "nextra-theme-docs";
 
-import { useMDXComponents as getMDXComponents } from "../../../mdx-components.js";
+import { Prose } from "../../../theme/swiss/prose";
 
 // A REQUIRED catch-all, not the optional `[[...mdxPath]]` Nextra's own starter uses:
 // the optional form also matches "/", which would collide with the landing page in
@@ -16,7 +17,11 @@ export async function generateMetadata(props: { params: Promise<{ mdxPath: strin
     return metadata;
 }
 
-const Wrapper = getMDXComponents().wrapper;
+// The ONE thing still taken from `nextra-theme-docs`, and taken deliberately: its wrapper
+// is what renders the table of contents, the breadcrumb, prev/next and the
+// `data-pagefind-body` marker, none of which this site has rebuilt yet. Its *element*
+// components are not — those come from `mdx-components.js`, which is Swiss.
+const DocsShell = getDocsMDXComponents().wrapper;
 
 /** Renders every MDX file under `content/` (docs and blog posts alike). */
 export default async function Page(props: { params: Promise<{ mdxPath: string[] }> })
@@ -25,8 +30,12 @@ export default async function Page(props: { params: Promise<{ mdxPath: string[] 
     const { default: MDXContent, ...rest } = await importPage(params.mdxPath);
 
     return (
-        <Wrapper {...rest}>
-            <MDXContent {...props} params={params} />
-        </Wrapper>
+        <DocsShell {...rest}>
+            <div className="docs-shell-body">
+                <Prose>
+                    <MDXContent {...props} params={params} />
+                </Prose>
+            </div>
+        </DocsShell>
     );
 }

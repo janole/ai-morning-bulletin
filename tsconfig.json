@@ -2,8 +2,7 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     // Next-specific additions on top of the house base: the DOM lib, the JSX
-    // runtime Next mandates, and `allowJs` for the `_meta.js` / `mdx-components.js`
-    // files Nextra expects at those exact paths.
+    // runtime Next mandates, and `allowJs` for the generated `content/_meta.js`.
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node"],
     "jsx": "preserve",

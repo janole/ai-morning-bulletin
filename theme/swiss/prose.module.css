@@ -10,12 +10,17 @@
  * so the compiled selector would name a pairing no element carries and match nothing.
  * See `docs/theme-contract.md`. */
 
+/* Family and colour are restated here rather than inherited from the `body` primitive:
+   this container is the one part of the theme that gets dropped inside someone else's
+   shell, and a host that sets its own type on an ancestor would otherwise win. */
 .prose
 {
     counter-reset: section figure;
     padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    font-family: var(--text);
     font-size: 1.0625rem;
     line-height: 1.6;
+    color: var(--ink);
 }
 
 .prose > *
@@ -29,6 +34,22 @@
 {
     margin: 0 0 1.35em;
     text-wrap: pretty;
+}
+
+/* The document's own title, for MDX that carries one. It is a heading in the reading
+   column, not a nameplate: a surface that wants the poster hed renders the `title`
+   primitive from its frontmatter instead, which is what the article page does. */
+.prose > h1
+{
+    grid-column: rail-start / aside-end;
+    margin: 0 0 1.5rem -0.03em;
+    font-family: var(--display);
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 
 /* The section number lives in the rail. The heading is its own two-track grid that
@@ -171,6 +192,91 @@
     margin: 2.5rem 0;
     border: 0;
     border-top: var(--hairline) solid var(--rule);
+}
+
+/* A section heading draws its own rule, so a `---` written immediately before one is a
+   second hairline with a band of empty page between the two. Bulletin MDX writes that
+   separator before every section, which made it nine times a page rather than a one-off. */
+.prose hr:has(+ h2)
+{
+    display: none;
+}
+
+.prose img
+{
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* A table is data, not an object: rules and alignment carry it, so no cell borders and
+   no zebra fills. It spans the full page like a pull quote or a figure rather than
+   sitting in the measure — a four-column table held to 35rem is what puts a horizontal
+   scrollbar on a phone, the recurring failure of this design. Cells wrap instead, down
+   to a smaller size below the breakpoint; nothing scrolls sideways.
+   `tabular-nums` is deliberately absent even though a data table wants it: markdown
+   offers no per-column hook, so it would land on the prose columns too, and Inter's
+   tabular hyphen turns every "GPT-5.6" into something with a gap in it. */
+.prose > table
+{
+    grid-column: rail-start / aside-end;
+    width: 100%;
+    max-width: 66rem;
+    margin: 0 0 1.75em;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.prose th
+{
+    padding: 0 1.25rem 0.5rem 0;
+    border-bottom: 2px solid var(--rule-strong);
+    font-family: var(--text);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    vertical-align: bottom;
+    color: var(--ink-muted);
+}
+
+.prose td
+{
+    padding: 0.7rem 1.25rem 0.7rem 0;
+    border-top: var(--hairline) solid var(--rule);
+    vertical-align: baseline;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+}
+
+.prose th:last-child,
+.prose td:last-child
+{
+    padding-right: 0;
+}
+
+/* `anywhere` — which the link rule above sets for bare URLs in running text — also
+   shrinks a cell's min-content width to one character, and the table algorithm then
+   takes it: every link came out hyphen-free but broken mid-word ("Entelligen/ce"). */
+.prose > table a
+{
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 44rem)
+{
+    .prose > table
+    {
+        font-size: 0.8125rem;
+    }
+
+    .prose th,
+    .prose td
+    {
+        padding-right: 0.75rem;
+    }
 }
 
 /* A plain markdown `>` quote — a source quoted in line. Set in the display face at

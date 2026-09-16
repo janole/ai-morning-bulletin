@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { site } from "../../../../../site.config";
 import { swissComponents } from "../../../../../theme/swiss/blocks";
 import primitives from "../../../../../theme/swiss/primitives.module.css";
-import prose from "../../../../../theme/swiss/prose.module.css";
+import { Prose } from "../../../../../theme/swiss/prose";
 import { type Article, formatArticleDate, readArticle, readArticles } from "../../../../(article)/article-source";
 import styles from "../../../swiss.module.css";
 import { SwissTypePanel } from "../../../swiss-type-panel";
@@ -113,9 +113,9 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                     </div>
                 </header>
 
-                <div className={`${primitives.grid} ${prose.prose}`}>
+                <Prose>
                     <MDXRemote compiledSource={compiled} components={swissComponents} />
-                </div>
+                </Prose>
 
                 <footer className={styles.footer}>
                     {article.sources.length > 0 && <Sources sources={article.sources} />}

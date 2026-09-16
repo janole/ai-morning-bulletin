@@ -140,10 +140,13 @@ const SCHEMES = ${JSON.stringify(schemes)};
 
 const settle = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// The scheme is forced through the site's own data-scheme override rather than
-// prefers-color-scheme, which a page cannot set for an iframe it owns. It is applied
-// after load resolves, not inside onload: set during hydration it does not stick, and
-// the whole sweep then silently re-runs the light palette twice.
+// The scheme is forced through the site's own overrides rather than prefers-color-scheme,
+// which a page cannot set for an iframe it owns. Both are written because the site has two
+// switches: the Swiss token layer reads data-scheme, and the bulletins are inside a shell
+// whose next-themes writes a light/dark class — and the class wins, so setting only
+// data-scheme leaves 70 of 82 routes unsweepable in dark. It is applied after load
+// resolves, not inside onload: set during hydration it does not stick, and the whole sweep
+// then silently re-runs the light palette twice.
 const load = async (src, width, scheme) =>
 {
     const frame = await new Promise((resolve, reject) =>
@@ -157,7 +160,12 @@ const load = async (src, width, scheme) =>
     });
 
     await settle(250);
-    frame.contentDocument.documentElement.dataset.scheme = scheme;
+
+    const root = frame.contentDocument.documentElement;
+
+    root.dataset.scheme = scheme;
+    root.classList.remove("light", "dark");
+    root.classList.add(scheme);
     await settle(250);
 
     return frame;

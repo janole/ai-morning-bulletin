@@ -1,0 +1,33 @@
+/* Glue between `nextra-theme-docs` and the Swiss token layer — surface, not theme.
+ *
+ * The docs theme drives its palette from a `light`/`dark` class that next-themes writes
+ * on the root element; Swiss overrides its palette on `data-scheme`. Without this pair
+ * the switch in the navbar moves the shell and leaves the reading surface inside it on
+ * the reader's system setting, which is only visible when the two disagree.
+ *
+ * Asking next-themes for both attributes at once would be the tidier fix and does not
+ * work: `attribute` is typed as a union with an array, but the validator runs the string
+ * branch on the array first and dies on `value.startsWith`.
+ *
+ * It has to be said as `color-scheme` rather than by restating the palette. The build
+ * compiles `light-dark()` into a pair of custom properties that only a rule naming a
+ * scheme switches, so a scheme arriving any other way — including the one next-themes
+ * writes inline on the root — changes nothing. */
+:root.light [data-theme="swiss"]
+{
+    color-scheme: light;
+}
+
+:root.dark [data-theme="swiss"]
+{
+    color-scheme: dark;
+}
+
+/* The shell floats its "Copy page" button into the top of the article. A grid establishes
+   a block formatting context and a BFC may not overlap a float, so the reading grid
+   silently shrank by the button's width — 137px of measure gone on every bulletin, at
+   every viewport, which reads as a headline that wraps too early rather than as a bug. */
+.docs-shell-body
+{
+    clear: both;
+}

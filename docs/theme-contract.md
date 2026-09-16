@@ -70,13 +70,18 @@ This layer travels to **editorial surfaces only**.
 > article, bulletin and landing pages each grow their own copy of one and drift apart.
 > Neither is acceptable, so bands are their own layer.
 
-### 4. Prose and blocks — `theme/<name>/prose.module.css`, `blocks.tsx`
+### 4. Prose and blocks — `theme/<name>/prose.module.css`, `prose.tsx`, `blocks.tsx`
 
 `prose` and **every rule under it** — `prose > h2`, `prose li`, `prose blockquote`,
 `prose code`, `prose table` — style the elements MDX produces. The container and its
 element rules are one unit and move together. This is the layer that matters most on a
 port: it is the only one that styles content the theme did not author, and it is what lets
 a site render MDX without a documentation theme underneath it.
+
+`prose.tsx` exports `Prose`, the container those rules hang off. It is a component rather
+than two class names a surface pastes together because `grid` and `prose` are useless
+apart — every rule under `prose` places its element on a named line that `grid` defines —
+and because the container is what an MDX seam has to hand a renderer.
 
 `blocks.tsx` is the authored set — `PullQuote`, `Figure`, `Note`. Article MDX calls all
 three by name, so a theme must export all three or its articles will not compile.
@@ -86,7 +91,9 @@ placed by `.prose > .pullQuote`, `.prose > .figure`, `.prose > .note`, and a sel
 cannot span two CSS modules — each hashes its own classes, so the compiled rule would
 name a pairing no element carries. One file is what the selectors require.
 
-This layer travels **everywhere MDX is rendered**.
+This layer travels **everywhere MDX is rendered** — including, in practice, inside a shell
+some other theme owns. So it restates its own family and colour rather than inheriting them
+from the `body` primitive, and its rules assume nothing about what wraps them.
 
 > Keeping the container in layer 2 and the element rules in the surface is the specific
 > mistake to avoid: the theme then styles a page but not a paragraph, and the next surface
@@ -187,6 +194,7 @@ theme/
     primitives.module.css   layer 2
     bands.module.css        layer 3 — editorial surfaces only
     prose.module.css        layer 4 — prose, its element rules, AND the block classes
+    prose.tsx               layer 4 — Prose, the container those rules hang off
     blocks.tsx              layer 4 — PullQuote, Figure, Note
     fonts.ts                the typeface pairing
 ```
@@ -268,17 +276,19 @@ Real movement is expected and correct: lifting the page background out of `body`
 into `[data-theme="swiss"]` is a genuine difference. Read the differences rather than
 counting them, and let the layout check settle whether anything actually changed.
 
-### Two expected reports that are not regressions
+### One expected report that is not a regression
 
 Bulletin pages carry Nextra's git-derived "Last updated on …" line, which a baseline
 built from a `git worktree` checkout renders empty — so every bulletin route reports a
 difference at the foot of the page. Build the baseline from the same checkout instead
 (stash, build, unstash), which is cheaper and avoids the artifact entirely.
 
-Bulletin pages also report `VOID` in dark, because `nextra-theme-docs` drives its colour
-scheme from its own `class="dark"` toggle rather than this site's `data-scheme`. The
-sweep cannot force it, so it declines to claim the coverage. Pass `--schemes=light` when
-the run is aimed at those routes.
+### The sweep drives two switches, because the site has two
+
+`data-scheme` is the Swiss token layer's; a `light`/`dark` class on the root is the one
+next-themes writes for the shell the bulletins still sit in, and the class wins where both
+are in play. The sweep sets both. Setting only the first reported `VOID` on seventy of
+eighty-two routes — honest, but blind on most of the site.
 
 ## Calls I am least sure about
 
@@ -341,6 +351,34 @@ for a combination no element carries, and the strong rule under every Swiss head
 44px of space above it. The declaration was still in the shipped CSS, so the
 declaration-level check reported no loss. The rule is now in *The rule for surfaces*, and
 the layout check in *Checking an extraction* exists to catch the next one.
+
+**Layer 4 needs a component, not only a stylesheet.** Swapping the MDX seam to Swiss
+needed something to hand the renderer, and `grid` + `prose` pasted together at each call
+site is a two-name convention nobody can check. `prose.tsx` is now part of the layer, and
+its being a component is what let the second consumer arrive for free.
+
+**A theme layer must state its own type and colour.** `prose` inherited its family and ink
+from the `body` primitive, which is true on a Swiss page and false the moment the layer is
+dropped inside a shell another theme owns — the docs shell sets `text-slate-700` on the
+article container, and the prose took it. Restating two properties is the cost of the layer
+travelling to a host.
+
+**A host's float silently shrinks the whole grid.** The docs shell floats a "Copy page"
+button into the top of its article. A grid establishes a block formatting context and a BFC
+may not overlap a float, so the reading grid came out 137px narrower — at every viewport,
+reading as a headline that wraps early rather than as a bug. The docs theme's own paragraph
+components never showed it, because a plain block just flows around a float. Anything
+dropped into a host shell needs `clear`, and the `clear` belongs to the surface: it exists
+only because that host does.
+
+**`:not([class])` was load-bearing and quietly unmet.** `.prose blockquote:not([class])`
+was written to keep `PullQuote`'s blockquote out. The docs theme's `blockquote` component
+also carried a class, so on the Swiss article surface the guard excluded the very element
+it was written for: every plain markdown quote fell back to the browser's `margin: 0 40px`
+and the designed treatment had never once rendered. The seam swap fixed it by removing the
+component, not the selector — but a guard phrased as "no class at all" is one host
+component away from matching nothing, and this is the second dead-selector finding in this
+file.
 
 **The typeface pairing belongs to the theme.** `fonts.ts` was left in the surface while
 `tokens.css` referenced `--font-display` and `--font-text` by name — so the theme directory

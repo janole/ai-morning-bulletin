@@ -1,4 +1,6 @@
 import "nextra-theme-docs/style.css";
+import "../../theme/swiss/tokens.css";
+import "./docs-shell.css";
 
 import type { Metadata } from "next";
 import { Head, Search } from "nextra/components";
@@ -7,6 +9,7 @@ import { Footer, Layout, Navbar } from "nextra-theme-docs";
 import type { ReactNode } from "react";
 
 import { sharedMetadata, site } from "../../site.config";
+import { fontVariables } from "../../theme/swiss/fonts";
 
 export const metadata: Metadata = {
     ...sharedMetadata,
@@ -26,7 +29,12 @@ export const metadata: Metadata = {
  *
  * `nextra-theme-docs` is a documentation theme carrying a daily publication, so the
  * furniture below is turned off where a docs affordance answers a question this site
- * does not ask. What stays is the reading surface: typography, TOC, search, themes.
+ * does not ask. What stays is the shell — TOC, search, prev/next; the reading surface
+ * inside it is Swiss (see `mdx-components.tsx`).
+ *
+ * `data-theme="swiss"` scopes the token layer to everything inside the shell. It sits on
+ * the body rather than on `<html>` so that `docs-shell.css` — which is what makes one
+ * theme switch move both palettes — has a root element left to match on.
  */
 export default async function ContentLayout({ children }: { children: ReactNode })
 {
@@ -37,9 +45,9 @@ export default async function ContentLayout({ children }: { children: ReactNode 
     const repository = site.repository || undefined;
 
     return (
-        <html lang="en" dir="ltr" suppressHydrationWarning>
+        <html lang="en" dir="ltr" className={fontVariables} suppressHydrationWarning>
             <Head />
-            <body>
+            <body data-theme="swiss">
                 <Layout
                     navbar={<Navbar logo={<b>{site.name}</b>} projectLink={repository} />}
                     pageMap={pageMap}
