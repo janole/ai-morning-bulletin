@@ -43,6 +43,7 @@
     border-top: 2px solid var(--rule-strong);
     font-size: clamp(1.25rem, 2vw, 1.5rem);
     font-weight: 500;
+    color: var(--ink);
     line-height: 1.25;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -66,12 +67,20 @@
 {
     content: "Summary";
     font-family: var(--text);
-    font-size: 0.8125rem;
-    font-weight: 600;
     line-height: 1.5;
-    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-muted);
+}
+
+/* The header's labels — the dateline's two and the summary's — sit one step above
+   `primitives.label`: furniture at the top of the page is read from further away than
+   a figure number is. */
+.body .dateline > *,
+.body .headline + blockquote::before
+{
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
 }
 
 .body .headline + blockquote em
