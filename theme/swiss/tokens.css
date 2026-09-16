@@ -1,0 +1,104 @@
+/* Swiss theme tokens — layer 1.
+ *
+ * Plain CSS custom properties under `[data-theme="swiss"]`, never a CSS module.
+ * Every colour is a `light-dark()` pair, so a scheme override is one property
+ * rather than a duplicated token block. Dark is a second palette, not an
+ * inversion: a grey that passes contrast on white will usually fail on
+ * near-black, so both sides are checked independently.
+ *
+ * Ratios on their own paper — ink 19.8/17.1, soft 10.9/9.8, muted 5.4/5.9,
+ * accent 4.7/5.7. `light-dark()` reads `color-scheme`, so each token states
+ * both values once and the override is a single property.
+ *
+ * `--font-display` and `--font-text` are set by next/font on `<html>`; the
+ * fallbacks are metric-adjusted, so a font swap does not reflow the page. */
+
+[data-theme="swiss"]
+{
+    color-scheme: light dark;
+
+    /* -- ground ------------------------------------------------------------ */
+    --paper: light-dark(#fff, #0b0b0c);
+    --ink: light-dark(#0a0a0a, #f0efec);
+    --ink-soft: light-dark(#3d3d3d, #b9b7b2);
+    /* The classic failure of this style is tiny grey letterspaced labels: the seeded
+       #8a8a8a was 3.1:1 on white, under AA at label size. */
+    --ink-muted: light-dark(#6a6a6a, #8f8d88);
+    --rule: light-dark(#dcdcdc, #2a2a2e);
+    --rule-strong: light-dark(#0a0a0a, #f0efec);
+    /* The seeded #e03616 measures 4.46:1 on white, a hair under AA for 11px labels.
+       On near-black the same red muddies, so the dark half is lifted rather than reused. */
+    --accent: light-dark(#d9330f, #f2542d);
+
+    /* -- type -------------------------------------------------------------- */
+    --display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    --text: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* -- rhythm ------------------------------------------------------------ */
+    --rail: 11rem;
+    --gutter: 2rem;
+    --measure: 35rem;
+    --hairline: 1px;
+
+    /* -- display scale ------------------------------------------------------ */
+    /* The hed and dek are the only type whose size is a design *choice* rather than a
+       function of reading. Scale multiplies the whole clamp, so the viewport term and
+       the cap move together — but see the floors below, which is where that breaks
+       down. Tracking is separate and not derivable from scale: -0.045em is correct at
+       166px and visibly cramped at 60px, so a smaller preset must relax it rather than
+       just shrink. */
+    --title-scale: 1;
+    --title-weight: 600;
+    --title-tracking: -0.045em;
+    --dek-scale: 1;
+    --dek-weight: 500;
+
+    /* Scaling the whole clamp scales its MINIMUM too, and that minimum is the phone floor:
+       at 390px the hed's preferred size is already at the floor, so a 42% setting put the
+       nameplate at 21px — under the 17px body copy. These are the floor below which a hed
+       stops being a hed at any setting. */
+    --title-floor: 1.75rem;
+    --dek-floor: 1.25rem;
+
+    /* The shared track list. Named lines let every block say which tracks it spans
+       (`rail-start / text-end`) without knowing how many columns there are — on a
+       phone the same names all sit on one track and every span collapses for free. */
+    --cols:
+        [rail-start] var(--rail)
+        [rail-end text-start] minmax(0, var(--measure))
+        [text-end aside-start] minmax(0, 1fr)
+        [aside-end];
+    /* A block's own inner grid: label in the rail, content beside it. */
+    --block-cols: var(--rail) minmax(0, 1fr);
+}
+
+/* Without an override the page follows the reader's system setting, which is the right
+   default; the type panel sets this attribute only to force one side for comparison. */
+:root[data-scheme="light"] [data-theme="swiss"]
+{
+    color-scheme: light;
+}
+
+:root[data-scheme="dark"] [data-theme="swiss"]
+{
+    color-scheme: dark;
+}
+
+@media (max-width: 64rem)
+{
+    [data-theme="swiss"]
+    {
+        --rail: 6.5rem;
+        --gutter: 1.25rem;
+    }
+}
+
+@media (max-width: 44rem)
+{
+    [data-theme="swiss"]
+    {
+        --cols: [rail-start text-start aside-start] minmax(0, 1fr) [rail-end text-end aside-end];
+        --block-cols: minmax(0, 1fr);
+    }
+}
