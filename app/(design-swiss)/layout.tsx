@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { sharedMetadata } from "../../site.config";
-import { fontVariables } from "./fonts";
+import { fontVariables } from "../../theme/swiss/fonts";
 import styles from "./swiss.module.css";
 
 export const metadata: Metadata = {
