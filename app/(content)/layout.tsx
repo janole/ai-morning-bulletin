@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { sharedMetadata, site } from "../../site.config";
 import bands from "../../theme/swiss/bands.module.css";
 import { fontVariables } from "../../theme/swiss/fonts";
+import primitives from "../../theme/swiss/primitives.module.css";
 
 export const metadata: Metadata = {
     ...sharedMetadata,
@@ -65,7 +66,18 @@ export default async function ContentLayout({ children }: { children: ReactNode 
                     // and there is no feedback channel behind the feedback link.
                     editLink={null}
                     feedback={{ content: null }}
-                    footer={<Footer>{site.footer}</Footer>}
+                    // The article's colophon, which is a band rather than a line of small
+                    // print: the publication's name against its notice. `data-colophon`
+                    // is what `docs-shell.css` matches on — the class is hashed, so a
+                    // global stylesheet cannot name it.
+                    footer={(
+                        <Footer>
+                            <div className={`${primitives.label} ${bands.colophon}`} data-colophon="">
+                                <span>{site.name}</span>
+                                <span>{site.footer}</span>
+                            </div>
+                        </Footer>
+                    )}
                 >
                     {children}
                 </Layout>

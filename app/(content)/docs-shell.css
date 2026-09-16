@@ -46,22 +46,73 @@ body > div:has(> .nextra-toc) > div:first-child:empty
     display: none;
 }
 
-/* The wordmark is this page's nameplate and belongs on the same left edge as everything
-   under it — the dateline, the headline, the rules — which is how the article reads. The
-   shell pads the navbar (a flat 1.5rem) and the article (`px-4 md:px-12`) from separate
-   rules, so the two agree at no width at all; this restates the article's pair on the
-   navbar. `env()` is kept: it is what holds the mark clear of a notch in landscape. */
-.nextra-navbar nav
+/* The nameplate and the colophon belong on the same left edge as everything between them —
+   the dateline, the headline, the rules — which is how the article reads. The shell pads
+   the navbar (a flat 1.5rem), the footer (another) and the article (`px-4 md:px-12`) from
+   three separate rules that agree at no width at all, so this states the article's pair
+   once and has the other two read it. `env()` is what holds them clear of a notch. */
+[data-theme="swiss"]
 {
-    padding-inline-start: max(env(safe-area-inset-left), 1rem);
+    --shell-gutter-start: max(env(safe-area-inset-left), 1rem);
+    --shell-gutter-end: max(env(safe-area-inset-right), 1rem);
 }
 
 @media (min-width: 48rem)
 {
-    .nextra-navbar nav
+    [data-theme="swiss"]
     {
-        padding-inline-start: max(env(safe-area-inset-left), 3rem);
+        --shell-gutter-start: max(env(safe-area-inset-left), 3rem);
+        --shell-gutter-end: max(env(safe-area-inset-right), 3rem);
     }
+}
+
+.nextra-navbar nav
+{
+    padding-inline: var(--shell-gutter-start) var(--shell-gutter-end);
+}
+
+/* Nextra ships its sans stack inside a cascade layer, which any unlayered rule here
+   outranks whatever its specificity — including the CSS modules, which are unlayered too.
+   The site has two faces and that stack is neither: this puts the search field, the
+   contents list and the colophon on the text face. The reading surface states its own. */
+body[data-theme="swiss"]
+{
+    font-family: var(--text);
+}
+
+/* The bar closes with the same hairline the masthead draws under the article's nameplate.
+   The theme's own border is a documentation grey that belongs to neither palette, and it
+   is the one line on the page that the scheme switch was leaving behind. */
+.nextra-navbar-blur
+{
+    border-bottom-color: var(--rule);
+}
+
+/* The colophon is a band: it draws its own rule and states its own padding, so the shell's
+   `py-12` would stack on top of it, and the flex row it lands in would shrink it to its
+   own content instead of letting it span. */
+footer:has([data-colophon])
+{
+    display: block;
+    padding-block: 0;
+    padding-inline: var(--shell-gutter-start) var(--shell-gutter-end);
+}
+
+/* The shell ends the page with a tinted panel; the article ends it with a line on the same
+   ground as everything above it. The panel also carries two things already supplied: its
+   own `<hr>`, which the colophon draws itself, and a second theme switch — which the theme
+   renders here precisely BECAUSE the sidebar that normally holds it is off, so it is step
+   one's own side effect arriving at the other end of the page. No prop separates the two:
+   `darkMode: false` is read by `ThemeSwitch` itself, so it would take the navbar's with it. */
+div:has(> footer [data-colophon])
+{
+    background: none;
+}
+
+div:has(> footer [data-colophon]) > div,
+div:has(> footer [data-colophon]) > hr
+{
+    display: none;
 }
 
 /* The header band supplies its own opening space, as it does on the article. */
