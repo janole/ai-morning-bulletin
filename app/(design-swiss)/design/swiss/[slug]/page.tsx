@@ -131,7 +131,7 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                 </footer>
             </article>
 
-            <div className={`${primitives.label} ${bands.colophon}`}>
+            <div className={`${bands.metaLabel} ${bands.colophon}`}>
                 <span>{site.name}</span>
                 <span>{site.footer}</span>
             </div>

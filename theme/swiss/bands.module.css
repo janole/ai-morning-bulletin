@@ -63,11 +63,13 @@
     align-items: baseline;
 }
 
-/* The header's labels sit one step above `primitives.label`, and bare rather than
-   parenthesised: furniture at the top of a page is read from further away than a figure
-   number inside the body is, and the parentheses that quiet a label beside body copy read
-   as timidity at the masthead. `composes` rather than a plain rule, for the reason at the
-   head of this file — it overrides `label` on the same element. */
+/* The labels at a page's EDGES — the header's meta row, the colophon — sit one step above
+   `primitives.label`, and bare rather than parenthesised: furniture framing a page is read
+   from further away than a figure number inside the body is, and the parentheses that quiet
+   a label beside body copy read as timidity at the masthead. Labels *within* the body keep
+   `primitives.label`; the step between the two is what says which is which. `composes`
+   rather than a plain rule, for the reason at the head of this file — it overrides `label`
+   on the same element. */
 .metaLabel
 {
     composes: label from "./primitives.module.css";

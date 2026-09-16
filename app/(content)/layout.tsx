@@ -11,7 +11,6 @@ import type { ReactNode } from "react";
 import { sharedMetadata, site } from "../../site.config";
 import bands from "../../theme/swiss/bands.module.css";
 import { fontVariables } from "../../theme/swiss/fonts";
-import primitives from "../../theme/swiss/primitives.module.css";
 
 export const metadata: Metadata = {
     ...sharedMetadata,
@@ -72,7 +71,7 @@ export default async function ContentLayout({ children }: { children: ReactNode 
                     // global stylesheet cannot name it.
                     footer={(
                         <Footer>
-                            <div className={`${primitives.label} ${bands.colophon}`} data-colophon="">
+                            <div className={`${bands.metaLabel} ${bands.colophon}`} data-colophon="">
                                 <span>{site.name}</span>
                                 <span>{site.footer}</span>
                             </div>
