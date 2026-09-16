@@ -132,6 +132,17 @@
     margin-bottom: 0.6em;
 }
 
+/* Markers are placed, not flowed, so the words stay on the column the marker points at.
+   By default a list indents and hangs its marker in the indent — the only choice inside
+   a block whose rail is already taken, or a level down. A top-level list has the rail
+   itself; see below. */
+.prose li::before
+{
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
 .prose ul > li
 {
     padding-left: 1.5rem;
@@ -140,8 +151,6 @@
 .prose ul > li::before
 {
     content: "—";
-    position: absolute;
-    left: 0;
     color: var(--ink-muted);
 }
 
@@ -155,18 +164,46 @@
     padding-left: 2.5rem;
 }
 
+/* The section numeral's small relative: same face, weight and figures, quieter and
+   smaller, so a numbered list reads as the section's outline continued one level down.
+   The line box is the body's (1.0625rem × 1.6) rather than the numeral's own, which is
+   what keeps the two baselines together. */
 .prose ol > li::before
 {
     content: counter(item, decimal-leading-zero);
     counter-increment: item;
-    position: absolute;
-    top: 0.3em;
-    left: 0;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.7rem;
+    letter-spacing: -0.01em;
     color: var(--ink-muted);
     font-variant-numeric: tabular-nums;
+}
+
+/* While there is a rail, a top-level list gives up its indent — its words sit flush with
+   the paragraphs — and hangs the markers across the gutter. The numeral goes flush left,
+   under the section's own numeral; the dash is punctuation, not a label, so it goes flush
+   right, against the words it belongs to. */
+@media (min-width: 44.0625rem)
+{
+    .prose > ul > li,
+    .prose > ol > li
+    {
+        padding-left: 0;
+    }
+
+    .prose > ul > li::before,
+    .prose > ol > li::before
+    {
+        left: calc(-1 * (var(--rail) + var(--gutter)));
+        width: var(--rail);
+    }
+
+    .prose > ul > li::before
+    {
+        text-align: right;
+    }
 }
 
 .prose li > p
