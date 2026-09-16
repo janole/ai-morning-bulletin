@@ -10,17 +10,25 @@
 .body
 {
     /* -- ground ------------------------------------------------------------ */
-    --paper: #fff;
-    --ink: #0a0a0a;
-    --ink-soft: #3d3d3d;
-    /* 5.3:1 on white. The seeded #8a8a8a was 3.1:1, which fails AA at label size —
-       the classic failure of tiny grey letterspaced labels. */
-    --ink-muted: #6a6a6a;
-    --rule: #dcdcdc;
-    --rule-strong: #0a0a0a;
-    /* 4.7:1 on white. The seeded #e03616 measures 4.46:1, a hair under AA for the
-       11px labels it is used on; this is the nearest red that clears it. */
-    --accent: #d9330f;
+    /* Dark is a second palette, not an inversion: each pair was picked to hold the ratio
+       its light half has against its own ground, because inverted values do not survive
+       the move (#6a6a6a is 5.4:1 on white and 2.6:1 on near-black). Ratios on their own
+       paper — ink 19.8/17.1, soft 10.9/9.8, muted 5.4/5.9, accent 4.7/5.7.
+       `light-dark()` reads the `color-scheme` below, so each token states both values
+       once and the override is a single property rather than a duplicated block. */
+    color-scheme: light dark;
+
+    --paper: light-dark(#fff, #0b0b0c);
+    --ink: light-dark(#0a0a0a, #f0efec);
+    --ink-soft: light-dark(#3d3d3d, #b9b7b2);
+    /* The classic failure of this style is tiny grey letterspaced labels: the seeded
+       #8a8a8a was 3.1:1 on white, under AA at label size. */
+    --ink-muted: light-dark(#6a6a6a, #8f8d88);
+    --rule: light-dark(#dcdcdc, #2a2a2e);
+    --rule-strong: light-dark(#0a0a0a, #f0efec);
+    /* The seeded #e03616 measures 4.46:1 on white, a hair under AA for 11px labels.
+       On near-black the same red muddies, so the dark half is lifted rather than reused. */
+    --accent: light-dark(#d9330f, #f2542d);
 
     /* -- type -------------------------------------------------------------- */
     /* Inter Tight for display, Inter for text; see `fonts.ts`. The fallbacks are
@@ -79,6 +87,18 @@
 .body *::after
 {
     box-sizing: border-box;
+}
+
+/* Without an override the page follows the reader's system setting, which is the right
+   default; the panel sets this attribute only to force one side for comparison. */
+:root[data-scheme="light"] .body
+{
+    color-scheme: light;
+}
+
+:root[data-scheme="dark"] .body
+{
+    color-scheme: dark;
 }
 
 @media (max-width: 64rem)

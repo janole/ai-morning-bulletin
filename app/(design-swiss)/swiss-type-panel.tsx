@@ -16,6 +16,17 @@ export interface TypeSettings
 
 type PresetName = "display" | "editorial";
 
+/** `auto` follows the reader's system setting; the other two force one side for comparison. */
+type Scheme = "auto" | "light" | "dark";
+
+const SCHEMES: Scheme[] = ["auto", "light", "dark"];
+
+/** What the panel persists: the type scale plus the scheme override. */
+interface PanelState extends TypeSettings
+{
+    scheme: Scheme;
+}
+
 /**
  * `display` is the design as drawn — the hed as the page's graphic element. `editorial`
  * is the same system at the size a 2,000-word argument would carry it: the hed steps down
@@ -32,6 +43,8 @@ const PRESETS = {
 } satisfies Record<PresetName, TypeSettings>;
 
 const PRESET_ORDER: PresetName[] = ["display", "editorial"];
+
+const DEFAULT_STATE: PanelState = { ...PRESETS.display, scheme: "auto" };
 
 const STORAGE_KEY = "swiss-type-settings";
 
@@ -59,34 +72,34 @@ const FIELDS: Field[] = [
  * snapshot is the design as authored, the client snapshot is whatever this browser saved,
  * and React reconciles the two itself instead of us writing state from an effect.
  */
-let snapshot: TypeSettings | undefined;
+let snapshot: PanelState | undefined;
 
 const listeners = new Set<() => void>();
 
-function loadSettings(): TypeSettings
+function loadSettings(): PanelState
 {
     try
     {
         const raw = window.localStorage.getItem(STORAGE_KEY);
 
-        return raw ? { ...PRESETS.display, ...JSON.parse(raw) as Partial<TypeSettings> } : PRESETS.display;
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) as Partial<PanelState> } : DEFAULT_STATE;
     }
     catch
     {
         // A blocked or malformed store just means the authored defaults.
-        return PRESETS.display;
+        return DEFAULT_STATE;
     }
 }
 
 // Cached, because useSyncExternalStore requires a stable reference between changes.
-function getSnapshot(): TypeSettings
+function getSnapshot(): PanelState
 {
     return snapshot ??= loadSettings();
 }
 
-function getServerSnapshot(): TypeSettings
+function getServerSnapshot(): PanelState
 {
-    return PRESETS.display;
+    return DEFAULT_STATE;
 }
 
 function subscribe(listener: () => void): () => void
@@ -96,7 +109,7 @@ function subscribe(listener: () => void): () => void
     return () => listeners.delete(listener);
 }
 
-function writeSettings(next: TypeSettings): void
+function writeSettings(next: PanelState): void
 {
     snapshot = next;
 
@@ -112,9 +125,18 @@ function writeSettings(next: TypeSettings): void
     listeners.forEach(listener => listener());
 }
 
-function applySettings(settings: TypeSettings): void
+function applySettings(settings: PanelState): void
 {
     const { style } = document.body;
+
+    if (settings.scheme === "auto")
+    {
+        document.documentElement.removeAttribute("data-scheme");
+    }
+    else
+    {
+        document.documentElement.setAttribute("data-scheme", settings.scheme);
+    }
 
     style.setProperty("--title-scale", String(settings.titleScale));
     style.setProperty("--title-weight", String(settings.titleWeight));
@@ -123,7 +145,7 @@ function applySettings(settings: TypeSettings): void
     style.setProperty("--dek-weight", String(settings.dekWeight));
 }
 
-function matchingPreset(settings: TypeSettings): PresetName | undefined
+function matchingPreset(settings: PanelState): PresetName | undefined
 {
     return PRESET_ORDER.find(name => FIELDS.every(field => PRESETS[name][field.key] === settings[field.key]));
 }
@@ -156,7 +178,7 @@ export function SwissTypePanel()
             {open && (
                 <aside className={styles.typePanel}>
                     <div className={styles.typeHead}>
-                        <span className={`${styles.label} ${styles.paren}`}>Heading scale</span>
+                        <span className={`${styles.label} ${styles.paren}`}>Heading scale · scheme</span>
                         <button className={styles.typeClose} onClick={() => setOpen(false)} type="button">Close</button>
                     </div>
 
@@ -165,10 +187,23 @@ export function SwissTypePanel()
                             <button
                                 className={`${styles.label} ${styles.typePreset} ${active === name ? styles.typePresetActive : ""}`}
                                 key={name}
-                                onClick={() => writeSettings(PRESETS[name])}
+                                onClick={() => writeSettings({ ...settings, ...PRESETS[name] })}
                                 type="button"
                             >
                                 {name}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className={styles.typePresets}>
+                        {SCHEMES.map(scheme => (
+                            <button
+                                className={`${styles.label} ${styles.typePreset} ${settings.scheme === scheme ? styles.typePresetActive : ""}`}
+                                key={scheme}
+                                onClick={() => writeSettings({ ...settings, scheme })}
+                                type="button"
+                            >
+                                {scheme}
                             </button>
                         ))}
                     </div>
