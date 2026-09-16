@@ -56,8 +56,8 @@ This layer travels **everywhere**.
 
 The horizontal bands a *published piece* is made of:
 
-`masthead` · `mastheadLinks` · `wordmark` · `header` · `meta` · `metaRight` · `kicker` ·
-`dek` · `excerpt` · `standfirst` · `colophon` · `footer`
+`masthead` · `mastheadLinks` · `wordmark` · `meta` · `metaRight` · `kicker` · `headerRule` ·
+`dek` · `excerpt` · `standfirst` · `footer` · `colophon`
 
 These are shared by the article, the bulletin and the landing page, but they are **not**
 primitives: they assume a page that has a nameplate, a headline, a dateline and a
@@ -143,8 +143,8 @@ Dependencies run one way: surfaces import the theme; the theme never imports a s
 Import each layer directly and keep the names apart:
 
 ```tsx
-import primitives from "../../theme/swiss/primitives.module.css";
 import bands from "../../theme/swiss/bands.module.css";
+import primitives from "../../theme/swiss/primitives.module.css";
 import styles from "./bulletin.module.css";
 ```
 
@@ -158,6 +158,15 @@ new surface must republish the same list, so the boundary has to be re-stated on
 surface and drifts the first time someone forgets.
 
 `composes` remains fine *inside* a layer — one theme class building on another.
+
+It is also *required* where a band overrides a primitive on the same element. `.headerRule`
+shares its `<hr>` with `primitives.ruleStrong` and wins the `margin` tie only by source order —
+and the sorted imports above put `bands.module.css` *before* `primitives.module.css` in the
+bundle, so written as a plain rule it loses (`margin: 0` outlives the `margin-top`; the same
+tie cost `.kicker` its accent against `.label`). `composes: ruleStrong from
+"./primitives.module.css"` makes the primitive a dependency of the band, which the bundler
+must emit first, and lets the call site carry `bands.headerRule` alone. `compare-css` cannot
+see this class of regression — the declarations are identical either way; `compare-layout` can.
 
 ## The content contract
 

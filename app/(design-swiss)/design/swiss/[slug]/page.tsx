@@ -6,6 +6,7 @@ import { MDXRemote } from "nextra/mdx-remote";
 import type { ReactNode } from "react";
 
 import { site } from "../../../../../site.config";
+import bands from "../../../../../theme/swiss/bands.module.css";
 import { swissComponents } from "../../../../../theme/swiss/blocks";
 import primitives from "../../../../../theme/swiss/primitives.module.css";
 import { Prose } from "../../../../../theme/swiss/prose";
@@ -73,9 +74,9 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
 
     return (
         <main className={primitives.page}>
-            <nav className={styles.masthead}>
-                <Link className={styles.wordmark} href="/">{site.name}</Link>
-                <span className={`${primitives.label} ${styles.mastheadLinks}`}>
+            <nav className={bands.masthead}>
+                <Link className={bands.wordmark} href="/">{site.name}</Link>
+                <span className={`${primitives.label} ${bands.mastheadLinks}`}>
                     <Link href="/articles/">Articles</Link>
                     <span className={primitives.paren}>Design — Swiss</span>
                     <SwissTypePanel />
@@ -83,33 +84,33 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
             </nav>
 
             <article>
-                <header className={styles.header}>
-                    <div className={`${primitives.grid} ${styles.meta}`}>
-                        <Label className={styles.kicker}>Analysis</Label>
+                <header>
+                    <div className={`${primitives.grid} ${bands.meta}`}>
+                        <Label className={bands.kicker}>Analysis</Label>
                         <p className={primitives.label}>
                             <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
                         </p>
-                        <p className={`${primitives.label} ${styles.metaRight}`}>
+                        <p className={`${primitives.label} ${bands.metaRight}`}>
                             {words.toLocaleString("en-GB")} words · {Math.max(1, Math.round(words / 220))} min
                         </p>
                     </div>
 
                     <h1 className={article.title.length > 32 ? `${primitives.title} ${primitives.titleLong}` : primitives.title}>{article.title}</h1>
-                    <hr className={`${primitives.ruleStrong} ${styles.headerRule}`} />
+                    <hr className={bands.headerRule} />
 
                     {article.subtitle && (
-                        <div className={`${primitives.grid} ${styles.dek}`}>
+                        <div className={`${primitives.grid} ${bands.dek}`}>
                             <Label>Argument</Label>
                             <p className={primitives.subtitle}>{article.subtitle}</p>
                         </div>
                     )}
 
-                    <div className={`${primitives.grid} ${styles.standfirst}`}>
+                    <div className={`${primitives.grid} ${bands.standfirst}`}>
                         <div>
                             {article.excerpt && <Label>Standfirst</Label>}
                             <p className={primitives.micro}>Written by an AI agent, reviewed before publication.</p>
                         </div>
-                        {article.excerpt && <p className={styles.excerpt}>{article.excerpt}</p>}
+                        {article.excerpt && <p className={bands.excerpt}>{article.excerpt}</p>}
                     </div>
                 </header>
 
@@ -117,7 +118,7 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                     <MDXRemote compiledSource={compiled} components={swissComponents} />
                 </Prose>
 
-                <footer className={styles.footer}>
+                <footer className={bands.footer}>
                     {article.sources.length > 0 && <Sources sources={article.sources} />}
                     {article.tags.length > 0 && (
                         <section className={`${primitives.grid} ${styles.tags}`}>
@@ -130,7 +131,7 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                 </footer>
             </article>
 
-            <div className={`${primitives.label} ${styles.colophon}`}>
+            <div className={`${primitives.label} ${bands.colophon}`}>
                 <span>{site.name}</span>
                 <span>{site.footer}</span>
             </div>

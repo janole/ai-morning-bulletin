@@ -1,136 +1,14 @@
 /* Swiss article surface — the furniture this site adds on top of the theme.
  *
  * Tokens live in `theme/swiss/tokens.css` (layer 1), scoped to `[data-theme="swiss"]`;
- * primitives in `theme/swiss/primitives.module.css` (layer 2); prose and the MDX blocks
- * in `theme/swiss/prose.module.css` (layer 4). Each is imported directly by the
- * components that use it. Everything here is furniture shaped by THIS site's content —
- * masthead, header bands, the sources index, tags, the archive listing, the scratch type
- * panel — that another site using this theme would not share.
- *
- * The header bands are the exception: they belong to the theme (layer 3) and are still
- * here only because that layer has not been extracted yet. See `docs/theme-contract.md`. */
+ * primitives in `theme/swiss/primitives.module.css` (layer 2); the editorial bands in
+ * `theme/swiss/bands.module.css` (layer 3); prose and the MDX blocks in
+ * `theme/swiss/prose.module.css` (layer 4). Each is imported directly by the components
+ * that use it. Everything here is furniture shaped by THIS site's content — the sources
+ * index, tags, the archive listing, the scratch type panel — that another site using this
+ * theme would not share. See `docs/theme-contract.md`. */
 
-/* ---- masthead ------------------------------------------------------------ */
-
-.masthead
-{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 2rem;
-    padding: 1.125rem 0 0.875rem;
-    border-bottom: var(--hairline) solid var(--rule);
-    white-space: nowrap;
-}
-
-/* Set in caps, but deliberately NOT on the label system's 0.14em: at wordmark size that
-   tracking reads as one more functional label rather than the publication's name. Near-zero
-   tracking keeps it a mark; the size gap to the 11px links carries the hierarchy. */
-.wordmark
-{
-    font-family: var(--display);
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.005em;
-    text-transform: uppercase;
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.mastheadLinks
-{
-    display: flex;
-    gap: 1.5rem;
-}
-
-.mastheadLinks a
-{
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.masthead a:hover
-{
-    color: var(--accent);
-}
-
-/* ---- header -------------------------------------------------------------- */
-
-.meta
-{
-    padding-top: 1.125rem;
-    align-items: baseline;
-}
-
-.kicker
-{
-    color: var(--accent);
-}
-
-.metaRight
-{
-    grid-column: aside;
-    text-align: right;
-}
-
-/* Below the wide layout the aside track can be zero wide, which would wrap the
-   right-hand label one letter per line; the row becomes a plain flex line instead. */
-@media (max-width: 64rem)
-{
-    .meta
-    {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem 1.25rem;
-    }
-
-    .metaRight
-    {
-        margin-left: auto;
-        text-align: left;
-    }
-}
-
-/* Applied alongside the `ruleStrong` primitive, not as `.header .ruleStrong`: the
-   primitive is hashed by its own module, so a descendant selector naming it here
-   compiles to a class pair that never co-occurs and silently matches nothing. */
-.headerRule
-{
-    margin-top: clamp(1.5rem, 3.5vw, 2.75rem);
-}
-
-.dek
-{
-    padding: 1.25rem 0 2rem;
-    border-bottom: var(--hairline) solid var(--rule);
-}
-
-.standfirst
-{
-    padding: 1.25rem 0 2rem;
-    border-bottom: var(--hairline) solid var(--rule);
-}
-
-.excerpt
-{
-    grid-column: text;
-    margin: 0;
-    font-size: 1.1875rem;
-    line-height: 1.45;
-    letter-spacing: -0.008em;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-}
-
-/* ---- footer -------------------------------------------------------------- */
-
-.footer
-{
-    margin-top: clamp(3rem, 7vw, 6rem);
-    border-top: 2px solid var(--rule-strong);
-}
+/* ---- sources and tags ---------------------------------------------------- */
 
 .sources,
 .tags
@@ -255,16 +133,6 @@
     padding-right: 0;
     margin-right: 0;
     border-right: 0;
-}
-
-.colophon
-{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding: 1.25rem 0 3rem;
-    border-top: var(--hairline) solid var(--rule);
 }
 
 /* ---- index (archive and article listings) -------------------------------- */

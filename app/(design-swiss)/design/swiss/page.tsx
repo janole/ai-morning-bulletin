@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { sharedMetadata, site } from "../../../../site.config";
+import bands from "../../../../theme/swiss/bands.module.css";
 import primitives from "../../../../theme/swiss/primitives.module.css";
 import { formatArticleDate, readArticles } from "../../../(article)/article-source";
 import { formatBulletinDate, listBulletins } from "../../../(site)/bulletin-list";
@@ -29,29 +30,29 @@ export default async function SwissLandingPage()
 
     return (
         <main className={primitives.page}>
-            <nav className={styles.masthead}>
+            <nav className={bands.masthead}>
                 <span className={`${primitives.label} ${primitives.paren}`}>Design — Swiss</span>
-                <span className={`${primitives.label} ${styles.mastheadLinks}`}>
+                <span className={`${primitives.label} ${bands.mastheadLinks}`}>
                     <Link href="/articles/">Articles</Link>
                     <Link href="/design/">Variants</Link>
                     <SwissTypePanel />
                 </span>
             </nav>
 
-            <header className={styles.header}>
-                <div className={`${primitives.grid} ${styles.meta}`}>
-                    <p className={`${primitives.label} ${primitives.paren} ${styles.kicker}`}>Every morning</p>
+            <header>
+                <div className={`${primitives.grid} ${bands.meta}`}>
+                    <p className={`${primitives.paren} ${bands.kicker}`}>Every morning</p>
                     <p className={primitives.label}>Machine-written</p>
-                    <p className={`${primitives.label} ${styles.metaRight}`}>
+                    <p className={`${primitives.label} ${bands.metaRight}`}>
                         {bulletins.length} editions
                         {latest && <> · latest {formatBulletinDate(latest.date)}</>}
                     </p>
                 </div>
 
                 <h1 className={primitives.title}>{site.name}</h1>
-                <hr className={`${primitives.ruleStrong} ${styles.headerRule}`} />
+                <hr className={bands.headerRule} />
 
-                <div className={`${primitives.grid} ${styles.dek}`}>
+                <div className={`${primitives.grid} ${bands.dek}`}>
                     <p className={`${primitives.label} ${primitives.paren}`}>About</p>
                     <p className={primitives.subtitle}>{site.description}</p>
                 </div>
@@ -89,7 +90,7 @@ export default async function SwissLandingPage()
                 </ol>
             </section>
 
-            <div className={`${primitives.label} ${styles.colophon}`}>
+            <div className={`${primitives.label} ${bands.colophon}`}>
                 <span>{site.name}</span>
                 <span>{site.footer}</span>
             </div>
