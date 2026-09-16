@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { sharedMetadata, site } from "../../site.config";
 import bands from "../../theme/swiss/bands.module.css";
 import { fontVariables } from "../../theme/swiss/fonts";
+import primitives from "../../theme/swiss/primitives.module.css";
 
 export const metadata: Metadata = {
     ...sharedMetadata,
@@ -34,8 +35,14 @@ export const metadata: Metadata = {
  * inside it is Swiss (see `mdx-components.tsx`).
  *
  * `data-theme="swiss"` scopes the token layer to everything inside the shell. It sits on
- * the body rather than on `<html>` so that `docs-shell.css` — which is what makes one
- * theme switch move both palettes — has a root element left to match on.
+ * `<html>` so that the root element can read `--paper`: the shell paints the canvas from
+ * its own background variable, and the canvas is what shows through an overscroll. The
+ * scheme rules in `docs-shell.css` — which are what make one theme switch move both
+ * palettes — then match it as a compound selector rather than a descendant one.
+ *
+ * `primitives.body` is the same class the article's layout puts on its body, and is what
+ * actually makes the two surfaces one publication: the ground, the ink and the text face
+ * come from the theme rather than from `nextra-theme-docs`.
  */
 export default async function ContentLayout({ children }: { children: ReactNode })
 {
@@ -46,9 +53,9 @@ export default async function ContentLayout({ children }: { children: ReactNode 
     const repository = site.repository || undefined;
 
     return (
-        <html lang="en" dir="ltr" className={fontVariables} suppressHydrationWarning>
+        <html lang="en" dir="ltr" className={fontVariables} data-theme="swiss" suppressHydrationWarning>
             <Head />
-            <body data-theme="swiss">
+            <body className={primitives.body}>
                 <Layout
                     // The theme switch normally lives in the sidebar's footer, and
                     // `content/_meta.js` hides the sidebar on every bulletin — so the
