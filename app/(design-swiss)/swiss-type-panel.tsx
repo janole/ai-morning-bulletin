@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+import primitives from "../../theme/swiss/primitives.module.css";
 import styles from "./swiss.module.css";
 
 /** The display-type knobs, mirrored onto CSS custom properties on `<body>`. */
@@ -168,7 +169,7 @@ export function SwissTypePanel()
         <>
             <button
                 aria-expanded={open}
-                className={`${styles.label} ${styles.typeToggle}`}
+                className={`${primitives.label} ${styles.typeToggle}`}
                 onClick={() => setOpen(value => !value)}
                 type="button"
             >
@@ -178,14 +179,14 @@ export function SwissTypePanel()
             {open && (
                 <aside className={styles.typePanel}>
                     <div className={styles.typeHead}>
-                        <span className={`${styles.label} ${styles.paren}`}>Heading scale · scheme</span>
+                        <span className={`${primitives.label} ${primitives.paren}`}>Heading scale · scheme</span>
                         <button className={styles.typeClose} onClick={() => setOpen(false)} type="button">Close</button>
                     </div>
 
                     <div className={styles.typePresets}>
                         {PRESET_ORDER.map(name => (
                             <button
-                                className={`${styles.label} ${styles.typePreset} ${active === name ? styles.typePresetActive : ""}`}
+                                className={`${primitives.label} ${styles.typePreset} ${active === name ? styles.typePresetActive : ""}`}
                                 key={name}
                                 onClick={() => writeSettings({ ...settings, ...PRESETS[name] })}
                                 type="button"
@@ -198,7 +199,7 @@ export function SwissTypePanel()
                     <div className={styles.typePresets}>
                         {SCHEMES.map(scheme => (
                             <button
-                                className={`${styles.label} ${styles.typePreset} ${settings.scheme === scheme ? styles.typePresetActive : ""}`}
+                                className={`${primitives.label} ${styles.typePreset} ${settings.scheme === scheme ? styles.typePresetActive : ""}`}
                                 key={scheme}
                                 onClick={() => writeSettings({ ...settings, scheme })}
                                 type="button"
@@ -211,7 +212,7 @@ export function SwissTypePanel()
                     {FIELDS.map(field => (
                         <label className={styles.typeField} key={field.key}>
                             <span className={styles.typeFieldHead}>
-                                <span className={styles.label}>{field.label}</span>
+                                <span className={primitives.label}>{field.label}</span>
                                 <span className={styles.typeValue}>{field.format(settings[field.key])}</span>
                             </span>
                             <input
