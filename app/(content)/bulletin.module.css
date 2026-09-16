@@ -12,22 +12,18 @@
     --prose-space-before: 0;
 }
 
-/* Unruled, like the article's meta row: the rules that used to box this in were doing
-   the work the headline's own strong rule does a few lines further down, and two rules
-   before the first word read as a boxed notice rather than as a masthead. The 1.125rem
-   restates `bands.meta`'s opening space — it belongs in the theme, and moves there once
-   the article's row and this one are the same band. */
+/* The row itself is `bands.meta` now — its opening space and its baseline alignment were
+   the article's, restated. What is left here is what the two surfaces genuinely do not
+   share, and both are consequences of WHERE the row sits rather than of what it is:
+   this one is a grid item inside the prose grid, so it has to span the tracks the article's
+   row gets for free from a `display: block` header; and the space down to the headline is
+   the bulletin's, because the article's title carries its own. The labels place themselves
+   into rail and text, as the article's do — naming a column for the date placed it no
+   differently and only hid that. */
 .body .dateline
 {
     grid-column: rail-start / aside-end;
-    align-items: baseline;
-    padding-top: 1.125rem;
     margin-bottom: 2rem;
-}
-
-.dateline time
-{
-    grid-column: text-start / aside-end;
 }
 
 .body .headline

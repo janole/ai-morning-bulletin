@@ -28,7 +28,7 @@ export function BulletinHeading({ date, headline, children, className, ...props 
 
     return (
         <>
-            <div className={`${primitives.grid} ${styles.dateline}`}>
+            <div className={`${primitives.grid} ${bands.meta} ${styles.dateline}`}>
                 <span className={`${bands.metaLabel} ${bands.kicker}`}>Briefing</span>
                 <time className={bands.metaLabel} dateTime={iso}>{dateline}</time>
             </div>

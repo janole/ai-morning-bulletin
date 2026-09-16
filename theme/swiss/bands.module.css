@@ -57,6 +57,10 @@
 
 /* ---- header -------------------------------------------------------------- */
 
+/* The dateline row: a kicker in the rail, the date beside it, and an OPTIONAL third slot
+   in the aside (`metaRight`). Sits on the same element as `primitives.grid`, which supplies
+   the tracks; the surface adds where the row sits and what follows it. A surface with
+   nothing for the third slot leaves it out — the row is not built around having one. */
 .meta
 {
     padding-top: 1.125rem;
