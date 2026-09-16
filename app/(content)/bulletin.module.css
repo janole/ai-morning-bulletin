@@ -41,14 +41,26 @@
    type — without the quote mark or the italic, which a dek in a display sans does not
    need. The TL;DR heading that follows draws the rule beneath it.
 
-   It is a STANDFIRST, not a second headline, and it read as neither for three reasons at
+   It is a STANDFIRST, not a second headline, and it read as neither for four reasons at
    once: full `--ink`, so nothing stepped down from a 64px hed in the same colour; weight
-   500, between body's 400 and the headings' 600 and reading as neither; and 1.25 leading,
-   which is headline leading applied to a three-line paragraph. The size was never the
-   problem. It keeps the display face — that is what ties it to the headline — and gives up
-   the weight and the darkness instead. Why it looked right in dark mode and wrong in light:
-   light type on a dark ground optically thins, so the same 500 that was heavy here was
-   correct there. */
+   500, between body's 400 and the headings' 600 and reading as neither; 1.25 leading, which
+   is headline leading applied to a three-line paragraph; and negative tracking, below. The
+   size was never the problem. It keeps the display face — that is what ties it to the
+   headline — and gives up the weight and the darkness instead. Why it looked right in dark
+   mode and wrong in light: light type on a dark ground optically thins, so the same 500 that
+   was heavy here was correct there.
+
+   `letter-spacing: 0` is stated, not omitted. The theme's curve is 64px/-0.035em,
+   36px/-0.03em, 17px/0: it tracks negative for type that is SEEN and zero for type that is
+   READ, dropping to zero on crossing into reading size rather than interpolating down. A
+   three-line standfirst is read. The -0.015em this carried was a midpoint between a headline
+   and body copy, and on a face already 10% narrower than the text face it read as cramped.
+   Deleting the declaration does NOT reach zero — `prose`'s blockquote rule sets -0.01em
+   underneath, which is right for a quote and wrong for this, a quote in markup only.
+
+   Which is also the answer to "is this not Inter?": correct, it is Inter Tight, because that
+   same prose rule sets the display face on quotes. The face is kept deliberately; the width
+   came from the tracking, not from the face and not from the `em`. */
 .body .headline + blockquote
 {
     grid-column: rail-start / aside-end;
@@ -59,7 +71,7 @@
     font-weight: 400;
     color: var(--ink-soft);
     line-height: 1.4;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
     text-wrap: balance;
 }
 
