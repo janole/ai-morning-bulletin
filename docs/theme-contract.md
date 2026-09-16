@@ -200,6 +200,31 @@ the minimum sizes the display type may reach on a narrow screen, and they exist 
 scaling a `clamp()` scales its minimum too — which once shrank a phone headline below the
 body copy. **They stay.**
 
+## Checking an extraction
+
+Moving a class into a layer is supposed to change nothing about the rendered page, so
+the previous build is the standard the new one is graded against:
+
+```bash
+git stash && rm -rf out .next && pnpm run build && cp -R out /tmp/out-baseline
+git stash pop && rm -rf out .next && pnpm run build
+node scripts/compare-css.mjs /tmp/out-baseline out
+```
+
+Every selector/declaration pair should appear the same number of times on both sides,
+and the script names each one that does not.
+
+`pnpm run ok` cannot do this job. A build that lost half a stylesheet still typechecks,
+still lints, and emits byte-identical HTML — class attributes are the only markup a
+CSS-module edit touches, and those change on every edit whether or not anything broke.
+
+Differences are expected when a declaration genuinely moves between selectors: lifting
+the page background out of `body` and into `[data-theme="swiss"]` is a real difference
+and a correct one. Read them rather than counting them.
+
+The check is blind to cascade order, to specificity, and to pixels. It says the same
+rules are present, not that the page looks the same.
+
 ## Calls I am least sure about
 
 Listed because the next person to hit one should know it was a judgement, not a finding.

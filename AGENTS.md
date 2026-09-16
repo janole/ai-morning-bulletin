@@ -16,6 +16,12 @@ pnpm run ok  # => build + typecheck + lint:fix + test
 
 For documentation-only changes, do not run the full gate by default.
 
+The gate cannot see a styling regression: a build that lost half a stylesheet still
+typechecks, still lints, and emits the same HTML. For a change that only moves CSS
+around, compare the exported stylesheets against a build of the previous commit —
+`node scripts/compare-css.mjs <baseline-out> <current-out>`, described in
+`docs/theme-contract.md`.
+
 ## Content
 
 `content/*.mdx` is **generated, not authored**. The bulletins are written elsewhere,
