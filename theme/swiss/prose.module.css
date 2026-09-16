@@ -198,10 +198,6 @@
     {
         left: calc(-1 * (var(--rail) + var(--gutter)));
         width: var(--rail);
-    }
-
-    .prose > ul > li::before
-    {
         text-align: right;
     }
 }

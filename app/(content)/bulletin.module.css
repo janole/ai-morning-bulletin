@@ -30,8 +30,43 @@
     margin-bottom: 2rem;
 }
 
-/* The opening quote supplies the rule under the headline, without a doubled border. */
+/* Every edition opens with one sentence written as `> *...*` under its headline: a dek
+   in a quote's markup, not a source quoted. It is set as the header's last line — the
+   strong rule the article header closes with, a label in the rail, upright display
+   type — without the quote mark or the italic, which a dek in a display sans does not
+   need. The TL;DR heading that follows draws the rule beneath it. */
 .body .headline + blockquote
 {
-    margin-top: 0;
+    grid-column: rail-start / aside-end;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--rule-strong);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.body .headline + blockquote > svg
+{
+    display: none;
+}
+
+/* `primitives.label`, restated: a pseudo-element cannot carry the class. */
+.body .headline + blockquote::before
+{
+    content: "Summary";
+    font-family: var(--text);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.body .headline + blockquote em
+{
+    font-style: normal;
 }
