@@ -6,6 +6,7 @@ import { MDXRemote } from "nextra/mdx-remote";
 import type { ReactNode } from "react";
 
 import { site } from "../../../../../site.config";
+import primitives from "../../../../../theme/swiss/primitives.module.css";
 import { type Article, formatArticleDate, readArticle, readArticles } from "../../../../(article)/article-source";
 import styles from "../../../swiss.module.css";
 import { swissComponents } from "../../../swiss-blocks";
@@ -32,13 +33,13 @@ function countWords(body: string): number
 
 function Label({ children, className }: { children: ReactNode; className?: string })
 {
-    return <p className={[styles.label, styles.paren, className].filter(Boolean).join(" ")}>{children}</p>;
+    return <p className={[primitives.label, primitives.paren, className].filter(Boolean).join(" ")}>{children}</p>;
 }
 
 function Sources({ sources }: { sources: Article["sources"] })
 {
     return (
-        <section className={`${styles.grid} ${styles.sources}`}>
+        <section className={`${primitives.grid} ${styles.sources}`}>
             <Label>Sources</Label>
             <ol className={styles.sourceList}>
                 {sources.map((source) => (
@@ -70,57 +71,57 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
     const words = countWords(article.body);
 
     return (
-        <main className={styles.page}>
+        <main className={primitives.page}>
             <nav className={styles.masthead}>
                 <Link className={styles.wordmark} href="/">{site.name}</Link>
-                <span className={`${styles.label} ${styles.mastheadLinks}`}>
+                <span className={`${primitives.label} ${styles.mastheadLinks}`}>
                     <Link href="/articles/">Articles</Link>
-                    <span className={styles.paren}>Design — Swiss</span>
+                    <span className={primitives.paren}>Design — Swiss</span>
                     <SwissTypePanel />
                 </span>
             </nav>
 
             <article>
                 <header className={styles.header}>
-                    <div className={`${styles.grid} ${styles.meta}`}>
+                    <div className={`${primitives.grid} ${styles.meta}`}>
                         <Label className={styles.kicker}>Analysis</Label>
-                        <p className={styles.label}>
+                        <p className={primitives.label}>
                             <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
                         </p>
-                        <p className={`${styles.label} ${styles.metaRight}`}>
+                        <p className={`${primitives.label} ${styles.metaRight}`}>
                             {words.toLocaleString("en-GB")} words · {Math.max(1, Math.round(words / 220))} min
                         </p>
                     </div>
 
-                    <h1 className={article.title.length > 32 ? `${styles.title} ${styles.titleLong}` : styles.title}>{article.title}</h1>
-                    <hr className={styles.ruleStrong} />
+                    <h1 className={article.title.length > 32 ? `${primitives.title} ${primitives.titleLong}` : primitives.title}>{article.title}</h1>
+                    <hr className={primitives.ruleStrong} />
 
                     {article.subtitle && (
-                        <div className={`${styles.grid} ${styles.dek}`}>
+                        <div className={`${primitives.grid} ${styles.dek}`}>
                             <Label>Argument</Label>
-                            <p className={styles.subtitle}>{article.subtitle}</p>
+                            <p className={primitives.subtitle}>{article.subtitle}</p>
                         </div>
                     )}
 
-                    <div className={`${styles.grid} ${styles.standfirst}`}>
+                    <div className={`${primitives.grid} ${styles.standfirst}`}>
                         <div>
                             {article.excerpt && <Label>Standfirst</Label>}
-                            <p className={styles.micro}>Written by an AI agent, reviewed before publication.</p>
+                            <p className={primitives.micro}>Written by an AI agent, reviewed before publication.</p>
                         </div>
                         {article.excerpt && <p className={styles.excerpt}>{article.excerpt}</p>}
                     </div>
                 </header>
 
-                <div className={`${styles.grid} ${styles.prose}`}>
+                <div className={`${primitives.grid} ${styles.prose}`}>
                     <MDXRemote compiledSource={compiled} components={swissComponents} />
                 </div>
 
                 <footer className={styles.footer}>
                     {article.sources.length > 0 && <Sources sources={article.sources} />}
                     {article.tags.length > 0 && (
-                        <section className={`${styles.grid} ${styles.tags}`}>
+                        <section className={`${primitives.grid} ${styles.tags}`}>
                             <Label>Tags</Label>
-                            <ul className={`${styles.label} ${styles.tagList}`}>
+                            <ul className={`${primitives.label} ${styles.tagList}`}>
                                 {article.tags.map((tag) => <li className={styles.tag} key={tag}>{tag}</li>)}
                             </ul>
                         </section>
@@ -128,7 +129,7 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                 </footer>
             </article>
 
-            <div className={`${styles.label} ${styles.colophon}`}>
+            <div className={`${primitives.label} ${styles.colophon}`}>
                 <span>{site.name}</span>
                 <span>{site.footer}</span>
             </div>

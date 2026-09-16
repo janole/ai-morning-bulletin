@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { sharedMetadata, site } from "../../../../site.config";
+import primitives from "../../../../theme/swiss/primitives.module.css";
 import { formatArticleDate, readArticles } from "../../../(article)/article-source";
 import { formatBulletinDate, listBulletins } from "../../../(site)/bulletin-list";
 import styles from "../../swiss.module.css";
@@ -27,10 +28,10 @@ export default async function SwissLandingPage()
     const latest = bulletins[0];
 
     return (
-        <main className={styles.page}>
+        <main className={primitives.page}>
             <nav className={styles.masthead}>
-                <span className={`${styles.label} ${styles.paren}`}>Design — Swiss</span>
-                <span className={`${styles.label} ${styles.mastheadLinks}`}>
+                <span className={`${primitives.label} ${primitives.paren}`}>Design — Swiss</span>
+                <span className={`${primitives.label} ${styles.mastheadLinks}`}>
                     <Link href="/articles/">Articles</Link>
                     <Link href="/design/">Variants</Link>
                     <SwissTypePanel />
@@ -38,27 +39,27 @@ export default async function SwissLandingPage()
             </nav>
 
             <header className={styles.header}>
-                <div className={`${styles.grid} ${styles.meta}`}>
-                    <p className={`${styles.label} ${styles.paren} ${styles.kicker}`}>Every morning</p>
-                    <p className={styles.label}>Machine-written</p>
-                    <p className={`${styles.label} ${styles.metaRight}`}>
+                <div className={`${primitives.grid} ${styles.meta}`}>
+                    <p className={`${primitives.label} ${primitives.paren} ${styles.kicker}`}>Every morning</p>
+                    <p className={primitives.label}>Machine-written</p>
+                    <p className={`${primitives.label} ${styles.metaRight}`}>
                         {bulletins.length} editions
                         {latest && <> · latest {formatBulletinDate(latest.date)}</>}
                     </p>
                 </div>
 
-                <h1 className={styles.title}>{site.name}</h1>
-                <hr className={styles.ruleStrong} />
+                <h1 className={primitives.title}>{site.name}</h1>
+                <hr className={primitives.ruleStrong} />
 
-                <div className={`${styles.grid} ${styles.dek}`}>
-                    <p className={`${styles.label} ${styles.paren}`}>About</p>
-                    <p className={styles.subtitle}>{site.description}</p>
+                <div className={`${primitives.grid} ${styles.dek}`}>
+                    <p className={`${primitives.label} ${primitives.paren}`}>About</p>
+                    <p className={primitives.subtitle}>{site.description}</p>
                 </div>
             </header>
 
             {articles.length > 0 && (
-                <section className={`${styles.grid} ${styles.indexSection}`}>
-                    <p className={`${styles.label} ${styles.paren}`}>Articles</p>
+                <section className={`${primitives.grid} ${styles.indexSection}`}>
+                    <p className={`${primitives.label} ${primitives.paren}`}>Articles</p>
                     <ol className={styles.indexList}>
                         {articles.map(article => (
                             <li key={article.slug}>
@@ -73,8 +74,8 @@ export default async function SwissLandingPage()
                 </section>
             )}
 
-            <section className={`${styles.grid} ${styles.indexSection}`}>
-                <p className={`${styles.label} ${styles.paren}`}>Archive</p>
+            <section className={`${primitives.grid} ${styles.indexSection}`}>
+                <p className={`${primitives.label} ${primitives.paren}`}>Archive</p>
                 <ol className={styles.indexList}>
                     {bulletins.map(bulletin => (
                         <li key={bulletin.route}>
@@ -88,7 +89,7 @@ export default async function SwissLandingPage()
                 </ol>
             </section>
 
-            <div className={`${styles.label} ${styles.colophon}`}>
+            <div className={`${primitives.label} ${styles.colophon}`}>
                 <span>{site.name}</span>
                 <span>{site.footer}</span>
             </div>

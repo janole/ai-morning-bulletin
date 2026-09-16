@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { assetPath } from "../../site.config";
+import primitives from "../../theme/swiss/primitives.module.css";
 import styles from "./swiss.module.css";
 
 function classes(...values: (string | undefined | false)[]): string
@@ -21,7 +22,7 @@ export function PullQuote({ children, cite }: { children: ReactNode; cite?: stri
     return (
         <figure className={classes(styles.block, styles.pullQuote)}>
             {cite && (
-                <figcaption className={classes(styles.label, styles.blockLabel, styles.paren)}>{cite}</figcaption>
+                <figcaption className={classes(primitives.label, styles.blockLabel, primitives.paren)}>{cite}</figcaption>
             )}
             <blockquote className={styles.pullQuoteText}>{children}</blockquote>
         </figure>
@@ -43,7 +44,7 @@ export function Figure({ src, alt, caption, credit }: {
 {
     return (
         <figure className={classes(styles.block, styles.figure)}>
-            <span className={classes(styles.label, styles.blockLabel, styles.paren)}>
+            <span className={classes(primitives.label, styles.blockLabel, primitives.paren)}>
                 Fig.<span className={styles.figureNumber} />
             </span>
             <img className={styles.figureImage} src={src.startsWith("/") ? assetPath(src) : src} alt={alt} />
@@ -75,7 +76,7 @@ export function Note({ children, label, kind = "default" }: {
                 kind === "caution" && styles.noteCaution,
             )}
         >
-            <span className={classes(styles.label, styles.blockLabel, styles.paren)}>{label ?? NOTE_LABELS[kind]}</span>
+            <span className={classes(primitives.label, styles.blockLabel, primitives.paren)}>{label ?? NOTE_LABELS[kind]}</span>
             <div className={styles.noteBody}>{children}</div>
         </aside>
     );

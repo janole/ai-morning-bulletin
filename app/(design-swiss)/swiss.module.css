@@ -1,72 +1,28 @@
 /* Swiss article surface — the furniture this site adds on top of the theme.
  *
- * Tokens live in `theme/swiss/tokens.css` (layer 1) and are scoped to
- * `[data-theme="swiss"]`. Primitives live in `theme/swiss/primitives.module.css`
- * (layer 2) and are composed into the classes below so the existing `styles.*`
- * references continue to resolve. Everything remaining here is article furniture
- * — masthead, header bands, prose element styles, MDX blocks, footer, index, and
- * the scratch type panel — that a different surface would not share. */
-
-/* ---- primitives (composed from the theme) -------------------------------- */
-
-.body
-{
-    composes: body from "../../theme/swiss/primitives.module.css";
-}
-
-.page
-{
-    composes: page from "../../theme/swiss/primitives.module.css";
-}
-
-.grid
-{
-    composes: grid from "../../theme/swiss/primitives.module.css";
-}
-
-.label
-{
-    composes: label from "../../theme/swiss/primitives.module.css";
-}
-
-.paren
-{
-    composes: paren from "../../theme/swiss/primitives.module.css";
-}
-
-.micro
-{
-    composes: micro from "../../theme/swiss/primitives.module.css";
-}
-
-.rule
-{
-    composes: rule from "../../theme/swiss/primitives.module.css";
-}
-
-.ruleStrong
-{
-    composes: ruleStrong from "../../theme/swiss/primitives.module.css";
-}
-
-.title
-{
-    composes: title from "../../theme/swiss/primitives.module.css";
-}
-
-.titleLong
-{
-    composes: titleLong from "../../theme/swiss/primitives.module.css";
-}
-
-.subtitle
-{
-    composes: subtitle from "../../theme/swiss/primitives.module.css";
-}
+ * Tokens live in `theme/swiss/tokens.css` (layer 1), scoped to `[data-theme="swiss"]`;
+ * primitives in `theme/swiss/primitives.module.css` (layer 2), imported directly by the
+ * components that use them. Everything here is article furniture — masthead, header
+ * bands, MDX blocks, footer, index, the scratch type panel — that a different surface
+ * would not share.
+ *
+ * `prose` and its element rules are the exception: they belong to the theme (layer 4)
+ * and are still here only because that layer has not been extracted yet. They move as
+ * one unit when it is; splitting the container from its element rules leaves a theme
+ * that can style a page but not a paragraph. See `docs/theme-contract.md`. */
 
 .prose
 {
-    composes: prose from "../../theme/swiss/primitives.module.css";
+    counter-reset: section figure;
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+.prose > *
+{
+    grid-column: text;
+    min-width: 0;
 }
 
 /* ---- masthead ------------------------------------------------------------ */
