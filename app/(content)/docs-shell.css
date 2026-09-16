@@ -26,15 +26,46 @@
 /* The shell floats its "Copy page" button into the top of the article. A grid establishes
    a block formatting context and a BFC may not overlap a float, so the reading grid
    silently shrank by the button's width — 137px of measure gone on every bulletin, at
-   every viewport, which reads as a headline that wraps too early rather than as a bug. */
+   every viewport, which reads as a headline that wraps too early rather than as a bug.
+   Kept as a guard after `content/_meta.js` turned the button off: the bug is invisible
+   in review and any page here that switches the button back on would reintroduce it. */
 .docs-shell-body
 {
     clear: both;
 }
 
-/* A flat edition's breadcrumb repeats the date now carried by its dateline.
-   Leave breadcrumbs intact for content without a bulletin heading. */
-article:has([data-bulletin-heading]) > .nextra-breadcrumb
+/* With the sidebar hidden the theme still reserves its 16rem, to keep the article
+   optically centred between two equal rails. That is a documentation page's answer;
+   this one is an asymmetric grid whose headline and rules want the width, and the
+   reserved column costs 220px of measure at 1280px — enough to push a three-line
+   headline onto four. The spacer carries no stable class, so it is matched as what
+   it is: the empty first child of the row holding the contents list. Only ever
+   present above 1280px, where the theme's own rule stops hiding it. */
+body > div:has(> .nextra-toc) > div:first-child:empty
 {
     display: none;
+}
+
+/* The wordmark is this page's nameplate and belongs on the same left edge as everything
+   under it — the dateline, the headline, the rules — which is how the article reads. The
+   shell pads the navbar (a flat 1.5rem) and the article (`px-4 md:px-12`) from separate
+   rules, so the two agree at no width at all; this restates the article's pair on the
+   navbar. `env()` is kept: it is what holds the mark clear of a notch in landscape. */
+.nextra-navbar nav
+{
+    padding-inline-start: max(env(safe-area-inset-left), 1rem);
+}
+
+@media (min-width: 48rem)
+{
+    .nextra-navbar nav
+    {
+        padding-inline-start: max(env(safe-area-inset-left), 3rem);
+    }
+}
+
+/* The header band supplies its own opening space, as it does on the article. */
+article:has([data-bulletin-heading])
+{
+    padding-top: 0;
 }

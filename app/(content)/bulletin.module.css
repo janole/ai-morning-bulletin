@@ -1,18 +1,28 @@
 /* Bulletin furniture inside the Nextra shell. The MDX h1 keeps Swiss prose type;
-   its edition metadata is a separate ruled band rather than part of the headline. */
+   its edition metadata is a separate band above it rather than part of the headline. */
+
+/* The header band is inside the prose wrapper here, because it is built from the MDX body;
+   on the article it sits outside it. So the wrapper's opening space stacked on top of the
+   band's own and put the dateline 24px below where the article's meta row sits. Said as the
+   variable the theme reads rather than as a `padding-top` override: `.prose` only reads
+   `--prose-space-before`, so there is no rule to tie with, and the fix cannot be undone by
+   the bundler emitting this file before prose.module.css. The band supplies the space. */
 .body
 {
-    --prose-space-before: 1.5rem;
+    --prose-space-before: 0;
 }
 
+/* Unruled, like the article's meta row: the rules that used to box this in were doing
+   the work the headline's own strong rule does a few lines further down, and two rules
+   before the first word read as a boxed notice rather than as a masthead. The 1.125rem
+   restates `bands.meta`'s opening space — it belongs in the theme, and moves there once
+   the article's row and this one are the same band. */
 .body .dateline
 {
     grid-column: rail-start / aside-end;
     align-items: baseline;
-    padding: 0.875rem 0;
-    margin-bottom: 1.5rem;
-    border-top: var(--hairline) solid var(--rule-strong);
-    border-bottom: var(--hairline) solid var(--rule);
+    padding-top: 1.125rem;
+    margin-bottom: 2rem;
 }
 
 .edition
