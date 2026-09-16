@@ -49,7 +49,7 @@ export default async function SwissLandingPage()
                 </div>
 
                 <h1 className={primitives.title}>{site.name}</h1>
-                <hr className={primitives.ruleStrong} />
+                <hr className={`${primitives.ruleStrong} ${styles.headerRule}`} />
 
                 <div className={`${primitives.grid} ${styles.dek}`}>
                     <p className={`${primitives.label} ${primitives.paren}`}>About</p>

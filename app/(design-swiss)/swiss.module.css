@@ -108,7 +108,10 @@
     }
 }
 
-.header .ruleStrong
+/* Applied alongside the `ruleStrong` primitive, not as `.header .ruleStrong`: the
+   primitive is hashed by its own module, so a descendant selector naming it here
+   compiles to a class pair that never co-occurs and silently matches nothing. */
+.headerRule
 {
     margin-top: clamp(1.5rem, 3.5vw, 2.75rem);
 }

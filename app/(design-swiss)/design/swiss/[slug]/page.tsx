@@ -94,7 +94,7 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                     </div>
 
                     <h1 className={article.title.length > 32 ? `${primitives.title} ${primitives.titleLong}` : primitives.title}>{article.title}</h1>
-                    <hr className={primitives.ruleStrong} />
+                    <hr className={`${primitives.ruleStrong} ${styles.headerRule}`} />
 
                     {article.subtitle && (
                         <div className={`${primitives.grid} ${styles.dek}`}>

@@ -113,6 +113,10 @@ own for its own content. It may not:
 - write a bare `grid-template-columns` — use `grid` and its named lines
 - write a raw pixel value other than `0` — hairlines come from `--hairline`
 - branch on which theme is active
+- **name a theme class in one of its selectors** — `.header .ruleStrong` cannot match,
+  because the two classes are hashed by different modules. To position a primitive, put
+  a surface class on the same element (`${primitives.ruleStrong} ${styles.headerRule}`)
+  and style that. This fails silently: the rule ships and matches nothing.
 
 That last one is the tripwire. **A surface containing `if (theme === ...)` means the
 contract is wrong**, not that the surface is special. Fix the layer boundary instead.
@@ -203,27 +207,60 @@ body copy. **They stay.**
 ## Checking an extraction
 
 Moving a class into a layer is supposed to change nothing about the rendered page, so
-the previous build is the standard the new one is graded against:
+the previous build is the standard the new one is graded against. Build both, then run
+**both** checks:
 
 ```bash
 git stash && rm -rf out .next && pnpm run build && cp -R out /tmp/out-baseline
 git stash pop && rm -rf out .next && pnpm run build
+
+node scripts/compare-layout.mjs /tmp/out-baseline out   # then open the URL it prints
 node scripts/compare-css.mjs /tmp/out-baseline out
 ```
 
-Every selector/declaration pair should appear the same number of times on both sides,
-and the script names each one that does not.
+`compare-layout.mjs` is the one that decides. It serves both exports from one origin,
+lays every route out in a pair of same-origin iframes, and compares each element's box
+and computed style. Two builds of the same source should differ in nothing; the page
+title reads `PASS` or `FAIL`.
 
-`pnpm run ok` cannot do this job. A build that lost half a stylesheet still typechecks,
-still lints, and emits byte-identical HTML — class attributes are the only markup a
-CSS-module edit touches, and those change on every edit whether or not anything broke.
+`compare-css.mjs` compares the declarations shipped. It is the faster check and it
+localises a fault well — it will name the rule you dropped — but it is **not
+sufficient**, for the reason below.
 
-Differences are expected when a declaration genuinely moves between selectors: lifting
-the page background out of `body` and into `[data-theme="swiss"]` is a real difference
-and a correct one. Read them rather than counting them.
+`pnpm run ok` cannot do either job. A build that lost half a stylesheet still
+typechecks, still lints, and emits near-identical HTML.
 
-The check is blind to cascade order, to specificity, and to pixels. It says the same
-rules are present, not that the page looks the same.
+### Why the CSS check alone is not enough
+
+A declaration can still be in the bundle and match nothing. `.header .ruleStrong`
+compiles to two hashed class names; move `ruleStrong` into the theme and the element
+carries one hash from the theme's module and one from the surface's, so the selector
+matches no element in the document. The rule is shipped, counted, and dead.
+
+Any selector combining a surface class with a theme class has this failure mode, and it
+is invisible to declaration counting — which is why the layout check exists. When a
+surface needs to position a theme primitive, it adds **its own class alongside** the
+primitive rather than naming the primitive in a descendant selector.
+
+Two further cautions when reading `compare-css.mjs` output:
+
+- It strips CSS-module hashes so classes compare across builds, which means two modules
+  that both define `.body` collapse into one key. Expect noise when a module moves.
+- A shared stylesheet makes the bundler merge chunks, so a route can start linking
+  another surface's CSS. Those declarations are class-scoped and inert, but they show up
+  as a large `+` block.
+
+Real movement is expected and correct: lifting the page background out of `body` and
+into `[data-theme="swiss"]` is a genuine difference. Read the differences rather than
+counting them, and let the layout check settle whether anything actually changed.
+
+### The one expected layout difference
+
+Bulletin pages carry Nextra's git-derived "Last updated on …" line, which a baseline
+built from a `git worktree` checkout renders empty — so every bulletin route reports a
+difference at the foot of the page. It is an artifact of how the baseline was built, not
+a regression. Scope the run past it with
+`--routes=/design/swiss,/articles` when the change is confined to those surfaces.
 
 ## Calls I am least sure about
 
@@ -270,6 +307,14 @@ them back. The contract had listed `prose` in two layers at once; it now appears
 theme classes through the surface module with `composes`, which the document permitted by
 saying nothing. It reads well at one surface and costs a repeated, drift-prone list at every
 surface after it.
+
+**A surface may not name a theme class in a selector.** The first extraction left
+`.header .ruleStrong { margin-top: … }` in the surface after `ruleStrong` moved into the
+primitives. CSS Modules hash the two classes separately, so the compiled selector asked
+for a combination no element carries, and the strong rule under every Swiss headline lost
+44px of space above it. The declaration was still in the shipped CSS, so the
+declaration-level check reported no loss. The rule is now in *The rule for surfaces*, and
+the layout check in *Checking an extraction* exists to catch the next one.
 
 **The typeface pairing belongs to the theme.** `fonts.ts` was left in the surface while
 `tokens.css` referenced `--font-display` and `--font-text` by name — so the theme directory
