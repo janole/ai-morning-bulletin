@@ -223,6 +223,17 @@ lays every route out in a pair of same-origin iframes, and compares each element
 and computed style. Two builds of the same source should differ in nothing; the page
 title reads `PASS` or `FAIL`.
 
+It sweeps three widths either side of both breakpoints and both colour schemes
+(`--widths=`, `--schemes=` to override). One desktop-width pass in light mode cannot see
+a grid that fails to collapse or a token that only exists in one palette — and those are
+half of what this theme's tokens do.
+
+A surface that declares no `color-scheme` is compared once and labelled; a scheme that
+was *requested* but did not take effect is reported as `VOID` rather than passing. That
+distinction is load-bearing: the first version of the sweep applied the scheme during
+hydration, where it did not stick, and reported a confident pass on twenty-seven
+duplicate light renders.
+
 `compare-css.mjs` compares the declarations shipped. It is the faster check and it
 localises a fault well — it will name the rule you dropped — but it is **not
 sufficient**, for the reason below.

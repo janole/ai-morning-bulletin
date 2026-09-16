@@ -98,8 +98,14 @@ if (!baselineDir || !currentDir)
     process.exit(2);
 }
 
-const port = Number(/^--port=(\d+)$/.exec(rest.find((arg) => arg.startsWith("--port=")) ?? "")?.[1] ?? 4100);
-const only = rest.find((arg) => arg.startsWith("--routes="))?.slice("--routes=".length);
+const flag = (name, fallback) => rest.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
+const port = Number(flag("port", "4100"));
+const only = flag("routes", "");
+
+// Either side of both breakpoints (44rem and 64rem), since a grid that collapses its
+// named lines is exactly the kind of thing one desktop-width pass cannot see.
+const widths = flag("widths", "390,900,1280").split(",").map(Number);
+const schemes = flag("schemes", "light,dark").split(",");
 const baselineRoutes = routesOf(baselineDir);
 const shared = baselineRoutes
     .filter((route) => routesOf(currentDir).includes(route))
@@ -124,15 +130,36 @@ const PAGE = `<!doctype html>
 <div id="out">running…</div>
 <script>
 const ROUTES = ${JSON.stringify(shared)};
+const WIDTHS = ${JSON.stringify(widths)};
+const SCHEMES = ${JSON.stringify(schemes)};
 
-const load = (src) => new Promise((resolve, reject) =>
+const settle = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// The scheme is forced through the site's own data-scheme override rather than
+// prefers-color-scheme, which a page cannot set for an iframe it owns. It is applied
+// after load resolves, not inside onload: set during hydration it does not stick, and
+// the whole sweep then silently re-runs the light palette twice.
+const load = async (src, width, scheme) =>
 {
-    const frame = document.createElement("iframe");
-    frame.onload = () => setTimeout(() => resolve(frame), 500);
-    frame.onerror = () => reject(new Error(src));
-    frame.src = src;
-    document.body.appendChild(frame);
-});
+    const frame = await new Promise((resolve, reject) =>
+    {
+        const el = document.createElement("iframe");
+        el.style.width = width + "px";
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error(src));
+        el.src = src;
+        document.body.appendChild(el);
+    });
+
+    await settle(250);
+    frame.contentDocument.documentElement.dataset.scheme = scheme;
+    await settle(250);
+
+    return frame;
+};
+
+/** What the browser actually resolved, so a scheme that failed to apply cannot pass quietly. */
+const observedScheme = (frame) => frame.contentWindow.getComputedStyle(frame.contentDocument.body).colorScheme;
 
 // Geometry plus the properties a theme refactor can plausibly change. Anything a
 // browser reports as a used value belongs here; anything authored does not.
@@ -158,36 +185,79 @@ const signature = (doc) => [...doc.body.querySelectorAll("*")]
     let differing = 0;
     out.textContent = "";
 
+    let cases = 0;
+
     for (const route of ROUTES)
     {
-        const [before, after] = await Promise.all([load("/before" + route), load("/after" + route)]);
-        const a = signature(before.contentDocument);
-        const b = signature(after.contentDocument);
-        const diffs = [];
-
-        for (let i = 0; i < Math.max(a.length, b.length); i += 1)
+        for (const width of WIDTHS)
         {
-            if (a[i] !== b[i]) diffs.push("  - " + (a[i] ?? "(absent)") + "\\n  + " + (b[i] ?? "(absent)"));
+            for (const scheme of SCHEMES)
+            {
+                let label = route + "  " + width + "px " + scheme;
+                const [before, after] = await Promise.all([
+                    load("/before" + route, width, scheme),
+                    load("/after" + route, width, scheme),
+                ]);
+                const a = signature(before.contentDocument);
+                const b = signature(after.contentDocument);
+                const diffs = [];
+
+                cases += 1;
+
+                const resolved = observedScheme(before);
+
+                // A surface with no color-scheme of its own renders the same either way, so
+                // the later passes would be duplicates dressed up as coverage. It is still
+                // compared once, at the first scheme.
+                if (resolved === "normal" && scheme !== SCHEMES[0])
+                {
+                    before.remove();
+                    after.remove();
+                    cases -= 1;
+                    continue;
+                }
+
+                if (resolved === "normal") label = route + "  " + width + "px (no color-scheme)";
+
+                // A scheme that failed to apply would compare two identical light renders and
+                // report a pass, which is worse than not testing it at all.
+                if (resolved !== "normal" && (!resolved.includes(scheme) || !observedScheme(after).includes(scheme)))
+                {
+                    const warn = document.createElement("p");
+                    warn.className = "bad";
+                    warn.textContent = "VOID  " + label + "  scheme did not apply (resolved to \\"" + resolved + "\\") — result is meaningless";
+                    out.appendChild(warn);
+                    differing += 1;
+                    before.remove();
+                    after.remove();
+                    continue;
+                }
+
+                for (let i = 0; i < Math.max(a.length, b.length); i += 1)
+                {
+                    if (a[i] !== b[i]) diffs.push("  - " + (a[i] ?? "(absent)") + "\\n  + " + (b[i] ?? "(absent)"));
+                }
+
+                const heading = document.createElement("p");
+                heading.className = diffs.length ? "bad" : "ok";
+                heading.textContent = (diffs.length ? "DIFF  " : "  ok  ") + label + "  " + a.length + " vs " + b.length + " elements, " + diffs.length + " differing";
+                out.appendChild(heading);
+
+                if (diffs.length)
+                {
+                    differing += 1;
+                    const detail = document.createElement("pre");
+                    detail.textContent = diffs.slice(0, 20).join("\\n") + (diffs.length > 20 ? "\\n… " + (diffs.length - 20) + " more" : "");
+                    out.appendChild(detail);
+                }
+
+                before.remove();
+                after.remove();
+            }
         }
-
-        const heading = document.createElement("p");
-        heading.className = diffs.length ? "bad" : "ok";
-        heading.textContent = (diffs.length ? "DIFF  " : "  ok  ") + route + "  " + a.length + " vs " + b.length + " elements, " + diffs.length + " differing";
-        out.appendChild(heading);
-
-        if (diffs.length)
-        {
-            differing += 1;
-            const detail = document.createElement("pre");
-            detail.textContent = diffs.slice(0, 20).join("\\n") + (diffs.length > 20 ? "\\n… " + (diffs.length - 20) + " more" : "");
-            out.appendChild(detail);
-        }
-
-        before.remove();
-        after.remove();
     }
 
-    const verdict = (ROUTES.length - differing) + "/" + ROUTES.length + " routes identical";
+    const verdict = (cases - differing) + "/" + cases + " cases identical (" + ROUTES.length + " routes × " + WIDTHS.length + " widths × " + SCHEMES.length + " schemes)";
     document.title = differing ? "FAIL " + verdict : "PASS " + verdict;
     const summary = document.createElement("h2");
     summary.className = differing ? "bad" : "ok";
@@ -221,7 +291,7 @@ http.createServer((req, res) =>
     fs.createReadStream(file).pipe(res);
 }).listen(port, () =>
 {
-    console.log(`comparing ${shared.length} route(s)`);
+    console.log(`comparing ${shared.length} route(s) × ${widths.length} width(s) × ${schemes.length} scheme(s)`);
     console.log(`open http://localhost:${port}/compare`);
     console.log("the page title reads PASS or FAIL when it finishes; ctrl-c to stop");
 });
