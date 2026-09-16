@@ -110,6 +110,14 @@ To add one, create `app/(design-<name>)/` containing:
 Render every field the contract carries — kicker, title, subtitle, excerpt, date,
 body, sources, tags — or the variant is not comparable to the others.
 
+### Variants vs. the theme
+
+The duplication rule above applies **while designs are competing**. Once one is promoted
+to the shipping theme, the rule inverts — sharing is the point, and duplication becomes
+drift. What the promoted theme owns, what a surface owns, and how a theme is expected to
+survive being copied to another site are set out in `docs/theme-contract.md`. Read it
+before moving anything visual out of a surface and into shared code.
+
 ## Style
 
 - TypeScript strict mode is authoritative.

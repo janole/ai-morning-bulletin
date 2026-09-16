@@ -1,0 +1,204 @@
+# Theme contract
+
+A *theme* is the visual language of the site: its colour, type, rhythm and the small set
+of shapes every page is built from. A *surface* is one kind of page — an article, a
+bulletin, the archive index, a documentation page.
+
+This document draws the line between them. It exists so that "extract the reusable part"
+has an answer that does not depend on who is doing the extracting, and so that the theme
+can be copied into another site without dragging this site's content model with it.
+
+## Status: provisional by design
+
+**These rules are expected to change.** They were written from one design across three
+surfaces, which is not enough evidence to be confident about a fourth. When you hit a case
+the contract cannot express, the contract is the bug — not the case. Change it, and record
+what broke, so the next revision argues with evidence rather than taste.
+
+The section [Revising this document](#revising-this-document) says how, and
+[Calls I am least sure about](#calls-i-am-least-sure-about) lists where to look first.
+
+## The four layers
+
+A theme owns four layers. They are separated because they differ in how far they travel,
+not for tidiness.
+
+### 1. Tokens — `theme/<name>/tokens.css`
+
+Colour, type scale, rhythm, rule weights, grid measurements, the typeface pairing. Plain
+CSS custom properties under a `[data-theme="<name>"]` selector, never a CSS module.
+
+Every colour is a `light-dark()` pair, so a scheme override is one property rather than a
+duplicated token block. Dark is a second palette, not an inversion: a grey that passes
+contrast on white will usually fail on near-black, so both sides are checked
+independently.
+
+This layer travels **everywhere**, including to surfaces that share nothing else.
+
+### 2. Primitives — `theme/<name>/primitives.module.css`
+
+The shapes any surface may use, whatever its content:
+
+`body` · `page` · `grid` · `label` · `paren` · `micro` · `rule` · `ruleStrong` · `title` ·
+`titleLong` · `subtitle` · `prose`
+
+A primitive makes no assumption about what is on the page. `grid` is the named-line grid;
+`label` is a small functional caps label; `rule` is a hairline. A documentation page and a
+bulletin can both use all of them.
+
+This layer travels **everywhere**.
+
+### 3. Editorial bands — `theme/<name>/bands.module.css`
+
+The horizontal bands a *published piece* is made of:
+
+`masthead` · `mastheadLinks` · `wordmark` · `header` · `meta` · `metaRight` · `kicker` ·
+`dek` · `excerpt` · `standfirst` · `colophon` · `footer`
+
+These are shared by the article, the bulletin and the landing page, but they are **not**
+primitives: they assume a page that has a nameplate, a headline, a dateline and a
+colophon. A documentation page has none of those and must not import this file.
+
+This layer travels to **editorial surfaces only**.
+
+> This layer is the decision this document exists to make. A three-layer model forced a bad
+> choice — either every documentation page imports a masthead it will never render, or the
+> article, bulletin and landing pages each grow their own copy of one and drift apart.
+> Neither is acceptable, so bands are their own layer.
+
+### 4. Prose and blocks — `theme/<name>/prose.module.css`, `blocks.tsx`
+
+`prose` styles the elements MDX produces — headings, lists, blockquotes, tables, `hr`,
+inline code, links. It is injected through `mdx-components.js` and therefore reaches every
+MDX surface including documentation.
+
+`blocks.tsx` is the authored set — `PullQuote`, `Figure`, `Note` — plus the `block` and
+`blockLabel` primitives they share. Article MDX calls all three by name, so a theme must
+export all three or its articles will not compile.
+
+This layer travels **everywhere MDX is rendered**.
+
+## What a surface keeps
+
+Everything shaped by *this site's content*. Today that is:
+
+- `source` · `sourceList` · `sourceTitle` · `sourcePublisher` · `sourceDate` · `sources` —
+  these render a `sources:` frontmatter block. Most sites do not have one.
+- `tag` · `tagList` · `tags`
+- `indexSection` · `indexList` · `indexRow` · `indexDate` · `indexHeadline` · `indexSummary`
+  — the archive listing.
+
+A surface class **earns promotion into the theme when a second surface needs it, and not
+before.** One caller is not evidence of reuse; it is evidence of one caller. Promote on the
+second, because that is the first moment the shared shape is observable rather than
+predicted.
+
+## The rule for surfaces
+
+A surface consumes tokens, primitives and (if editorial) bands. It may add classes of its
+own for its own content. It may not:
+
+- write a raw colour — use a token
+- write a raw font size — use a token or a primitive
+- write a bare `grid-template-columns` — use `grid` and its named lines
+- write a raw pixel value other than `0` — hairlines come from `--hairline`
+- branch on which theme is active
+
+That last one is the tripwire. **A surface containing `if (theme === ...)` means the
+contract is wrong**, not that the surface is special. Fix the layer boundary instead.
+
+Dependencies run one way: surfaces import the theme; the theme never imports a surface.
+
+## The content contract
+
+A theme renders content it did not author, so it must state what it needs.
+
+**Required:** `title`, `body`.
+
+**Optional, every one of them:** `kicker`, `subtitle`, `excerpt`, `date`, `tags`,
+`sources`, and anything added later.
+
+When an optional field is absent, **the whole band is removed — not just its content.**
+Every band is a rail label beside content, so rendering the label with nothing next to it
+produces a grid that looks broken rather than a page that looks shorter. This is the single
+most likely way a port to another site fails, because the second site is exactly where
+fields start going missing.
+
+A theme that renders an optional field unconditionally is not a theme. It is one site's
+markup.
+
+## Themes and variants are different things
+
+The repository also carries *design variants* under `app/(design-*)/` — competing
+candidate designs, compared side by side. Variants deliberately **duplicate** everything
+visual, so that one design's choices never constrain the next.
+
+That rule still holds, and it is not in conflict with this one. It applies **before** a
+design is chosen. This document applies **after**: once a design is promoted to the
+shipping theme, sharing is the entire point, and duplication becomes drift.
+
+A candidate variant follows the variant rule. The promoted theme follows this document.
+
+## File layout
+
+```
+theme/
+  swiss/
+    tokens.css              layer 1 — [data-theme="swiss"]
+    primitives.module.css   layer 2
+    bands.module.css        layer 3 — editorial surfaces only
+    prose.module.css        layer 4 — injected via mdx-components.js
+    blocks.tsx              layer 4 — PullQuote, Figure, Note
+    blocks.module.css
+    fonts.ts                the typeface pairing
+```
+
+The theme lives at the repository root rather than inside `app/`, because the unit that
+travels to another site is a directory someone copies. Nesting it among the routes makes
+that copy a judgement call.
+
+## Scratch is not part of the theme
+
+The heading-scale panel (`type*` classes, and the `--title-scale`, `--title-weight`,
+`--title-tracking`, `--dek-scale`, `--dek-weight` knobs) is a tool for choosing values, not
+a feature. On promotion the chosen numbers are written into `tokens.css` as fixed values
+and the panel is deleted.
+
+`--title-floor` and `--dek-floor` look like the same kind of token and are not. They are
+the minimum sizes the display type may reach on a narrow screen, and they exist because
+scaling a `clamp()` scales its minimum too — which once shrank a phone headline below the
+body copy. **They stay.**
+
+## Calls I am least sure about
+
+Listed because the next person to hit one should know it was a judgement, not a finding.
+
+1. **Bands as their own layer.** Drawn from three editorial surfaces that happen to share a
+   masthead. A fourth surface that wants two of the twelve band classes and none of the
+   rest would be the first real counter-evidence.
+2. **Tags staying with the surface.** Tags are common enough that the second site may well
+   want them, which would promote them on the first port. Sources are genuinely local; tags
+   are a coin-flip.
+3. **`prose` as a separate layer rather than a primitive.** It is listed among the
+   primitives *and* given its own file, because it is the one primitive injected globally
+   rather than applied by a surface. If that split causes confusion more than once, collapse
+   it.
+4. **Promotion on the second caller.** A deliberate loosening of the usual "wait for the
+   third". Chosen because a theme has few surfaces in total, so waiting for a third can mean
+   waiting forever — but it does risk promoting a coincidence.
+
+## Revising this document
+
+Change it when one of these happens:
+
+- a surface cannot be built without breaking a rule here
+- a layer boundary forces duplication between two surfaces
+- a port to another site needs an edit *inside* the theme
+- a rule is violated twice for the same reason
+
+When you change it, say what broke in one line. A rule with no recorded failure behind it
+is a guess; a rule with one is a finding, and the difference matters to whoever revises it
+next.
+
+Do not work around this document silently. A surface that quietly writes a raw hex to dodge
+a missing token costs more than the token would have, and the cost lands on someone else.
