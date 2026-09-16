@@ -25,9 +25,14 @@
  * a `<link>`, which is a real and harmless difference that would otherwise offset every
  * index and drown the report.
  *
- * Expect every bulletin route to differ when the baseline came from a `git worktree`
- * checkout: Nextra's git-derived "Last updated on ..." line renders empty there.
- * `--routes=/design/swiss,/articles` scopes the run past it.
+ * Two expected reports that are not regressions:
+ *
+ * - Every bulletin route differs when the baseline came from a `git worktree` checkout:
+ *   Nextra's git-derived "Last updated on ..." line renders empty there. Build the
+ *   baseline from the same checkout instead, or scope the run with `--routes=`.
+ * - Every bulletin route reports VOID in dark, because nextra-theme-docs drives its
+ *   scheme from its own `class="dark"` toggle rather than this site's `data-scheme`.
+ *   Pass `--schemes=light` when the run is aimed at those routes.
  */
 import fs from "node:fs";
 import http from "node:http";

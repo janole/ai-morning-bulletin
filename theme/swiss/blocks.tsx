@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 import { assetPath } from "../../site.config";
-import primitives from "../../theme/swiss/primitives.module.css";
-import styles from "./swiss.module.css";
+import primitives from "./primitives.module.css";
+import styles from "./prose.module.css";
 
 function classes(...values: (string | undefined | false)[]): string
 {

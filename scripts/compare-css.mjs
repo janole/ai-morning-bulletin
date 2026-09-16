@@ -39,11 +39,13 @@ function stripComments(css)
  * CSS-module hash prefix, e.g. `swiss-module__A1b2C3__title` -> `title`.
  *
  * Both builds authored the same class; only the hash differs, and it differs for
- * every class in a file the refactor merely moved.
+ * every class in a file the refactor merely moved. The hash may contain a hyphen
+ * (`prose-module__Bh-7yG__block`), which is why it is not `[A-Za-z0-9_]+`: excluding
+ * it left every moved class looking like a loss and a gain at once.
  */
 function stripModuleHashes(css)
 {
-    return css.replace(/[A-Za-z0-9_\-[\]()]+-module__[A-Za-z0-9_]+__/g, "");
+    return css.replace(/[A-Za-z0-9_\-[\]()]+-module__[A-Za-z0-9_-]+__/g, "");
 }
 
 /** Split on `sep` at nesting depth zero, ignoring separators inside `()`, `[]` or quotes. */

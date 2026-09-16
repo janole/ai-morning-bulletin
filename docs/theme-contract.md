@@ -78,9 +78,13 @@ element rules are one unit and move together. This is the layer that matters mos
 port: it is the only one that styles content the theme did not author, and it is what lets
 a site render MDX without a documentation theme underneath it.
 
-`blocks.tsx` is the authored set — `PullQuote`, `Figure`, `Note` — plus the `block` and
-`blockLabel` classes they share. Article MDX calls all three by name, so a theme must
-export all three or its articles will not compile.
+`blocks.tsx` is the authored set — `PullQuote`, `Figure`, `Note`. Article MDX calls all
+three by name, so a theme must export all three or its articles will not compile.
+
+Their CSS lives in `prose.module.css` too, not in a stylesheet of its own. The blocks are
+placed by `.prose > .pullQuote`, `.prose > .figure`, `.prose > .note`, and a selector
+cannot span two CSS modules — each hashes its own classes, so the compiled rule would
+name a pairing no element carries. One file is what the selectors require.
 
 This layer travels **everywhere MDX is rendered**.
 
@@ -182,9 +186,8 @@ theme/
     tokens.css              layer 1 — [data-theme="swiss"]
     primitives.module.css   layer 2
     bands.module.css        layer 3 — editorial surfaces only
-    prose.module.css        layer 4 — injected via mdx-components.js
+    prose.module.css        layer 4 — prose, its element rules, AND the block classes
     blocks.tsx              layer 4 — PullQuote, Figure, Note
-    blocks.module.css
     fonts.ts                the typeface pairing
 ```
 
@@ -265,13 +268,17 @@ Real movement is expected and correct: lifting the page background out of `body`
 into `[data-theme="swiss"]` is a genuine difference. Read the differences rather than
 counting them, and let the layout check settle whether anything actually changed.
 
-### The one expected layout difference
+### Two expected reports that are not regressions
 
 Bulletin pages carry Nextra's git-derived "Last updated on …" line, which a baseline
 built from a `git worktree` checkout renders empty — so every bulletin route reports a
-difference at the foot of the page. It is an artifact of how the baseline was built, not
-a regression. Scope the run past it with
-`--routes=/design/swiss,/articles` when the change is confined to those surfaces.
+difference at the foot of the page. Build the baseline from the same checkout instead
+(stash, build, unstash), which is cheaper and avoids the artifact entirely.
+
+Bulletin pages also report `VOID` in dark, because `nextra-theme-docs` drives its colour
+scheme from its own `class="dark"` toggle rather than this site's `data-scheme`. The
+sweep cannot force it, so it declines to claim the coverage. Pass `--schemes=light` when
+the run is aimed at those routes.
 
 ## Calls I am least sure about
 
@@ -318,6 +325,14 @@ them back. The contract had listed `prose` in two layers at once; it now appears
 theme classes through the surface module with `composes`, which the document permitted by
 saying nothing. It reads well at one surface and costs a repeated, drift-prone list at every
 surface after it.
+
+**Blocks share `prose.module.css`; the separate `blocks.module.css` was impossible.** The
+file layout specified one, but the blocks are positioned by `.prose > .pullQuote` and a
+selector cannot span two CSS modules — the same hashing rule that broke `.header
+.ruleStrong`. Extracting layer 4 would have reproduced that bug on the first day, so the
+layout now names one stylesheet. A second consumer that wants the blocks without the
+prose rules would be the evidence for splitting them again, with the `.prose >` scoping
+dropped.
 
 **A surface may not name a theme class in a selector.** The first extraction left
 `.header .ruleStrong { margin-top: … }` in the surface after `ruleStrong` moved into the

@@ -1,29 +1,14 @@
 /* Swiss article surface — the furniture this site adds on top of the theme.
  *
  * Tokens live in `theme/swiss/tokens.css` (layer 1), scoped to `[data-theme="swiss"]`;
- * primitives in `theme/swiss/primitives.module.css` (layer 2), imported directly by the
- * components that use them. Everything here is article furniture — masthead, header
- * bands, MDX blocks, footer, index, the scratch type panel — that a different surface
- * would not share.
+ * primitives in `theme/swiss/primitives.module.css` (layer 2); prose and the MDX blocks
+ * in `theme/swiss/prose.module.css` (layer 4). Each is imported directly by the
+ * components that use it. Everything here is furniture shaped by THIS site's content —
+ * masthead, header bands, the sources index, tags, the archive listing, the scratch type
+ * panel — that another site using this theme would not share.
  *
- * `prose` and its element rules are the exception: they belong to the theme (layer 4)
- * and are still here only because that layer has not been extracted yet. They move as
- * one unit when it is; splitting the container from its element rules leaves a theme
- * that can style a page but not a paragraph. See `docs/theme-contract.md`. */
-
-.prose
-{
-    counter-reset: section figure;
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-}
-
-.prose > *
-{
-    grid-column: text;
-    min-width: 0;
-}
+ * The header bands are the exception: they belong to the theme (layer 3) and are still
+ * here only because that layer has not been extracted yet. See `docs/theme-contract.md`. */
 
 /* ---- masthead ------------------------------------------------------------ */
 
@@ -139,313 +124,6 @@
     text-wrap: pretty;
 }
 
-/* ---- prose --------------------------------------------------------------- */
-
-.prose p
-{
-    margin: 0 0 1.35em;
-    text-wrap: pretty;
-}
-
-/* The section number lives in the rail. The heading is its own two-track grid that
-   mirrors the page grid, so the numeral sits exactly where every other rail label
-   does and the heading text starts flush with the body copy. */
-.prose > h2
-{
-    grid-column: rail-start / text-end;
-    display: grid;
-    grid-template-columns: var(--block-cols);
-    column-gap: var(--gutter);
-    align-items: baseline;
-    margin: 3.5rem 0 1.25rem;
-    padding-top: 1rem;
-    border-top: var(--hairline) solid var(--rule);
-    counter-increment: section;
-    font-family: var(--display);
-    font-size: clamp(1.625rem, 2.8vw, 2.375rem);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-}
-
-.prose > h2::before
-{
-    content: counter(section, decimal-leading-zero);
-    font-weight: 300;
-    font-variant-numeric: tabular-nums;
-}
-
-.prose > h2:first-child
-{
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-}
-
-.prose > h3
-{
-    margin: 2.25rem 0 0.75rem;
-    padding-top: 0.75rem;
-    border-top: var(--hairline) solid var(--rule);
-    font-family: var(--text);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.prose a,
-.sources a
-{
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: var(--hairline);
-    text-decoration-color: var(--rule-strong);
-    text-underline-offset: 0.2em;
-    /* Bare URLs are autolinked in the body; without this one is wider than a phone. */
-    overflow-wrap: anywhere;
-}
-
-.prose a:hover,
-.sources a:hover
-{
-    color: var(--accent);
-    text-decoration-color: currentColor;
-}
-
-.prose ul,
-.prose ol
-{
-    margin: 0 0 1.35em;
-    padding: 0;
-    list-style: none;
-}
-
-.prose li
-{
-    position: relative;
-    margin-bottom: 0.6em;
-}
-
-.prose ul > li
-{
-    padding-left: 1.5rem;
-}
-
-.prose ul > li::before
-{
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: var(--ink-muted);
-}
-
-.prose ol
-{
-    counter-reset: item;
-}
-
-.prose ol > li
-{
-    padding-left: 2.5rem;
-}
-
-.prose ol > li::before
-{
-    content: counter(item, decimal-leading-zero);
-    counter-increment: item;
-    position: absolute;
-    top: 0.3em;
-    left: 0;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
-}
-
-.prose li > p
-{
-    margin-bottom: 0.6em;
-}
-
-.prose strong
-{
-    font-weight: 600;
-}
-
-.prose code
-{
-    font-family: var(--mono);
-    font-size: 0.875em;
-    letter-spacing: 0;
-    overflow-wrap: anywhere;
-}
-
-.prose hr
-{
-    margin: 2.5rem 0;
-    border: 0;
-    border-top: var(--hairline) solid var(--rule);
-}
-
-/* A plain markdown `>` quote — a source quoted in line. Set in the display face at
-   medium weight so it reads as a different voice without italics, and kept off the
-   PullQuote's styling by `:not([class])`: PullQuote renders a blockquote too. */
-.prose blockquote:not([class])
-{
-    margin: 0 0 1.5em;
-    padding-left: 1.25rem;
-    border-left: var(--hairline) solid var(--ink);
-    font-family: var(--display);
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-}
-
-.prose blockquote:not([class]) p:last-child
-{
-    margin-bottom: 0;
-}
-
-/* End mark. The one place the accent is a shape rather than a rule or a label. */
-.prose::after
-{
-    content: "";
-    grid-column: text;
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-top: 0.5rem;
-    background: var(--accent);
-}
-
-/* ---- MDX blocks ---------------------------------------------------------- */
-
-/* Every block is the same shape as a heading: label in the rail, content beside it,
-   a rule above carrying the structure. They differ only in what the rule weighs. */
-.block
-{
-    display: grid;
-    grid-template-columns: var(--block-cols);
-    column-gap: var(--gutter);
-    row-gap: 0.5rem;
-}
-
-.blockLabel
-{
-    padding-top: 0.125rem;
-}
-
-.prose > .pullQuote
-{
-    grid-column: rail-start / aside-end;
-    max-width: 66rem;
-    margin: 3rem 0;
-    padding: 1rem 0 1.5rem;
-    border-top: 2px solid var(--accent);
-    border-bottom: var(--hairline) solid var(--rule);
-}
-
-.pullQuoteText
-{
-    grid-column: -2;
-    margin: 0;
-    font-family: var(--display);
-    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-}
-
-.pullQuoteText p
-{
-    margin: 0;
-}
-
-.prose > .figure
-{
-    grid-column: rail-start / aside-end;
-    max-width: 66rem;
-    margin: 2.5rem 0 3rem;
-    padding-top: 1rem;
-    border-top: var(--hairline) solid var(--rule);
-}
-
-.figureNumber::before
-{
-    content: " " counter(figure, decimal-leading-zero);
-    counter-increment: figure;
-}
-
-.figureImage
-{
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.figureCaption
-{
-    grid-column: -2;
-    margin: 0;
-    padding: 0.75rem 0 0;
-    border-top: var(--hairline) solid var(--rule);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-}
-
-.figureCredit
-{
-    color: var(--ink-muted);
-}
-
-.prose > .note
-{
-    grid-column: rail-start / text-end;
-    margin: 2.5rem 0;
-    padding: 1rem 0 1.25rem;
-    border-top: var(--hairline) solid var(--rule);
-    border-bottom: var(--hairline) solid var(--rule);
-    font-size: 0.9375rem;
-    line-height: 1.55;
-}
-
-.noteBody
-{
-    grid-column: -2;
-}
-
-.noteBody > p:last-child
-{
-    margin-bottom: 0;
-}
-
-.prose > .noteKey
-{
-    border-top: 2px solid var(--rule-strong);
-}
-
-.prose > .noteKey .blockLabel
-{
-    color: var(--ink);
-}
-
-.prose > .noteCaution
-{
-    border-top: 2px solid var(--accent);
-}
-
-.prose > .noteCaution .blockLabel
-{
-    color: var(--accent);
-}
-
 /* ---- footer -------------------------------------------------------------- */
 
 .footer
@@ -463,6 +141,25 @@
 .tags
 {
     border-top: var(--hairline) solid var(--rule);
+}
+
+/* Deliberately duplicated from `prose a` in the theme rather than shared: the source
+   index is this site's content, so the theme has no class to hang it on. Two rules in
+   two layers is the honest cost of that boundary. */
+.sources a
+{
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline);
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+}
+
+.sources a:hover
+{
+    color: var(--accent);
+    text-decoration-color: currentColor;
 }
 
 .sourceList

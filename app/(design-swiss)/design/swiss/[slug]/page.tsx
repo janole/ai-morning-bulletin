@@ -6,10 +6,11 @@ import { MDXRemote } from "nextra/mdx-remote";
 import type { ReactNode } from "react";
 
 import { site } from "../../../../../site.config";
+import { swissComponents } from "../../../../../theme/swiss/blocks";
 import primitives from "../../../../../theme/swiss/primitives.module.css";
+import prose from "../../../../../theme/swiss/prose.module.css";
 import { type Article, formatArticleDate, readArticle, readArticles } from "../../../../(article)/article-source";
 import styles from "../../../swiss.module.css";
-import { swissComponents } from "../../../swiss-blocks";
 import { SwissTypePanel } from "../../../swiss-type-panel";
 
 export function generateStaticParams()
@@ -112,7 +113,7 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                     </div>
                 </header>
 
-                <div className={`${primitives.grid} ${styles.prose}`}>
+                <div className={`${primitives.grid} ${prose.prose}`}>
                     <MDXRemote compiledSource={compiled} components={swissComponents} />
                 </div>
 
