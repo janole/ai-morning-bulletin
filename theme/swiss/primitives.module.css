@@ -1,0 +1,149 @@
+/* Swiss theme primitives — layer 2.
+ *
+ * The shapes any surface may use, whatever its content. A primitive makes no
+ * assumption about what is on the page: `grid` is the named-line grid, `label`
+ * is a small functional caps label, `rule` is a hairline. A documentation page
+ * and a bulletin can both use all of them.
+ *
+ * Consumes tokens from `tokens.css` (layer 1) via `[data-theme="swiss"]`. */
+
+.body
+{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.body *,
+.body *::before,
+.body *::after
+{
+    box-sizing: border-box;
+}
+
+.page
+{
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.grid
+{
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--gutter);
+}
+
+@media (max-width: 44rem)
+{
+    .grid
+    {
+        row-gap: 0.5rem;
+    }
+}
+
+/* The functional label: the only small type on the page, and the only uppercase. */
+.label
+{
+    margin: 0;
+    font-family: var(--text);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.paren::before
+{
+    content: "(";
+}
+
+.paren::after
+{
+    content: ")";
+}
+
+/* Micro text: sentence-case running text at label size, for the rail. */
+.micro
+{
+    margin: 0.75rem 0 0;
+    max-width: 12rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+}
+
+.rule
+{
+    grid-column: 1 / -1;
+    margin: 0;
+    border: 0;
+    border-top: var(--hairline) solid var(--rule);
+}
+
+.ruleStrong
+{
+    grid-column: 1 / -1;
+    margin: 0;
+    border: 0;
+    border-top: 2px solid var(--rule-strong);
+}
+
+/* The graphic element. Sized off the viewport so it fills the line on any screen;
+   `overflow-wrap: anywhere` is the safety net for a single word that cannot — a
+   broken word is ugly, a horizontal scrollbar on a phone is broken. The negative
+   left margin pulls the first glyph's side bearing back onto the rail edge so the
+   title's left side aligns optically with the rules above and below it. */
+.title
+{
+    margin: clamp(1.25rem, 3vw, 2.25rem) 0 0 -0.04em;
+    font-family: var(--display);
+    font-size: max(var(--title-floor), calc(clamp(2.75rem, 13vw, 12rem) * var(--title-scale)));
+    font-weight: var(--title-weight);
+    line-height: 0.92;
+    letter-spacing: var(--title-tracking);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+/* A hed that runs long is a headline, not a poster: it steps down so it stays at
+   three or four lines instead of filling a whole screen with type. */
+.titleLong
+{
+    font-size: max(var(--title-floor), calc(clamp(2.5rem, 9.5vw, 8.5rem) * var(--title-scale)));
+}
+
+.subtitle
+{
+    grid-column: text-start / aside-end;
+    max-width: 56rem;
+    margin: 0;
+    font-family: var(--display);
+    font-size: max(var(--dek-floor), calc(clamp(1.5rem, 3.4vw, 3rem) * var(--dek-scale)));
+    font-weight: var(--dek-weight);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.prose
+{
+    counter-reset: section figure;
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+.prose > *
+{
+    grid-column: text;
+    min-width: 0;
+}

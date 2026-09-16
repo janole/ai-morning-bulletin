@@ -1,197 +1,72 @@
-/* Design variant: Warm Swiss editorial — on white.
+/* Swiss article surface — the furniture this site adds on top of the theme.
  *
- * One grid, three tracks: a left rail for labels and numerals, a text measure, and an
- * open aside that stays empty except where a figure or pull quote breaks into it.
- * Every band on the page — meta, dek, standfirst, prose, sources, tags — is the same
- * grid, so a label in the rail lines up from the top of the page to the bottom. Only
- * the title escapes it and spans the full width. Structure is carried by rules; there
- * are no fills, tints, shadows or rounded corners anywhere below. */
+ * Tokens live in `theme/swiss/tokens.css` (layer 1) and are scoped to
+ * `[data-theme="swiss"]`. Primitives live in `theme/swiss/primitives.module.css`
+ * (layer 2) and are composed into the classes below so the existing `styles.*`
+ * references continue to resolve. Everything remaining here is article furniture
+ * — masthead, header bands, prose element styles, MDX blocks, footer, index, and
+ * the scratch type panel — that a different surface would not share. */
+
+/* ---- primitives (composed from the theme) -------------------------------- */
 
 .body
 {
-    /* -- ground ------------------------------------------------------------ */
-    /* Dark is a second palette, not an inversion: each pair was picked to hold the ratio
-       its light half has against its own ground, because inverted values do not survive
-       the move (#6a6a6a is 5.4:1 on white and 2.6:1 on near-black). Ratios on their own
-       paper — ink 19.8/17.1, soft 10.9/9.8, muted 5.4/5.9, accent 4.7/5.7.
-       `light-dark()` reads the `color-scheme` below, so each token states both values
-       once and the override is a single property rather than a duplicated block. */
-    color-scheme: light dark;
-
-    --paper: light-dark(#fff, #0b0b0c);
-    --ink: light-dark(#0a0a0a, #f0efec);
-    --ink-soft: light-dark(#3d3d3d, #b9b7b2);
-    /* The classic failure of this style is tiny grey letterspaced labels: the seeded
-       #8a8a8a was 3.1:1 on white, under AA at label size. */
-    --ink-muted: light-dark(#6a6a6a, #8f8d88);
-    --rule: light-dark(#dcdcdc, #2a2a2e);
-    --rule-strong: light-dark(#0a0a0a, #f0efec);
-    /* The seeded #e03616 measures 4.46:1 on white, a hair under AA for 11px labels.
-       On near-black the same red muddies, so the dark half is lifted rather than reused. */
-    --accent: light-dark(#d9330f, #f2542d);
-
-    /* -- type -------------------------------------------------------------- */
-    /* Inter Tight for display, Inter for text; see `fonts.ts`. The fallbacks are
-       metric-adjusted by next/font, so a swap does not reflow the page. */
-    --display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-    --text: var(--font-text), ui-sans-serif, system-ui, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-
-    /* -- rhythm ------------------------------------------------------------ */
-    --rail: 11rem;
-    --gutter: 2rem;
-    --measure: 35rem;
-    --hairline: 1px;
-
-    /* -- display scale ------------------------------------------------------ */
-    /* The hed and dek are the only type whose size is a design *choice* rather than a
-       function of reading; the panel drives these four live. Scale multiplies the whole
-       clamp, so the viewport term and the cap move together — but see the floors below,
-       which is where that breaks down. Tracking is separate and not derivable from scale:
-       -0.045em is correct at 166px and visibly cramped at 60px, so a smaller preset must
-       relax it rather than just shrink. */
-    --title-scale: 1;
-    --title-weight: 600;
-    --title-tracking: -0.045em;
-    --dek-scale: 1;
-    --dek-weight: 500;
-
-    /* Scaling the whole clamp scales its MINIMUM too, and that minimum is the phone floor:
-       at 390px the hed's preferred size is already at the floor, so a 42% setting put the
-       nameplate at 21px — under the 17px body copy. These are the floor below which a hed
-       stops being a hed at any setting. */
-    --title-floor: 1.75rem;
-    --dek-floor: 1.25rem;
-
-    /* The shared track list. Named lines let every block say which tracks it spans
-       (`rail-start / text-end`) without knowing how many columns there are — on a
-       phone the same names all sit on one track and every span collapses for free. */
-    --cols:
-        [rail-start] var(--rail)
-        [rail-end text-start] minmax(0, var(--measure))
-        [text-end aside-start] minmax(0, 1fr)
-        [aside-end];
-    /* A block's own inner grid: label in the rail, content beside it. */
-    --block-cols: var(--rail) minmax(0, 1fr);
-
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--text);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    composes: body from "../../theme/swiss/primitives.module.css";
 }
-
-.body *,
-.body *::before,
-.body *::after
-{
-    box-sizing: border-box;
-}
-
-/* Without an override the page follows the reader's system setting, which is the right
-   default; the panel sets this attribute only to force one side for comparison. */
-:root[data-scheme="light"] .body
-{
-    color-scheme: light;
-}
-
-:root[data-scheme="dark"] .body
-{
-    color-scheme: dark;
-}
-
-@media (max-width: 64rem)
-{
-    .body
-    {
-        --rail: 6.5rem;
-        --gutter: 1.25rem;
-    }
-}
-
-@media (max-width: 44rem)
-{
-    .body
-    {
-        --cols: [rail-start text-start aside-start] minmax(0, 1fr) [rail-end text-end aside-end];
-        --block-cols: minmax(0, 1fr);
-    }
-}
-
-/* ---- primitives ---------------------------------------------------------- */
 
 .page
 {
-    max-width: 88rem;
-    margin: 0 auto;
-    padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+    composes: page from "../../theme/swiss/primitives.module.css";
 }
 
 .grid
 {
-    display: grid;
-    grid-template-columns: var(--cols);
-    column-gap: var(--gutter);
+    composes: grid from "../../theme/swiss/primitives.module.css";
 }
 
-@media (max-width: 44rem)
-{
-    .grid
-    {
-        row-gap: 0.5rem;
-    }
-}
-
-/* The functional label: the only small type on the page, and the only uppercase. */
 .label
 {
-    margin: 0;
-    font-family: var(--text);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
+    composes: label from "../../theme/swiss/primitives.module.css";
 }
 
-.paren::before
+.paren
 {
-    content: "(";
+    composes: paren from "../../theme/swiss/primitives.module.css";
 }
 
-.paren::after
-{
-    content: ")";
-}
-
-/* Micro text: sentence-case running text at label size, for the rail. */
 .micro
 {
-    margin: 0.75rem 0 0;
-    max-width: 12rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--ink-muted);
-    text-wrap: pretty;
+    composes: micro from "../../theme/swiss/primitives.module.css";
 }
 
 .rule
 {
-    grid-column: 1 / -1;
-    margin: 0;
-    border: 0;
-    border-top: var(--hairline) solid var(--rule);
+    composes: rule from "../../theme/swiss/primitives.module.css";
 }
 
 .ruleStrong
 {
-    grid-column: 1 / -1;
-    margin: 0;
-    border: 0;
-    border-top: 2px solid var(--rule-strong);
+    composes: ruleStrong from "../../theme/swiss/primitives.module.css";
+}
+
+.title
+{
+    composes: title from "../../theme/swiss/primitives.module.css";
+}
+
+.titleLong
+{
+    composes: titleLong from "../../theme/swiss/primitives.module.css";
+}
+
+.subtitle
+{
+    composes: subtitle from "../../theme/swiss/primitives.module.css";
+}
+
+.prose
+{
+    composes: prose from "../../theme/swiss/primitives.module.css";
 }
 
 /* ---- masthead ------------------------------------------------------------ */
@@ -277,30 +152,6 @@
     }
 }
 
-/* The graphic element. Sized off the viewport so it fills the line on any screen;
-   `overflow-wrap: anywhere` is the safety net for a single word that cannot — a
-   broken word is ugly, a horizontal scrollbar on a phone is broken. The negative
-   left margin pulls the first glyph's side bearing back onto the rail edge so the
-   title's left side aligns optically with the rules above and below it. */
-.title
-{
-    margin: clamp(1.25rem, 3vw, 2.25rem) 0 0 -0.04em;
-    font-family: var(--display);
-    font-size: max(var(--title-floor), calc(clamp(2.75rem, 13vw, 12rem) * var(--title-scale)));
-    font-weight: var(--title-weight);
-    line-height: 0.92;
-    letter-spacing: var(--title-tracking);
-    text-wrap: balance;
-    overflow-wrap: anywhere;
-}
-
-/* A hed that runs long is a headline, not a poster: it steps down so it stays at
-   three or four lines instead of filling a whole screen with type. */
-.titleLong
-{
-    font-size: max(var(--title-floor), calc(clamp(2.5rem, 9.5vw, 8.5rem) * var(--title-scale)));
-}
-
 .header .ruleStrong
 {
     margin-top: clamp(1.5rem, 3.5vw, 2.75rem);
@@ -310,19 +161,6 @@
 {
     padding: 1.25rem 0 2rem;
     border-bottom: var(--hairline) solid var(--rule);
-}
-
-.subtitle
-{
-    grid-column: text-start / aside-end;
-    max-width: 56rem;
-    margin: 0;
-    font-family: var(--display);
-    font-size: max(var(--dek-floor), calc(clamp(1.5rem, 3.4vw, 3rem) * var(--dek-scale)));
-    font-weight: var(--dek-weight);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
 }
 
 .standfirst
@@ -343,20 +181,6 @@
 }
 
 /* ---- prose --------------------------------------------------------------- */
-
-.prose
-{
-    counter-reset: section figure;
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-}
-
-.prose > *
-{
-    grid-column: text;
-    min-width: 0;
-}
 
 .prose p
 {
