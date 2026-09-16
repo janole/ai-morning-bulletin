@@ -25,11 +25,6 @@
     margin-bottom: 2rem;
 }
 
-.edition
-{
-    color: var(--accent);
-}
-
 .dateline time
 {
     grid-column: text-start / aside-end;
@@ -44,7 +39,16 @@
    in a quote's markup, not a source quoted. It is set as the header's last line — the
    strong rule the article header closes with, a label in the rail, upright display
    type — without the quote mark or the italic, which a dek in a display sans does not
-   need. The TL;DR heading that follows draws the rule beneath it. */
+   need. The TL;DR heading that follows draws the rule beneath it.
+
+   It is a STANDFIRST, not a second headline, and it read as neither for three reasons at
+   once: full `--ink`, so nothing stepped down from a 64px hed in the same colour; weight
+   500, between body's 400 and the headings' 600 and reading as neither; and 1.25 leading,
+   which is headline leading applied to a three-line paragraph. The size was never the
+   problem. It keeps the display face — that is what ties it to the headline — and gives up
+   the weight and the darkness instead. Why it looked right in dark mode and wrong in light:
+   light type on a dark ground optically thins, so the same 500 that was heavy here was
+   correct there. */
 .body .headline + blockquote
 {
     grid-column: rail-start / aside-end;
@@ -52,10 +56,10 @@
     padding-top: 1.25rem;
     border-top: 2px solid var(--rule-strong);
     font-size: clamp(1.25rem, 2vw, 1.5rem);
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
     text-wrap: balance;
 }
 
@@ -82,10 +86,9 @@
     color: var(--ink-muted);
 }
 
-/* The header's labels — the dateline's two and the summary's — sit one step above
-   `primitives.label`: furniture at the top of the page is read from further away than
-   a figure number is. */
-.body .dateline > *,
+/* The dateline's own two labels now take `bands.metaLabel` as markup. This one cannot:
+   it is a pseudo-element, which no class reaches. It goes when the summary becomes a
+   frontmatter field the heading component can render — see the plan's `content-contract`. */
 .body .headline + blockquote::before
 {
     font-size: 0.8125rem;

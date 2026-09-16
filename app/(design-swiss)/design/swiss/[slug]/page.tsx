@@ -35,7 +35,7 @@ function countWords(body: string): number
 
 function Label({ children, className }: { children: ReactNode; className?: string })
 {
-    return <p className={[primitives.label, primitives.paren, className].filter(Boolean).join(" ")}>{children}</p>;
+    return <p className={[bands.metaLabel, className].filter(Boolean).join(" ")}>{children}</p>;
 }
 
 function Sources({ sources }: { sources: Article["sources"] })
@@ -87,10 +87,10 @@ export default async function SwissArticlePage(props: { params: Promise<{ slug: 
                 <header>
                     <div className={`${primitives.grid} ${bands.meta}`}>
                         <Label className={bands.kicker}>Analysis</Label>
-                        <p className={primitives.label}>
+                        <p className={bands.metaLabel}>
                             <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
                         </p>
-                        <p className={`${primitives.label} ${bands.metaRight}`}>
+                        <p className={`${bands.metaLabel} ${bands.metaRight}`}>
                             {words.toLocaleString("en-GB")} words · {Math.max(1, Math.round(words / 220))} min
                         </p>
                     </div>

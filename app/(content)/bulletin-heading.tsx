@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 
+import bands from "../../theme/swiss/bands.module.css";
 import primitives from "../../theme/swiss/primitives.module.css";
 import styles from "./bulletin.module.css";
 
@@ -28,8 +29,8 @@ export function BulletinHeading({ date, headline, children, className, ...props 
     return (
         <>
             <div className={`${primitives.grid} ${styles.dateline}`}>
-                <span className={`${primitives.label} ${styles.edition}`}>Briefing</span>
-                <time className={primitives.label} dateTime={iso}>{dateline}</time>
+                <span className={`${bands.metaLabel} ${bands.kicker}`}>Briefing</span>
+                <time className={bands.metaLabel} dateTime={iso}>{dateline}</time>
             </div>
             <h1 {...props} className={[styles.headline, className].filter(Boolean).join(" ")} data-bulletin-heading="">
                 {headline}

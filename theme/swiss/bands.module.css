@@ -63,6 +63,19 @@
     align-items: baseline;
 }
 
+/* The header's labels sit one step above `primitives.label`, and bare rather than
+   parenthesised: furniture at the top of a page is read from further away than a figure
+   number inside the body is, and the parentheses that quiet a label beside body copy read
+   as timidity at the masthead. `composes` rather than a plain rule, for the reason at the
+   head of this file — it overrides `label` on the same element. */
+.metaLabel
+{
+    composes: label from "./primitives.module.css";
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
 .kicker
 {
     composes: label from "./primitives.module.css";
