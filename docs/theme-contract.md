@@ -40,11 +40,15 @@ This layer travels **everywhere**, including to surfaces that share nothing else
 The shapes any surface may use, whatever its content:
 
 `body` · `page` · `grid` · `label` · `paren` · `micro` · `rule` · `ruleStrong` · `title` ·
-`titleLong` · `subtitle` · `prose`
+`titleLong` · `subtitle`
 
 A primitive makes no assumption about what is on the page. `grid` is the named-line grid;
 `label` is a small functional caps label; `rule` is a hairline. A documentation page and a
 bulletin can both use all of them.
+
+`prose` is **not** here. It looks like a primitive — a container class any surface applies —
+but it is inseparable from the element rules that give it meaning, and those are layer 4.
+Splitting the two produced a theme that could style a page but not a paragraph.
 
 This layer travels **everywhere**.
 
@@ -68,15 +72,21 @@ This layer travels to **editorial surfaces only**.
 
 ### 4. Prose and blocks — `theme/<name>/prose.module.css`, `blocks.tsx`
 
-`prose` styles the elements MDX produces — headings, lists, blockquotes, tables, `hr`,
-inline code, links. It is injected through `mdx-components.js` and therefore reaches every
-MDX surface including documentation.
+`prose` and **every rule under it** — `prose > h2`, `prose li`, `prose blockquote`,
+`prose code`, `prose table` — style the elements MDX produces. The container and its
+element rules are one unit and move together. This is the layer that matters most on a
+port: it is the only one that styles content the theme did not author, and it is what lets
+a site render MDX without a documentation theme underneath it.
 
 `blocks.tsx` is the authored set — `PullQuote`, `Figure`, `Note` — plus the `block` and
-`blockLabel` primitives they share. Article MDX calls all three by name, so a theme must
+`blockLabel` classes they share. Article MDX calls all three by name, so a theme must
 export all three or its articles will not compile.
 
 This layer travels **everywhere MDX is rendered**.
+
+> Keeping the container in layer 2 and the element rules in the surface is the specific
+> mistake to avoid: the theme then styles a page but not a paragraph, and the next surface
+> duplicates twenty-seven rules to get its headings back.
 
 ## What a surface keeps
 
@@ -108,6 +118,27 @@ That last one is the tripwire. **A surface containing `if (theme === ...)` means
 contract is wrong**, not that the surface is special. Fix the layer boundary instead.
 
 Dependencies run one way: surfaces import the theme; the theme never imports a surface.
+
+### How a surface consumes a theme
+
+Import each layer directly and keep the names apart:
+
+```tsx
+import primitives from "../../theme/swiss/primitives.module.css";
+import bands from "../../theme/swiss/bands.module.css";
+import styles from "./bulletin.module.css";
+```
+
+`primitives.grid` and `styles.sourceList` then say at every call site which of the two owns
+the class. That readability is the whole return on drawing these layers.
+
+**Do not re-export a theme class through the surface module.** CSS Modules `composes`
+makes it possible for a surface to republish `title` as its own, which reads well and is
+wrong twice over: the call site can no longer tell a theme class from a local one, and each
+new surface must republish the same list, so the boundary has to be re-stated once per
+surface and drifts the first time someone forgets.
+
+`composes` remains fine *inside* a layer — one theme class building on another.
 
 ## The content contract
 
@@ -179,13 +210,12 @@ Listed because the next person to hit one should know it was a judgement, not a 
 2. **Tags staying with the surface.** Tags are common enough that the second site may well
    want them, which would promote them on the first port. Sources are genuinely local; tags
    are a coin-flip.
-3. **`prose` as a separate layer rather than a primitive.** It is listed among the
-   primitives *and* given its own file, because it is the one primitive injected globally
-   rather than applied by a surface. If that split causes confusion more than once, collapse
-   it.
-4. **Promotion on the second caller.** A deliberate loosening of the usual "wait for the
+3. **Promotion on the second caller.** A deliberate loosening of the usual "wait for the
    third". Chosen because a theme has few surfaces in total, so waiting for a third can mean
    waiting forever — but it does risk promoting a coincidence.
+4. **The ban on re-exporting theme classes.** Argued from readability and from the cost
+   repeating per surface, not from anything that has actually broken yet. A surface with a
+   genuinely good reason to republish one class would be worth hearing out.
 
 ## Revising this document
 
@@ -202,3 +232,22 @@ next.
 
 Do not work around this document silently. A surface that quietly writes a raw hex to dodge
 a missing token costs more than the token would have, and the cost lands on someone else.
+
+### Revisions
+
+**`prose` belongs to layer 4 entirely.** The first extraction read `prose` off the layer-2
+list, moved the container class into the primitives, and left all twenty-seven element rules
+behind in the surface. The result styled a page but not a paragraph: the theme had no
+headings, lists, links or blockquotes, and the next surface would have duplicated them to get
+them back. The contract had listed `prose` in two layers at once; it now appears in one.
+
+**How a surface consumes a theme is now stated.** The same extraction republished twelve
+theme classes through the surface module with `composes`, which the document permitted by
+saying nothing. It reads well at one surface and costs a repeated, drift-prone list at every
+surface after it.
+
+**The typeface pairing belongs to the theme.** `fonts.ts` was left in the surface while
+`tokens.css` referenced `--font-display` and `--font-text` by name — so the theme directory
+was copyable but incomplete, and would have failed silently into the system sans fallback
+rather than erroring. The file layout above always showed it inside the theme; the first
+extraction simply did not move it.
