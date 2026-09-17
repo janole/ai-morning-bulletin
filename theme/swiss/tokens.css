@@ -61,6 +61,25 @@
     --title-floor: 1.75rem;
     --dek-floor: 1.25rem;
 
+    /* -- headline ----------------------------------------------------------- */
+    /* THE HED A STORY IS READ UNDER, which is a different job from the display scale
+       above and sized by a different argument. A nameplate or a section title is seen;
+       a headline is read, in a column, with a dek and a standfirst under it — so it is
+       sized to lead that stack rather than to fill the screen, and it tops out at 4rem
+       instead of 12rem. Tracking relaxes to -0.035em for the reason stated above: the
+       display value is optical compensation for 166px type and only cramps at 64px.
+
+       These are tokens rather than one rule because TWO selectors need them and neither
+       can reach the other: `primitives.headline`, which a surface puts on a hed it
+       places itself, and `.prose > h1` in prose.module.css, which catches a hed that
+       arrives inside an MDX body. A CSS Module cannot `composes` into an element
+       selector, so the values live here and both read them — the property lists are
+       stated twice, the numbers once. Change a number here and both surfaces move. */
+    --headline-size: clamp(2.25rem, 5.5vw, 4rem);
+    --headline-weight: 600;
+    --headline-leading: 0.98;
+    --headline-tracking: -0.035em;
+
     /* The shared track list. Named lines let every block say which tracks it spans
        (`rail-start / text-end`) without knowing how many columns there are — on a
        phone the same names all sit on one track and every span collapses for free. */

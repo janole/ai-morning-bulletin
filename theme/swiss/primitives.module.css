@@ -97,11 +97,14 @@
     border-top: 2px solid var(--rule-strong);
 }
 
-/* The graphic element. Sized off the viewport so it fills the line on any screen;
-   `overflow-wrap: anywhere` is the safety net for a single word that cannot — a
-   broken word is ugly, a horizontal scrollbar on a phone is broken. The negative
-   left margin pulls the first glyph's side bearing back onto the rail edge so the
-   title's left side aligns optically with the rules above and below it. */
+/* THE NAMEPLATE, not a headline. The graphic element: sized off the viewport so it fills
+   the line on any screen; `overflow-wrap: anywhere` is the safety net for a single word
+   that cannot — a broken word is ugly, a horizontal scrollbar on a phone is broken. The
+   negative left margin pulls the first glyph's side bearing back onto the rail edge so
+   the title's left side aligns optically with the rules above and below it.
+
+   For the hed a STORY is read under, use `headline` below. The two are different jobs:
+   this one is seen, that one is read. */
 .title
 {
     margin: clamp(1.25rem, 3vw, 2.25rem) 0 0 -0.04em;
@@ -114,11 +117,24 @@
     overflow-wrap: anywhere;
 }
 
-/* A hed that runs long is a headline, not a poster: it steps down so it stays at
-   three or four lines instead of filling a whole screen with type. */
-.titleLong
+/* THE HEADLINE a story is read under, for a surface that places its own hed out of
+   frontmatter — the article does, because its hed sits in the header above the prose
+   rather than inside it. A hed that arrives inside an MDX body is caught by `.prose > h1`
+   instead, and both read the same `--headline-*` tokens, so a bulletin and an article
+   carry one headline rather than two that happen to look alike.
+
+   No `grid-column` and no top margin: this is type only, and the surface decides where
+   the hed sits and what it sits under. */
+.headline
 {
-    font-size: max(var(--title-floor), calc(clamp(2.5rem, 9.5vw, 8.5rem) * var(--title-scale)));
+    margin: 0 0 1.5rem -0.03em;
+    font-family: var(--display);
+    font-size: var(--headline-size);
+    font-weight: var(--headline-weight);
+    line-height: var(--headline-leading);
+    letter-spacing: var(--headline-tracking);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 
 .subtitle

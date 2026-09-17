@@ -51,6 +51,18 @@
     --title-tracking: -0.02em;
 }
 
+/* ---- article header ------------------------------------------------------ */
+
+/* The gap between the dateline row and the hed it introduces. `primitives.headline` is
+   type only — the surface places it — so this is the article saying where its own bands
+   sit, and `(content)/bulletin.module.css` states the same 2rem on the bulletin's
+   dateline. The value is duplicated because the placement decision is, genuinely, each
+   surface's own; the HED ITSELF is shared, through the `--headline-*` tokens. */
+.articleDateline
+{
+    margin-bottom: 2rem;
+}
+
 /* ---- sources and tags ---------------------------------------------------- */
 
 .sources,

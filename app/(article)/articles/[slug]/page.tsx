@@ -86,7 +86,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
         // stay out of the index.
         <article data-pagefind-body>
             <header>
-                <div className={`${primitives.grid} ${bands.meta}`}>
+                <div className={`${primitives.grid} ${bands.meta} ${styles.articleDateline}`}>
                     <Label className={bands.kicker}>Analysis</Label>
                     <p className={bands.metaLabel}>
                         <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
@@ -96,7 +96,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
                     </p>
                 </div>
 
-                <h1 className={article.title.length > 32 ? `${primitives.title} ${primitives.titleLong}` : primitives.title}>{article.title}</h1>
+                <h1 className={primitives.headline}>{article.title}</h1>
                 <hr className={bands.headerRule} />
 
                 {article.subtitle && (

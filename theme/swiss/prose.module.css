@@ -36,18 +36,21 @@
     text-wrap: pretty;
 }
 
-/* The document's own title, for MDX that carries one. It is a heading in the reading
-   column, not a nameplate: a surface that wants the poster hed renders the `title`
-   primitive from its frontmatter instead, which is what the article page does. */
+/* The document's own title, for MDX that carries one — the same hed as
+   `primitives.headline`, reached by a hed that arrives inside the body rather than
+   being placed by the surface. The type comes from the `--headline-*` tokens so the
+   two cannot drift; only the placement below is prose's own. A surface that wants the
+   poster hed renders the `title` primitive instead, which is what the front page and
+   the article index do. */
 .prose > h1
 {
     grid-column: rail-start / aside-end;
     margin: 0 0 1.5rem -0.03em;
     font-family: var(--display);
-    font-size: clamp(2.25rem, 5.5vw, 4rem);
-    font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    font-size: var(--headline-size);
+    font-weight: var(--headline-weight);
+    line-height: var(--headline-leading);
+    letter-spacing: var(--headline-tracking);
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
