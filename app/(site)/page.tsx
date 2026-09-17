@@ -7,10 +7,14 @@ import { formatArticleDate, readArticles } from "../(article)/article-source";
 import styles from "../furniture.module.css";
 import { type Bulletin, listBulletins, splitBulletinDate } from "./bulletin-list";
 
-/* How many editions follow the hero in the left column. THE NUMBER THAT DECIDES THE LAYOUT:
-   set it to `bulletins.length` and the right-hand column ends after two rows while the left
+/* How many editions follow the hero in the bulletins column. THE NUMBER THAT DECIDES THE
+   LAYOUT: set it to `bulletins.length` and one column ends after two rows while the other
    runs for seventy more, which is a one-column page with a stub beside it rather than two
-   columns. The full run is below, so nothing is hidden by keeping this small. */
+   columns. Raise it as the articles column grows — the two are meant to end near each other.
+
+   IT ALSO DECIDES HOW MUCH OF THE SITE THE FRONT PAGE REACHES, now that the full archive
+   below it is gone: the editions past this one are in the bulletin sidebar and in search,
+   and nowhere on this page. An archive route is the answer, not a bigger number here. */
 const FRONT_BULLETINS = 5;
 
 /** The date as a calendar block: day, weekday, month, year, one per line and shrinking. */
@@ -49,7 +53,7 @@ function Hero({ bulletin }: { bulletin: Bulletin })
 }
 
 /**
- * The front page: the nameplate, then everything this site has published.
+ * The front page: the lead bulletin, then the recent of both kinds.
  *
  * It carries the wordmark in the masthead like every other surface. That is a REVERSAL —
  * this page was built without one, on the argument that the nameplate below is the
@@ -63,8 +67,14 @@ function Hero({ bulletin }: { bulletin: Bulletin })
  * landing page.
  *
  * It leads with the latest bulletin — a question this page left open while it was a flat
- * reverse-chronological list. Three registers, narrowing: the hero, the two columns of the
- * recent, the archive's complete run. Pagination and tag pages land separately.
+ * reverse-chronological list. Two registers now: the hero, then a column each of recent
+ * articles and recent bulletins.
+ *
+ * NOTHING HERE REACHES THE OLDER EDITIONS. The complete run used to sit under the columns
+ * and no longer does, so the front page links six bulletins out of seventy-two and the rest
+ * are reachable only through the sidebar on a bulletin page or through search. That is a
+ * gap, not a decision this page can fix: the archive wants its own route, where it can
+ * paginate and be linked to. Pagination and tag pages land separately.
  */
 export default async function HomePage()
 {
@@ -97,7 +107,27 @@ export default async function HomePage()
 
             {latest && <Hero bulletin={latest} />}
 
+            {/* Articles lead. The bulletins already open the page with the hero and say by the
+                meta row's count how many there are; what needed the width was the writing. */}
             <section className={styles.frontColumns}>
+                <div>
+                    <h2 className={`${primitives.headline} ${styles.columnHead}`}>Articles</h2>
+                    <ol className={styles.columnList}>
+                        {articles.map((article) => (
+                            <li key={article.slug}>
+                                {/* Dek and standfirst both, so a row is the article's own page
+                                    in miniature rather than a headline with a date on it. */}
+                                <Link className={styles.indexRow} href={`/articles/${article.slug}/`}>
+                                    <span className={styles.indexDate}>{formatArticleDate(article.date)}</span>
+                                    <span className={styles.indexHeadline}>{article.title}</span>
+                                    {article.subtitle && <span className={styles.indexDek}>{article.subtitle}</span>}
+                                    {article.excerpt && <span className={styles.indexExcerpt}>{article.excerpt}</span>}
+                                </Link>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+
                 <div>
                     <h2 className={`${primitives.headline} ${styles.columnHead}`}>Bulletins</h2>
                     <ol className={styles.stampList}>
@@ -112,39 +142,6 @@ export default async function HomePage()
                         ))}
                     </ol>
                 </div>
-
-                <div>
-                    <h2 className={`${primitives.headline} ${styles.columnHead}`}>Articles</h2>
-                    <ol className={styles.columnList}>
-                        {articles.map((article) => (
-                            <li key={article.slug}>
-                                <Link className={styles.indexRow} href={`/articles/${article.slug}/`}>
-                                    <span className={styles.indexDate}>{formatArticleDate(article.date)}</span>
-                                    <span className={styles.indexHeadline}>{article.title}</span>
-                                    {article.subtitle && <span className={styles.indexSummary}>{article.subtitle}</span>}
-                                </Link>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-            </section>
-
-            {/* The complete run, under the two columns and deliberately plainer: no
-                summaries, so 72 editions are a dense index a reader can scan rather than
-                seventy more of the block above. The newest few appear twice, which is
-                what a front page does — the lead is also in the index. */}
-            <section className={styles.archiveSection}>
-                <h2 className={`${primitives.headline} ${styles.columnHead}`}>Archive</h2>
-                <ol className={styles.stampList}>
-                    {bulletins.map((bulletin) => (
-                        <li key={bulletin.route}>
-                            <Link className={styles.indexRow} href={bulletin.route}>
-                                <Stamp date={bulletin.date} />
-                                <span className={styles.indexHeadline}>{bulletin.headline}</span>
-                            </Link>
-                        </li>
-                    ))}
-                </ol>
             </section>
 
             <div className={`${bands.metaLabel} ${bands.colophon}`}>

@@ -7,6 +7,8 @@ tags:
   - frontier-ai
   - research
   - 2026
+subtitle: A voluntary framework on paper, an approved-user list in practice
+excerpt: In three weeks, an executive order that disclaims any licensing power was followed by an export-control directive that pulled two Anthropic models, a partial rollback returning one of them to a list of approved U.S. organizations, and an OpenAI launch staged through a government-vetted preview. The policy text says this is not model-release preclearance; the first three cases are the government deciding, model by model, who may use what.
 date: 2026-06-27
 slug: us-frontier-ai-release-controls
 ---
