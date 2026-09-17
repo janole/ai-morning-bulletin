@@ -81,6 +81,21 @@ body > div:has(> .nextra-toc) > div:first-child:empty
     padding-inline: var(--shell-gutter-start) var(--shell-gutter-end);
 }
 
+/* The masthead link, in the shell's bar. `bands.mastheadLinks` cannot be used here — it
+   styles its anchors as descendants, so it would have to wrap them, and the shell decides
+   the layout of its own navbar children. The two declarations it would have contributed
+   are restated instead; that is the whole of it. */
+.nextra-navbar [data-nav-link]
+{
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.nextra-navbar [data-nav-link]:hover
+{
+    color: var(--accent);
+}
+
 /* The bar closes with the same hairline the masthead draws under the article's nameplate.
    The theme's own border is a documentation grey that belongs to neither palette, and it
    is the one line on the page that the scheme switch was leaving behind. Its translucent

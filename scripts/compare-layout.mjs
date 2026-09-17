@@ -52,7 +52,7 @@ const MIME = {
     ".xml": "application/xml",
 };
 
-/** Route paths (`/`, `/design/swiss/`) for every `index.html` under an export directory. */
+/** Route paths (`/`, `/articles/`) for every `index.html` under an export directory. */
 function routesOf(outDir)
 {
     const routes = [];
