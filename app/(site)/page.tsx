@@ -1,36 +1,18 @@
 import Link from "next/link";
 
-import { site } from "../../site.config";
 import bands from "../../theme/swiss/bands.module.css";
 import primitives from "../../theme/swiss/primitives.module.css";
 import { formatArticleDate, readArticles } from "../(article)/article-source";
 import styles from "../furniture.module.css";
 import { type Bulletin, listBulletins, splitBulletinDate } from "./bulletin-list";
+import { Stamp } from "./stamp";
 
 /* How many editions follow the hero in the bulletins column. THE NUMBER THAT DECIDES THE
    LAYOUT: set it to `bulletins.length` and one column ends after two rows while the other
    runs for seventy more, which is a one-column page with a stub beside it rather than two
-   columns. Raise it as the articles column grows — the two are meant to end near each other.
-
-   IT ALSO DECIDES HOW MUCH OF THE SITE THE FRONT PAGE REACHES, now that the full archive
-   below it is gone: the editions past this one are in the bulletin sidebar and in search,
-   and nowhere on this page. An archive route is the answer, not a bigger number here. */
+   columns. Raise it as the articles column grows — the two are meant to end near each
+   other. Nothing is hidden by keeping it small; `/archive/` has the complete run. */
 const FRONT_BULLETINS = 5;
-
-/** The date as a calendar block: day, weekday, month, year, one per line and shrinking. */
-function Stamp({ date }: { date: string })
-{
-    const { day, weekday, month, year } = splitBulletinDate(date);
-
-    return (
-        <time className={styles.stamp} dateTime={date}>
-            <span className={styles.stampDay}>{day}</span>
-            <span className={styles.stampWeekday}>{weekday}</span>
-            <span className={styles.stampMonth}>{month}</span>
-            <span className={styles.stampYear}>{year}</span>
-        </time>
-    );
-}
 
 /** The newest bulletin, printed at the scale it carries on its own page. */
 function Hero({ bulletin }: { bulletin: Bulletin })
@@ -38,7 +20,11 @@ function Hero({ bulletin }: { bulletin: Bulletin })
     return (
         <Link className={styles.hero} href={bulletin.route}>
             <span className={styles.heroText}>
-                <span className={`${primitives.headline} ${styles.heroHeadline}`}>{bulletin.headline}</span>
+                {/* THE FRONT PAGE'S H1. It was the wordmark, which was a workaround: the page
+                    needed a heading and its own title was the only candidate once the tagline
+                    went. Now that the wordmark is a link in a shared layout, the honest answer
+                    is the one a newspaper gives — a front page's heading is its lead story. */}
+                <h1 className={`${primitives.headline} ${styles.heroHeadline}`}>{bulletin.headline}</h1>
                 {/* No stamp up here: the hero is one story, so a calendar block sizing a rail
                     beside it was a listing's furniture on a page that is not a listing. The
                     date rides the kicker instead, quieter than the label it follows. */}
@@ -55,26 +41,13 @@ function Hero({ bulletin }: { bulletin: Bulletin })
 /**
  * The front page: the lead bulletin, then the recent of both kinds.
  *
- * It carries the wordmark in the masthead like every other surface. That is a REVERSAL —
- * this page was built without one, on the argument that the nameplate below is the
- * masthead and a front page must not print its own title twice. The argument is sound
- * typographically and lost to a plainer one: the bar across the top of this site is
- * chrome, a reader learns it in one visit, and the one page where it went missing was
- * the page they land on first. Consistency of chrome beat elegance of hierarchy.
- *
- * Everything else is the article's own furniture, the same grid and rail and hairlines,
- * which is what makes this a front page of the same publication rather than a separate
- * landing page.
+ * The masthead and colophon come from the layout, which the archive shares. Everything
+ * between them is the article's own furniture, the same grid and rail and hairlines, which
+ * is what makes this a front page of the same publication rather than a landing page.
  *
  * It leads with the latest bulletin — a question this page left open while it was a flat
- * reverse-chronological list. Two registers now: the hero, then a column each of recent
- * articles and recent bulletins.
- *
- * NOTHING HERE REACHES THE OLDER EDITIONS. The complete run used to sit under the columns
- * and no longer does, so the front page links six bulletins out of seventy-two and the rest
- * are reachable only through the sidebar on a bulletin page or through search. That is a
- * gap, not a decision this page can fix: the archive wants its own route, where it can
- * paginate and be linked to. Pagination and tag pages land separately.
+ * reverse-chronological list. Two registers: the hero, then a column each of recent
+ * articles and recent bulletins. The complete run is at `/archive/`.
  */
 export default async function HomePage()
 {
@@ -82,26 +55,18 @@ export default async function HomePage()
     const latest = bulletins[0];
 
     return (
-        <main className={primitives.page}>
-            <nav className={bands.masthead}>
-                {/* THE PAGE'S H1, now that the tagline below it is gone — a document needs
-                    one, and on a front page the publication's name is the honest answer.
-                    Not a link: every other surface points this home and from here there is
-                    nowhere to go, so it keeps the type without the false affordance. */}
-                <h1 className={bands.wordmark}>{site.name}</h1>
-                <span className={`${primitives.label} ${bands.mastheadLinks}`}>
-                    <Link href="/articles/">Articles</Link>
-                </span>
-            </nav>
-
+        <>
             <header>
                 <div className={`${primitives.grid} ${bands.meta}`}>
                     <p className={`${bands.metaLabel} ${bands.kicker}`}>Every morning</p>
                     <p className={bands.metaLabel}>Machine-written</p>
                     {/* The date the hero below already prints in 68px type is not repeated
                         here; the count is the only thing this row still knows that it does
-                        not. */}
-                    <p className={`${bands.metaLabel} ${bands.metaRight}`}>{bulletins.length} editions</p>
+                        not — and it is the one number on the page that names something the
+                        page does not show, so it is also the way to the archive. */}
+                    <p className={`${bands.metaLabel} ${bands.metaRight}`}>
+                        <Link href="/archive/">{bulletins.length} editions</Link>
+                    </p>
                 </div>
             </header>
 
@@ -143,11 +108,6 @@ export default async function HomePage()
                     </ol>
                 </div>
             </section>
-
-            <div className={`${bands.metaLabel} ${bands.colophon}`}>
-                <span>{site.name}</span>
-                <span>{site.footer}</span>
-            </div>
-        </main>
+        </>
     );
 }

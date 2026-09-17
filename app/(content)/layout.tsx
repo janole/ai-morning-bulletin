@@ -63,11 +63,12 @@ export default async function ContentLayout({ children }: { children: ReactNode 
                     // only reader-facing control the design has would go with it.
                     navbar={(
                         <Navbar logo={<span className={bands.wordmark}>{site.name}</span>} projectLink={repository}>
-                            {/* The wordmark links home, so a bulletin can reach the
-                                archive but not the articles without a stop on the way.
-                                `data-nav-link` is what `docs-shell.css` paints it by,
-                                for the same reason as the colophon: the class is hashed
-                                and a global stylesheet cannot name it. */}
+                            {/* The wordmark links home, which reaches neither of these
+                                without a stop on the way. `data-nav-link` is what
+                                `docs-shell.css` paints them by, for the same reason as the
+                                colophon: the class is hashed and a global stylesheet cannot
+                                name it. */}
+                            <Link className={primitives.label} data-nav-link="" href="/archive/">Archive</Link>
                             <Link className={primitives.label} data-nav-link="" href="/articles/">Articles</Link>
                             <ThemeSwitch lite />
                         </Navbar>

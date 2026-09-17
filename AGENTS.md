@@ -89,7 +89,8 @@ These cost real time to rediscover. Do not "clean them up".
 Every surface renders the Swiss theme. What separates the three route groups is which
 shell wraps it, not which design they use.
 
-- `app/(site)/` — the front page at `/`: the nameplate, the articles, the archive.
+- `app/(site)/` — the front page at `/` and the archive at `/archive/`. Its layout owns the
+  masthead and colophon; both pages wanted the same ones.
 - `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs` dressed in Swiss.
 - `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the masthead
   and colophon; both pages wanted the same ones.
@@ -128,6 +129,12 @@ Nextra builds its navigation from the page map, which spans the whole `app/` tre
 just `(content)`. The `/design` routes were being listed in the sidebar of **every
 bulletin**, so removing them changed 72 pages that nobody edited. Expect a route deletion
 to show up far from the route, and check with `compare-layout.mjs` rather than assuming.
+
+The same thing happens in reverse when a route is **added**: `/archive/` appears in every
+bulletin's sidebar, labelled with the page's raw `metadata.title`. That is why `(site)`'s
+layout sets a title *template* and the archive page sets a bare `"Archive"` — spelling out
+`Archive — AI Morning Bulletin` for the browser would have put that whole string in the
+sidebar of 72 pages.
 
 That also makes positional diffs misleading: removing ten DOM nodes near the top offsets
 every index after them, and the report reads as hundreds of differences in pages that are

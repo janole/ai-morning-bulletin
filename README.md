@@ -22,12 +22,13 @@ pnpm run ok      # build + typecheck + lint + test
 
 | URL | What it is |
 | --- | --- |
-| `/` | The front page: nameplate, the articles, then every edition |
+| `/` | The front page: the latest bulletin, then recent articles beside recent editions |
+| `/archive/` | Every edition, newest first |
 | `/YYYY-MM-DD/` | One morning's bulletin |
 | `/articles/` | The long-form pieces, newest first |
 | `/articles/<slug>` | One article |
 
-All four render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
+All five render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.
 
 ## Content is generated

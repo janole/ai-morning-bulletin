@@ -602,3 +602,59 @@
 {
     grid-column: 2;
 }
+
+/* ---- archive ------------------------------------------------------------- */
+
+/* The same row at the page's full width, with the summary in a third track instead of under
+   the headline. THE WIDTH HAD TO GO SOMEWHERE: stretching the two-track row to 1100px gives
+   a headline a ninety-character line and leaves the right half of every row empty. Three
+   tracks spend it on the text and hold two more vertical edges down seventy-two rows, which
+   is what makes a long list scannable rather than merely long.
+
+   A separate list class, not a modifier on `stampList`, for the reason spelled out there:
+   `.stampList .indexSummary` would out-specify a plain modifier and the fix would be a
+   cascade tie decided by emission order. A row belongs to one list.
+
+   The headline track is fixed rather than fractional so the summaries start on the same
+   line in every row — the point of the third track. */
+.archiveList
+{
+    composes: indexList;
+    grid-column: auto;
+    max-width: none;
+}
+
+.archiveList .indexRow
+{
+    grid-template-columns: max-content minmax(0, 24rem) minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+    padding: 1.25rem 0;
+}
+
+.archiveList .indexSummary
+{
+    grid-column: 3;
+    margin-top: 0;
+}
+
+/* Below the wide layout the third track has nothing left to be, so the row folds back to
+   the front page's shape: stamp in the rail, headline and summary stacked beside it. */
+@media (max-width: 64rem)
+{
+    .archiveList .indexRow
+    {
+        grid-template-columns: max-content minmax(0, 1fr);
+    }
+
+    .archiveList .stamp
+    {
+        grid-row: 1 / span 2;
+    }
+
+    .archiveList .indexSummary
+    {
+        grid-column: 2;
+        margin-top: 0.375rem;
+    }
+}
