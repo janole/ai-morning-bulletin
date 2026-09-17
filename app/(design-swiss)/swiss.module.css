@@ -13,9 +13,23 @@
 /* A NAMEPLATE IS NOT A HEADLINE. `primitives.title` defaults to the Display scale, which is
    right for a story headline read once, and wrong for the publication's own name — which
    repeats on every visit and carries no news. At Display it filled two lines and shouted;
-   at 33% it sits as a mark above the archive it introduces. Heavier and untracked because
-   the negative tracking Display uses is optical compensation for very large type, and at
-   this size it only tightens.
+   at 33% it sits as a mark above the archive it introduces. Heavier, and tracked well back
+   off Display's -0.045: that value is optical compensation for very large type and at this
+   size it only tightens.
+ *
+ * THE TRACKING IS SET BY A LETTER PAIR, not by taste. "Morning" puts `rn` in the nameplate,
+ * and `rn` closing up is the classic way a word starts reading as `m`. Measured as the
+ * ink-to-ink gap between the two glyphs in Inter Tight 700 at this page's sizes:
+ *
+ *     tracking   1280px (55px)   390px (28px)
+ *     0          2.51px          1.28px
+ *     -0.02      1.41px          0.72px     <- here
+ *     -0.03      0.86px          --
+ *     -0.045     0.04px          0.02px     <- Display: the pair is touching
+ *
+ * So Display was genuinely merging the pair, at every width. -0.02 keeps a positive gap
+ * down to the floor size while getting most of the optical tightening back. Do not restore
+ * Display's value here without re-measuring that gap.
  *
  * Set through the theme's own seam: `primitives.title` reads these three properties and
  * nothing else writes them, so this is supplying a value rather than overriding a rule —
@@ -29,7 +43,7 @@
 {
     --title-scale: 0.33;
     --title-weight: 700;
-    --title-tracking: 0;
+    --title-tracking: -0.02em;
 }
 
 /* ---- sources and tags ---------------------------------------------------- */
