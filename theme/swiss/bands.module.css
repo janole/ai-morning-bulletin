@@ -67,13 +67,17 @@
     align-items: baseline;
 }
 
-/* The labels at a page's EDGES — the header's meta row, the colophon — sit one step above
-   `primitives.label`, and bare rather than parenthesised: furniture framing a page is read
-   from further away than a figure number inside the body is, and the parentheses that quiet
-   a label beside body copy read as timidity at the masthead. Labels *within* the body keep
-   `primitives.label`; the step between the two is what says which is which. `composes`
-   rather than a plain rule, for the reason at the head of this file — it overrides `label`
-   on the same element. */
+/* The label an EDITORIAL BAND is named by — kicker, dateline, Argument, Standfirst,
+   Sources, Tags, colophon. One step above `primitives.label` and bare rather than
+   parenthesised: the parentheses that quiet a label beside body copy read as timidity on a
+   published page, and this type is read from further away than a figure number is.
+
+   `primitives.label` is NOT the body tier — it is the base this composes, and what is left
+   using it directly is navigation and chrome (masthead links, the type panel, the design
+   index), plus compositions that set their own type. A band label takes this one.
+
+   `composes` rather than a plain rule, for the reason at the head of this file — it
+   overrides `label` on the same element. */
 .metaLabel
 {
     composes: label from "./primitives.module.css";

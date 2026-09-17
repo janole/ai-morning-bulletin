@@ -41,9 +41,9 @@ export default async function SwissLandingPage()
 
             <header>
                 <div className={`${primitives.grid} ${bands.meta}`}>
-                    <p className={`${primitives.paren} ${bands.kicker}`}>Every morning</p>
-                    <p className={primitives.label}>Machine-written</p>
-                    <p className={`${primitives.label} ${bands.metaRight}`}>
+                    <p className={`${bands.metaLabel} ${bands.kicker}`}>Every morning</p>
+                    <p className={bands.metaLabel}>Machine-written</p>
+                    <p className={`${bands.metaLabel} ${bands.metaRight}`}>
                         {bulletins.length} editions
                         {latest && <> · latest {formatBulletinDate(latest.date)}</>}
                     </p>
@@ -53,14 +53,14 @@ export default async function SwissLandingPage()
                 <hr className={bands.headerRule} />
 
                 <div className={`${primitives.grid} ${bands.dek}`}>
-                    <p className={`${primitives.label} ${primitives.paren}`}>About</p>
+                    <p className={bands.metaLabel}>About</p>
                     <p className={primitives.subtitle}>{site.description}</p>
                 </div>
             </header>
 
             {articles.length > 0 && (
                 <section className={`${primitives.grid} ${styles.indexSection}`}>
-                    <p className={`${primitives.label} ${primitives.paren}`}>Articles</p>
+                    <p className={bands.metaLabel}>Articles</p>
                     <ol className={styles.indexList}>
                         {articles.map(article => (
                             <li key={article.slug}>
@@ -76,7 +76,7 @@ export default async function SwissLandingPage()
             )}
 
             <section className={`${primitives.grid} ${styles.indexSection}`}>
-                <p className={`${primitives.label} ${primitives.paren}`}>Archive</p>
+                <p className={bands.metaLabel}>Archive</p>
                 <ol className={styles.indexList}>
                     {bulletins.map(bulletin => (
                         <li key={bulletin.route}>
@@ -90,7 +90,7 @@ export default async function SwissLandingPage()
                 </ol>
             </section>
 
-            <div className={`${primitives.label} ${bands.colophon}`}>
+            <div className={`${bands.metaLabel} ${bands.colophon}`}>
                 <span>{site.name}</span>
                 <span>{site.footer}</span>
             </div>
