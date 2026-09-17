@@ -77,16 +77,19 @@ export default async function HomePage()
             <section className={styles.frontColumns}>
                 <div>
                     <h2 className={`${primitives.headline} ${styles.columnHead}`}>Articles</h2>
-                    <ol className={styles.columnList}>
+                    <ol className={styles.previewList}>
                         {articles.map((article) => (
                             <li key={article.slug}>
-                                {/* Dek and standfirst both, so a row is the article's own page
-                                    in miniature rather than a headline with a date on it. */}
+                                {/* Hed, dek, standfirst: the article's own page in miniature.
+                                    The date opens the standfirst rather than standing over the
+                                    hed — a dateline, the way a wire story carries one. */}
                                 <Link className={styles.indexRow} href={`/articles/${article.slug}/`}>
-                                    <span className={styles.indexDate}>{formatArticleDate(article.date)}</span>
                                     <span className={styles.indexHeadline}>{article.title}</span>
                                     {article.subtitle && <span className={styles.indexDek}>{article.subtitle}</span>}
-                                    {article.excerpt && <span className={styles.indexExcerpt}>{article.excerpt}</span>}
+                                    <span className={styles.indexExcerpt}>
+                                        <span className={styles.previewDate}>{formatArticleDate(article.date)}</span>
+                                        {article.excerpt && <> — {article.excerpt}</>}
+                                    </span>
                                 </Link>
                             </li>
                         ))}
