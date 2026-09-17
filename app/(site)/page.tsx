@@ -33,10 +33,15 @@ function Hero({ bulletin }: { bulletin: Bulletin })
 {
     return (
         <Link className={styles.hero} href={bulletin.route}>
-            <Stamp date={bulletin.date} />
             <span className={styles.heroText}>
                 <span className={`${primitives.headline} ${styles.heroHeadline}`}>{bulletin.headline}</span>
-                <span className={`${bands.metaLabel} ${bands.kicker} ${styles.heroKicker}`}>Latest edition</span>
+                {/* No stamp up here: the hero is one story, so a calendar block sizing a rail
+                    beside it was a listing's furniture on a page that is not a listing. The
+                    date rides the kicker instead, quieter than the label it follows. */}
+                <span className={`${bands.metaLabel} ${bands.kicker} ${styles.heroKicker}`}>
+                    Latest edition
+                    <span className={styles.heroDate}> — <time dateTime={bulletin.date}>{splitBulletinDate(bulletin.date).line}</time></span>
+                </span>
                 {bulletin.description && <span className={styles.heroSummary}>{bulletin.description}</span>}
             </span>
         </Link>

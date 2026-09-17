@@ -352,10 +352,12 @@
  *
  * Deliberately NOT given to the articles column. Articles are occasional, so a large day
  * numeral would claim a rhythm that is not there; they keep the plain `indexDate` line.
+ * Nor to the hero, which is one story rather than a listing and carries its date in the
+ * kicker; a rail for a single row is a table of one.
  *
- * The three sizes are set together per scale rather than derived from one another: a ratio
- * that holds at the hero's 68px numeral makes the month illegible under the listing's 36px
- * one. Two scales, six numbers, no arithmetic. */
+ * The three sizes are custom properties rather than fixed values because the ratios between
+ * them do not survive rescaling — a step that reads at a 36px numeral makes the month
+ * illegible under a smaller one. A second scale sets all three or none. */
 .stamp
 {
     --stamp-size: 2.25rem;
@@ -364,24 +366,43 @@
     font-family: var(--display);
     font-variant-numeric: tabular-nums;
     line-height: 1;
+    /* Hung off the numeral's RIGHT edge, not its left. The three small lines are shorter
+       than the day, so ranging them left left three ragged right edges beside the headline;
+       ranging them right makes the stack one block with a single edge facing the story.
+       `tabular-nums` and a two-digit day are what make that edge hold: every day is exactly
+       as wide as every other, so the track below is the same width in all 72 rows. */
+    text-align: right;
+    /* The whole stamp is quiet — see the numeral below. Set once and inherited, so the four
+       lines separate by size and weight alone and never compete with the headline. */
+    color: var(--ink-muted);
 }
 
+/* THE SAME NUMERAL A BULLETIN NUMBERS ITS SECTIONS WITH. Inside a bulletin, `.prose > h2`
+   hangs a light, tabular, leading-zero counter off its heading; this is that numeral doing
+   the same job one level up, marking the edition instead of the section. Light and muted
+   rather than heavy and black — it is an index marker, not the loudest thing in the row,
+   and a 700-weight day was outshouting every headline beside it.
+
+   The leading zero comes free: the day is already padded to two digits to hold the column's
+   edge, which is the same `decimal-leading-zero` the sections use. */
 .stampDay
 {
     display: block;
-    /* Pulls the numeral's side bearing back onto the column's left edge, as `title` does. */
-    margin-left: -0.04em;
     font-size: var(--stamp-size);
-    font-weight: 700;
-    line-height: 0.85;
-    letter-spacing: -0.045em;
-    color: var(--ink);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
 }
 
+/* The secondary ink, a step darker than everything around it including the numeral above:
+   the day is set light and quiet on purpose, borrowed from the section counter, and this is
+   the line left to carry at a glance. Size does not follow colour here — tried at 20px, wide
+   enough for "Wed" to square off with the numeral, and the block that made was heavier than
+   the headline beside it. Small and dark, not big and dark. */
 .stampWeekday
 {
     display: block;
-    margin-top: 0.4em;
+    margin-top: 0.45em;
     font-size: var(--stamp-mid);
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -396,7 +417,6 @@
     font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0.02em;
-    color: var(--ink-muted);
 }
 
 .stampMonth
@@ -408,31 +428,23 @@
 
 /* The newest bulletin, above the two columns and at the scale it carries on its own page.
    A front page that opens with two section heds is an index; one that opens with a story is
-   a front page. The stamp sits in the rail, so the hero and the listing beneath it are the
-   same shape at two sizes rather than two unrelated blocks.
+   a front page.
 
    Its edition is therefore dropped from the column below (`slice(1, …)` in page.tsx) — the
    lead repeating directly under itself reads as a bug. It does appear again in the archive,
    which is the complete run and is meant to be complete. */
+/* A block, not a grid. The hero carried the stamp in a rail like the listing below it, which
+   made the lead look like the first row of a table; without it the hed starts at the page's
+   own left edge, in line with the wordmark and the section heds. */
 .hero
 {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    column-gap: var(--gutter);
-    align-items: start;
-    /* No rule above. The meta row is the header's own bottom edge and a second line under it
-       fenced the hero into a box; without it the lead simply opens the page. */
+    display: block;
+    /* No rule above either. The meta row is the header's own bottom edge and a second line
+       under it fenced the hero into a box; without it the lead simply opens the page. */
     padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(2rem, 4.5vw, 3rem);
     border-bottom: var(--hairline) solid var(--rule);
     color: inherit;
     text-decoration: none;
-}
-
-.hero .stamp
-{
-    --stamp-size: clamp(3rem, 5vw, 4.25rem);
-    --stamp-mid: 1.25rem;
-    --stamp-small: 0.8125rem;
 }
 
 .hero:hover .heroHeadline
@@ -456,6 +468,14 @@
     margin-bottom: 0.875rem;
 }
 
+/* The date, trailing the kicker it qualifies. Muted rather than accent, so the line reads as
+   one label with a quiet second half instead of two labels of equal weight — which is what
+   the em dash is doing too. */
+.heroDate
+{
+    color: var(--ink-muted);
+}
+
 /* `primitives.headline` is the hed a story is read under, at its default size — the same
    one the bulletin's own page uses. That is the point: the hero is the bulletin, printed
    here. `display: block` because it is a span inside a link, not a heading element. */
@@ -475,30 +495,6 @@
     margin-top: 0;
     font-size: 1.0625rem;
     line-height: 1.5;
-}
-
-@media (max-width: 44rem)
-{
-    .hero
-    {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 1.25rem;
-    }
-
-    /* The stamp turns on its side when it loses its rail: four stacked lines need a column
-       to stand in, and a numeral alone above a headline reads as a list marker. */
-    .hero .stamp
-    {
-        display: flex;
-        align-items: baseline;
-        gap: 0.5rem;
-    }
-
-    .hero .stampWeekday,
-    .hero .stampMonth
-    {
-        margin-top: 0;
-    }
 }
 
 /* The listing again, freed of the page grid it normally spans. */
@@ -538,10 +534,11 @@
    emission order, which is this repo's recurring bug. A row is in one list or the other and
    only one of these selectors can ever match it.
 
-   The rail holds the widest line in the stack, which is the numeral at 36px (~40px wide) —
-   the date parts are one word each now that they are stacked, so nothing else comes close.
-   Used by both the column and the archive: every bulletin on this page carries the same
-   date, and only the hero's is bigger. */
+   The rail is `max-content`, which is the day numeral: it is the widest line in the stack
+   and, being two tabular digits, the same width in every row. A fixed rail would have left
+   a gap between the stamp's right edge and the headline that the stamp is not responsible
+   for. Used by both the column and the archive — every bulletin on this page carries the
+   same date, and only the hero's is bigger. */
 .stampList
 {
     composes: indexList;
@@ -551,7 +548,7 @@
 
 .stampList .indexRow
 {
-    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 1.25rem;
     align-items: start;
     padding: 1.25rem 0;

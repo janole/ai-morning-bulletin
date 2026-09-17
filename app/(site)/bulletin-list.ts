@@ -78,5 +78,10 @@ export function splitBulletinDate(date: string)
         weekday: part({ weekday: "short" }),
         month: part({ month: "short" }),
         year: part({ year: "numeric" }),
+        // The same date spelled out, for the hero, which carries its date in a kicker rather
+        // than a stamp. Not assembled from the parts above: those are abbreviated to fit a
+        // rail and padded to two digits to hold the listing's edge, and neither is right in
+        // running text — one line has room to say September.
+        line: part({ weekday: "long", day: "numeric", month: "long", year: "numeric" }),
     };
 }
