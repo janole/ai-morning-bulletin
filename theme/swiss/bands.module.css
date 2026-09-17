@@ -28,6 +28,10 @@
    tracking keeps it a mark; the size gap to the 11px links carries the hierarchy. */
 .wordmark
 {
+    /* The element varies by surface — a link on an inner page, the `h1` on the front page,
+       a span inside the shell's own logo slot — so the UA heading margins are reset here
+       rather than at each call site. A wordmark never wants them. */
+    margin: 0;
     font-family: var(--display);
     font-size: 1.375rem;
     font-weight: 700;

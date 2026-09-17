@@ -61,14 +61,22 @@ export async function listBulletins(): Promise<Bulletin[]>
         .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** Build-time dateline; the locale is pinned so output cannot depend on the build machine. */
-export function formatBulletinDate(date: string)
+/** The date in the four parts the stamp stacks: day, weekday, month, year.
+ *
+ * Every date on the front page now goes through here — the one-line `formatBulletinDate`
+ * this replaced had no callers left and is gone. The locale is pinned so a build cannot
+ * depend on the machine that ran it. */
+export function splitBulletinDate(date: string)
 {
-    return new Date(date).toLocaleDateString("en-GB", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-    });
+    const parsed = new Date(date);
+    const part = (options: Intl.DateTimeFormatOptions) => parsed.toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+
+    return {
+        // Two digits, always. The stamp is a column of numerals down the left edge of the
+        // listing, and a bare "7" beside a "17" breaks the edge it is there to make.
+        day: part({ day: "2-digit" }),
+        weekday: part({ weekday: "short" }),
+        month: part({ month: "short" }),
+        year: part({ year: "numeric" }),
+    };
 }
