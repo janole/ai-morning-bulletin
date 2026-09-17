@@ -1,12 +1,17 @@
-/* Swiss article surface — the furniture this site adds on top of the theme.
+/* Site furniture — what THIS site adds on top of the Swiss theme.
  *
  * Tokens live in `theme/swiss/tokens.css` (layer 1), scoped to `[data-theme="swiss"]`;
  * primitives in `theme/swiss/primitives.module.css` (layer 2); the editorial bands in
  * `theme/swiss/bands.module.css` (layer 3); prose and the MDX blocks in
  * `theme/swiss/prose.module.css` (layer 4). Each is imported directly by the components
- * that use it. Everything here is furniture shaped by THIS site's content — the sources
- * index, tags, the archive listing, the scratch type panel — that another site using this
- * theme would not share. See `docs/theme-contract.md`. */
+ * that use it. Everything here is shaped by this site's content — the sources index, the
+ * tag row, the dated listing — and another site on the same theme would not share it.
+ * See `docs/theme-contract.md`.
+ *
+ * It sits at the root of `app/` rather than inside a route group because three surfaces
+ * in three groups use it: the listing serves both `(site)`'s front page and `(article)`'s
+ * index, and the sources and tags serve `(article)`'s pages. A route group owns its
+ * layout, not its vocabulary. */
 
 /* ---- index page ---------------------------------------------------------- */
 
@@ -34,6 +39,11 @@
  * Set through the theme's own seam: `primitives.title` reads these three properties and
  * nothing else writes them, so this is supplying a value rather than overriding a rule —
  * no cascade tie to lose. The surface chooses the scale, the theme owns the shape.
+ *
+ * Both index pages take it — the front page's nameplate and the article index's "Articles"
+ * — because the argument is about the tier, not the word: a hed that names a list rather
+ * than reporting something. Put it on the element wrapping the title or on the title
+ * itself; it is read through inheritance, so anything nearer that writes these wins.
  *
  * NOTE this pins the hed AGAINST the scratch type panel. The panel writes its variables
  * inline on `body`; these sit on a nearer ancestor, so the Hed sliders no longer move this

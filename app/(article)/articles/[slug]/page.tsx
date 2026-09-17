@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { compileMdx } from "nextra/compile";
 import { MDXRemote } from "nextra/mdx-remote";
+import type { ReactNode } from "react";
 
-import styles from "../../article.module.css";
-import { articleComponents } from "../../article-blocks";
+import bands from "../../../../theme/swiss/bands.module.css";
+import { swissComponents } from "../../../../theme/swiss/blocks";
+import primitives from "../../../../theme/swiss/primitives.module.css";
+import { Prose } from "../../../../theme/swiss/prose";
+import styles from "../../../furniture.module.css";
 import { type Article, formatArticleDate, readArticle, readArticles } from "../../article-source";
 
 /** Every article is a build-time page; the site is a static export. */
@@ -30,25 +34,34 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     };
 }
 
+/** Word count of the raw body — MDX tags are stripped, markdown syntax is not; close enough for a label. */
+function countWords(body: string): number
+{
+    return body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+}
+
+function Label({ children, className }: { children: ReactNode; className?: string })
+{
+    return <p className={[bands.metaLabel, className].filter(Boolean).join(" ")}>{children}</p>;
+}
+
 function Sources({ sources }: { sources: Article["sources"] })
 {
     return (
-        <>
-            <h2 className={styles.footerHeading}>Sources</h2>
-            <ol className={styles.sources}>
+        <section className={`${primitives.grid} ${styles.sources}`}>
+            <Label>Sources</Label>
+            <ol className={styles.sourceList}>
                 {sources.map((source) => (
-                    <li key={source.url}>
-                        <a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a>
-                        {(source.publisher || source.date) && (
-                            <span className={styles.sourceMeta}>
-                                {" — "}
-                                {[source.publisher, source.date].filter(Boolean).join(", ")}
-                            </span>
-                        )}
+                    <li className={styles.source} key={source.url}>
+                        <span className={styles.sourceTitle}>
+                            <a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a>
+                        </span>
+                        <span className={styles.sourcePublisher}>{source.publisher}</span>
+                        <span className={styles.sourceDate}>{source.date}</span>
                     </li>
                 ))}
             </ol>
-        </>
+        </section>
     );
 }
 
@@ -64,39 +77,57 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
     }
 
     const compiled = await compileMdx(article.body, { filePath: `articles/${slug}.md` });
+    const words = countWords(article.body);
 
     return (
         // Pagefind indexes only pages carrying this attribute, and the docs theme puts
         // it on bulletins; without it here an article is invisible to the site search.
+        // It sits on `<article>` so the masthead and colophon the layout wraps this in
+        // stay out of the index.
         <article data-pagefind-body>
-            <header className={styles.header}>
-                <p className={styles.kicker}>Analysis</p>
-                <h1 className={styles.title}>{article.title}</h1>
-                {article.subtitle && <p className={styles.subtitle}>{article.subtitle}</p>}
-                {article.excerpt && <p className={styles.standfirst}>{article.excerpt}</p>}
-                <div className={styles.dateline}>
-                    <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
-                    <span>Written by an AI agent, reviewed before publication</span>
+            <header>
+                <div className={`${primitives.grid} ${bands.meta}`}>
+                    <Label className={bands.kicker}>Analysis</Label>
+                    <p className={bands.metaLabel}>
+                        <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+                    </p>
+                    <p className={`${bands.metaLabel} ${bands.metaRight}`}>
+                        {words.toLocaleString("en-GB")} words · {Math.max(1, Math.round(words / 220))} min
+                    </p>
+                </div>
+
+                <h1 className={article.title.length > 32 ? `${primitives.title} ${primitives.titleLong}` : primitives.title}>{article.title}</h1>
+                <hr className={bands.headerRule} />
+
+                {article.subtitle && (
+                    <div className={`${primitives.grid} ${bands.dek}`}>
+                        <Label>Argument</Label>
+                        <p className={primitives.subtitle}>{article.subtitle}</p>
+                    </div>
+                )}
+
+                <div className={`${primitives.grid} ${bands.standfirst}`}>
+                    <div>
+                        {article.excerpt && <Label>Standfirst</Label>}
+                        <p className={primitives.micro}>Written by an AI agent, reviewed before publication.</p>
+                    </div>
+                    {article.excerpt && <p className={bands.excerpt}>{article.excerpt}</p>}
                 </div>
             </header>
 
-            <div className={styles.prose}>
-                <MDXRemote compiledSource={compiled} components={articleComponents} />
-            </div>
+            <Prose>
+                <MDXRemote compiledSource={compiled} components={swissComponents} />
+            </Prose>
 
-            <footer className={styles.footer}>
-                {article.sources.length > 0 && (
-                    <div className={styles.footerSection}>
-                        <Sources sources={article.sources} />
-                    </div>
-                )}
+            <footer className={bands.footer}>
+                {article.sources.length > 0 && <Sources sources={article.sources} />}
                 {article.tags.length > 0 && (
-                    <div className={styles.footerSection}>
-                        <h2 className={styles.footerHeading}>Tags</h2>
-                        <ul className={styles.tags}>
+                    <section className={`${primitives.grid} ${styles.tags}`}>
+                        <Label>Tags</Label>
+                        <ul className={`${primitives.label} ${styles.tagList}`}>
                             {article.tags.map((tag) => <li className={styles.tag} key={tag}>{tag}</li>)}
                         </ul>
-                    </div>
+                    </section>
                 )}
             </footer>
         </article>

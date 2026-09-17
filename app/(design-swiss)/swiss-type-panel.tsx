@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import primitives from "../../theme/swiss/primitives.module.css";
-import styles from "./swiss.module.css";
+import styles from "../furniture.module.css";
 
 /** The display-type knobs, mirrored onto CSS custom properties on `<body>`. */
 export interface TypeSettings

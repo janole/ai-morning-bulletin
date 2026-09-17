@@ -6,7 +6,7 @@ import bands from "../../../../theme/swiss/bands.module.css";
 import primitives from "../../../../theme/swiss/primitives.module.css";
 import { formatArticleDate, readArticles } from "../../../(article)/article-source";
 import { formatBulletinDate, listBulletins } from "../../../(site)/bulletin-list";
-import styles from "../../swiss.module.css";
+import styles from "../../../furniture.module.css";
 import { SwissTypePanel } from "../../swiss-type-panel";
 
 export const metadata: Metadata = {

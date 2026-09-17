@@ -11,7 +11,7 @@ import { swissComponents } from "../../../../../theme/swiss/blocks";
 import primitives from "../../../../../theme/swiss/primitives.module.css";
 import { Prose } from "../../../../../theme/swiss/prose";
 import { type Article, formatArticleDate, readArticle, readArticles } from "../../../../(article)/article-source";
-import styles from "../../../swiss.module.css";
+import styles from "../../../../furniture.module.css";
 import { SwissTypePanel } from "../../../swiss-type-panel";
 
 export function generateStaticParams()
