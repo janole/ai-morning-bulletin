@@ -10,10 +10,16 @@ import { formatBulletinDate, listBulletins } from "./bulletin-list";
 /**
  * The front page: the nameplate, then everything this site has published.
  *
- * It carries no wordmark in the masthead — the nameplate below IS the masthead, and
- * printing the title twice is the one thing a front page cannot do. Everything else is
- * the article's own furniture, the same grid and rail and hairlines, which is what makes
- * this a front page of the same publication rather than a separate landing page.
+ * It carries the wordmark in the masthead like every other surface. That is a REVERSAL —
+ * this page was built without one, on the argument that the nameplate below is the
+ * masthead and a front page must not print its own title twice. The argument is sound
+ * typographically and lost to a plainer one: the bar across the top of this site is
+ * chrome, a reader learns it in one visit, and the one page where it went missing was
+ * the page they land on first. Consistency of chrome beat elegance of hierarchy.
+ *
+ * Everything else is the article's own furniture, the same grid and rail and hairlines,
+ * which is what makes this a front page of the same publication rather than a separate
+ * landing page.
  *
  * Deliberately flat and reverse-chronological: whether the front page should lead with
  * the latest bulletin is still open, and pagination and tag pages land separately. A flat
@@ -27,6 +33,10 @@ export default async function HomePage()
     return (
         <main className={`${primitives.page} ${styles.indexPage}`}>
             <nav className={bands.masthead}>
+                {/* A span rather than a link: every other surface points this home, and
+                    on the front page there is nowhere for it to go. Same type, no false
+                    affordance — and `bands.masthead a:hover` leaves it alone for free. */}
+                <span className={bands.wordmark}>{site.name}</span>
                 <span className={`${primitives.label} ${bands.mastheadLinks}`}>
                     <Link href="/articles/">Articles</Link>
                 </span>
