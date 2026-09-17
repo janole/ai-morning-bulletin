@@ -18,6 +18,18 @@ pnpm run dev     # http://localhost:3000
 pnpm run ok      # build + typecheck + lint + test
 ```
 
+## Surfaces
+
+| URL | What it is |
+| --- | --- |
+| `/` | The front page: nameplate, the articles, then every edition |
+| `/YYYY-MM-DD/` | One morning's bulletin |
+| `/articles/` | The long-form pieces, newest first |
+| `/articles/<slug>` | One article |
+
+All four render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
+says what the theme owns and what a page owns; read it before moving anything visual.
+
 ## Content is generated
 
 `content/*.mdx` is written by `pnpm run import`, never by hand — it copies each

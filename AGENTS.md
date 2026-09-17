@@ -86,11 +86,18 @@ These cost real time to rediscover. Do not "clean them up".
 
 ## Layout
 
-- `app/(site)/` — the archive index at `/`. Plain React + CSS modules, no theme.
-  Design freely; it is deliberately plain until the visual direction is settled.
-- `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs`.
-- `app/(article)/` — long-form articles at `/articles/<slug>`. The shipped design.
-- `app/(design-*)/` — candidate article designs, listed at `/design`.
+Every surface renders the Swiss theme. What separates the three route groups is which
+shell wraps it, not which design they use.
+
+- `app/(site)/` — the front page at `/`: the nameplate, the articles, the archive.
+- `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs` dressed in Swiss.
+- `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the masthead
+  and colophon; both pages wanted the same ones.
+- `theme/swiss/` — the theme, in four layers. See `docs/theme-contract.md`.
+- `app/furniture.module.css` — what this site adds on top of the theme: the sources
+  index, the tag row, the dated listing. It sits at the root of `app/` because three
+  surfaces in three route groups use it; a route group owns its layout, not its
+  vocabulary.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
 - `articles/*.md` — long-form pieces, generated; authored MDX, not escaped.
 - `scripts/import-bulletins.mjs` — the vault-to-repo copy. See **Content** above.
@@ -98,32 +105,33 @@ These cost real time to rediscover. Do not "clean them up".
   not the layouts.
 - `site-base-path.mjs` — deployment URL derivation. Covered by tests; change with care.
 
-### Article design variants
+### The design competition is over
 
-More than one article design can exist at once. A variant owns everything visual and
-shares only `app/(article)/article-source.ts`, which is data — so two designs never
-constrain each other, and deleting the folder deletes the variant.
+Swiss won and ships on every surface. The `app/(design-*)/` route groups, the `/design`
+index that listed them and the scratch type panel are deleted; git holds them if a
+rejected direction is ever worth reading again.
 
-To add one, create `app/(design-<name>)/` containing:
+While designs were competing, each variant duplicated everything visual so that one
+design's choices could not bind the next. **That rule has inverted.** Sharing is now the
+point and duplication is drift: two surfaces that both want a dated listing use the same
+one. What the theme owns, what a surface owns, and how a theme is expected to survive
+being copied to another site are set out in `docs/theme-contract.md`. Read it before
+moving anything visual out of a surface and into shared code.
 
-- `layout.tsx` — a root layout rendering `<html>` and `<body>`. Next permits one per
-  route group only while no `app/layout.tsx` exists; do not add one.
-- `design/<name>/[slug]/page.tsx` — reads `readArticle`/`readArticles`, compiles the
-  body with `compileMdx`, renders it with `MDXRemote`.
-- Its own stylesheet and its own `PullQuote`, `Figure` and `Note`. Article MDX calls
-  all three by name, so every variant must supply all three. Duplication is intended:
-  a shared component would make the first design's choices binding on the next.
+To run a fresh competition, build the candidate in its own `app/(design-<name>)/` group
+with its own root layout — Next permits one per route group only while no
+`app/layout.tsx` exists — and delete the group when it is decided.
 
-Render every field the contract carries — kicker, title, subtitle, excerpt, date,
-body, sources, tags — or the variant is not comparable to the others.
+### Deleting a route changes other pages
 
-### Variants vs. the theme
+Nextra builds its navigation from the page map, which spans the whole `app/` tree, not
+just `(content)`. The `/design` routes were being listed in the sidebar of **every
+bulletin**, so removing them changed 72 pages that nobody edited. Expect a route deletion
+to show up far from the route, and check with `compare-layout.mjs` rather than assuming.
 
-The duplication rule above applies **while designs are competing**. Once one is promoted
-to the shipping theme, the rule inverts — sharing is the point, and duplication becomes
-drift. What the promoted theme owns, what a surface owns, and how a theme is expected to
-survive being copied to another site are set out in `docs/theme-contract.md`. Read it
-before moving anything visual out of a surface and into shared code.
+That also makes positional diffs misleading: removing ten DOM nodes near the top offsets
+every index after them, and the report reads as hundreds of differences in pages that are
+otherwise untouched. Read what was removed before believing the count.
 
 ## Style
 
