@@ -8,6 +8,30 @@
  * index, tags, the archive listing, the scratch type panel — that another site using this
  * theme would not share. See `docs/theme-contract.md`. */
 
+/* ---- index page ---------------------------------------------------------- */
+
+/* A NAMEPLATE IS NOT A HEADLINE. `primitives.title` defaults to the Display scale, which is
+   right for a story headline read once, and wrong for the publication's own name — which
+   repeats on every visit and carries no news. At Display it filled two lines and shouted;
+   at 33% it sits as a mark above the archive it introduces. Heavier and untracked because
+   the negative tracking Display uses is optical compensation for very large type, and at
+   this size it only tightens.
+ *
+ * Set through the theme's own seam: `primitives.title` reads these three properties and
+ * nothing else writes them, so this is supplying a value rather than overriding a rule —
+ * no cascade tie to lose. The surface chooses the scale, the theme owns the shape.
+ *
+ * NOTE this pins the hed AGAINST the scratch type panel. The panel writes its variables
+ * inline on `body`; these sit on a nearer ancestor, so the Hed sliders no longer move this
+ * title (they still move the article's). That is intended — the value is chosen — but it is
+ * why the panel looks broken here and nowhere else. */
+.indexPage
+{
+    --title-scale: 0.33;
+    --title-weight: 700;
+    --title-tracking: 0;
+}
+
 /* ---- sources and tags ---------------------------------------------------- */
 
 .sources,

@@ -29,7 +29,7 @@ export default async function SwissLandingPage()
     const latest = bulletins[0];
 
     return (
-        <main className={primitives.page}>
+        <main className={`${primitives.page} ${styles.indexPage}`}>
             <nav className={bands.masthead}>
                 <span className={`${primitives.label} ${primitives.paren}`}>Design — Swiss</span>
                 <span className={`${primitives.label} ${bands.mastheadLinks}`}>
