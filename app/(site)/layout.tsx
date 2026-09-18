@@ -41,7 +41,7 @@ export default function SiteLayout({ children }: { children: ReactNode })
                 <main className={primitives.page}>
                     <nav className={bands.masthead}>
                         <Link className={bands.wordmark} href="/">{site.name}</Link>
-                        <span className={`${primitives.label} ${bands.mastheadLinks}`}>
+                        <span className={`${bands.metaLabel} ${bands.mastheadLinks}`}>
                             <Link href="/archive/">Archive</Link>
                             <Link href="/articles/">Articles</Link>
                         </span>

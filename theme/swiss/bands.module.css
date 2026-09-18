@@ -48,6 +48,12 @@
     gap: 1.5rem;
 }
 
+/* LOUDER THAN THE LABEL IT SITS ON, deliberately. The masthead's links take the band label's
+   type — the same size, weight and tracking as the meta row below them — so the top of the
+   page is one label system rather than two tiers a reader cannot tell apart on purpose. What
+   separates them is ink alone: navigation is stated, editorial labels are muted. Drop this
+   and the links inherit the label's muted colour, which is a legible choice too, just a
+   different one. */
 .mastheadLinks a
 {
     color: var(--ink);
@@ -77,8 +83,10 @@
    published page, and this type is read from further away than a figure number is.
 
    `primitives.label` is NOT the body tier — it is the base this composes, and what is left
-   using it directly is navigation and chrome (masthead links, the type panel, the design
-   index), plus compositions that set their own type. A band label takes this one.
+   using it directly is chrome that sets its own type. The masthead's links are no longer
+   among them: two tracked-caps tiers forty pixels apart, differing by 2px and one weight,
+   read as drift rather than as hierarchy, so they take this label too and are told apart by
+   ink instead.
 
    `composes` rather than a plain rule, for the reason at the head of this file — it
    overrides `label` on the same element. */
