@@ -452,6 +452,7 @@
     --stamp-small: 0.6875rem;
     font-family: var(--display);
     font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
     line-height: 1;
     /* Hung off the numeral's RIGHT edge, not its left. The three small lines are shorter
        than the day, so ranging them left left three ragged right edges beside the headline;
@@ -508,10 +509,10 @@
 .stampWeekday
 {
     display: block;
-    margin-top: 0.45em;
+    margin-top: 0.35em;
+    font-family: var(--display);
     font-size: var(--stamp-mid);
     font-weight: 800;
-    text-transform: uppercase;
     color: var(--ink-soft);
 }
 
@@ -520,7 +521,7 @@
 {
     display: block;
     font-size: var(--stamp-small);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.35;
     letter-spacing: 0.02em;
     text-transform: uppercase;
