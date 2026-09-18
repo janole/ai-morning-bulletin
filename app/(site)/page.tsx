@@ -65,7 +65,7 @@ export default async function HomePage()
                         not — and it is the one number on the page that names something the
                         page does not show, so it is also the way to the archive. */}
                     <p className={`${bands.metaLabel} ${bands.metaRight}`}>
-                        <Link href="/archive/">{bulletins.length} editions</Link>
+                        <Link className={styles.metaLink} href="/archive/">{bulletins.length} editions</Link>
                     </p>
                 </div>
             </header>

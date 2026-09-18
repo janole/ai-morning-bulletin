@@ -102,24 +102,6 @@
     text-align: right;
 }
 
-/* A label in this row may be a link — the front page's edition count points at the archive.
-   It keeps the label's own colour and takes a hairline underline rather than the UA's blue
-   and its visited purple, so the row stays a row of labels with one of them clickable. */
-.meta a
-{
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: var(--hairline);
-    text-decoration-color: var(--rule-strong);
-    text-underline-offset: 0.35em;
-}
-
-.meta a:hover
-{
-    color: var(--accent);
-    text-decoration-color: currentColor;
-}
-
 /* Below the wide layout the aside track can be zero wide, which would wrap the
    right-hand label one letter per line; the row becomes a plain flex line instead. */
 @media (max-width: 64rem)

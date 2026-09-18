@@ -23,6 +23,14 @@ around, build the previous commit too and compare against it —
 `node scripts/compare-css.mjs` for what they ship. Both are described in
 `docs/theme-contract.md`; the layout one is the check that decides.
 
+**`compare-layout.mjs` does not terminate, and that is not a hang.** It is a server: it
+prints a URL, and the comparison only runs once a browser opens it — only a browser can
+lay a page out. Open the URL, wait for `document.title` to read `PASS` or `FAIL`, then
+stop the server. A full sweep is 80 routes × 3 widths × 2 schemes and takes minutes;
+`--routes=`, `--widths=` and `--schemes=` cut it down. Given one argument it still starts,
+and then sits there serving nothing anyone asked for, which is what "runs forever" looks
+like from outside.
+
 ## Content
 
 `content/*.mdx` is **generated, not authored**. The bulletins are written elsewhere,

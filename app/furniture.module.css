@@ -46,10 +46,10 @@
  * nothing else writes them, so this is supplying a value rather than overriding a rule —
  * no cascade tie to lose. The surface chooses the scale, the theme owns the shape.
  *
- * ONE CALLER LEFT: the article index's "Articles". The front page dropped its nameplate for
- * a pair of column heds built on `columnHead` below, which reach the same tier through the
- * `--headline-*` seam instead. The two land within a few pixels of each other by different
- * routes, which is a near-duplicate worth collapsing the next time either is touched.
+ * TWO CALLERS: the article index's "Articles" and the archive's "Archive". The front page
+ * reaches the same tier by a different route — a pair of column heds built on `columnHead`
+ * below, through the `--headline-*` seam — and lands within a few pixels of these. A
+ * near-duplicate worth collapsing the next time either is touched.
  *
  * Put it on the element wrapping the title or on the title itself; it is read through
  * inheritance, so anything nearer that writes these wins. */
@@ -58,6 +58,31 @@
     --title-scale: 0.33;
     --title-weight: 700;
     --title-tracking: -0.02em;
+}
+
+/* A label in the meta row that is also a link — the front page's edition count points at the
+   archive. It keeps the label's colour and takes a hairline underline rather than the UA's
+   blue and its visited purple, so the row still reads as a row of labels, one of them
+   clickable.
+
+   THE SURFACE'S, NOT THE BAND'S. Written first as `.meta a` in `bands.module.css`, which put
+   a rule in the theme for a link one page happens to have; a band earns a rule when a second
+   surface needs it. Carried on the anchor itself rather than reached through a descendant
+   selector, which is also the only form available — a surface may not name a theme class in
+   a selector, because the two hash separately and the rule would match nothing. */
+.metaLink
+{
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline);
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.35em;
+}
+
+.metaLink:hover
+{
+    color: var(--accent);
+    text-decoration-color: currentColor;
 }
 
 /* ---- article header ------------------------------------------------------ */
@@ -277,11 +302,10 @@
 }
 
 /* The dek, between an article's title and its standfirst. It separates from the hed above by
-   weight and colour, not by face: this is `--text` (Inter) where the hed is `--display`
-   (Inter Tight), which is a REVERSAL. The dek started on the display face to echo the
-   hed → dek → standfirst descent the article's own page makes — but that page sets its dek
-   at 30px, where a condensed face is doing the work it exists for. At 16px it is only
-   pinched, and the same argument that justifies Inter Tight large argues against it small.
+   weight and colour, not by face: `--text` (Inter) under a hed in `--display` (Inter Tight),
+   which does NOT follow the article's own page, where the dek is condensed too. It is 30px
+   there, the size a condensed face is drawn for. At 16px the same face is only pinched, so
+   the argument that justifies Inter Tight large argues against it here.
 
    Bulletins have no equivalent — their frontmatter carries one summary, not two. */
 .indexDek
@@ -305,16 +329,21 @@
    size of a footnote holding the top slot. Inside the sentence it is still the first thing
    there, and no longer the first thing seen.
 
-   Separated by case and tracking rather than by weight. It has to be told apart from the
-   sentence it opens without being louder than it, and going bolder or darker would only
-   make it another heavy thing at the top of the row. A step smaller than the running text
-   as well, because caps at the same size tower over an x-height.
+   It is a band label (`bands.metaLabel` at the call site) and takes its case, tracking and
+   size from there: separated from the sentence it opens by shape rather than by weight, since
+   going bolder or darker would only make it another heavy thing at the top of the row. Only
+   the ink is this surface's, a tier BELOW `--ink-muted`, which is as far as the ink scale
+   goes. Mixed toward the paper rather than given a fourth token: this is the only type on the
+   site that wants to be quieter than muted, and a token earns its place by having more than
+   one caller. Mixing toward `--paper` also inverts correctly in dark mode, where quieter
+   means darker.
 
-   A tier BELOW `--ink-muted`, which is as far as the ink scale goes. Mixed toward the paper
-   rather than given a fourth token: this is the only type on the site that wants to be
-   quieter than muted, and a token earns its place by having more than one caller. Mixing
-   toward `--paper` also inverts correctly in dark mode, where quieter means darker. */
-.previewDate
+   SCOPED TO ITS CONTAINER SO THE OVERRIDE CANNOT LOSE. `label` sets `--ink-muted` on the same
+   element and is the class this one is layered over, so a bare `.previewDate` ties with it at
+   0,1,0 and wins only because this stylesheet is emitted after the theme's — the tie that has
+   already cost `.kicker` its accent once. The dateline is only ever inside an excerpt, so
+   saying so costs nothing and settles the cascade on purpose rather than by bundle order. */
+.indexExcerpt .previewDate
 {
     color: color-mix(in oklab, var(--ink-muted) 65%, var(--paper));
 }
@@ -351,15 +380,11 @@
    the page's named grid — a two-column block cannot also spend 11rem on an empty rail — so
    they start at the page's left edge, in line with the wordmark and the kicker above.
 
-   THE ORDER AND THE RATIO BOTH REVERSED. Bulletins led, on a 1.55:1 split, on the argument
-   that the ratio should say what the site publishes more of before a word is read — and it
-   publishes seventy times more bulletins than articles. What that argument missed is that
-   the page already says it three times over: the hero is a bulletin, the column beneath is
-   bulletins, and the meta row above prints the total. The count was never in doubt; what was
-   buried was the writing, in a narrow column at the right-hand edge.
-
-   So: articles first and an even split. A preview here is a hed, a dek and a standfirst —
-   an article's own page in miniature — and it needs the width to be that rather than a
+   ARTICLES LEAD, ON AN EVEN SPLIT, though the site publishes seventy times more bulletins.
+   Weighting the columns by what there is more of would only say a fourth time what the page
+   has already said three times: the hero is a bulletin, the column under it is bulletins, and
+   the meta row prints the total. A preview here is a hed, a dek and a standfirst — an
+   article's own page in miniature — and it needs half the page to be that rather than a
    headline with grey under it. Bulletins lose nothing; they still open the page. */
 .frontColumns
 {
@@ -378,10 +403,10 @@
     }
 }
 
-/* These ARE the display type now. The front page carried a tagline at the nameplate scale
-   and these had to sit under it; with that line gone there is nothing above them to defer
-   to, so they take the size and the 700 weight it used to hold. The page still has one
-   voice at the top — it is just saying "Bulletins" and "Articles" instead of a sentence.
+/* These ARE the front page's display type. Nothing above them holds that tier — the page
+   opens with a meta row and a story, not with a nameplate or a tagline — so the two section
+   heds take the nameplate's size and its 700 weight. The page still has one voice at the top;
+   it is saying "Articles" and "Bulletins" rather than a sentence.
 
    Set through the `--headline-*` tokens alone, which is the theme's own seam: no rule is
    overridden, so there is no cascade tie to lose, and everything not named here still comes
@@ -396,23 +421,25 @@
 
 /* The date as a calendar block, one part per line and three tiers of prominence:
  *
- *     17      the day, a display numeral — what a daily is indexed by
- *     Thu     the weekday, half the size
- *     Sep     the month and year, at the label tier
+ *     18      the day, a display numeral — what a daily is indexed by
+ *     WED     the weekday, under half the size and the darkest of the four
+ *     SEPT    the month and year, at the label tier
  *     2026
  *
  * Down the left edge of the bulletins column the numerals line up into a column a reader
  * can scan for a date rather than a headline, which is the whole point of the device.
  *
- * NOT uppercase and NOT tracked out, unlike every other small type on this site. The label
- * system is for things that name a function ("SOURCES", "EVERY MORNING"); this is a date on
- * a calendar page, and setting it in the display face in title case is what keeps the four
- * lines reading as one object instead of a numeral with three labels stuck under it.
+ * The day stays in title case — it is a numeral — and the three words under it are set as
+ * caps, which is what makes them read as one stack rather than as a numeral with a word
+ * hanging off it. They are NOT tracked out to the label system's 0.14em, though: that
+ * spacing is for type that names a function ("SOURCES", "EVERY MORNING") and it would pull
+ * these three lines wider than the numeral they hang under, which is the one edge the whole
+ * device depends on.
  *
- * Deliberately NOT given to the articles column. Articles are occasional, so a large day
- * numeral would claim a rhythm that is not there; they keep the plain `indexDate` line.
- * Nor to the hero, which is one story rather than a listing and carries its date in the
- * kicker; a rail for a single row is a table of one.
+ * Deliberately NOT given to the articles column, whose rows are previews rather than index
+ * entries and open with a wire dateline instead. Articles are occasional, so a large day
+ * numeral would claim a rhythm that is not there. Nor to the hero, which is one story rather
+ * than a listing and carries its date in the kicker; a rail for a single row is a table of one.
  *
  * The three sizes are custom properties rather than fixed values because the ratios between
  * them do not survive rescaling — a step that reads at a 36px numeral makes the month
@@ -434,9 +461,12 @@
     /* The whole stamp is quiet — see the numeral below. Set once and inherited, so the four
        lines separate by size and weight alone and never compete with the headline. */
     color: var(--ink-muted);
+    /* Two groups, not four lines, because they align to two different things: the day meets
+       the headline's first line and the year meets the summary's last. A column flex box with
+       the lower group pushed down is all that takes, PROVIDED the stamp is as tall as the row
+       — which is the listing's business, not the stamp's, so the stretch is set there. */
     display: flex;
     flex-direction: column;
-    height: stretch;
 }
 
 .stampLead,
@@ -447,6 +477,8 @@
     align-items: flex-end;
 }
 
+/* Inert unless something has stretched the stamp past its content; in a single-row listing
+   the two groups simply stack. */
 .stampTail
 {
     margin-top: auto;
@@ -507,21 +539,21 @@
    a front page.
 
    Its edition is therefore dropped from the column below (`slice(1, …)` in page.tsx) — the
-   lead repeating directly under itself reads as a bug. With the archive gone from this page
-   that is now the ONLY place it appears, which is fine while it is the lead and wrong the
-   moment it is not; whatever route the archive lands on has to carry it.
+   lead repeating directly under itself reads as a bug. This page is then the only one that
+   omits it, which is why `/archive/` lists every edition including the newest: the hero is a
+   placement, not a filter, and the complete run has to be complete somewhere.
 
-   A block, not a grid. The hero carried the stamp in a rail like the listing below it, which
-   made the lead look like the first row of a table; without it the hed starts at the page's
-   own left edge, in line with the wordmark and the section heds. */
+   A block, not a grid, and deliberately without the stamp the listing below carries — a rail
+   beside a single story made the lead read as the first row of a table. The hed starts at the
+   page's own left edge instead, in line with the wordmark and the section heds. */
 .hero
 {
     display: block;
-    /* NO RULES, above or below. The one above fenced the hero into a box under the meta row;
-       the one below turned out to be doing nothing the column heds were not already doing —
-       each carries a 2px rule under it, four inches further down and far more emphatic. A
-       hairline between the two read as a third edge in a stack that had two. Space separates
-       the lead from the columns now: this padding plus `frontColumns`'s own. */
+    /* NO RULES, above or below, and neither is an omission. A rule above fences the hero into
+       a box under the meta row. A rule below duplicates the column heds, which each carry a
+       2px rule a few inches further down and far more emphatic — the hairline reads as a third
+       edge in a stack that has two. Space does the separating: this padding plus
+       `frontColumns`'s own. */
     padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(2rem, 4.5vw, 3rem);
     color: inherit;
     text-decoration: none;
@@ -578,9 +610,8 @@
 }
 
 /* The article previews on the front page: the listing, freed of the page grid it normally
-   spans, with the headline raised a step. It was `columnList` while both front-page columns
-   used it; the bulletins took the stamp rail and left this with one caller, so it is named
-   for that caller now.
+   spans, with the headline raised a step. Named for its one caller — the bulletins beside it
+   are a different list class, for the reason spelled out at `stampList` below.
 
    THE HEADLINE IS LARGER HERE and nowhere else. Every other row in this vocabulary is an
    index entry — a date and a line to click. These rows are a hed, a dek and a standfirst,
@@ -635,59 +666,34 @@
 
 .stampList .indexRow
 {
-    --stamp-min-block-size: 6rem;
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 1.25rem;
     align-items: start;
     padding: 1.25rem 0;
 }
 
-/* The upper date group is positioned so it cannot size the headline's track. This strut
-   supplies the missing intrinsic constraint across both tracks: a short, one-line headline
-   may not collapse the row below the complete stamp, while taller text can still grow it. */
-.stampList .indexRow::before
-{
-    content: "";
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    min-block-size: var(--stamp-min-block-size);
-}
+/* Spanning both text rows and stretched to their full height is the whole construction: the
+   stamp's own flex box then puts the day at the top of the headline's row and the year at the
+   foot of the summary's, and `max-content` on the track above takes its width from the day
+   numeral. Nothing here asserts a size.
 
-/* The stamp spans the text's two rows but adopts their tracks as a subgrid. Its upper group
-   is taken out of track sizing so the headline still determines the first row, then pinned
-   to that row's top. The lower group remains in the second track and shares its last-baseline
-   group with the summary. That gives the two alignments the row needs at once: day to headline
-   at the top, year to the summary's final visible line at the bottom. */
+   THAT IS THE POINT, because both were asserted once. A rail fixed at `--stamp-size` cleared
+   two tabular digits by a fifth of a pixel — true only for the tracking the numeral happens to
+   carry today — and a `min-block-size` strut restated the stamp's height as a round number
+   that no longer moved when the three `--stamp-*` sizes did. A stamp left in flow measures
+   itself, which is the same answer without either number.
+
+   `align-self` rather than a height, so the row keeps deciding: taller text grows the rows and
+   the stamp follows, and a row shorter than the stamp is floored by the stamp's own content. */
 .stampList .stamp
 {
-    display: grid;
-    grid-column: 1;
     grid-row: 1 / span 2;
-    grid-template-rows: subgrid;
-    position: relative;
     align-self: stretch;
-    width: var(--stamp-size);
-    height: auto;
-}
-
-.stampList .stampLead
-{
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: 0;
-}
-
-.stampList .stampTail
-{
-    grid-row: 2;
-    align-self: last baseline;
-    margin-top: 0;
 }
 
 .stampList .indexSummary
 {
     grid-column: 2;
-    align-self: last baseline;
 }
 
 /* ---- archive ------------------------------------------------------------- */
@@ -719,6 +725,11 @@
     padding: 1.25rem 0;
 }
 
+/* TODO: the row is sized by the stamp, not by the text. In the three-track layout the headline
+   and the summary sit side by side, so the text block is half the stamp's height and the month
+   and year end up stranded in the empty band under it. Deferred deliberately — the fix is a
+   design decision (a longer summary, a smaller stamp, or the front page's two-row shape at
+   every width) and not a cascade bug. */
 .archiveList .indexSummary
 {
     grid-column: 3;
@@ -737,6 +748,7 @@
     .archiveList .stamp
     {
         grid-row: 1 / span 2;
+        align-self: stretch;
     }
 
     .archiveList .indexSummary
