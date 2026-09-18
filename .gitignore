@@ -9,3 +9,5 @@ coverage/
 .next/
 out/
 next-env.d.ts
+# Agent transcripts, written here by botbandit.config.yaml's session store.
+.sessions/

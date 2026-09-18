@@ -111,7 +111,9 @@ These cost real time to rediscover. Do not "clean them up".
   somewhere else, or set `BOTBANDIT_CONFIG_PATH`. Its approval patterns are exact
   matches unless they end in `*`, which makes them a prefix — there is no interior
   glob, so `fs_write(bulletins/*)` covers a repo-relative path and not an absolute
-  one pointing at the same file.
+  one pointing at the same file. It also redirects the session store to `.sessions/`
+  (gitignored) by a **relative** path, which resolves against the working directory
+  — the same condition that makes the config findable, so both hold or neither does.
 - **An empty `site.repository` used to fail the whole build** with nothing but
   `An error occurred in the Server Components render` and a digest — the theme
   validates `projectLink` and `docsRepositoryBase` as URLs. `app/(content)/layout.tsx`

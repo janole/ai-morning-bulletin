@@ -24,6 +24,23 @@ sessions:
     defaultProfile: bulletin
     profiles: [bulletin]
 
+# Transcripts land in `.sessions/` beside the bulletin they produced, not in the
+# shared `~/.botbandit/sessions/`, so a run's reasoning is readable next to its
+# output and prunable with it. Gitignored — a transcript is a record of one
+# morning's work, not part of the site.
+#
+# The path is relative, which resolves against the process working directory, so
+# it only lands here when botbandit is started from the repository root. That is
+# the same condition this config needs to be found at all — the loader checks the
+# working directory and the application home, and never walks up — so the two
+# cannot drift apart: run from the wrong place and you get the global config and
+# the global session store together, not a confusing half of each.
+sessionStore: bulletin
+
+sessionStores:
+    bulletin:
+        path: .sessions
+
 # ------------------------------------------------------------------------------
 # Profiles
 # ------------------------------------------------------------------------------

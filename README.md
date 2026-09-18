@@ -56,7 +56,8 @@ boba run-task tasks/update-ai-morning-bulletin.md   # from the repository root
 
 That config is loaded because it sits in the working directory, and it **replaces** the
 global one rather than merging with it — so it governs any agent session started here, not
-just the bulletin run. `AGENTS.md` has the details.
+just the bulletin run. Transcripts land in `.sessions/` (gitignored), beside the edition
+they produced. `AGENTS.md` has the details.
 
 Pushing to `main` deploys to GitHub Pages. Site-wide strings live in `site.config.ts`;
 `AGENTS.md` lists the traps worth knowing before changing the build.
