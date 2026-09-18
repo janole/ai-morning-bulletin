@@ -13,10 +13,14 @@ export function Stamp({ date }: { date: string })
 
     return (
         <time className={styles.stamp} dateTime={date}>
-            <span className={styles.stampDay}>{day}</span>
-            <span className={styles.stampWeekday}>{weekday}</span>
-            <span className={styles.stampMonth}>{month}</span>
-            <span className={styles.stampYear}>{year}</span>
+            <span className={styles.stampLead}>
+                <span className={styles.stampDay}>{day}</span>
+                <span className={styles.stampWeekday}>{weekday}</span>
+            </span>
+            <span className={styles.stampTail}>
+                <span className={styles.stampMonth}>{month}</span>
+                <span className={styles.stampYear}>{year}</span>
+            </span>
         </time>
     );
 }

@@ -87,7 +87,7 @@ export default async function HomePage()
                                     <span className={styles.indexHeadline}>{article.title}</span>
                                     {article.subtitle && <span className={styles.indexDek}>{article.subtitle}</span>}
                                     <span className={styles.indexExcerpt}>
-                                        <span className={styles.previewDate}>{formatArticleDate(article.date)}</span>
+                                        <span className={`${bands.metaLabel} ${styles.previewDate}`}>{formatArticleDate(article.date)}</span>
                                         {article.excerpt && <> — {article.excerpt}</>}
                                     </span>
                                 </Link>

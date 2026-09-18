@@ -434,6 +434,22 @@
     /* The whole stamp is quiet — see the numeral below. Set once and inherited, so the four
        lines separate by size and weight alone and never compete with the headline. */
     color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    height: stretch;
+}
+
+.stampLead,
+.stampTail
+{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.stampTail
+{
+    margin-top: auto;
 }
 
 /* THE SAME NUMERAL A BULLETIN NUMBERS ITS SECTIONS WITH. Inside a bulletin, `.prose > h2`
@@ -619,24 +635,59 @@
 
 .stampList .indexRow
 {
+    --stamp-min-block-size: 6rem;
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 1.25rem;
     align-items: start;
     padding: 1.25rem 0;
 }
 
-/* The stamp is four lines tall and the headline is one or two, so left to itself the stamp
-   sizes the first grid row and the summary starts below its last line — a hole the width of
-   the headline. Spanning both rows lets the headline and the summary size their own rows and
-   the stamp simply stand beside them. */
+/* The upper date group is positioned so it cannot size the headline's track. This strut
+   supplies the missing intrinsic constraint across both tracks: a short, one-line headline
+   may not collapse the row below the complete stamp, while taller text can still grow it. */
+.stampList .indexRow::before
+{
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    min-block-size: var(--stamp-min-block-size);
+}
+
+/* The stamp spans the text's two rows but adopts their tracks as a subgrid. Its upper group
+   is taken out of track sizing so the headline still determines the first row, then pinned
+   to that row's top. The lower group remains in the second track and shares its last-baseline
+   group with the summary. That gives the two alignments the row needs at once: day to headline
+   at the top, year to the summary's final visible line at the bottom. */
 .stampList .stamp
 {
+    display: grid;
+    grid-column: 1;
     grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+    position: relative;
+    align-self: stretch;
+    width: var(--stamp-size);
+    height: auto;
+}
+
+.stampList .stampLead
+{
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+}
+
+.stampList .stampTail
+{
+    grid-row: 2;
+    align-self: last baseline;
+    margin-top: 0;
 }
 
 .stampList .indexSummary
 {
     grid-column: 2;
+    align-self: last baseline;
 }
 
 /* ---- archive ------------------------------------------------------------- */
