@@ -316,11 +316,6 @@
    toward `--paper` also inverts correctly in dark mode, where quieter means darker. */
 .previewDate
 {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-variant-numeric: tabular-nums;
     color: color-mix(in oklab, var(--ink-muted) 65%, var(--paper));
 }
 
@@ -455,7 +450,7 @@
     font-size: var(--stamp-size);
     font-weight: 300;
     line-height: 0.95;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.1em;
 }
 
 /* The secondary ink, a step darker than everything around it including the numeral above:
@@ -468,8 +463,8 @@
     display: block;
     margin-top: 0.45em;
     font-size: var(--stamp-mid);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    text-transform: uppercase;
     color: var(--ink-soft);
 }
 
@@ -481,6 +476,7 @@
     font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0.02em;
+    text-transform: uppercase;
 }
 
 .stampMonth
