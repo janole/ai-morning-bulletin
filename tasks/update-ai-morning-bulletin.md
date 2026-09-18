@@ -1,6 +1,8 @@
 ---
 title: Update AI Morning Bulletin — daily AI news briefing
 type: task
+profile: scheduler
+model: glm-5.2:cloud
 tags:
   - ai
   - bulletin
@@ -65,6 +67,26 @@ Editions written before `coverage` existed have none. Fall back to reading their
 
 This task runs **unattended on a schedule**. Use the research tools (activate with
 `research_activate` if necessary).
+
+The `profile:` and `model:` in the frontmatter above are read straight off this document —
+`run-task` takes them from top-level frontmatter or from a `scheduled:` block, whichever is
+present. Nothing else in the frontmatter configures the run: the tools, the provider and the
+approval policy all come from the named profile, and an unattended run has no approver, so
+anything the profile does not already allow is **denied**, not queued. A command this task
+needs and the profile does not allow does not stall the run — it fails it.
+
+The rules the profile needs beyond the usual read-only set, for the self-check in
+**Procedure**:
+
+```yaml
+- { match: bash(pnpm run import*), action: allow }
+- { match: bash(pnpm run build), action: allow }
+- { match: bash(pnpm run ok*), action: allow }
+```
+
+That list is short on purpose. It is the whole difference between a run that can prove its
+own output builds and one that can only hope so; it grants no network, no publish and no
+`git push`.
 
 ## Data sources (read several of these)
 
