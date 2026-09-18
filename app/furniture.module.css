@@ -462,11 +462,11 @@
        lines separate by size and weight alone and never compete with the headline. */
     color: var(--ink-muted);
     /* Two groups, not four lines, because they align to two different things: the day meets
-       the headline's first line and the year meets the summary's last. A column flex box with
-       the lower group pushed down is all that takes, PROVIDED the stamp is as tall as the row
-       — which is the listing's business, not the stamp's, so the stretch is set there. */
+       the headline's first line and the year meets the summary's last. A column flex box
+       filling the row, with the lower group pushed to the foot of it, is what does that. */
     display: flex;
     flex-direction: column;
+    height: stretch;
 }
 
 .stampLead,
@@ -477,8 +477,6 @@
     align-items: flex-end;
 }
 
-/* Inert unless something has stretched the stamp past its content; in a single-row listing
-   the two groups simply stack. */
 .stampTail
 {
     margin-top: auto;
@@ -666,34 +664,71 @@
 
 .stampList .indexRow
 {
+    /* TODO: restates the stamp's own height as a round number, and does not move when the
+       three `--stamp-*` sizes do. It is a strut, needed because the upper group below is out
+       of flow and so contributes no height; deriving it means putting that group back in
+       flow, which shifts the lower one by 2-3px. Left asserted on purpose — see the TODO on
+       the rail width below, which is the same trade. */
+    --stamp-min-block-size: 6rem;
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 1.25rem;
     align-items: start;
     padding: 1.25rem 0;
 }
 
-/* Spanning both text rows and stretched to their full height is the whole construction: the
-   stamp's own flex box then puts the day at the top of the headline's row and the year at the
-   foot of the summary's, and `max-content` on the track above takes its width from the day
-   numeral. Nothing here asserts a size.
+/* The upper date group is positioned so it cannot size the headline's track. This strut
+   supplies the missing intrinsic constraint across both tracks: a short, one-line headline
+   may not collapse the row below the complete stamp, while taller text can still grow it. */
+.stampList .indexRow::before
+{
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    min-block-size: var(--stamp-min-block-size);
+}
 
-   THAT IS THE POINT, because both were asserted once. A rail fixed at `--stamp-size` cleared
-   two tabular digits by a fifth of a pixel — true only for the tracking the numeral happens to
-   carry today — and a `min-block-size` strut restated the stamp's height as a round number
-   that no longer moved when the three `--stamp-*` sizes did. A stamp left in flow measures
-   itself, which is the same answer without either number.
+/* The stamp spans the text's two rows but adopts their tracks as a subgrid. Its upper group
+   is taken out of track sizing so the headline still determines the first row, then pinned
+   to that row's top. The lower group remains in the second track and shares its last-baseline
+   group with the summary. That gives the two alignments the row needs at once: day to headline
+   at the top, year to the summary's final visible line at the bottom.
 
-   `align-self` rather than a height, so the row keeps deciding: taller text grows the rows and
-   the stamp follows, and a row shorter than the stamp is floored by the stamp's own content. */
+   TODO: `width` is asserted rather than measured, and clears two tabular digits by a fifth of
+   a pixel — it holds only for the tracking the numeral carries today, and a font that fails to
+   load would overflow it silently. It cannot be `max-content` while the group that sets the
+   width is out of flow. Both are worth fixing together, but only together with a decision
+   about the 2-3px: the in-flow construction bottom-aligns the year's BOX with the summary's,
+   where this one aligns their BASELINES, which is the better typography. */
 .stampList .stamp
 {
+    display: grid;
+    grid-column: 1;
     grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+    position: relative;
     align-self: stretch;
+    width: var(--stamp-size);
+    height: auto;
+}
+
+.stampList .stampLead
+{
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+}
+
+.stampList .stampTail
+{
+    grid-row: 2;
+    align-self: last baseline;
+    margin-top: 0;
 }
 
 .stampList .indexSummary
 {
     grid-column: 2;
+    align-self: last baseline;
 }
 
 /* ---- archive ------------------------------------------------------------- */
@@ -748,7 +783,6 @@
     .archiveList .stamp
     {
         grid-row: 1 / span 2;
-        align-self: stretch;
     }
 
     .archiveList .indexSummary
