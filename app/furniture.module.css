@@ -61,9 +61,14 @@
 }
 
 /* A label in the meta row that is also a link — the front page's edition count points at the
-   archive. It keeps the label's colour and takes a hairline underline rather than the UA's
-   blue and its visited purple, so the row still reads as a row of labels, one of them
-   clickable.
+   archive. Undecorated, in the label's own colour, accenting on hover: the same three lines
+   the masthead's links take, which is deliberate rather than coincidental. At 13px, caps and
+   0.12em of tracking, an underline sits far enough below the baseline to read as a rule under
+   the row rather than as a mark on a word, and the row stops being a row of labels. The
+   affordance is not lost with it: the masthead one line above says Archive outright.
+
+   What the rule is really for is the UA's blue and its visited purple, both of which would
+   land in the middle of a set of tracked caps.
 
    THE SURFACE'S, NOT THE BAND'S. Written first as `.meta a` in `bands.module.css`, which put
    a rule in the theme for a link one page happens to have; a band earns a rule when a second
@@ -73,16 +78,12 @@
 .metaLink
 {
     color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: var(--hairline);
-    text-decoration-color: var(--rule-strong);
-    text-underline-offset: 0.35em;
+    text-decoration: none;
 }
 
 .metaLink:hover
 {
     color: var(--accent);
-    text-decoration-color: currentColor;
 }
 
 /* ---- article header ------------------------------------------------------ */
