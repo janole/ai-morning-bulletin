@@ -41,5 +41,10 @@ for MDX, and regenerates `content/_meta.js`. To publish a single day:
 pnpm run import -- --only=2026-09-15
 ```
 
+What writes them in the first place is `tasks/update-ai-morning-bulletin.md` — the daily
+briefing task, run by an agent on a schedule. It lives here rather than beside the
+scheduler so that a frontmatter field and the surface that renders it change in one
+commit; its **frontmatter contract** section is the agreement between the two.
+
 Pushing to `main` deploys to GitHub Pages. Site-wide strings live in `site.config.ts`;
 `AGENTS.md` lists the traps worth knowing before changing the build.

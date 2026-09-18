@@ -49,6 +49,17 @@ the next import silently discards — fix the source, then re-import.
 The import is one-directional by design: the source directory is a database-synced
 document store that must never be built from, checked out into, or written back to.
 
+**What writes them is `tasks/update-ai-morning-bulletin.md`**, kept here rather than beside
+the scheduler that runs it. Its *frontmatter contract* section is the agreement between the
+generator and this site, so a new field and the surface that renders it land in one commit.
+Each field there has exactly one consumer, which is the rule the first version broke:
+`description` was both the public standfirst and the machine-readable memory the next
+morning reads, the machine won, and 73 editions carry a median of 700 characters of
+semicolon-separated inventory that the front page prints as its standfirst. When adding a
+field, say who reads it — and expect the old editions not to have it. The site degrades
+(`teaser` falls back to `description`, `topics` to `tags` minus the base four); it does not
+assume.
+
 ## Known traps
 
 These cost real time to rediscover. Do not "clean them up".

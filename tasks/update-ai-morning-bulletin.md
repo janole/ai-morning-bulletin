@@ -1,0 +1,457 @@
+---
+title: Update AI Morning Bulletin — daily AI news briefing
+type: task
+tags:
+  - ai
+  - bulletin
+  - scheduled-task
+  - news
+  - morning-briefing
+---
+
+# Update AI Morning Bulletin — daily AI news briefing
+
+Produce a fresh, high-signal **AI Morning Bulletin** document each morning: the latest AI
+news across **models/companies**, **coding**, and **new apps/services**, with sourced
+reporting plus an **insider-commentary layer** that connects the dots.
+
+This file is the task's source of truth and lives in the site repository, beside the code
+that renders what it produces. A frontmatter field and the surface that reads it can then
+change in one commit. The scheduler's own state — cron, executor, credentials — is not
+here; it stays with the scheduled task.
+
+## Target document
+
+- A **new** dated file each run: `bulletins/ai-morning-bulletin-YYYY-MM-DD.md`
+  (where `YYYY-MM-DD` is **today**)
+- Do **not** overwrite previous bulletins — they are the historical archive
+  - Use `document_create` for a new day;
+  - if a file for today already exists (e.g. a re-run), use `document_update` to replace
+    its body.
+
+## When to run
+
+Scheduled once a day, but designed to be **repeatable**: each run rebuilds the bulletin
+from fresh sources.
+
+## Continuity — NEW vs. ESCALATING vs. CARRYOVER
+
+The bulletin is a daily serial, not a standalone recap — cover the **delta**, not the
+story. Before drafting, classify every candidate story against the previous editions:
+
+- **NEW** — not covered in a previous edition → full treatment.
+- **ESCALATING** — covered before, but there is a **new primary fact** since the last
+  edition: a new number, an official confirmation of a rumor, a regulator actually acting,
+  a major fresh thread on a *new development*. Cover **only the delta**, opening with a
+  one-line recap ("as covered Wednesday: …"). The test is concrete: *new primary source or
+  new number — new commentary on the same facts does not qualify.*
+- **CARRYOVER** — covered extensively before, nothing materially new → degrade to a
+  one-line bullet in **🔁 Still developing**, or a "(carryover)" row in the models table.
+  Never re-explain a carryover.
+
+**The TL;DR is delta-first:** a story covered in a previous edition earns a TL;DR bullet
+only when it is ESCALATING.
+
+**Classify from `coverage`, not from prose.** Previous editions carry a structured
+`coverage` list (see the frontmatter contract). Read the last three editions' `coverage`
+and match candidates by `id`: an id you do not find is NEW; an id you find with a new
+primary fact is ESCALATING; an id you find with nothing new is CARRYOVER. That is a set
+comparison, not a reading-comprehension exercise, and it is the reason the field exists.
+
+Editions written before `coverage` existed have none. Fall back to reading their
+`description` prose for those, and do not backfill them from here.
+
+## Approval / unattended execution
+
+This task runs **unattended on a schedule**. Use the research tools (activate with
+`research_activate` if necessary).
+
+## Data sources (read several of these)
+
+| Source             | Tool                                                                                  | What it yields                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| HN front page      | `hackernews_top({ list: "top", limit: 30 })`                                          | Day's highest-signal stories (points + comments)                                       |
+| HN search — models | `hackernews_search({ query, tags:["story"], sort:"date", numericFilters, limit:25 })` | Model/company news                                                                     |
+| HN search — coding | same, queries around "AI coding agent / Claude Code / Codex / Cursor / MCP"           | Coding-tool news                                                                       |
+| HN search — apps   | same, queries around "AI app / service / launch"                                      | New apps/services                                                                      |
+| HN discussion      | `hackernews_thread({ id, depth:1, limit:10-12 })` for the 3-5 biggest items           | Nuance, counter-takes, the "why"                                                       |
+| Web — models       | `web_search`                                                                          | Official announcements + non-HN coverage (Axios, FT, BI, Verge, Guardian, AP, Reuters) |
+| Web — coding       | `web_search`                                                                          | Tool changelogs/releases (Claude Code, Codex CLI, Cursor)                              |
+| Web — apps         | `web_search`                                                                          | Product launches the HN crowd misses (e.g. Meta, Google)                               |
+| Format reference   | `document_read` on `bulletins/ai-morning-bulletin-2026-07-08.md`                      | The canonical example to match in structure & voice                                    |
+| Coverage ledger    | `document_read` yesterday's bulletin + the `coverage` frontmatter of the 2 editions before | NEW / ESCALATING / CARRYOVER classification                                        |
+| Today's date       | session current-date context (avoid shell)                                            | Filename + header date                                                                 |
+
+**Time window.** Search HN with `created_at_i` > (now − 7 days), but **prioritize today /
+yesterday / day-before**. Include items up to a week old **only when they are genuinely
+important** or supply essential context for a current story (e.g. a regulatory backstory).
+Always run HN searches in parallel; fetch threads only for the few highest-leverage items.
+
+**Web search fallback.** If `web_search` errors (token/provider issue), do not abort — fall
+back to **HN-only**, and add a single one-line note at the **bottom** of the bulletin:
+*"Web search was unavailable this edition — HN-only."* (this is the only permitted footer
+line — not a `*Compiled …*` block). Future runs will restore full sourcing.
+
+**Derived queries — mine the threads, don't just read them.** HN has a strong
+US/English-language bias and routinely misses policy and geopolitics stories: it had *zero*
+story hits on the July 2026 Reuters scoop that China was weighing curbs on overseas access
+to its own frontier models — even though that was the direct counterpart to the US gating
+of Mythos/GPT-5.6. The threads compensate: discussion on a big story often flags the
+adjacent theme before it becomes its own HN post. So treat HN threads as a **lead
+generator**, not just a source of quotes — scan the comments on the biggest items for
+adjacent/predictive themes (other actors, counter-moves, "X is coming," regulatory
+follow-ons) that aren't yet standalone stories, derive 2-4 web-search queries from them,
+and fold those into the web sweep. Phrase derived queries **broadly around the theme**, not
+narrowly around the prediction, so you catch whichever direction the real news actually
+took. HN discussion is the lead; web search is the catcher.
+
+## Sourcing & fact-checking rules
+
+1. **Attribute and hedge.** Every factual claim ties to a source. Use "reported" / "per
+   Axios" / "reportedly" for press-sourced claims; reserve plain assertions for primary
+   sources (official blogs, release notes). Model names, prices, dates, and access scopes
+   must be sourced — never guessed.
+2. **Separate news from opinion.** Reported news is normal prose. **Your analysis lives
+   only in marked commentary blocks** (below) — never blended into a news sentence as if it
+   were fact.
+3. **Verify model/version claims against multiple sources** where possible. HN commenters'
+   version numbers (e.g. "GPT-5.5", "Opus 4.8") are sentiment, not fact — attribute as
+   community framing or omit.
+4. **No invention.** Don't fabricate launches, prices, or dates. If a rumor can't be
+   sourced, drop it.
+5. **Significance over volume.** A 500-pt HN thread or an Axios scoop leads; a low-pt Show
+   HN earns a one-line mention at most. Lead with what's *important*, not what's *newest*.
+6. **Link every story.** Inline markdown links per the Linking rules below — the reader
+   must never have to Google a story the tools already returned a URL for.
+
+### Linking rules
+
+- **Header quote:** if the sourced form is used, the attribution carries an inline link to
+  the quote's source (URL copied verbatim from a tool result). The editorial-epigraph form
+  carries no link. This link may be a story's first mention; the same story can still carry
+  its own link again below.
+- **Body items:** link the attribution inline — "(per [The Verge](https://…))". For
+  HN-sourced items link both the artifact and the discussion:
+  `([article](https://…) · [HN](https://news.ycombinator.com/item?id=<id>))`.
+- **Models table:** put the links in the Source column.
+- **TL;DR:** **exactly one link per bullet** — the primary source, on the source mention.
+  Zero links in a TL;DR bullet is a violation, not a style choice; one is the cap so the
+  skim layer stays skimmable.
+- **First mention carries the link.** A story's first appearance in the bulletin (usually
+  TL;DR or 🚨) is where its link lives — never defer a story's only link to the models
+  table or a lower section. Later mentions of the same story may stay plain, or link a
+  *different* artifact (e.g. the HN discussion vs. the article). This applies to the top
+  sections (🔮, 🚨, 🏛️) too: link each load-bearing story on first reference unless it is
+  already linked above.
+- **Never invent a URL.** Use only URLs copied verbatim from tool results (`hackernews_*`
+  returns story URLs + item ids; `web_search` returns result URLs). The one allowed
+  construction is an HN item link built from a returned id. If no URL was captured for a
+  claim, keep the plain-text attribution — a missing link is fine; a wrong link is not.
+
+## Insider commentary — the two-layer system
+
+This is what turns a recap into a briefing. Use **both** layers, selectively.
+
+### Layer 1 — `🔮 The strategic read` (one section, right after the TL;DR)
+
+A numbered list of **2-3 cross-story threads** — the 30,000-ft synthesis no single item
+gives you. Each thread connects multiple news items into one strategic claim (e.g. "the
+frontier unbundles by capability *type*, not level"; "the real fight is model+coding-surface
+bundles, not models"; "retention warfare is live"). This is the signature of the bulletin;
+always include it.
+
+### Layer 2 — `💡 Insider take` (inline, only where earned)
+
+A block-quote callout placed inline after a specific item, **only when the take is
+non-obvious and substantial**. Format:
+
+```
+> 💡 **Insider take — <sharp label>.** <2-4 sentences of analysis: the why, the
+> counter-move, the second-order effect, the cross-reference to another item.>
+```
+
+### Rules (hold the line every run)
+
+- **Earned, not scheduled.** A `💡` appears only when there's a genuinely non-obvious read.
+  Items with nothing to add stay clean. Expect ~4-7 per edition, never one per item.
+- **Marked as opinion.** Always a `💡 Insider take` block-quote, so news vs. analysis never
+  blurs.
+- **Cross-reference other items** in the same bulletin (e.g. a Fable 5 take pointing at
+  GPT-5.6) — that's the connective tissue that makes it feel "insider."
+- **Be concrete and opinionated**, not hedged filler. "This is a retention counter-move
+  timed to the launch" beats "this may have strategic implications."
+- **Examples of good takes:** a model release → which coding surface it lands in; an
+  access-policy change → which competitor move it counters; a gating decision → what
+  capability type the regime is really drawing the line at; a big-lab launch → the
+  distribution advantage or branding read.
+
+## Output format
+
+Write these sections, in order. Match the voice of the previous bulletins (like
+`bulletins/ai-morning-bulletin-2026-07-08.md`):
+
+1. **Header** (see below) — the masthead line + the day's themed quote block. No
+   `Sources this edition:` line.
+2. **TL;DR — the 60-second version:** ~7-9 bullet points, the highest-signal items, bold
+   lead-ins. This is the skim layer. Every bullet carries **exactly one link** (see Linking
+   rules). **Delta-first:** a story from a previous edition appears here only when
+   ESCALATING.
+3. **🔮 The strategic read** — the section header is exactly `## 🔮 The strategic read`,
+   with **no subtitle** (no "— three threads to hold in your head", no trailing count). 2-3
+   numbered threads (Layer 1).
+4. **🚨 Breaking today** *(only if same-day news warrants)* — a dedicated section for the
+   freshest development.
+5. **🏛️ The Big Picture:** the dominant narrative of the week, with timeline + synthesis +
+   a `💡` take.
+6. **🧠 Models on the move:** a markdown table (Model / Maker / Status / Source), then
+   short prose for the items needing color, with `💡` takes where earned.
+7. **🎨 Big-lab launch** *(only if a top-tier lab shipped something major this window)* —
+   e.g. Meta/Google/OpenAI/Anthropic product launch.
+8. **💻 AI & Coding:** today's coding news first, then the rest. Include `💡` takes on the
+   highest-leverage items (e.g. a model→coding-surface read).
+9. **🚀 New apps & services:** the standout launch gets a paragraph; smaller ones get
+   one-line bullets.
+10. **🔁 Still developing:** one-line bullets for CARRYOVER stories — the ongoing-story
+    ledger a reader can track day to day. Drop when empty.
+11. **👀 What to watch this week:** 4-5 numbered items — imminent launches, cliffs,
+    expected follow-ons.
+12. **📰 Notable context & opinion:** 3-5 bullets of analysis pieces / Tell HN / research.
+13. **Footer:** **none.** Do **not** emit a `*Compiled …*` block — no compile date, no
+    source list, no "scheduled, unattended run" / "want it daily?" reminder, no trailing
+    `---` divider to introduce one. The bulletin ends on its last content section. The
+    **only** permitted footer line is the one-line HN-only note **when web search was
+    unavailable this edition**; otherwise emit nothing.
+
+Drop any section that has no content this run (e.g. no big-lab launch). Keep tables tight.
+Use emoji section markers consistently so the eye can navigate.
+
+**No link leakage.** The bulletin body and footer must **never** contain `[[doc:...]]`
+wikilinks, internal document paths, vault paths, or task/spec references. Those are an
+internal concern; the bulletin is public-facing output and must read as self-contained.
+Cross-references between *bulletin items* are fine (e.g. "see the 🔮 thread"), but never
+link out to internal documents.
+
+## Header
+
+The document must start with:
+
+```
+# ☀️ AI Morning Bulletin — <Weekday>, <YYYY-MM-DD>
+
+> *<the day's quote — see "The header quote" below>*
+```
+
+There is **no** `Sources this edition:` line and **no** static "no-fluff, high-signal"
+tagline — both are removed.
+
+### The header quote
+
+A single quote block under the masthead that captures **this edition's dominant theme** —
+the same story/thread as the `headline`. Generate it **fresh every run**. Two forms, in
+priority order; pick exactly one:
+
+1. **Sourced quote (preferred).** A short line quoted **verbatim** from today's reporting
+   (an exec, researcher, official, or notable commentator that appears in a tool result),
+   when one genuinely captures the theme and can be safely attributed. Quote in italics;
+   attribution on its own line with an **inline link** to the source:
+
+   ```
+   > *"<verbatim quote, ≤ ~20 words>"*
+   >
+   > — <Name>, [<Outlet>](https://…)
+   ```
+
+   Use only words copied **verbatim** from a tool result, with a URL copied **verbatim**
+   from that same result. **Never fabricate, paraphrase-then-quote, or guess an attribution
+   or link.** If you cannot source *both* the exact words and the URL, do not use this form
+   — fall back to the epigraph.
+
+2. **Editorial epigraph (fallback).** When no safe sourced quote fits, write one original
+   sentence in the bulletin's **own voice** distilling the day's dominant theme — evocative
+   and specific to today's findings, never a generic tagline. No attribution:
+
+   ```
+   > *<one sharp sentence — the day's theme, in the bulletin's voice>*
+   ```
+
+## The frontmatter contract
+
+Seven fields carry meaning, and each has exactly one consumer — plus `type: note`, which is
+vault taxonomy that the site's import strips. That one-consumer rule is what the old
+version broke: `description` was asked to be a public summary *and* the machine-readable
+memory the next morning reads, the machine won because it was the reader with a spec, and
+the result — a median of 700 characters of semicolon-separated inventory, 1125 at its
+longest — was rendered verbatim as the front page's standfirst.
+
+Write every field on every run, including re-runs via `document_update`. A field that goes
+missing or `null` is a defect.
+
+```yaml
+title: "AI Morning Bulletin — 2026-09-18"
+headline: Labs Race to Own the Workflow as the Safety Coalition Fractures
+teaser: >-
+  Anthropic folded Cowork into Claude while OpenAI opened a legal vertical, and the
+  voluntary safety pact lost its third signatory in a month.
+description: >-
+  Anthropic merges Cowork into Claude, OpenAI launches Astra for Law, and a third lab
+  exits the safety coalition.
+type: note
+tags: ["ai", "bulletin", "news", "morning-briefing"]
+topics: ["anthropic", "openai", "coding-agents", "regulation"]
+coverage:
+  - id: anthropic-cowork-claude
+    line: Anthropic merged Cowork into Claude with Docs, Slides and Design, competing directly with Microsoft 365.
+    url: https://www.anthropic.com/news/...
+    status: new
+  - id: openai-astra-law
+    line: OpenAI launched Astra for Law with a dedicated US legal search index.
+    url: https://openai.com/index/...
+    status: new
+  - id: safety-coalition-exits
+    line: A third lab left the voluntary safety coalition, the second exit this month.
+    url: https://www.reuters.com/...
+    status: escalating
+```
+
+### `title` — the archive's spine
+
+**Exactly** `AI Morning Bulletin — YYYY-MM-DD`, never an editorial title. The date format is
+what orders the archive. The editorial line goes in `headline` and nowhere else.
+
+### `headline` — the public post title
+
+One line, title case, no date, no "AI Morning Bulletin" prefix. Names the day's single most
+consequential story or theme.
+
+**Budget: ≤ 80 characters. Hard cap 90.** This is measured, not a matter of taste. In the
+archive listing a headline sets at 22px in a 384px column, which gives:
+
+| length | lines |
+| ------ | ----- |
+| 49–77 chars | 2 |
+| 74–104 chars | 3 |
+| 107–117 chars | 4 |
+
+Three of the first 73 editions ran to four lines and broke the listing's rhythm; the median
+was 77. Eighty keeps almost every edition at two lines without flattening the writing.
+
+### `teaser` — the standfirst
+
+**What the front page and the archive print under the headline.** One or two sentences,
+written for a person: the day's story in plain prose, not an inventory. No semicolon lists,
+no parenthetical outlet attributions, no HN metadata.
+
+**Budget: ≤ 240 characters**, which is one line on the front page's hero at desktop width.
+
+The test: read it aloud. If it sounds like a list of everything that happened, it is a
+`coverage` ledger wearing a standfirst's clothes — rewrite it.
+
+### `description` — the meta line
+
+**What search engines and social cards show, and nothing else.** One sentence, **≤ 155
+characters**, because that is where Google truncates. It may be a tightened `teaser`; it may
+not be a paragraph.
+
+### `tags` — the vault's taxonomy
+
+Exactly the four base tags: `["ai", "bulletin", "news", "morning-briefing"]`. They are what
+makes the document store filterable. They are **not** public — every edition carries all
+four, so they distinguish none of them, and the site does not render them.
+
+### `topics` — the public tags
+
+2-5 topical tags for this edition's dominant stories: actors, models, themes (`openai`,
+`anthropic`, `open-weights`, `pricing`, `china`, `regulation`, `coding-agents`). Lowercase
+kebab-case. **These are rendered on the bulletin page.**
+
+**Reuse topics from the recent editions you read** whenever the topic recurs. Invent a new
+one only for a genuinely new topic, never a synonym of an existing one — a tag that appears
+once is noise, and the value is entirely in matching across days.
+
+### `coverage` — the ledger the next edition reads
+
+The structured record of what this edition actually covered, and the single input to
+tomorrow's NEW/ESCALATING/CARRYOVER classification. **8-12 entries**, one per story that got
+real treatment (roughly the TL;DR set plus anything with its own section).
+
+| key | meaning |
+| --- | ------- |
+| `id` | Stable kebab-case slug for the *story*, not the article — `openai-astra-law`, not `openai-launches-astra-for-law-today`. **Reuse the previous edition's id** when continuing a story; that match is the whole mechanism. |
+| `line` | One factual sentence. No opinion, no hedging prose, no links. |
+| `url` | The primary source, copied verbatim from a tool result. |
+| `status` | `new`, `escalating`, or `carryover` — as classified for *this* edition. |
+
+Ids are the part to get right. `anthropic-cowork-claude` covered today and continued next
+week must carry the same id both times, or the serial silently restarts.
+
+### What the site does with a missing field
+
+The 73 editions written before this contract have no `teaser`, no `topics` and no
+`coverage`. The site degrades rather than breaking: it falls back to `description` where a
+`teaser` is missing, and to `tags` minus the four base tags where `topics` is missing. Those
+editions will keep showing their long descriptions until they are backfilled, which is a
+separate job and not this task's.
+
+**Do not backfill from this task.** It writes today's edition and never modifies a previous
+one.
+
+## Procedure
+
+1. **Get the date.** Read today's date from the session's current-date context (avoid shell
+   — `bash` is the only approval-gated tool); that's the `YYYY-MM-DD` for the filename and
+   header.
+2. **Enable research + gather HN.** Call `research_activate`, then run HN searches (top +
+   models + coding + apps) **in parallel**. Use a ~7-day `created_at_i` window.
+3. **Dig deeper into the biggest items.** For the 3-5 highest-signal items, fetch
+   `hackernews_thread` (depth 1, ~10-12 comments) to extract nuance and the sharpest takes.
+4. **Mine the threads → derive queries.** Scan those threads' comments for
+   adjacent/predictive themes that are not yet standalone HN stories — other actors
+   (countries, labs), counter-moves, "X is coming," regulatory follow-ons. Derive 2-4
+   web-search queries from those themes, phrased **broadly around the theme**. (Worked
+   example: the Mythos/GPT-5.6 threads were full of "Chinese models" chatter → a derived
+   query like "China AI model restrictions" caught the July 7 Reuters scoop "China weighs
+   curbs on overseas access to its advanced AI models," which had **zero** HN story hits.)
+5. **Web sweep — fixed topics + derived queries.** Run `web_search` in parallel for:
+   today/yesterday's AI news, coding-tool updates, new app launches, **and the derived
+   queries from step 4**. If web_search fails, note it and proceed HN-only.
+6. **Read the example + the coverage ledger.** `document_read` on
+   `bulletins/ai-morning-bulletin-2026-07-08.md` to calibrate structure, voice and
+   commentary style (the style canon — do not restyle against newer editions). Then read
+   yesterday's bulletin in full plus the **`coverage` frontmatter of the two editions
+   before**, and classify every candidate story NEW / ESCALATING / CARRYOVER by matching
+   `id` (see Continuity).
+7. **Synthesize.** Identify the 2-3 cross-story threads for the strategic read; identify
+   the ~4-7 items that earn a `💡` take.
+8. **Draft.** Write all sections per the output format. Attribute every claim; link every
+   story per the Linking rules; mark all analysis as `💡` or in the 🔮 section.
+9. **Verify.** Re-read against this checklist:
+   - Are model names, prices and dates sourced? Is every opinion in a marked block?
+   - Is every URL copied verbatim from a tool result?
+   - Is the header a **single themed quote block** — and if sourced, are the words and the
+     link both verbatim from the same result?
+   - Is there **no** `*Compiled …*` footer block? No `[[doc:...]]` or internal paths
+     anywhere?
+   - Does every TL;DR bullet carry exactly one link, and every story a link at first
+     mention? Is every CARRYOVER a one-liner?
+   - **Frontmatter:** all eight keys present (`title`, `headline`, `teaser`, `description`,
+     `type`, `tags`, `topics`, `coverage`)? `title` the fixed date form and `headline` not
+     in it? `headline` ≤ 80 chars? `teaser` ≤ 240 and free of inventory voice? `description`
+     ≤ 155? `topics` 2-5 and reused where the topic recurs? `coverage` 8-12 entries with
+     stable ids carried over from the previous edition where the story continues?
+10. **Write.** `document_create` at `bulletins/ai-morning-bulletin-YYYY-MM-DD.md` (or
+    `document_update` if today's file already exists), with the full frontmatter contract.
+
+## Post-run
+
+- Do **not** modify previous bulletins or this task document.
+- If web_search was down, the bottom-of-bulletin note already covers it; no extra action.
+- If a genuinely huge story broke too late to fully source, include it in **👀 What to
+  watch** rather than overclaiming in the body.
+
+## Notes
+
+- **Voice:** confident, synthesized, "why it matters" — not a link dump. The reader should
+  finish feeling *ahead* of the news, not just scrolled-at.
+- **Length:** as long as the news warrants; favor cutting filler over padding.
+- **Consistency:** the section markers, the 🔮/💡 convention, and the TL;DR-first shape are
+  the product. Keep them stable across runs so the reader's eye learns the layout.
