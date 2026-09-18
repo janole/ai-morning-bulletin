@@ -108,3 +108,13 @@
 {
     font-style: normal;
 }
+
+/* The space the article's tag row gets from `bands.footer` wrapping it. This one has no
+   wrapper — the docs shell supplies the closing chrome below it — so the prose, which ends
+   tight on its end mark by design, would otherwise put that accent square directly on the
+   hairline. Placement only: what the row LOOKS like is furniture's, shared with the article.
+   The same clamp `bands.footer` uses, so both surfaces open their closing matter alike. */
+.tags
+{
+    margin-top: clamp(3rem, 7vw, 6rem);
+}

@@ -40,7 +40,7 @@ const DocsShell = getDocsMDXComponents().wrapper;
 function Tags({ tags }: { tags: string[] })
 {
     return (
-        <section className={`${primitives.grid} ${furniture.tags}`}>
+        <section className={`${primitives.grid} ${furniture.tags} ${styles.tags}`}>
             <p className={bands.metaLabel}>Tags</p>
             <ul className={`${primitives.label} ${furniture.tagList}`}>
                 {tags.map((tag) => <li className={furniture.tag} key={tag}>{tag}</li>)}
