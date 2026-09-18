@@ -23,13 +23,21 @@ around, build the previous commit too and compare against it —
 `node scripts/compare-css.mjs` for what they ship. Both are described in
 `docs/theme-contract.md`; the layout one is the check that decides.
 
-**`compare-layout.mjs` does not terminate, and that is not a hang.** It is a server: it
-prints a URL, and the comparison only runs once a browser opens it — only a browser can
-lay a page out. Open the URL, wait for `document.title` to read `PASS` or `FAIL`, then
-stop the server. A full sweep is 80 routes × 3 widths × 2 schemes and takes minutes;
-`--routes=`, `--widths=` and `--schemes=` cut it down. Given one argument it still starts,
-and then sits there serving nothing anyone asked for, which is what "runs forever" looks
-like from outside.
+**`compare-layout.mjs` drives its own browser and exits with a code.** Only a browser can
+lay a page out, so it still serves both exports from one origin — but it now launches
+headless Chrome over the DevTools protocol, reads the verdict, and exits 0 on `PASS`,
+1 on `FAIL`, 2 if it could not find a browser (`CHROME_PATH` overrides the search; it
+needs no npm dependency). A full sweep is 80 routes × 4 widths × 2 schemes and takes about
+90 seconds; `--routes=`, `--widths=` and `--schemes=` cut it down, `--jobs=` and
+`--timeout=` tune it. Pass `--serve` to get the old behaviour and drive it yourself.
+
+It is a **self-comparison oracle**: run it against a copy of the same export and anything
+other than `PASS 640/640` is a bug in the tool, not in the site. Three flake classes were
+fixed that way and all three are still latent — forced schemes being overwritten by
+next-themes' hydration, snapshots taken while the DOM is still settling, and colours caught
+mid-transition, which serialize as `oklab()` while animating and `lab()` once landed. If
+the sweep starts reporting diffs it cannot explain, check it against itself before
+believing a word of it.
 
 ## Content
 
