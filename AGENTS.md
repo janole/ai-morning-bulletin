@@ -41,13 +41,17 @@ believing a word of it.
 
 ## Content
 
-`content/*.mdx` is **generated, not authored**. The bulletins are written elsewhere,
-one per morning, and copied in by `pnpm run import` (`scripts/import-bulletins.mjs`),
-which also regenerates `content/_meta.js`. Editing a bulletin page by hand is a change
-the next import silently discards — fix the source, then re-import.
+`content/*.mdx` is **generated, not authored**. The bulletins are written one per morning
+into `bulletins/` and compiled by `pnpm run import` (`scripts/import-bulletins.mjs`), which
+escapes the prose for MDX, strips the wayfinding emoji and regenerates `content/_meta.js`.
+Editing a bulletin page by hand is a change the next import silently discards — fix the
+source, then re-import.
 
-The import is one-directional by design: the source directory is a database-synced
-document store that must never be built from, checked out into, or written back to.
+**`bulletins/` is not the archive.** It holds today's edition and one reference edition the
+generator matches its structure against; every past edition lives only in `content/`, which
+is what `_meta.js` is rebuilt from. That is what lets a single-day import leave the other
+seventy alone. Editions written before the repo held them came in through `--source`, from a
+database-synced store that must never be built from, checked out into, or written back to.
 
 **What writes them is `tasks/update-ai-morning-bulletin.md`**, kept here rather than beside
 the scheduler that runs it. Its *frontmatter contract* section is the agreement between the
@@ -99,6 +103,15 @@ These cost real time to rediscover. Do not "clean them up".
   index. Adding a shared root layout defeats that.
 - **`fetch-depth: 0` in the workflows** feeds Nextra's "Last updated" line. At the
   default depth of 1 every page claims the deploy commit's date.
+- **`botbandit.config.yaml` at the root shadows the global one for any agent session
+  started here.** botbandit loads the *first* config it finds — cwd, then
+  `~/.botbandit/` — and does not merge them, so a session started in this directory
+  gets one profile, deny-by-default approvals and no daemon. That is right for the
+  daily bulletin run and wrong for everything else; start general-purpose sessions
+  somewhere else, or set `BOTBANDIT_CONFIG_PATH`. Its approval patterns are exact
+  matches unless they end in `*`, which makes them a prefix — there is no interior
+  glob, so `fs_write(bulletins/*)` covers a repo-relative path and not an absolute
+  one pointing at the same file.
 - **An empty `site.repository` used to fail the whole build** with nothing but
   `An error occurred in the Server Components render` and a digest — the theme
   validates `projectLink` and `docsRepositoryBase` as URLs. `app/(content)/layout.tsx`
@@ -127,8 +140,12 @@ shell wraps it, not which design they use.
   surfaces in three route groups use it; a route group owns its layout, not its
   vocabulary.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
+- `bulletins/*.md` — the authored form of today's edition, plus the reference edition.
 - `articles/*.md` — long-form pieces, generated; authored MDX, not escaped.
-- `scripts/import-bulletins.mjs` — the vault-to-repo copy. See **Content** above.
+- `scripts/import-bulletins.mjs` — compiles `bulletins/` into `content/`. See **Content**.
+- `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
+  and the allowlist that bounds it. See **Known traps**.
+- `tasks/update-ai-morning-bulletin.md` — what that agent is told to do.
 - `site.config.ts` — name, description, repository, footer, `noindex`. Edit this,
   not the layouts.
 - `site-base-path.mjs` — deployment URL derivation. Covered by tests; change with care.

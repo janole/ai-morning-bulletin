@@ -1,7 +1,7 @@
 ---
 title: Update AI Morning Bulletin — daily AI news briefing
 type: task
-profile: scheduler
+profile: bulletin
 model: glm-5.2:cloud
 tags:
   - ai
@@ -25,11 +25,16 @@ here; it stays with the scheduled task.
 ## Target document
 
 - A **new** dated file each run: `bulletins/ai-morning-bulletin-YYYY-MM-DD.md`
-  (where `YYYY-MM-DD` is **today**)
-- Do **not** overwrite previous bulletins — they are the historical archive
-  - Use `document_create` for a new day;
-  - if a file for today already exists (e.g. a re-run), use `document_update` to replace
-    its body.
+  (where `YYYY-MM-DD` is **today**), written with `fs_write`.
+- Write the path **relative to the repository root**, exactly as spelled above. The
+  approval policy allows `fs_write` under `bulletins/` and nothing else, and it matches
+  the path you pass literally — an absolute path to the same file is refused.
+- Do **not** overwrite previous bulletins. Past editions are not in `bulletins/`; they are
+  in `content/`, compiled. The only files you will find beside yours are today's, if this
+  is a re-run, and the one reference edition named in **Data sources** — leave that alone.
+
+Writing the file is not the end of the run: an edition that does not compile is not
+published, and you can find that out yourself. See **Procedure**.
 
 ## When to run
 
@@ -71,22 +76,26 @@ This task runs **unattended on a schedule**. Use the research tools (activate wi
 The `profile:` and `model:` in the frontmatter above are read straight off this document —
 `run-task` takes them from top-level frontmatter or from a `scheduled:` block, whichever is
 present. Nothing else in the frontmatter configures the run: the tools, the provider and the
-approval policy all come from the named profile, and an unattended run has no approver, so
-anything the profile does not already allow is **denied**, not queued. A command this task
-needs and the profile does not allow does not stall the run — it fails it.
+approval policy all come from the named profile, which is defined in `botbandit.config.yaml`
+at the root of this repository. Run from the repository root, or botbandit will load a
+different config and there will be no `bulletin` profile to find.
 
-The rules the profile needs beyond the usual read-only set, for the self-check in
-**Procedure**:
+That profile denies by default. An unattended run has no approver, so anything not on its
+allowlist is **refused** the moment it is asked for — which fails the run rather than
+stalling it. What it grants, and the whole of it:
 
-```yaml
-- { match: bash(pnpm run import*), action: allow }
-- { match: bash(pnpm run build), action: allow }
-- { match: bash(pnpm run ok*), action: allow }
-```
+| Allowed | For |
+| --- | --- |
+| `fs_read`, `fs_ls`, `grep` | reading the repo — past editions, the reference, this contract |
+| `fs_write(bulletins/*)`, `fs_patch(bulletins/*)` | writing today's edition, and only that |
+| `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
+| `bash(git status*)`, `bash(git diff*)`, `bash(ls *)`, `bash(cat *)` | reading back what the import produced |
 
-That list is short on purpose. It is the whole difference between a run that can prove its
-own output builds and one that can only hope so; it grants no network, no publish and no
-`git push`.
+Nothing else — no network beyond the research tools, no `git commit`, no `git push`. A run
+finishes by leaving a dirty working tree for a human to read. Do not attempt to publish.
+
+If you find yourself needing a command that isn't listed, that is a signal the task has
+drifted from its policy, not an invitation to work around it: say so in the run summary.
 
 ## Data sources (read several of these)
 
@@ -100,8 +109,8 @@ own output builds and one that can only hope so; it grants no network, no publis
 | Web — models       | `web_search`                                                                          | Official announcements + non-HN coverage (Axios, FT, BI, Verge, Guardian, AP, Reuters) |
 | Web — coding       | `web_search`                                                                          | Tool changelogs/releases (Claude Code, Codex CLI, Cursor)                              |
 | Web — apps         | `web_search`                                                                          | Product launches the HN crowd misses (e.g. Meta, Google)                               |
-| Format reference   | `document_read` on `bulletins/ai-morning-bulletin-2026-07-08.md`                      | The canonical example to match in structure & voice                                    |
-| Coverage ledger    | `document_read` yesterday's bulletin + the `coverage` frontmatter of the 2 editions before | NEW / ESCALATING / CARRYOVER classification                                        |
+| Format reference   | `fs_read` on `bulletins/ai-morning-bulletin-2026-07-08.md`                            | The canonical example to match in structure & voice — kept beside yours for this      |
+| Coverage ledger    | `fs_read` on `content/<yesterday>.mdx` + the `coverage` frontmatter of the 2 editions before | NEW / ESCALATING / CARRYOVER classification                                      |
 | Today's date       | session current-date context (avoid shell)                                            | Filename + header date                                                                 |
 
 **Time window.** Search HN with `created_at_i` > (now − 7 days), but **prioritize today /
@@ -419,9 +428,9 @@ one.
 
 ## Procedure
 
-1. **Get the date.** Read today's date from the session's current-date context (avoid shell
-   — `bash` is the only approval-gated tool); that's the `YYYY-MM-DD` for the filename and
-   header.
+1. **Get the date.** Read today's date from the session's current-date context, not from
+   `date` — the approval policy does not allow it, and the context already has it. That is
+   the `YYYY-MM-DD` for the filename and the header.
 2. **Enable research + gather HN.** Call `research_activate`, then run HN searches (top +
    models + coding + apps) **in parallel**. Use a ~7-day `created_at_i` window.
 3. **Dig deeper into the biggest items.** For the 3-5 highest-signal items, fetch
@@ -436,12 +445,18 @@ one.
 5. **Web sweep — fixed topics + derived queries.** Run `web_search` in parallel for:
    today/yesterday's AI news, coding-tool updates, new app launches, **and the derived
    queries from step 4**. If web_search fails, note it and proceed HN-only.
-6. **Read the example + the coverage ledger.** `document_read` on
+6. **Read the example + the coverage ledger.** `fs_read` on
    `bulletins/ai-morning-bulletin-2026-07-08.md` to calibrate structure, voice and
    commentary style (the style canon — do not restyle against newer editions). Then read
-   yesterday's bulletin in full plus the **`coverage` frontmatter of the two editions
+   yesterday's edition in full plus the **`coverage` frontmatter of the two editions
    before**, and classify every candidate story NEW / ESCALATING / CARRYOVER by matching
    `id` (see Continuity).
+
+   Those past editions are at `content/<date>.mdx`, in compiled form: the prose has been
+   escaped for MDX (`<` reads as `&lt;`) and the wayfinding emoji stripped from headings.
+   Read them for **what was covered**, never for **how to write** — that is what the
+   uncompiled reference edition in `bulletins/` is for, and it is the only reason a copy
+   of it lives there.
 7. **Synthesize.** Identify the 2-3 cross-story threads for the strategic read; identify
    the ~4-7 items that earn a `💡` take.
 8. **Draft.** Write all sections per the output format. Attribute every claim; link every
@@ -460,12 +475,29 @@ one.
      in it? `headline` ≤ 80 chars? `teaser` ≤ 240 and free of inventory voice? `description`
      ≤ 155? `topics` 2-5 and reused where the topic recurs? `coverage` 8-12 entries with
      stable ids carried over from the previous edition where the story continues?
-10. **Write.** `document_create` at `bulletins/ai-morning-bulletin-YYYY-MM-DD.md` (or
-    `document_update` if today's file already exists), with the full frontmatter contract.
+10. **Write.** `fs_write` to `bulletins/ai-morning-bulletin-YYYY-MM-DD.md` — that exact
+    relative path — with the full frontmatter contract.
+11. **Compile it.** `pnpm run import -- --only=YYYY-MM-DD`. This is the step that turns the
+    file you just wrote into the page the site serves, and it is where a malformed edition
+    announces itself: a missing frontmatter block fails outright.
+12. **Prove it renders.** `pnpm run build`. The prose you wrote goes through an MDX
+    compiler, and a bare `<` or `{` that the import's escape did not catch fails the build
+    naming the line. A green build is the difference between an edition that is published
+    tomorrow morning and one that breaks the deploy.
+
+    If either step fails: **fix your own file and run them again.** The fault is in
+    `bulletins/…md`, which you own; it is not in `scripts/`, `content/`, the theme or the
+    config, none of which you may edit. Three attempts, then stop and report the error
+    verbatim — a run that leaves a broken edition behind is worse than one that leaves none.
 
 ## Post-run
 
 - Do **not** modify previous bulletins or this task document.
+- Do **not** commit, push, or touch anything outside `bulletins/` and the `content/` files
+  the import regenerates. The run ends with a dirty working tree on purpose: a human reads
+  the edition before it becomes a deploy.
+- **Report** in the final summary: the filename written, whether the import and the build
+  passed, and anything you wanted to do and were refused.
 - If web_search was down, the bottom-of-bulletin note already covers it; no extra action.
 - If a genuinely huge story broke too late to fully source, include it in **👀 What to
   watch** rather than overclaiming in the body.

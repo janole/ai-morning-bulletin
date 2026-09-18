@@ -33,18 +33,30 @@ says what the theme owns and what a page owns; read it before moving anything vi
 
 ## Content is generated
 
-`content/*.mdx` is written by `pnpm run import`, never by hand — it copies each
-`ai-morning-bulletin-YYYY-MM-DD.md` out of the source directory, escapes the prose
-for MDX, and regenerates `content/_meta.js`. To publish a single day:
+`content/*.mdx` is written by `pnpm run import`, never by hand — it compiles each
+`bulletins/ai-morning-bulletin-YYYY-MM-DD.md`, escaping the prose for MDX and regenerating
+`content/_meta.js`. To publish a single day:
 
 ```bash
 pnpm run import -- --only=2026-09-15
 ```
 
-What writes them in the first place is `tasks/update-ai-morning-bulletin.md` — the daily
-briefing task, run by an agent on a schedule. It lives here rather than beside the
-scheduler so that a frontmatter field and the surface that renders it change in one
-commit; its **frontmatter contract** section is the agreement between the two.
+`bulletins/` holds today's edition and one reference edition, not the archive; every past
+edition lives in `content/`, which is what the index is rebuilt from.
+
+What writes one in the first place is an agent, described entirely by two files in this
+repo: `botbandit.config.yaml` (the model, the tools, and the allowlist that bounds it) and
+`tasks/update-ai-morning-bulletin.md` (what it is told to do). The task's **frontmatter
+contract** section is the agreement between the generator and the pages that render it, so
+a new field and its surface change in one commit.
+
+```bash
+boba run-task tasks/update-ai-morning-bulletin.md   # from the repository root
+```
+
+That config is loaded because it sits in the working directory, and it **replaces** the
+global one rather than merging with it — so it governs any agent session started here, not
+just the bulletin run. `AGENTS.md` has the details.
 
 Pushing to `main` deploys to GitHub Pages. Site-wide strings live in `site.config.ts`;
 `AGENTS.md` lists the traps worth knowing before changing the build.

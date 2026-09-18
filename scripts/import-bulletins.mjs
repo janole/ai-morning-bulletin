@@ -1,21 +1,30 @@
 #!/usr/bin/env node
 /**
- * Copy bulletins out of the vault into `content/`, one MDX page per day.
+ * Compile authored bulletins into `content/`, one MDX page per day.
  *
  * Run: pnpm run import                      # every bulletin in the source directory
  *      pnpm run import -- --only=2026-09-15 # one day, for the daily publish job
  *      pnpm run import -- --source=<dir>
  *
- * The vault is DB-synced and must never be built from or checked out into, so the
- * copy is explicit and one-directional: vault -> repo, never back.
+ * The source is `bulletins/` in this repo: what the daily task writes, in the form a
+ * human would read at 6am. `content/` is the compiled form — prose escaped for MDX,
+ * wayfinding emoji stripped, frontmatter rewritten — and is never edited by hand.
+ *
+ * `bulletins/` is not an archive. It holds today's edition and the one reference
+ * edition the task matches its structure against; every past edition lives in
+ * `content/`, which is where `_meta.js` is rebuilt from, so importing one day does
+ * not drop the other seventy.
+ *
+ * `--source` still points anywhere, which is how the editions written before this
+ * repo held them were brought in. That copy was one-directional and stays that way:
+ * the old source is a DB-synced store that must never be built from or written back to.
  */
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_SOURCE = path.join(os.homedir(), ".botbandit/docs/bulletins");
+const DEFAULT_SOURCE = path.join(ROOT, "bulletins");
 const CONTENT = path.join(ROOT, "content");
 const FILENAME = /^ai-morning-bulletin-(\d{4}-\d{2}-\d{2})\.md$/;
 

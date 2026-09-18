@@ -1,0 +1,133 @@
+# botbandit.config.yaml — the agent configuration for writing a bulletin.
+#
+# READ THIS BEFORE RUNNING `boba` IN THIS DIRECTORY.
+#
+# botbandit loads the FIRST config it finds, in the order `./botbandit.config.yaml`
+# then `~/.botbandit/botbandit.config.yaml`, and it does not merge them. So while
+# this file exists, every botbandit session started from this repository sees this
+# config INSTEAD of the global one: one profile, no coding profiles, no daemon and
+# a deny-by-default approval policy. That is deliberate — it is what makes the
+# daily run reproducible for anyone who clones the repo — but it means this
+# directory is not the place to start a general-purpose session. Run those from
+# somewhere else, or point `BOTBANDIT_CONFIG_PATH` at the global file.
+#
+# Nothing secret lives here. The two credentials are `env:` references, resolved
+# from the environment at run time, exactly as the global config resolves them;
+# the file is safe to commit and useless to anyone who doesn't have the values.
+
+# No `service:` block, so the daemon is off and a run happens in-process. One
+# bulletin is one session that starts, writes and exits; there is nothing for a
+# long-lived daemon to own, and attaching to the global one would hand the session
+# a set of profiles this config does not define.
+
+sessions:
+    defaultProfile: bulletin
+    profiles: [bulletin]
+
+# ------------------------------------------------------------------------------
+# Profiles
+# ------------------------------------------------------------------------------
+
+profiles:
+    bulletin:
+        provider: ollama
+        # Extensions are named by what the task in `tasks/` actually does, and the
+        # omissions are as deliberate as the entries:
+        #
+        #   documents  — the bulletin is written into this repo now, with fs_write.
+        #   memory     — continuity comes from the `coverage` frontmatter of the last
+        #                three editions, which is on disk and reviewable. Recall that
+        #                only the agent can see would make yesterday unauditable.
+        #   subAgents, browser, skills, terminalTools, workspace, goal — unused by
+        #                the task; every one of them is another tool the model can
+        #                spend a turn on.
+        #   supabaseBridge — no cloud sync for a run whose whole output is a file.
+        extensions: [systemPrompt, context, baseTools, research, approval, compaction, sessionMeta, selfHeal]
+
+# ------------------------------------------------------------------------------
+# Providers
+# ------------------------------------------------------------------------------
+
+providers:
+    ollama:
+        models:
+            glm-5.2:cloud:
+                promptGuidance: "Always answer in English, never in Chinese."
+                enableThinking: max
+        baseURL: https://llm.x.heippa.de
+        basicAuth:
+            username: env:OLLAMA_BASIC_AUTH_USERNAME
+            password: env:OLLAMA_BASIC_AUTH_PASSWORD
+
+    # Compaction is summarisation, not judgement, and a bulletin run is long enough
+    # to need it more than once. `baseProvider` inherits the endpoint and credentials
+    # above and swaps only the model.
+    compact-agent:
+        baseProvider: ollama
+        models:
+            glm-5.3-flash:cloud:
+                promptGuidance: "Always answer in English, never in Chinese."
+                enableThinking: max
+
+# ------------------------------------------------------------------------------
+# Extensions
+# ------------------------------------------------------------------------------
+
+extensions:
+    systemPrompt:
+    context:
+    sessionMeta:
+    selfHeal:
+
+    baseTools:
+        filesystem:
+        shell:
+        # `web_search` delegates to the signed-in openai-codex account rather than to
+        # the provider above, so it keeps working under this config — the credentials
+        # live in the application home, which a local config file does not move. The
+        # task has an HN-only fallback for when it doesn't.
+        webSearch:
+
+    research:
+        githubToken: env:CODE_BANDIT_GH_TOKEN
+
+    compaction:
+        provider: compact-agent
+
+    # Deny by default. An unattended run has no approver, so anything not listed here
+    # is refused the moment it is asked for — which fails the run rather than stalling
+    # it. Keep the list matched to the task's Procedure section, and keep it short.
+    #
+    # Matching is narrow on purpose: a pattern is an EXACT match on the tool's subject
+    # unless it ends in `*`, which makes it a prefix. There is no leading or interior
+    # glob, so `fs_write(bulletins/*)` covers a repo-relative path and nothing else —
+    # an absolute path to the same file is not covered. The task says to write
+    # relative for exactly that reason. `..` in a path and shell control operators in
+    # a command both void a prefix match, so the rules cannot be smuggled past.
+    approval:
+        default: deny
+        rules:
+            # Read the repo: last week's editions, the format reference, the contract.
+            - { match: fs_read, action: allow }
+            - { match: fs_ls, action: allow }
+            - { match: grep, action: allow }
+
+            # Write exactly one thing: today's bulletin, under `bulletins/`.
+            - { match: fs_write(bulletins/*), action: allow }
+            - { match: fs_patch(bulletins/*), action: allow }
+
+            # Prove it. These three are the whole difference between a run that can
+            # check its own output renders and one that can only hope so.
+            - { match: bash(pnpm run import*), action: allow }
+            - { match: bash(pnpm run build), action: allow }
+            - { match: bash(pnpm run ok*), action: allow }
+
+            # Read-only shell, for reading back what the import produced.
+            - { match: bash(git status*), action: allow }
+            - { match: bash(git diff*), action: allow }
+            - { match: bash(ls *), action: allow }
+            - { match: bash(cat *), action: allow }
+
+            # Committing and pushing are not on this list, and should not be added.
+            # A run leaves a dirty working tree; a human reads the bulletin before it
+            # becomes a deploy. `noindex` is a legal interlock, not a safety net.
