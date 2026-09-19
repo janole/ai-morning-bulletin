@@ -9,15 +9,14 @@ export type Bulletin = {
     route: string;
     date: string;
     headline: string;
-    description?: string;
-    tags?: string[];
+    summary?: string;
 };
 
 type BulletinFrontMatter = {
     title?: string;
     headline?: string;
+    teaser?: string;
     description?: string;
-    tags?: string[];
 };
 
 function toBulletin(item: PageMapEntry): Bulletin | undefined
@@ -45,8 +44,11 @@ function toBulletin(item: PageMapEntry): Bulletin | undefined
         // `headline` is the editorial line ("The Accountability Wave Replaces the
         // Pacing Debate"); `title` is only ever "AI Morning Bulletin — <date>".
         headline: frontMatter.headline ?? frontMatter.title ?? date,
-        description: frontMatter.description,
-        tags: frontMatter.tags,
+        // `teaser` is the standfirst: the day's story in prose, written to be printed
+        // here. `description` is the meta line and belongs to search engines — it stands
+        // in only for the editions written before `teaser` existed, whose `description`
+        // was carrying both jobs and reads as an inventory because of it.
+        summary: frontMatter.teaser ?? frontMatter.description,
     };
 }
 

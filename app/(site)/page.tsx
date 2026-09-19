@@ -32,7 +32,7 @@ function Hero({ bulletin }: { bulletin: Bulletin })
                     Latest edition
                     <span className={styles.heroDate}> — <time dateTime={bulletin.date}>{splitBulletinDate(bulletin.date).line}</time></span>
                 </span>
-                {bulletin.description && <span className={styles.heroSummary}>{bulletin.description}</span>}
+                {bulletin.summary && <span className={styles.heroSummary}>{bulletin.summary}</span>}
             </span>
         </Link>
     );
@@ -104,7 +104,7 @@ export default async function HomePage()
                                 <Link className={styles.indexRow} href={bulletin.route}>
                                     <Stamp date={bulletin.date} />
                                     <span className={styles.indexHeadline}>{bulletin.headline}</span>
-                                    {bulletin.description && <span className={styles.indexSummary}>{bulletin.description}</span>}
+                                    {bulletin.summary && <span className={styles.indexSummary}>{bulletin.summary}</span>}
                                 </Link>
                             </li>
                         ))}

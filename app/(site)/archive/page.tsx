@@ -58,7 +58,7 @@ export default async function ArchivePage()
                             <Link className={styles.indexRow} href={bulletin.route}>
                                 <Stamp date={bulletin.date} />
                                 <span className={styles.indexHeadline}>{bulletin.headline}</span>
-                                {bulletin.description && <span className={styles.indexSummary}>{bulletin.description}</span>}
+                                {bulletin.summary && <span className={styles.indexSummary}>{bulletin.summary}</span>}
                             </Link>
                         </li>
                     ))}

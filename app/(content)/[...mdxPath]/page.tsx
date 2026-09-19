@@ -54,22 +54,32 @@ function Tags({ tags }: { tags: string[] })
    on a page of a publication called AI Morning Bulletin they say nothing a reader does not
    already know, and they push the tags that do say something onto a second line.
 
-   TODO: filtering a list the generator owns is a seam in the wrong place. The contract
-   being drafted should name the public field separately (`topics`) and leave `tags` to the
-   vault, at which point this constant goes away. */
+   Still needed after `topics` arrived: the editions written before it have their topical
+   tags mixed into `tags`, and this is what separates them back out. */
 const VAULT_TAGS = new Set(["ai", "bulletin", "news", "morning-briefing"]);
 
-/** Frontmatter tags, which reach this as unknown YAML rather than as a typed field. */
-function tagsOf(metadata: object): string[]
+/** A frontmatter key read as a list of strings, which reaches this as unknown YAML. */
+function stringList(metadata: object, key: string): string[]
 {
-    if (!("tags" in metadata) || !Array.isArray(metadata.tags))
-    {
-        return [];
-    }
+    const value = key in metadata ? (metadata as Record<string, unknown>)[key] : undefined;
 
-    return metadata.tags
-        .filter((tag): tag is string => typeof tag === "string")
-        .filter((tag) => !VAULT_TAGS.has(tag.toLowerCase()));
+    return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : [];
+}
+
+/**
+ * The topical tags rendered under an edition.
+ *
+ * `topics` is the public field and the only one the current contract writes. The ~73
+ * editions that predate it have no `topics` at all and instead append their topical tags
+ * to `tags`, after the four vault tags every edition carries — so those are recovered by
+ * subtraction. A current edition's `tags` is exactly the four, which subtracts to nothing;
+ * that is why the fallback cannot simply be unioned in.
+ */
+function topicsOf(metadata: object): string[]
+{
+    const topics = stringList(metadata, "topics");
+
+    return topics.length > 0 ? topics : stringList(metadata, "tags").filter((tag) => !VAULT_TAGS.has(tag.toLowerCase()));
 }
 
 /** Renders every MDX file under `content/` (docs and blog posts alike). */
@@ -79,7 +89,7 @@ export default async function Page(props: { params: Promise<{ mdxPath: string[] 
     const { default: MDXContent, ...rest } = await importPage(params.mdxPath);
     const date = "date" in rest.metadata ? rest.metadata.date : undefined;
     const headline = "headline" in rest.metadata ? rest.metadata.headline : undefined;
-    const tags = tagsOf(rest.metadata);
+    const tags = topicsOf(rest.metadata);
 
     return (
         <DocsShell {...rest}>
