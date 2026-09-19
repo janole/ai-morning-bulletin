@@ -112,14 +112,18 @@
     align-self: center;
 }
 
-/* The bars: three solid slabs, squared off, at the ink the wordmark is set in. 3px rather
-   than a hairline because this is the one control on the page and the band above it is a
-   22px 700 wordmark — a 1px rule beside that reads as a mistake.
+/* The bars: three solid slabs, squared off, at the ink the wordmark is set in.
  *
- * 20px wide against Nextra's 16: the bulletin pages carry the docs theme's own hamburger,
- * and the two are never on screen together, so what has to match between them is the
- * movement rather than the metrics. The travel is one bar plus one gap, which is the only
- * number here that is not free — at anything else the arms do not meet. */
+ * 18x16 against Nextra's 16x14, and THE WEIGHT IS WHAT MAKES IT READ AS SMOOTH. These were
+ * 20x3 first, on the argument that a 22px 700 wordmark needs a slab beside it rather than a
+ * hairline. That was right at rest and wrong in motion: a 20x3 bar carries 1.9 times the
+ * ink of Nextra's 16x2, and rotating that much of it, with square corners to mark each
+ * angle, makes every frame legible — which is what "less fluid" turns out to mean here. The
+ * timing was already identical to the docs theme's, measured mid-flight on both. Ink, not
+ * frames: the animation was never the problem.
+ *
+ * The travel is one bar plus one gap, which is the only number here that is not free — at
+ * anything else the arms do not meet on the middle one. */
 .navToggle
 {
     --bar-pitch: 0.4375rem;
@@ -127,8 +131,8 @@
 
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    width: 1.25rem;
+    gap: 0.3125rem;
+    width: 1.125rem;
     padding: 0.3125rem 0;
     list-style: none;
     cursor: pointer;
@@ -142,7 +146,7 @@
 .navRule
 {
     display: block;
-    height: 0.1875rem;
+    height: 0.125rem;
     background: var(--ink);
 }
 
