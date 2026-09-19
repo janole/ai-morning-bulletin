@@ -694,16 +694,14 @@
 
 /* The stamp spans the text's two rows but adopts their tracks as a subgrid. Its upper group
    is taken out of track sizing so the headline still determines the first row, then pinned
-   to that row's top. The lower group remains in the second track and shares its last-baseline
-   group with the summary. That gives the two alignments the row needs at once: day to headline
-   at the top, year to the summary's final visible line at the bottom.
+   to that row's top. The lower group remains in the second track and is bottom-aligned with
+   the summary. That gives the two alignments the row needs at once: day to headline at the
+   top, year to the summary's final visible line at the bottom.
 
    TODO: `width` is asserted rather than measured, and clears two tabular digits by a fifth of
    a pixel — it holds only for the tracking the numeral carries today, and a font that fails to
    load would overflow it silently. It cannot be `max-content` while the group that sets the
-   width is out of flow. Both are worth fixing together, but only together with a decision
-   about the 2-3px: the in-flow construction bottom-aligns the year's BOX with the summary's,
-   where this one aligns their BASELINES, which is the better typography. */
+   width is out of flow. */
 .stampList .stamp
 {
     display: grid;
@@ -722,16 +720,47 @@
     inset-inline-end: 0;
 }
 
+/* BOTTOM-ALIGNED AND THEN NUDGED, rather than `align-self: last baseline` — which is what
+   this asked for until it was measured on iOS and found not to be what it got.
+   `indexSummary` is line-clamped with `display: -webkit-box` + `overflow: hidden`, and that
+   overflow makes it a scroll container. WebKit reports no text baseline for a scroll
+   container: it synthesizes one from the box's bottom edge, ignoring the half-leading under
+   the last line, so `last baseline` quietly degraded to `end` and the summary's text sat a
+   half-leading high. Blink uses the real last-line baseline and was exact. One rule, two
+   different alignments, and nothing in a local build says so.
+
+   Asking for `end` outright is therefore not a downgrade; it is what both engines were
+   already doing on one of the two. It also makes the geometry deterministic, which is what
+   lets a single optical correction hold everywhere.
+
+   THE CORRECTION. Under `end` the two BOXES meet, so each baseline sits its own slack above
+   that shared edge — slack being the half-leading plus the descender:
+
+       slack = (line-height - (ascent + descent)) / 2 + descent
+
+   Inter and Inter Tight share vertical metrics (ascent .9688em, descent .2422em), so at
+   15px/1.5 the summary's slack is 5.80px and at 11px/1.35 the year's is 3.43px. The year
+   therefore lands 2.37px below the summary's last baseline, and lifting it by that much puts
+   the two on one line. 0.15rem is 2.40px — within a twentieth of a pixel, and in rem because
+   the slack is a function of two type sizes that are themselves in rem.
+
+   Measured after the fact at 2.18px on iOS 18.1 and 2.66px in Blink; the spread is the
+   font-metric noise in the measurement, and 2.37 sits between them.
+
+   `position: relative` so the lift is optical only — the row's height and the stamp's box
+   are unchanged, and nothing below moves. */
 .stampList .stampTail
 {
     grid-row: 2;
-    align-self: last baseline;
+    position: relative;
+    align-self: end;
+    inset-block-start: -0.15rem;
 }
 
 .stampList .indexSummary
 {
     grid-column: 2;
-    align-self: last baseline;
+    align-self: end;
 }
 
 /* ---- archive ------------------------------------------------------------- */
@@ -823,13 +852,15 @@
     .archiveList .stampTail
     {
         grid-row: 2;
-        align-self: last baseline;
+        position: relative;
+        align-self: end;
+        inset-block-start: -0.15rem;
     }
 
     .archiveList .indexSummary
     {
         grid-column: 2;
-        align-self: last baseline;
+        align-self: end;
         margin-top: 0.375rem;
     }
 }
