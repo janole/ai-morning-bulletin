@@ -1,13 +1,13 @@
 import "../../theme/swiss/tokens.css";
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { sharedMetadata, site } from "../../site.config";
 import bands from "../../theme/swiss/bands.module.css";
 import { fontVariables } from "../../theme/swiss/fonts";
 import primitives from "../../theme/swiss/primitives.module.css";
+import { Masthead } from "../masthead";
 
 export const metadata: Metadata = {
     ...sharedMetadata,
@@ -39,13 +39,7 @@ export default function SiteLayout({ children }: { children: ReactNode })
         <html className={fontVariables} data-theme="swiss" dir="ltr" lang="en">
             <body className={primitives.body}>
                 <main className={primitives.page}>
-                    <nav className={bands.masthead}>
-                        <Link className={bands.wordmark} href="/">{site.name}</Link>
-                        <span className={`${bands.metaLabel} ${bands.mastheadLinks}`}>
-                            <Link href="/archive/">Archive</Link>
-                            <Link href="/articles/">Articles</Link>
-                        </span>
-                    </nav>
+                    <Masthead />
 
                     {children}
 

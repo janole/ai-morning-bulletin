@@ -42,7 +42,7 @@ export default async function ArchivePage()
                 <div className={`${primitives.grid} ${bands.meta}`}>
                     <p className={`${bands.metaLabel} ${bands.kicker}`}>Every morning</p>
                     <p className={bands.metaLabel}>Machine-written</p>
-                    <p className={`${bands.metaLabel} ${bands.metaRight}`}>{bulletins.length} editions</p>
+                    <p className={`${bands.metaLabel} ${bands.metaRight} ${styles.metaEditions}`}>{bulletins.length} editions</p>
                 </div>
 
                 {/* No `headerRule` under the hed, unlike the article index: the listing

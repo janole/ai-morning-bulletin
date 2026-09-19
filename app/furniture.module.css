@@ -86,6 +86,162 @@
     color: var(--accent);
 }
 
+/* ---- masthead navigation ------------------------------------------------- */
+
+/* TWO NAVIGATIONS, ONE BREAKPOINT. The masthead's own links and the narrow-width menu are
+   both always rendered; which one is displayed is a media query and nothing measures the
+   viewport, so the server's HTML is right at every width and there is no first-paint swap.
+   44rem is the site's existing single-column breakpoint (`tokens.css` collapses the named
+   grid there) rather than the width at which the links happen to stop fitting, which is
+   nearer 31rem — a fourth breakpoint for one band is drift, and folding the links a little
+   early costs a phone nothing.
+ *
+ * The panel overlays rather than pushes: `<details>` has to contain its own summary, so the
+ * disclosure sits in the masthead's flex line and the panel is taken out of it. That needs a
+ * positioned ancestor, which is what this class is for — `bands.masthead` is the theme's and
+ * a surface may not name a theme class in a selector, so the call site puts both on the one
+ * element. */
+.mastheadShell
+{
+    position: relative;
+}
+
+.navMenu
+{
+    display: none;
+    align-self: center;
+}
+
+/* The bars: three solid slabs, squared off, at the ink the wordmark is set in. 3px rather
+   than a hairline because this is the one control on the page and the band above it is a
+   22px 700 wordmark — a 1px rule beside that reads as a mistake. */
+.navToggle
+{
+    display: flex;
+    flex-direction: column;
+    gap: 0.3125rem;
+    width: 1.625rem;
+    padding: 0.25rem 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+.navToggle::-webkit-details-marker
+{
+    display: none;
+}
+
+.navBar
+{
+    display: block;
+    height: 0.1875rem;
+    background: var(--ink);
+}
+
+/* Closed it is three bars, open it is a cross — the bars themselves rotating rather than a
+   second icon swapped in. 0.5rem is the bar pitch: a 3px bar plus a 5px gap. */
+.navMenu[open] .navBar:first-child
+{
+    transform: translateY(0.5rem) rotate(45deg);
+}
+
+.navMenu[open] .navBar:nth-child(2)
+{
+    opacity: 0;
+}
+
+.navMenu[open] .navBar:last-child
+{
+    transform: translateY(-0.5rem) rotate(-45deg);
+}
+
+/* Full-bleed to the page's measure, opaque, and under a 2px rule at the foot: the same two
+   edges the listings use, so the panel reads as a band of the publication rather than as a
+   floating menu. `white-space` because `bands.masthead` sets `nowrap` for its own line and
+   this is a block of type, not a line.
+ *
+ * THE BACKGROUND IS WIDER THAN THE PANEL, on purpose. An overlay only works if it actually
+ * covers what is beneath it, and `primitives.title` hangs its first capital 0.04em into the
+ * gutter for optical alignment — flush with the measure, the panel let a 1px sliver of the
+ * archive's "A" paint past its corner. The bleed is symmetric and the gutter is put back as
+ * padding, so the items stay on the page's left edge; 6px is five times the 1.21px the
+ * overhang reaches anywhere below 44rem. The foot rule moved onto the last item for the
+ * same reason — on the panel it would have been 6px wider than every other rule on the
+ * page. Do not narrow this back to `inset-inline: 0`. */
+.navPanel
+{
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: 20;
+    margin-inline: -0.375rem;
+    padding-inline: 0.375rem;
+    background: var(--paper);
+    white-space: normal;
+}
+
+/* The nameplate's type, one step down: at this size a section name is the loudest thing on
+   the screen while the panel is open, which is the point of opening it. */
+.navItem
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.navItem:last-child
+{
+    border-bottom: 2px solid var(--rule-strong);
+}
+
+.navItem:hover
+{
+    color: var(--accent);
+}
+
+/* The count rides its section rather than standing as a row of its own — it is what the
+   archive contains, not a third place to go. Muted and at the label tier, so the two items
+   still read as two, and `metaLabel` is the theme's so the tracking matches the meta row
+   this replaced. */
+.navCount
+{
+    color: var(--ink-muted);
+}
+
+/* The count is ALSO the meta row's third slot on the front page and the archive, where it is
+   the one number naming something the page does not show. With the menu carrying it, printing
+   it twice on a phone spends a line of a three-item row on a repeat — so the row gives the
+   slot up at this width and the menu keeps it. Applied by the two call sites that have one;
+   `bands.metaRight` is the theme's and cannot be named here. */
+@media (max-width: 44rem)
+{
+    .wideNav
+    {
+        display: none;
+    }
+
+    .navMenu
+    {
+        display: block;
+    }
+
+    .metaEditions
+    {
+        display: none;
+    }
+}
+
 /* ---- article header ------------------------------------------------------ */
 
 /* The gap between the dateline row and the hed it introduces. `primitives.headline` is

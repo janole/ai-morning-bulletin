@@ -31,6 +31,10 @@ pnpm run ok      # build + typecheck + lint + test
 All five render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.
 
+Four of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
+into a disclosure menu. The bulletin pages are the exception: they carry Nextra's own
+navbar, so a change to the site header does not reach them.
+
 ## Content is generated
 
 `content/*.mdx` is written by `pnpm run import`, never by hand — it compiles each

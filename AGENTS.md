@@ -132,15 +132,23 @@ Every surface renders the Swiss theme. What separates the three route groups is 
 shell wraps it, not which design they use.
 
 - `app/(site)/` — the front page at `/` and the archive at `/archive/`. Its layout owns the
-  masthead and colophon; both pages wanted the same ones.
+  colophon and renders the shared masthead; both pages wanted the same ones.
 - `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs` dressed in Swiss.
-- `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the masthead
-  and colophon; both pages wanted the same ones.
+  **These carry Nextra's own navbar, not `app/masthead.tsx`** — a change to the site's
+  header does not reach them.
+- `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the colophon
+  and renders the shared masthead; both pages wanted the same ones.
 - `theme/swiss/` — the theme, in four layers. See `docs/theme-contract.md`.
 - `app/furniture.module.css` — what this site adds on top of the theme: the sources
-  index, the tag row, the dated listing. It sits at the root of `app/` because three
-  surfaces in three route groups use it; a route group owns its layout, not its
-  vocabulary.
+  index, the tag row, the dated listing, the masthead's narrow-width menu. It sits at the
+  root of `app/` because three surfaces in three route groups use it; a route group owns
+  its layout, not its vocabulary.
+- `app/masthead.tsx` — the wordmark and navigation band, shared by `(site)` and
+  `(article)`. A server component, because it counts the editions. It lives at the root of
+  `app/` for the reason `furniture.module.css` does: two route groups render it.
+- `app/nav-menu.tsx` — the narrow-width disclosure menu. A `<details>`, so it opens with
+  no JavaScript; the client boundary exists only to close the panel after a client-side
+  navigation, which `/` ↔ `/archive/` do without remounting the layout.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
 - `bulletins/*.md` — the authored form of today's edition, plus the reference edition.
 - `articles/*.md` — long-form pieces, generated; authored MDX, not escaped.
