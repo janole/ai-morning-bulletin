@@ -39,6 +39,22 @@ mid-transition, which serialize as `oklab()` while animating and `lab()` once la
 the sweep starts reporting diffs it cannot explain, check it against itself before
 believing a word of it.
 
+## Committing
+
+**Work lands on `main` directly.** No feature branch, no pull request — this is a
+single-author repository, and a PR raised and approved by the same person is ceremony
+that buys nothing. Commit to `main` once the gate is green.
+
+**Pushing `main` publishes.** `.github/workflows/deploy.yml` fires on every push to
+`main` and deploys to GitHub Pages; there is no staging step and no approval between the
+push and the live URL. So the gate is not a formality here — it is the only thing standing
+between a commit and a broken public site. `noindex` in `site.config.ts` keeps the result
+out of search engines, but it does not keep it off the internet: see **Known traps**.
+
+That makes the *bulletin's* working tree the exception to all of this. A run ends dirty on
+purpose — the edition it wrote is not committed, because a human reads it before it becomes
+a deploy. Committing a bulletin is a separate, deliberate act, never a tidy-up.
+
 ## Content
 
 `content/*.mdx` is **generated, not authored**. The bulletins are written one per morning
