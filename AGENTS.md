@@ -233,3 +233,8 @@ otherwise untouched. Read what was removed before believing the count.
 
 - Keep committed docs self-contained. A reader has only this repository.
 - When a surface is added or removed, update `README.md`.
+- An idea deliberately not built goes in `docs/` with its reasoning, not into a TODO. A
+  parked plan states what already exists, what blocks it, and what would trigger picking it
+  up, so the next reader can tell "decided against for now" from "nobody has thought about
+  it". `docs/bulletin-versioning.md` is the pattern — read it before building per-edition
+  revision history, which is less obvious than it looks.
