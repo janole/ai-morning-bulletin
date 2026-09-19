@@ -114,6 +114,13 @@ These cost real time to rediscover. Do not "clean them up".
   one pointing at the same file. It also redirects the session store to `.sessions/`
   (gitignored) by a **relative** path, which resolves against the working directory
   — the same condition that makes the config findable, so both hold or neither does.
+- **`run-task` reads `cwd` from a `scheduled:` block only**, never from top-level
+  frontmatter, where `profile` and `model` *are* read. Without one the session starts
+  in botbandit's scratch home while the config still loads from this directory, and
+  because `fs_write(bulletins/*)` matches a relative path wherever it lands, a run
+  that does not notice writes the edition into the scratch directory and reports
+  success. That is why `tasks/update-ai-morning-bulletin.md` carries a `scheduled:`
+  block whose only key is `cwd: .`.
 - **An empty `site.repository` used to fail the whole build** with nothing but
   `An error occurred in the Server Components render` and a digest — the theme
   validates `projectLink` and `docsRepositoryBase` as URLs. `app/(content)/layout.tsx`
