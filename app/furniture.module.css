@@ -845,16 +845,33 @@
     margin-bottom: 0.875rem;
 }
 
-/* Three lines rather than the listing's two, and at reading size. The vault's description
-   is the whole 60-second summary, so without a clamp this is several hundred words. */
+/* The lead edition's standfirst, set as a paragraph rather than a caption: five lines
+   against the listing's two, at reading size, in a measure it can be read across.
+
+   THE MEASURE IS THE POINT. Left at the hero's full width a standfirst sets ~148 characters
+   to the line, which is twice a comfortable measure and reads as a thin band under a 68px
+   headline — the reason a longer teaser did not fix this on its own. Capping it turns the
+   same words into a block a reader can enter, and it is why the clamp can afford five lines
+   without the summary swallowing the page.
+
+   Five, matching `indexExcerpt`: this and the article preview are the two places on the
+   front page where a reader learns what something says before opening it, and they should
+   answer at the same length. Darker and a step larger than the listing summary it composes,
+   because at this length it is read rather than skimmed.
+
+   The clamp stays a guard against a runaway paragraph, not a teaser length — the editions
+   written before the frontmatter contract fall back to `description`, which on the oldest
+   of them is the whole 60-second summary. */
 .heroSummary
 {
     composes: indexSummary;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 5;
     grid-column: auto;
+    max-width: 68ch;
     margin-top: 0;
-    font-size: 1.0625rem;
-    line-height: 1.5;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: color-mix(in oklab, var(--ink) 82%, var(--paper));
 }
 
 /* The article previews on the front page: the listing, freed of the page grid it normally

@@ -335,8 +335,11 @@ missing or `null` is a defect.
 title: "AI Morning Bulletin — 2026-09-18"
 headline: Labs Race to Own the Workflow as the Safety Coalition Fractures
 teaser: >-
-  Anthropic folded Cowork into Claude while OpenAI opened a legal vertical, and the
-  voluntary safety pact lost its third signatory in a month.
+  Anthropic folded Cowork into Claude on the same morning OpenAI opened a legal vertical,
+  turning a week of model launches into a fight over whose workflow a professional lives
+  inside rather than whose model scores highest. Underneath it, the voluntary safety pact
+  lost its third signatory in a month, with no replacement named and no regulator yet
+  willing to say what happens if the last one leaves.
 description: >-
   Anthropic merges Cowork into Claude, OpenAI launches Astra for Law, and a third lab
   exits the safety coalition.
@@ -382,11 +385,23 @@ was 77. Eighty keeps almost every edition at two lines without flattening the wr
 
 ### `teaser` — the standfirst
 
-**What the front page and the archive print under the headline.** One or two sentences,
+**What the front page and the archive print under the headline.** Two or three sentences,
 written for a person: the day's story in plain prose, not an inventory. No semicolon lists,
 no parenthetical outlet attributions, no HN metadata.
 
-**Budget: ≤ 240 characters**, which is one line on the front page's hero at desktop width.
+Think **executive summary**, not caption — a reader who reads only this should be able to
+say what happened today and why it matters. It is the same job the long-form articles'
+`excerpt` does, and it is written to the same length.
+
+**Budget: 320–420 characters.** Measured, like `headline`'s. Two surfaces print it and both
+clamp. The front page prints the newest edition's as a hero standfirst — five lines, 18px,
+in a 68-character measure — and 420 is what fills those five lines without the clamp
+dropping words.
+
+The listing rows print every edition's at **two** lines and trim the rest, which is the
+constraint that decides how to write it: **front-load.** The opening sentence has to stand
+alone, because for all but one morning of an edition's life it is the only part shown. What
+the extra length buys is the hero on the day the edition leads — not a longer listing row.
 
 The test: read it aloud. If it sounds like a list of everything that happened, it is a
 `coverage` ledger wearing a standfirst's clothes — rewrite it.
@@ -486,7 +501,8 @@ one.
      mention? Is every CARRYOVER a one-liner?
    - **Frontmatter:** all eight keys present (`title`, `headline`, `teaser`, `description`,
      `type`, `tags`, `topics`, `coverage`)? `title` the fixed date form and `headline` not
-     in it? `headline` ≤ 80 chars? `teaser` ≤ 240 and free of inventory voice? `description`
+     in it? `headline` ≤ 80 chars? `teaser` 320–420, front-loaded and free of inventory
+     voice? `description`
      ≤ 155? `topics` 2-5 and reused where the topic recurs? `coverage` 8-12 entries with
      stable ids carried over from the previous edition where the story continues?
 10. **Write.** `fs_write` to `bulletins/ai-morning-bulletin-YYYY-MM-DD.md` — that exact
