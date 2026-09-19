@@ -463,12 +463,20 @@
     /* The whole stamp is quiet — see the numeral below. Set once and inherited, so the four
        lines separate by size and weight alone and never compete with the headline. */
     color: var(--ink-muted);
-    /* Two groups, not four lines, because they align to two different things: the day meets
-       the headline's first line and the year meets the summary's last. A column flex box
-       filling the row, with the lower group pushed to the foot of it, is what does that. */
+    /* Two groups, not four lines, because the front page aligns them to two different things:
+       the day meets the headline's first line and the year meets the summary's last. That
+       split is `stampList`'s to make, with a subgrid — see there. Here the four lines are one
+       block of the height they need.
+
+       NEVER SIZE THIS AGAINST ITS ROW. `height: stretch` read as intended and shipped for a
+       while, because it is `-webkit-fill-available` under another name and WebKit resolves
+       that against the VIEWPORT whenever the containing block chain is auto-height — which a
+       grid row is. Every archive row became one screen tall on iOS, with the month and year
+       driven to the foot of it and the summary stranded halfway down. Chrome, and WebKit on
+       the desktop, both lay it out correctly, so no amount of local checking sees it. A row
+       that wants its stamp to fill it says so from the row, with grid alignment. */
     display: flex;
     flex-direction: column;
-    height: stretch;
 }
 
 .stampLead,
@@ -477,11 +485,6 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-}
-
-.stampTail
-{
-    margin-top: auto;
 }
 
 /* THE SAME NUMERAL A BULLETIN NUMBERS ITS SECTIONS WITH. Inside a bulletin, `.prose > h2`
@@ -710,7 +713,6 @@
     position: relative;
     align-self: stretch;
     width: var(--stamp-size);
-    height: auto;
 }
 
 .stampList .stampLead
@@ -724,7 +726,6 @@
 {
     grid-row: 2;
     align-self: last baseline;
-    margin-top: 0;
 }
 
 .stampList .indexSummary
@@ -762,11 +763,8 @@
     padding: 1.25rem 0;
 }
 
-/* TODO: the row is sized by the stamp, not by the text. In the three-track layout the headline
-   and the summary sit side by side, so the text block is half the stamp's height and the month
-   and year end up stranded in the empty band under it. Deferred deliberately — the fix is a
-   design decision (a longer summary, a smaller stamp, or the front page's two-row shape at
-   every width) and not a cascade bug. */
+/* The summary sits BESIDE the headline here rather than under it, so it starts at the row's
+   top edge and the listing's 0.375rem step above it would only push it out of line. */
 .archiveList .indexSummary
 {
     grid-column: 3;
