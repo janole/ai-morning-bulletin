@@ -772,22 +772,64 @@
 }
 
 /* Below the wide layout the third track has nothing left to be, so the row folds back to
-   the front page's shape: stamp in the rail, headline and summary stacked beside it. */
+   the front page's shape: stamp in the rail, headline and summary stacked beside it. Two
+   rows of text is what the stamp's two groups align to, so the fold brings `stampList`'s
+   subgrid construction with it — day to the headline's first line, year to the summary's
+   last, the alignment the front page has always had.
+
+   WRITTEN OUT RATHER THAN SHARED BY A SELECTOR LIST, and the width is the whole reason:
+   `stampList` wants this at every width and the archive only wants it here. A shared
+   `.stampList .stamp, .archiveList .stamp` would have to be undone above 64rem, and an undo
+   at equal specificity is a cascade tie decided by emission order — the bug this file keeps
+   paying for, and the shape of the `height: stretch` override that hid a viewport-tall row
+   on iOS for as long as it did. Per-list blocks that only one selector can ever match is
+   how `previewList`, `stampList` and `archiveList` are all built; this follows them.
+
+   Keep the two in step: a change to the construction above is a change here. */
 @media (max-width: 64rem)
 {
     .archiveList .indexRow
     {
+        --stamp-min-block-size: 6rem;
         grid-template-columns: max-content minmax(0, 1fr);
+    }
+
+    .archiveList .indexRow::before
+    {
+        content: "";
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        min-block-size: var(--stamp-min-block-size);
     }
 
     .archiveList .stamp
     {
+        display: grid;
+        grid-column: 1;
         grid-row: 1 / span 2;
+        grid-template-rows: subgrid;
+        position: relative;
+        align-self: stretch;
+        width: var(--stamp-size);
+    }
+
+    .archiveList .stampLead
+    {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 0;
+    }
+
+    .archiveList .stampTail
+    {
+        grid-row: 2;
+        align-self: last baseline;
     }
 
     .archiveList .indexSummary
     {
         grid-column: 2;
+        align-self: last baseline;
         margin-top: 0.375rem;
     }
 }
