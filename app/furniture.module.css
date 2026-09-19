@@ -114,14 +114,22 @@
 
 /* The bars: three solid slabs, squared off, at the ink the wordmark is set in. 3px rather
    than a hairline because this is the one control on the page and the band above it is a
-   22px 700 wordmark — a 1px rule beside that reads as a mistake. */
+   22px 700 wordmark — a 1px rule beside that reads as a mistake.
+ *
+ * 20px wide against Nextra's 16: the bulletin pages carry the docs theme's own hamburger,
+ * and the two are never on screen together, so what has to match between them is the
+ * movement rather than the metrics. The travel is one bar plus one gap, which is the only
+ * number here that is not free — at anything else the arms do not meet. */
 .navToggle
 {
+    --bar-pitch: 0.4375rem;
+    --bar-ease: cubic-bezier(0.25, 1, 0.5, 1);
+
     display: flex;
     flex-direction: column;
-    gap: 0.3125rem;
-    width: 1.625rem;
-    padding: 0.25rem 0;
+    gap: 0.25rem;
+    width: 1.25rem;
+    padding: 0.3125rem 0;
     list-style: none;
     cursor: pointer;
 }
@@ -131,28 +139,87 @@
     display: none;
 }
 
-.navBar
+.navRule
 {
     display: block;
     height: 0.1875rem;
     background: var(--ink);
 }
 
-/* Closed it is three bars, open it is a cross — the bars themselves rotating rather than a
-   second icon swapped in. 0.5rem is the bar pitch: a 3px bar plus a 5px gap. */
-.navMenu[open] .navBar:first-child
+/* ONE TRANSFORM PER ELEMENT, BECAUSE THE STAGGER IS THE POINT. Closed it is three bars,
+   open it is a cross, and the two halves of that are deliberately not simultaneous: opening,
+   the outer bars converge onto the middle one and only then rotate; closing, they unrotate
+   and only then move apart. That is `nextra-theme-docs`' hamburger, whose timing this
+   copies so the two menus on this site move alike — a swapped `transition-delay` between
+   the travel and the rotation, nothing more. Both on one element would be one transition
+   and one timing, so the arm owns the travel and the rule inside it owns the rotation.
+ *
+ * THE NESTING IS INVERTED FROM NEXTRA'S and has to be. It rotates the `<g>` and translates
+ * the `<path>`, which composes into a cross only because `transform-box` defaults to
+ * `view-box` on SVG elements — the rotation is about the icon's centre, not the bar's. An
+ * HTML box rotates about itself, so here the outer element travels to the centre and the
+ * inner one turns once it is there. */
+.navArm
 {
-    transform: translateY(0.5rem) rotate(45deg);
+    display: block;
+    transition: transform 0.15s var(--bar-ease) 0.15s;
 }
 
-.navMenu[open] .navBar:nth-child(2)
+.navArm .navRule
+{
+    transition: transform 0.15s var(--bar-ease);
+}
+
+.navToggle > .navRule
+{
+    transition: opacity 0.15s ease 0.15s;
+}
+
+.navMenu[open] .navArm
+{
+    transition: transform 0.15s var(--bar-ease);
+}
+
+.navMenu[open] .navArm .navRule
+{
+    transition: transform 0.15s var(--bar-ease) 0.15s;
+}
+
+.navMenu[open] .navArm:first-child
+{
+    transform: translateY(var(--bar-pitch));
+}
+
+.navMenu[open] .navArm:last-child
+{
+    transform: translateY(calc(var(--bar-pitch) * -1));
+}
+
+.navMenu[open] .navArm:first-child .navRule
+{
+    transform: rotate(45deg);
+}
+
+.navMenu[open] .navArm:last-child .navRule
+{
+    transform: rotate(-45deg);
+}
+
+/* Cut rather than faded, and only once the arms have arrived: a bar dissolving under the
+   two that are still moving reads as a rendering fault. */
+.navMenu[open] .navToggle > .navRule
 {
     opacity: 0;
+    transition: opacity 0s ease 0.15s;
 }
 
-.navMenu[open] .navBar:last-child
+@media (prefers-reduced-motion: reduce)
 {
-    transform: translateY(-0.5rem) rotate(-45deg);
+    .navArm,
+    .navRule
+    {
+        transition-property: none;
+    }
 }
 
 /* Full-bleed to the page's measure, opaque, and under a 2px rule at the foot: the same two

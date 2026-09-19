@@ -40,11 +40,18 @@ export function NavMenu({ editions }: { editions: number })
         <details className={styles.navMenu} ref={menu}>
             {/* Three bars and no word: the masthead already spends its width on a 22px
                 wordmark, and "MENU" beside the rule would be a third tier of caps in a band
-                that has two. The name is on the element for anything not reading the page. */}
+                that has two. The name is on the element for anything not reading the page.
+             *
+             * THE OUTER TWO BARS ARE WRAPPED AND THE MIDDLE ONE IS NOT. The arm carries the
+             * travel and the bar inside it carries the rotation, which is one transform each
+             * and so one transition each to stagger — see `navArm` in `furniture.module.css`
+             * for why the two cannot ride the same element. The middle bar has nowhere to go
+             * and only fades, so it stays bare, and `.navToggle > .navRule` is what
+             * distinguishes it. */}
             <summary aria-label="Menu" className={styles.navToggle}>
-                <span className={styles.navBar} />
-                <span className={styles.navBar} />
-                <span className={styles.navBar} />
+                <span className={styles.navArm}><span className={styles.navRule} /></span>
+                <span className={styles.navRule} />
+                <span className={styles.navArm}><span className={styles.navRule} /></span>
             </summary>
 
             {/* ARTICLES FIRST, matching the front page's columns: articles lead there on the
