@@ -24,11 +24,20 @@
     box-sizing: border-box;
 }
 
+/* The measure and the gutter, and nothing else — wrapping `children` in it imposes no
+   other decision on what a page puts inside.
+ *
+ * The gutter is PUBLISHED rather than inlined so that a surface wanting to bleed past it
+ * can do so exactly. The idiom to avoid is `calc(50% - 50vw)`: it needs no knowledge of
+ * the gutter, but `100vw` includes the scrollbar, so on a browser with classic scrollbars
+ * a full-bleed child overflows by half of one and the page gains a horizontal scrollbar. */
 .page
 {
+    --page-gutter: clamp(1.25rem, 4vw, 3.5rem);
+
     max-width: 88rem;
     margin: 0 auto;
-    padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+    padding: 0 var(--page-gutter);
 }
 
 .grid

@@ -226,28 +226,43 @@
     }
 }
 
-/* Full-bleed to the page's measure, opaque, and under a 2px rule at the foot: the same two
-   edges the listings use, so the panel reads as a band of the publication rather than as a
-   floating menu. `white-space` because `bands.masthead` sets `nowrap` for its own line and
-   this is a block of type, not a line.
+/* A SOLID FIELD OF INK, EDGE TO EDGE — the panel's ground and its type are the page's two
+   swapped. The page is ink on paper; the menu is paper on ink, and that reversal is the
+   whole of what separates them.
  *
- * THE BACKGROUND IS WIDER THAN THE PANEL, on purpose. An overlay only works if it actually
- * covers what is beneath it, and `primitives.title` hangs its first capital 0.04em into the
- * gutter for optical alignment — flush with the measure, the panel let a 1px sliver of the
- * archive's "A" paint past its corner. The bleed is symmetric and the gutter is put back as
- * padding, so the items stay on the page's left edge; 6px is five times the 1.21px the
- * overhang reaches anywhere below 44rem. The foot rule moved onto the last item for the
- * same reason — on the panel it would have been 6px wider than every other rule on the
- * page. Do not narrow this back to `inset-inline: 0`. */
+ * It replaced a white panel under a 2px rule, which failed for a reason worth keeping: a
+ * flat design has no depth vocabulary, so a panel built from the page's own materials —
+ * 2px rules, heavy caps, white ground — had nothing to say it was on top. Its foot rule
+ * landed mid-headline on the front page and directly on the archive listing's own 2px rule,
+ * and read as page furniture both times. A shadow would have worked and there is not one
+ * anywhere on this site; a colour field is the same move made in the system's own terms.
+ *
+ * The swap is written as TOKENS RATHER THAN COLOURS, which is what makes dark mode free:
+ * `--ink` and `--paper` are `light-dark()` pairs, so whatever the scheme resolves them to,
+ * the panel lands opposite the page — black on white in light, light on black in dark.
+ * Anything added here must be derived from `--paper` for the same reason; the page's
+ * `--rule` is a pale grey and vanishes on this ground.
+ *
+ * FULL-BLEED IS LOAD-BEARING, not decoration. `primitives.title` hangs its first capital
+ * 0.04em into the gutter, so a panel flush with the measure let a 1px sliver of the
+ * archive's "A" paint past its corner — invisible against white, an obvious notch against
+ * ink. Reaching the viewport edge covers it at any type size. `white-space` because
+ * `bands.masthead` sets `nowrap` for its own line and this is a block of type, not a line. */
 .navPanel
 {
     position: absolute;
     inset-inline: 0;
     top: 100%;
     z-index: 20;
-    margin-inline: -0.375rem;
-    padding-inline: 0.375rem;
-    background: var(--paper);
+    margin-inline: calc(var(--page-gutter) * -1);
+    padding-inline: var(--page-gutter);
+    /* The wordmark is 22px and the items are 28px, and that step is the hierarchy. It needs
+       room to read as one rather than as crowding, and the block's top edge is now a visible
+       line of its own. Deliberately not matched at the foot: the top separates two sizes of
+       type, the foot is a hard edge against the page and only needs enough air that the
+       block does not look cropped. */
+    padding-block: 0.875rem 0.375rem;
+    background: var(--ink);
     white-space: normal;
 }
 
@@ -260,20 +275,22 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 1.25rem 0;
-    border-bottom: var(--hairline) solid var(--rule);
+    border-bottom: var(--hairline) solid color-mix(in srgb, var(--paper) 26%, transparent);
     font-family: var(--display);
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.005em;
     text-transform: uppercase;
-    color: var(--ink);
+    color: var(--paper);
     text-decoration: none;
 }
 
+/* No rule under the last item: the field's own bottom edge is the boundary now, and a rule
+   inside it would be a second one a few pixels above. */
 .navItem:last-child
 {
-    border-bottom: 2px solid var(--rule-strong);
+    border-bottom: 0;
 }
 
 .navItem:hover
@@ -282,12 +299,13 @@
 }
 
 /* The count rides its section rather than standing as a row of its own — it is what the
-   archive contains, not a third place to go. Muted and at the label tier, so the two items
-   still read as two, and `metaLabel` is the theme's so the tracking matches the meta row
-   this replaced. */
+   archive contains, not a third place to go. Held back from the section name it belongs to,
+   so the two items still read as two; derived from `--paper` rather than taken from
+   `--ink-muted`, which is a mid grey chosen against the page and muddies on this ground.
+   `metaLabel` is the theme's, so the tracking matches the meta row this replaced. */
 .navCount
 {
-    color: var(--ink-muted);
+    color: color-mix(in srgb, var(--paper) 58%, transparent);
 }
 
 /* The count is ALSO the meta row's third slot on the front page and the archive, where it is
