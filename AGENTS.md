@@ -63,24 +63,28 @@ escapes the prose for MDX, strips the wayfinding emoji and regenerates `content/
 Editing a bulletin page by hand is a change the next import silently discards — fix the
 source, then re-import.
 
-**The source is kept, from 2026-09-20 on.** Committing an edition means committing both
-files: `bulletins/<date>.md`, which the agent wrote, and `content/<date>.mdx`, which the
-import compiled. Keeping only the compiled page was a one-way door — the escape and the
-emoji strip do not invert, so a page whose source is gone can never be re-compiled, and the
-rule above ("fix the source, then re-import") held for exactly one day at a time.
+**Every edition has its source, and the archive is regenerable.** Committing an edition
+means committing both files: `bulletins/<date>.md`, which the agent wrote, and
+`content/<date>.mdx`, which the import compiled. Keeping only the compiled page was a
+one-way door — the escape and the emoji strip do not invert — so the sources were brought
+in: 73 copied out of the DB-synced store they were originally written to, and 2026-09-19
+reconstructed from its run transcript in `.sessions/` (the `fs_write` plus the two
+`fs_patch` hunks that followed it).
 
-Everything before that date has no source and never will. Those editions came in through
-`--source`, from a database-synced store that must never be built from, checked out into,
-or written back to; for them `content/` *is* the authored artifact, and editing the page is
-the only repair there is.
+**The proof is the recompile, not the provenance.** Importing all 75 reproduces `content/`
+byte for byte, which is the only evidence that a file in `bulletins/` is really the source
+of the page beside it. Re-run it after any bulk change to the directory; a source that does
+not reproduce its page is not a source.
 
-**That makes a bare `pnpm run import` an archive rebuild.** With no `--only=` it compiles
-every source in `bulletins/`, so as the directory fills, the bare command recompiles all of
-them and leaves the sourceless editions untouched. That is what keeping the sources buys —
-when the importer changes, the archive can be regenerated and the diff read — but it is a
-deliberate act on a published archive, never a reflex. The daily run passes
-`--only=<today>`, which is what keeps one morning's work from touching the other seventy.
-`_meta.js` is rebuilt from `content/` either way.
+**The store they came from must still never be built from, checked out into, or written
+back to** — and there is now a sharper reason than tidiness. See **Known traps**.
+
+**That makes a bare `pnpm run import` an archive rebuild** — all 75 editions, every time.
+That is what keeping the sources buys: when the importer changes, the archive can be
+regenerated and the diff read. It is also why it is a deliberate act on a published
+archive and never a reflex. The daily run passes `--only=<today>`, which is what keeps one
+morning's work from touching the other seventy-four. `_meta.js` is rebuilt from `content/`
+either way.
 
 **What writes them is `tasks/update-ai-morning-bulletin.md`**, kept here rather than beside
 the scheduler that runs it. Its *frontmatter contract* section is the agreement between the
@@ -97,6 +101,16 @@ assume.
 
 These cost real time to rediscover. Do not "clean them up".
 
+- **The DB-synced store still receives a bulletin every morning, and it is not this
+  site's.** Its copies of 2026-07-08 through 2026-09-18 are the sources this repository
+  now holds — they recompile to the published pages byte for byte. Its 2026-09-19 and
+  2026-09-20 are **different editions of the same days**: another headline, another lead
+  story, pre-contract frontmatter with no `teaser`, `topics` or `coverage`. They arrive by
+  remote sync from another host (2026-09-20's landed at 11:27, hours after this repo's run
+  had already published). So a bulk copy out of that store is not idempotent and not
+  safe — it silently replaces a published edition with a competing one. Copy a date only
+  after checking it recompiles to the page already in `content/`, and never copy a date
+  this repository has written itself.
 - **`noindex` in `site.config.ts` is a legal interlock, not a preference.** A GitHub
   Pages URL is live the moment the workflow succeeds; there is no separate publish
   step to hold back. Until the Impressum and Datenschutzerklärung are up, that meta

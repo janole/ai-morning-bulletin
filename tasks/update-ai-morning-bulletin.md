@@ -31,11 +31,10 @@ here; it stays with the scheduled task.
 - Write the path **relative to the repository root**, exactly as spelled above. The
   approval policy allows `fs_write` under `bulletins/` and nothing else, and it matches
   the path you pass literally — an absolute path to the same file is refused.
-- Do **not** overwrite previous bulletins. `bulletins/` now keeps the source of every
-  edition written since 2026-09-20, plus the frozen reference edition named in **Data
-  sources**. All of them are read-only to this run: the one file you write is today's.
-  Older editions still have no source — they predate the directory keeping them, and
-  `content/` is the only copy that exists.
+- Do **not** overwrite previous bulletins. `bulletins/` holds the source of every edition
+  ever published, including the frozen reference edition named in **Data sources**. All of
+  them are read-only to this run: the one file you write is today's, and it is the only
+  one in the directory that does not yet exist.
 
 Writing the file is not the end of the run: an edition that does not compile is not
 published, and you can find that out yourself. See **Procedure**.
@@ -126,7 +125,7 @@ drifted from its policy, not an invitation to work around it: say so in the run 
 | Web — coding       | `web_search`                                                                          | Tool changelogs/releases (Claude Code, Codex CLI, Cursor)                              |
 | Web — apps         | `web_search`                                                                          | Product launches the HN crowd misses (e.g. Meta, Google)                               |
 | Format reference   | `fs_read` on `bulletins/ai-morning-bulletin-2026-07-08.md`                            | The canonical example to match in structure & voice — kept beside yours for this      |
-| Coverage ledger    | `fs_read` on `bulletins/ai-morning-bulletin-<yesterday>.md`, or `content/<yesterday>.mdx` if that source does not exist, + the `coverage` frontmatter of the 2 editions before | NEW / ESCALATING / CARRYOVER classification                                      |
+| Coverage ledger    | `fs_read` on `bulletins/ai-morning-bulletin-<yesterday>.md` + the `coverage` frontmatter of the 2 editions before | NEW / ESCALATING / CARRYOVER classification                                      |
 | Today's date       | session current-date context (avoid shell)                                            | Filename + header date                                                                 |
 
 **Time window.** Search HN with `created_at_i` > (now − 7 days), but **prioritize today /
@@ -509,11 +508,11 @@ one.
    before**, and classify every candidate story NEW / ESCALATING / CARRYOVER by matching
    `id` (see Continuity).
 
-   Yesterday's edition has two forms and they are not equivalent. Prefer the source,
-   `bulletins/ai-morning-bulletin-<yesterday>.md`, which is what was actually written.
-   Editions from before 2026-09-20 have no source; fall back to `content/<date>.mdx`,
-   which is compiled — the prose has been escaped for MDX (`<` reads as `&lt;`) and the
-   wayfinding emoji stripped from headings.
+   Every edition has two forms and they are not equivalent. Prefer the source,
+   `bulletins/ai-morning-bulletin-<date>.md`, which is what was actually written. The
+   compiled `content/<date>.mdx` beside it has the prose escaped for MDX (`<` reads as
+   `&lt;`) and the wayfinding emoji stripped from headings; read it only if a source is
+   somehow missing.
 
    Read either form for **what was covered**, never for **how to write.** The reference
    edition is the only style input, which is the whole reason a frozen copy of it sits in
