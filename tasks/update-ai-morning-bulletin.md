@@ -337,9 +337,9 @@ headline: Labs Race to Own the Workflow as the Safety Coalition Fractures
 teaser: >-
   Anthropic folded Cowork into Claude on the same morning OpenAI opened a legal vertical,
   turning a week of model launches into a fight over whose workflow a professional lives
-  inside rather than whose model scores highest. Underneath it, the voluntary safety pact
-  lost its third signatory in a month, with no replacement named and no regulator yet
-  willing to say what happens if the last one leaves.
+  inside rather than whose model scores best. Underneath, the voluntary safety pact lost
+  its third signatory in a month, with no replacement named and no regulator willing to say
+  what happens if the last one leaves.
 description: >-
   Anthropic merges Cowork into Claude, OpenAI launches Astra for Law, and a third lab
   exits the safety coalition.
@@ -359,7 +359,15 @@ coverage:
     line: A third lab left the voluntary safety coalition, the second exit this month.
     url: https://www.reuters.com/...
     status: escalating
+  - id: huawei-peerium
+    line: Huawei's million-processor Peerium architecture drew further analysis; no new specifications.
+    url: https://www.huawei.com/...
+    status: carryover
 ```
+
+The last entry is the one to copy: `huawei-peerium` got a single 🔁 Still developing
+bullet, not a section, and it is in the ledger anyway. That is what keeps its id alive for
+tomorrow.
 
 ### `title` — the archive's spine
 
@@ -393,10 +401,16 @@ Think **executive summary**, not caption — a reader who reads only this should
 say what happened today and why it matters. It is the same job the long-form articles'
 `excerpt` does, and it is written to the same length.
 
-**Budget: 320–420 characters.** Measured, like `headline`'s. Two surfaces print it and both
+**Budget: 320–390 characters.** Measured, like `headline`'s. Two surfaces print it and both
 clamp. The front page prints the newest edition's as a hero standfirst — five lines, 18px,
-in a 68-character measure — and 420 is what fills those five lines without the clamp
+in a 68-character measure — and ~390 is what fills those five lines without the clamp
 dropping words.
+
+The ceiling was 420 for one edition and that was arithmetic, not measurement: `ch` is the
+width of a zero, and prose in this face sets narrower, so the 68ch column takes about 77
+characters to the line. Five lines is ~385, which the 2026-09-20 edition hit exactly — 139
+pixels of text in a 139-pixel box, one word from being trimmed. Past ~390 the clamp starts
+eating the last sentence, and the sentence it eats is the one that said why it mattered.
 
 The listing rows print every edition's at **two** lines and trim the rest, which is the
 constraint that decides how to write it: **front-load.** The opening sentence has to stand
@@ -431,8 +445,20 @@ once is noise, and the value is entirely in matching across days.
 ### `coverage` — the ledger the next edition reads
 
 The structured record of what this edition actually covered, and the single input to
-tomorrow's NEW/ESCALATING/CARRYOVER classification. **8-12 entries**, one per story that got
-real treatment (roughly the TL;DR set plus anything with its own section).
+tomorrow's NEW/ESCALATING/CARRYOVER classification.
+
+**8-12 entries for the stories that got real treatment** — roughly the TL;DR set plus
+anything with its own section — **plus one entry for every carryover id the edition prints
+anywhere else**, which do not count against the 8-12. A story named in 🔁 Still developing
+or in a "(carryover)" row of the models table is a story this edition covered; leaving it
+out of the ledger is what breaks the serial.
+
+That is not hypothetical. The 2026-09-20 edition filled the ledger to 12 with its new and
+escalating stories, then carried `california-ai-kill-switch-order` as a Still-developing
+bullet and the GPT-6 Astra cipher dispute as a models-table row with neither id in
+`coverage`. Tomorrow those two read as NEW and get re-explained from the top — the exact
+failure this field exists to prevent, caused by the cap rather than by inattention. The cap
+is there to stop the ledger becoming a second edition; it was never meant to ration ids.
 
 | key | meaning |
 | --- | ------- |
@@ -501,10 +527,13 @@ one.
      mention? Is every CARRYOVER a one-liner?
    - **Frontmatter:** all eight keys present (`title`, `headline`, `teaser`, `description`,
      `type`, `tags`, `topics`, `coverage`)? `title` the fixed date form and `headline` not
-     in it? `headline` ≤ 80 chars? `teaser` 320–420, front-loaded and free of inventory
+     in it? `headline` ≤ 80 chars? `teaser` 320–390, front-loaded and free of inventory
      voice? `description`
-     ≤ 155? `topics` 2-5 and reused where the topic recurs? `coverage` 8-12 entries with
-     stable ids carried over from the previous edition where the story continues?
+     ≤ 155? `topics` 2-5 and reused where the topic recurs? `coverage` 8-12 treated stories
+     with stable ids carried over from the previous edition where the story continues?
+   - **Ledger completeness:** does every id this edition prints — including every 🔁 Still
+     developing bullet and every "(carryover)" table row — appear in `coverage`? Those
+     entries sit *above* the 8-12, so there is never a reason to drop one.
 10. **Write.** `fs_write` to `bulletins/ai-morning-bulletin-YYYY-MM-DD.md` — that exact
     relative path — with the full frontmatter contract.
 11. **Compile it.** `pnpm run import -- --only=YYYY-MM-DD`. This is the step that turns the
