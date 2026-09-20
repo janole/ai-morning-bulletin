@@ -45,8 +45,12 @@ navbar, so a change to the site header does not reach them.
 pnpm run import -- --only=2026-09-15
 ```
 
-`bulletins/` holds today's edition and one reference edition, not the archive; every past
-edition lives in `content/`, which is what the index is rebuilt from.
+`bulletins/` holds the source of every edition since 2026-09-20, plus one frozen reference
+edition; publishing an edition commits the source and the compiled page together. Older
+editions have no source — the escaping does not invert, so a page written before the
+sources were kept can only be edited in `content/`. With no `--only=`, the import
+recompiles every source it finds, which makes the bare command an archive rebuild rather
+than a daily step. `content/` is what the index is rebuilt from either way.
 
 What writes one in the first place is an agent, described entirely by two files in this
 repo: `botbandit.config.yaml` (the model, the tools, and the allowlist that bounds it) and

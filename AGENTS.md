@@ -63,11 +63,24 @@ escapes the prose for MDX, strips the wayfinding emoji and regenerates `content/
 Editing a bulletin page by hand is a change the next import silently discards — fix the
 source, then re-import.
 
-**`bulletins/` is not the archive.** It holds today's edition and one reference edition the
-generator matches its structure against; every past edition lives only in `content/`, which
-is what `_meta.js` is rebuilt from. That is what lets a single-day import leave the other
-seventy alone. Editions written before the repo held them came in through `--source`, from a
-database-synced store that must never be built from, checked out into, or written back to.
+**The source is kept, from 2026-09-20 on.** Committing an edition means committing both
+files: `bulletins/<date>.md`, which the agent wrote, and `content/<date>.mdx`, which the
+import compiled. Keeping only the compiled page was a one-way door — the escape and the
+emoji strip do not invert, so a page whose source is gone can never be re-compiled, and the
+rule above ("fix the source, then re-import") held for exactly one day at a time.
+
+Everything before that date has no source and never will. Those editions came in through
+`--source`, from a database-synced store that must never be built from, checked out into,
+or written back to; for them `content/` *is* the authored artifact, and editing the page is
+the only repair there is.
+
+**That makes a bare `pnpm run import` an archive rebuild.** With no `--only=` it compiles
+every source in `bulletins/`, so as the directory fills, the bare command recompiles all of
+them and leaves the sourceless editions untouched. That is what keeping the sources buys —
+when the importer changes, the archive can be regenerated and the diff read — but it is a
+deliberate act on a published archive, never a reflex. The daily run passes
+`--only=<today>`, which is what keeps one morning's work from touching the other seventy.
+`_meta.js` is rebuilt from `content/` either way.
 
 **What writes them is `tasks/update-ai-morning-bulletin.md`**, kept here rather than beside
 the scheduler that runs it. Its *frontmatter contract* section is the agreement between the
@@ -173,7 +186,8 @@ shell wraps it, not which design they use.
   no JavaScript; the client boundary exists only to close the panel after a client-side
   navigation, which `/` ↔ `/archive/` do without remounting the layout.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
-- `bulletins/*.md` — the authored form of today's edition, plus the reference edition.
+- `bulletins/*.md` — the authored form of every edition since 2026-09-20, plus the frozen
+  reference edition the generator matches its structure and voice against.
 - `articles/*.md` — long-form pieces, generated; authored MDX, not escaped.
 - `scripts/import-bulletins.mjs` — compiles `bulletins/` into `content/`. See **Content**.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
