@@ -16,6 +16,15 @@ pnpm run ok  # => build + typecheck + lint:fix + test
 
 For documentation-only changes, do not run the full gate by default.
 
+**The gate says nothing about an edition.** `pnpm run doctor` is the one that reads
+`bulletins/`: measured budgets, ledger integrity against the editions before it, the
+output format, and every URL checked against the transcript of the run that wrote it.
+Errors are things provably wrong and set the exit code; warnings are editorial and do not.
+It checks the newest edition by default — `--only=`, `--since=` and `--all` widen it, and
+`--all` is clean today at 0 errors, so a new error in a sweep is a real regression.
+Editions written before the frontmatter contract are checked only against the rules that
+predate them.
+
 The gate cannot see a styling regression: a build that lost half a stylesheet still
 typechecks, still lints, and emits near-identical HTML. For a change that only moves CSS
 around, build the previous commit too and compare against it —
@@ -204,6 +213,8 @@ shell wraps it, not which design they use.
   reference edition the generator matches its structure and voice against.
 - `articles/*.md` — long-form pieces, generated; authored MDX, not escaped.
 - `scripts/import-bulletins.mjs` — compiles `bulletins/` into `content/`. See **Content**.
+- `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
+  format and its own run transcript. See **Quality Gate**.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
 - `tasks/update-ai-morning-bulletin.md` — what that agent is told to do.

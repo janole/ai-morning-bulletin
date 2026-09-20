@@ -13,6 +13,7 @@
     "scripts": {
         "build": "next build",
         "dev": "next dev",
+        "doctor": "node scripts/doctor.mjs",
         "import": "node scripts/import-bulletins.mjs",
         "import:articles": "node scripts/import-articles.mjs",
         "lint": "eslint . --cache --cache-strategy content",

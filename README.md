@@ -13,10 +13,16 @@ on Enterprise Cloud. The repository setting hides the source, nothing more.
 
 ```bash
 pnpm install
-pnpm run import  # copy bulletins in from the source directory
+pnpm run import  # compile bulletins/ into content/
 pnpm run dev     # http://localhost:3000
 pnpm run ok      # build + typecheck + lint + test
+pnpm run doctor  # check the newest edition (--only= / --since= / --all)
 ```
+
+`ok` checks the code; `doctor` checks an edition — measured frontmatter budgets, the
+continuity ledger against the editions before it, the output format, and every URL against
+the transcript of the run that wrote it, which is what catches a citation that came from
+no tool result.
 
 ## Surfaces
 

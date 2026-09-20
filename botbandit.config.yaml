@@ -133,8 +133,11 @@ extensions:
             - { match: fs_write(bulletins/*), action: allow }
             - { match: fs_patch(bulletins/*), action: allow }
 
-            # Prove it. These three are the whole difference between a run that can
-            # check its own output renders and one that can only hope so.
+            # Prove it. These are the whole difference between a run that can check its
+            # own output and one that can only hope. `doctor` is the important one: it
+            # measures what the run's own checklist used to assert, and a model grading
+            # its own homework in the context that wrote it passes itself.
+            - { match: bash(pnpm run doctor*), action: allow }
             - { match: bash(pnpm run import*), action: allow }
             - { match: bash(pnpm run build), action: allow }
             - { match: bash(pnpm run ok*), action: allow }

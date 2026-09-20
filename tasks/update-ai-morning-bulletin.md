@@ -523,30 +523,36 @@ one.
    the ~4-7 items that earn a `💡` take.
 8. **Draft.** Write all sections per the output format. Attribute every claim; link every
    story per the Linking rules; mark all analysis as `💡` or in the 🔮 section.
-9. **Verify.** Re-read against this checklist:
-   - Are model names, prices and dates sourced? Is every opinion in a marked block?
-   - Is every URL copied verbatim from a tool result?
+9. **Verify what only you can.** `pnpm run doctor` counts the countable, so do not spend
+   attention here on lengths, key names or link tallies — spend it on the things a script
+   cannot see:
+   - Are model names, prices and dates sourced? Is every opinion inside a marked block,
+     and is no analysis blended into news prose?
    - Is the header a **single themed quote block** — and if sourced, are the words and the
      link both verbatim from the same result?
-   - Is there **no** `*Compiled …*` footer block? No `[[doc:...]]` or internal paths
-     anywhere?
-   - Does every TL;DR bullet carry exactly one link, and every story a link at first
-     mention? Is every CARRYOVER a one-liner?
-   - **Frontmatter:** all eight keys present (`title`, `headline`, `teaser`, `description`,
-     `type`, `tags`, `topics`, `coverage`)? `title` the fixed date form and `headline` not
-     in it? `headline` ≤ 80 chars? `teaser` 320–390, front-loaded and free of inventory
-     voice? `description`
-     ≤ 155? `topics` 2-5 and reused where the topic recurs? `coverage` 8-12 treated stories
-     with stable ids carried over from the previous edition where the story continues?
+   - Is every CARRYOVER genuinely degraded to a line, rather than re-explained?
+   - Does the `teaser` read as prose a person would say out loud, and does its opening
+     sentence stand alone? The listing shows only that sentence.
+   - Does the `headline` describe the story the edition actually leads with?
    - **Ledger completeness:** does every id this edition prints — including every 🔁 Still
      developing bullet and every "(carryover)" table row — appear in `coverage`? Those
      entries sit *above* the 8-12, so there is never a reason to drop one.
 10. **Write.** `fs_write` to `bulletins/ai-morning-bulletin-YYYY-MM-DD.md` — that exact
     relative path — with the full frontmatter contract.
-11. **Compile it.** `pnpm run import -- --only=YYYY-MM-DD`. This is the step that turns the
+11. **Check it.** `pnpm run doctor -- --only=YYYY-MM-DD`. It measures every budget, reads
+    the ledger against the editions before it, and checks that every URL in the edition
+    appears verbatim in this session's transcript — so a citation you did not get from a
+    tool result is caught here rather than by a reader. **Errors fail the run; fix them.**
+    Warnings are editorial: read each one and decide, do not reflexively silence it.
+
+    This step exists because the checklist above used to carry the countable rules too,
+    and a model grading its own homework in the context that wrote it passes itself. The
+    2026-09-20 edition certified "12 entries with stable ids carried over" while printing
+    two carryover stories whose ids never reached the ledger.
+12. **Compile it.** `pnpm run import -- --only=YYYY-MM-DD`. This is the step that turns the
     file you just wrote into the page the site serves, and it is where a malformed edition
     announces itself: a missing frontmatter block fails outright.
-12. **Prove it renders.** `pnpm run build`. The prose you wrote goes through an MDX
+13. **Prove it renders.** `pnpm run build`. The prose you wrote goes through an MDX
     compiler, and a bare `<` or `{` that the import's escape did not catch fails the build
     naming the line. A green build is the difference between an edition that is published
     tomorrow morning and one that breaks the deploy.

@@ -1,0 +1,620 @@
+#!/usr/bin/env node
+/**
+ * Check an edition against the frontmatter contract and the output format.
+ *
+ * Run: pnpm run doctor                       # the newest edition
+ *      pnpm run doctor -- --only=2026-09-20  # one day
+ *      pnpm run doctor -- --since=2026-09-19 # every edition from a date on
+ *      pnpm run doctor -- --all              # the whole archive
+ *
+ * This exists because the run's own step 9 is a model grading its own homework in the
+ * context that wrote it, and it passes itself. The 2026-09-20 edition certified "coverage
+ * 12 entries with stable ids carried over" while printing two carryover stories whose ids
+ * never reached the ledger, and reported its teaser as "~383" when it was 385 — an
+ * estimate of a number with a hard boundary. Nothing here estimates.
+ *
+ * **Errors are things that are provably wrong** — a budget exceeded, a key missing, a
+ * carryover whose id never appeared before, a URL that is in the edition but not in the
+ * transcript of the run that wrote it. **Warnings are things that are editorially off** —
+ * a count outside its usual range, a standfirst that reads like an inventory. A gate that
+ * fails on a judgement call is a gate someone switches off, so only errors set the exit
+ * code.
+ *
+ * Editions written before the frontmatter contract have no `teaser`, `topics` or
+ * `coverage`. They are not failures; the contract checks are skipped for them and the
+ * universal ones still run.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import YAML from "yaml";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SOURCE = path.join(ROOT, "bulletins");
+const SESSIONS = path.join(ROOT, ".sessions");
+const FILENAME = /^ai-morning-bulletin-(\d{4}-\d{2}-\d{2})\.md$/;
+
+const BASE_TAGS = ["ai", "bulletin", "news", "morning-briefing"];
+const STATUSES = ["new", "escalating", "carryover"];
+const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const REQUIRED_KEYS = ["title", "headline", "teaser", "description", "type", "tags", "topics", "coverage"];
+
+/* Sections the format calls for on any morning. The conditional ones — Breaking today,
+   The Big Picture, Big-lab launch, Still developing — are absent on a slow day by design
+   and are not checked for. */
+const REQUIRED_SECTIONS = [
+    "TL;DR",
+    "The strategic read",
+    "Models on the move",
+    "AI & Coding",
+    "New apps & services",
+    "What to watch this week",
+    "Notable context & opinion",
+];
+
+/** `--key=value` / `--flag` parsed into a flat record. */
+function parseArgv(argv)
+{
+    const args = {};
+
+    for (const entry of argv)
+    {
+        const match = /^--([\w-]+)(?:=(.*))?$/.exec(entry);
+
+        if (match)
+        {
+            args[match[1]] = match[2] ?? true;
+        }
+    }
+
+    return args;
+}
+
+/** One finding. `level` decides the exit code; `check` names the rule that produced it. */
+function finding(level, check, message)
+{
+    return { check, level, message };
+}
+
+/** Split a bulletin into its parsed frontmatter and its body. */
+export function readEdition(source)
+{
+    const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
+
+    if (!match)
+    {
+        return { body: source, error: "no frontmatter block", meta: undefined };
+    }
+
+    try
+    {
+        return { body: match[2], meta: YAML.parse(match[1]) ?? {} };
+    }
+    catch (cause)
+    {
+        return { body: match[2], error: `frontmatter is not valid YAML: ${cause.message}`, meta: undefined };
+    }
+}
+
+/**
+ * Characters a reader sees, with YAML's folding undone.
+ *
+ * The budgets are measured against the rendered string, not the source lines: a folded
+ * scalar carries newlines the site never shows.
+ */
+export function measure(value)
+{
+    return typeof value === "string" ? value.replace(/\s+/g, " ").trim().length : 0;
+}
+
+/** Weekday name the masthead should carry for a date, in the site's locale. */
+export function weekdayFor(date)
+{
+    return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long" });
+}
+
+/** The long date form the editions before the contract used: `July 8, 2026`. */
+export function longDateFor(date)
+{
+    return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "long", timeZone: "UTC", year: "numeric" });
+}
+
+/** Contract checks on the frontmatter: presence, measured budgets, and the ledger's shape. */
+export function checkFrontMatter(meta, date)
+{
+    const out = [];
+
+    for (const key of REQUIRED_KEYS)
+    {
+        if (meta[key] === undefined || meta[key] === null)
+        {
+            out.push(finding("error", "frontmatter", `missing \`${key}\``));
+        }
+    }
+
+    if (meta.title !== `AI Morning Bulletin — ${date}`)
+    {
+        out.push(finding("error", "title", `must be exactly "AI Morning Bulletin — ${date}", got ${JSON.stringify(meta.title)}`));
+    }
+
+    if (meta.type !== "note")
+    {
+        out.push(finding("error", "type", `must be "note", got ${JSON.stringify(meta.type)}`));
+    }
+
+    const headline = measure(meta.headline);
+
+    if (headline > 90)
+    {
+        out.push(finding("error", "headline", `${headline} chars, over the hard cap of 90`));
+    }
+    else if (headline > 80)
+    {
+        out.push(finding("warn", "headline", `${headline} chars, over the 80 budget — it will set to three lines`));
+    }
+
+    if (typeof meta.headline === "string" && (meta.headline.includes(date) || meta.headline.includes("AI Morning Bulletin")))
+    {
+        out.push(finding("error", "headline", "repeats the date or the masthead, which `title` already carries"));
+    }
+
+    /* 390 is where the front page's hero clamp starts dropping words: five lines of a
+       68ch measure at 18px, which is ~77 characters to the line. Over it the standfirst
+       is provably truncated; under 320 it merely reads thin. */
+    const teaser = measure(meta.teaser);
+
+    if (teaser > 390)
+    {
+        out.push(finding("error", "teaser", `${teaser} chars — the hero clamps at ~390 and will drop the end`));
+    }
+    else if (teaser > 0 && teaser < 320)
+    {
+        out.push(finding("warn", "teaser", `${teaser} chars, under the 320 budget — the hero has room it is not using`));
+    }
+
+    if (typeof meta.teaser === "string" && (meta.teaser.match(/;/g) ?? []).length >= 2)
+    {
+        out.push(finding("warn", "teaser", "two or more semicolons — read it aloud, this is a ledger wearing a standfirst's clothes"));
+    }
+
+    const description = measure(meta.description);
+
+    if (description > 155)
+    {
+        out.push(finding("error", "description", `${description} chars — Google truncates at 155`));
+    }
+
+    if (typeof meta.description === "string" && /\(\s*\d+\s*(?:pts|points|comments)/i.test(meta.description))
+    {
+        out.push(finding("error", "description", "carries HN scoring metadata, which is tool mechanics and not public copy"));
+    }
+
+    const tags = Array.isArray(meta.tags) ? meta.tags : [];
+
+    for (const base of BASE_TAGS)
+    {
+        if (!tags.includes(base))
+        {
+            out.push(finding("error", "tags", `missing the base tag \`${base}\``));
+        }
+    }
+
+    if (tags.length > BASE_TAGS.length)
+    {
+        out.push(finding("warn", "tags", `${tags.length} tags — topical ones belong in \`topics\` now`));
+    }
+
+    const topics = Array.isArray(meta.topics) ? meta.topics : [];
+
+    if (topics.length < 2 || topics.length > 5)
+    {
+        out.push(finding("warn", "topics", `${topics.length} topics, outside the 2-5 range`));
+    }
+
+    for (const topic of topics)
+    {
+        if (!KEBAB.test(String(topic)))
+        {
+            out.push(finding("error", "topics", `\`${topic}\` is not kebab-case`));
+        }
+    }
+
+    return [...out, ...checkCoverageShape(meta.coverage)];
+}
+
+/** The ledger's own shape, before anything is compared against other editions. */
+function checkCoverageShape(coverage)
+{
+    const out = [];
+
+    if (!Array.isArray(coverage))
+    {
+        return coverage === undefined ? out : [finding("error", "coverage", "must be a list")];
+    }
+
+    const seen = new Set();
+    let treated = 0;
+
+    for (const [index, entry] of coverage.entries())
+    {
+        const where = `entry ${index + 1}${entry?.id ? ` (\`${entry.id}\`)` : ""}`;
+
+        for (const key of ["id", "line", "url", "status"])
+        {
+            if (!entry?.[key])
+            {
+                out.push(finding("error", "coverage", `${where} is missing \`${key}\``));
+            }
+        }
+
+        if (entry?.id)
+        {
+            if (!KEBAB.test(entry.id))
+            {
+                out.push(finding("error", "coverage", `${where}: id is not kebab-case`));
+            }
+
+            if (/\d{4}|\bjan|\bfeb|\bmar|\bapr|\bjun|\bjul|\baug|\bsep|\boct|\bnov|\bdec/.test(entry.id))
+            {
+                out.push(finding("error", "coverage", `${where}: id carries a date, so tomorrow cannot match it`));
+            }
+
+            if (seen.has(entry.id))
+            {
+                out.push(finding("error", "coverage", `${where}: duplicate id`));
+            }
+
+            seen.add(entry.id);
+        }
+
+        if (entry?.status && !STATUSES.includes(entry.status))
+        {
+            out.push(finding("error", "coverage", `${where}: status \`${entry.status}\` is not one of ${STATUSES.join(", ")}`));
+        }
+
+        if (entry?.url && !/^https?:\/\//.test(entry.url))
+        {
+            out.push(finding("error", "coverage", `${where}: url is not absolute`));
+        }
+
+        if (entry?.line && /\[[^\]]*\]\(/.test(entry.line))
+        {
+            out.push(finding("error", "coverage", `${where}: line carries a markdown link; the url has its own field`));
+        }
+
+        if (entry?.status === "new" || entry?.status === "escalating")
+        {
+            treated += 1;
+        }
+    }
+
+    if (coverage.length < 8)
+    {
+        out.push(finding("warn", "coverage", `${coverage.length} entries, under the 8 the ledger usually carries`));
+    }
+
+    if (treated > 12)
+    {
+        out.push(finding("warn", "coverage", `${treated} treated stories, over the 8-12 the ledger budgets for`));
+    }
+
+    return out;
+}
+
+/**
+ * The output format: masthead, epigraph, section headers, and the things that must never leak.
+ *
+ * `strict` is off for the editions written before the contract, which spell the masthead
+ * date out in full and whose TL;DR bullets carry no links at all. Those are not defects —
+ * they are editions that predate the rule, and a sweep that calls seventy of them broken
+ * is a sweep nobody runs twice.
+ */
+export function checkBody(body, date, strict)
+{
+    const out = [];
+    const lines = body.split("\n");
+    const masthead = lines.find((line) => line.startsWith("# "));
+    const weekday = weekdayFor(date);
+
+    if (!masthead)
+    {
+        out.push(finding("error", "masthead", "no `# ` heading"));
+    }
+    else
+    {
+        if (!masthead.includes(date) && !masthead.includes(longDateFor(date)))
+        {
+            out.push(finding("error", "masthead", `does not carry ${date}: ${masthead}`));
+        }
+        else if (strict && !masthead.includes(date))
+        {
+            out.push(finding("error", "masthead", `spells the date out; the format is \`<Weekday>, ${date}\`: ${masthead}`));
+        }
+
+        if (!masthead.includes(weekday))
+        {
+            out.push(finding("error", "masthead", `${date} is a ${weekday}, which the masthead does not say: ${masthead}`));
+        }
+    }
+
+    const epigraph = lines.findIndex((line) => line.startsWith("> "));
+
+    if (epigraph === -1)
+    {
+        out.push(finding("warn", "epigraph", "no quote block under the masthead"));
+    }
+
+    for (const [pattern, message] of [
+        [/\[\[doc:/, "a `[[doc:...]]` wikilink — the bulletin is public-facing and must read as self-contained"],
+        [/Sources this edition:/i, "a `Sources this edition:` line, which the format removed"],
+        [/no-fluff, high-signal/i, "the retired static tagline"],
+        [/^\s*\*Compiled/m, "a `*Compiled …*` footer, which the format forbids"],
+        [/\/Users\/|~\/\.botbandit|\.sessions\//, "a local filesystem path"],
+        [/bulletins\/ai-morning-bulletin-/, "an internal source path"],
+    ])
+    {
+        if (pattern.test(body))
+        {
+            out.push(finding("error", "leakage", `body contains ${message}`));
+        }
+    }
+
+    for (const heading of lines.filter((line) => /^##\s/.test(line)))
+    {
+        if (/strategic read/i.test(heading) && !/^##\s+\S+\s+The strategic read\s*$/.test(heading) && !/^##\s+The strategic read\s*$/.test(heading))
+        {
+            out.push(finding("error", "sections", `the strategic read header carries a subtitle: ${heading}`));
+        }
+    }
+
+    for (const section of REQUIRED_SECTIONS)
+    {
+        if (!lines.some((line) => line.startsWith("## ") && line.includes(section)))
+        {
+            out.push(finding("warn", "sections", `no \`${section}\` section`));
+        }
+    }
+
+    if (/\n---\s*$/.test(body.trimEnd() + "\n"))
+    {
+        out.push(finding("warn", "footer", "ends on a `---` divider, which is how a footer starts"));
+    }
+
+    return strict ? [...out, ...checkTldr(body)] : out;
+}
+
+/** Every TL;DR bullet carries exactly one link — the skim layer's whole contract. */
+function checkTldr(body)
+{
+    const out = [];
+    const section = /^##\s+.*TL;DR[^\n]*\n([\s\S]*?)(?=^##\s)/m.exec(body);
+
+    if (!section)
+    {
+        return out;
+    }
+
+    for (const bullet of section[1].split(/\n(?=- )/).filter((line) => line.startsWith("- ")))
+    {
+        const links = bullet.match(/\]\(https?:\/\/[^)]+\)/g) ?? [];
+
+        if (links.length !== 1)
+        {
+            out.push(finding("error", "tldr", `a bullet carries ${links.length} links, not 1: ${bullet.slice(0, 70).replace(/\n/g, " ")}…`));
+        }
+    }
+
+    return out;
+}
+
+/**
+ * Compare the ledger against the editions before it.
+ *
+ * A `carryover` or `escalating` id nobody has seen is a continuity claim with no
+ * precedent; a `new` id that has appeared before restarts a serial the reader was
+ * following. Both are invisible to a reader and to the build, and both are one set
+ * comparison away from being caught.
+ */
+export function checkLedgerHistory(coverage, history, provable)
+{
+    const out = [];
+
+    for (const entry of Array.isArray(coverage) ? coverage : [])
+    {
+        const before = history.get(entry?.id);
+
+        if ((entry?.status === "carryover" || entry?.status === "escalating") && !before)
+        {
+            /* Only provable once every edition in the lookback carries a ledger. Before
+               that a story genuinely covered in a pre-contract edition has nowhere to
+               have been recorded, and the finding says more about the archive than the
+               edition. It stops being a warning on its own, as the window fills. */
+            out.push(provable
+                ? finding("error", "continuity", `\`${entry.id}\` is ${entry.status} but appears in no earlier ledger`)
+                : finding("warn", "continuity", `\`${entry.id}\` is ${entry.status} with no earlier ledger entry — unprovable while the lookback predates the contract`));
+        }
+
+        if (entry?.status === "new" && before)
+        {
+            out.push(finding("error", "continuity", `\`${entry.id}\` is new but was covered on ${before.join(", ")} — the serial restarts`));
+        }
+    }
+
+    return out;
+}
+
+/** Every URL in an edition, deduplicated, in document order. */
+export function collectUrls(source)
+{
+    return [...new Set(source.match(/https?:\/\/[^\s)\]"'<>]+/g) ?? [])];
+}
+
+/**
+ * Check every URL against the transcript of the run that wrote the edition.
+ *
+ * The sourcing rule is that a URL is copied verbatim from a tool result, and a transcript
+ * is the only record of what the tools actually returned. This needs no network and it is
+ * the one check that can catch an invented citation, so it is worth the file scan.
+ */
+function checkProvenance(urls, date)
+{
+    if (!fs.existsSync(SESSIONS))
+    {
+        return [finding("warn", "provenance", "no `.sessions/` directory — sourcing unverified")];
+    }
+
+    const marker = `bulletins/ai-morning-bulletin-${date}.md`;
+    const transcripts = fs.readdirSync(SESSIONS)
+        .filter((entry) => entry.endsWith(".jsonl"))
+        .map((entry) => fs.readFileSync(path.join(SESSIONS, entry), "utf8"))
+        .filter((text) => text.includes(marker));
+
+    if (transcripts.length === 0)
+    {
+        return [finding("warn", "provenance", `no transcript wrote ${marker} — sourcing unverified`)];
+    }
+
+    return urls
+        .filter((url) => !transcripts.some((text) => text.includes(url)))
+        .map((url) => finding("error", "provenance", `${url} appears in no tool result of the run that wrote this edition`));
+}
+
+/** Read every edition's ledger, so an edition can be checked against the ones before it. */
+function readHistory(entries)
+{
+    const history = [];
+
+    for (const [date, file] of entries)
+    {
+        const { meta } = readEdition(fs.readFileSync(file, "utf8"));
+        const ids = (Array.isArray(meta?.coverage) ? meta.coverage : []).map((entry) => entry?.id).filter(Boolean);
+
+        history.push({ date, ids });
+    }
+
+    return history;
+}
+
+/** Ids covered strictly before a date, mapped to the dates that covered them. */
+function historyBefore(history, date)
+{
+    const map = new Map();
+
+    for (const edition of history.filter((entry) => entry.date < date))
+    {
+        for (const id of edition.ids)
+        {
+            map.set(id, [...(map.get(id) ?? []), edition.date]);
+        }
+    }
+
+    return map;
+}
+
+/** Whether every edition in the fortnight before a date carries a ledger to match against. */
+function ledgerCovers(history, date)
+{
+    const start = new Date(`${date}T12:00:00Z`);
+
+    start.setUTCDate(start.getUTCDate() - 14);
+
+    const window = history.filter((entry) => entry.date < date && entry.date >= start.toISOString().slice(0, 10));
+
+    return window.length > 0 && window.every((entry) => entry.ids.length > 0);
+}
+
+/** Every check for one edition, in the order a reader would hit them. */
+function checkEdition(date, file, history)
+{
+    const source = fs.readFileSync(file, "utf8");
+    const { body, error, meta } = readEdition(source);
+
+    if (error)
+    {
+        return [finding("error", "frontmatter", error)];
+    }
+
+    const contract = meta.teaser !== undefined || meta.coverage !== undefined;
+
+    if (!contract)
+    {
+        /* No transcript can exist for these — they were written elsewhere, before the run
+           lived in this repository — so provenance is not "unverified", it is not a
+           question that applies. */
+        return [
+            finding("warn", "contract", "written before the frontmatter contract — contract checks skipped"),
+            ...checkBody(body, date, false),
+        ];
+    }
+
+    return [
+        ...checkFrontMatter(meta, date),
+        ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date)),
+        ...checkBody(body, date, true),
+        ...checkProvenance(collectUrls(source), date),
+    ];
+}
+
+/** The editions to check, as `[date, absolute path]`, oldest first. */
+function targets(args, editions)
+{
+    if (args.all)
+    {
+        return editions;
+    }
+
+    if (args.only)
+    {
+        return editions.filter(([date]) => date === args.only);
+    }
+
+    if (args.since)
+    {
+        return editions.filter(([date]) => date >= args.since);
+    }
+
+    return editions.slice(-1);
+}
+
+function main(argv)
+{
+    const args = parseArgv(argv);
+    const editions = fs.readdirSync(SOURCE).sort()
+        .map((entry) => [FILENAME.exec(entry)?.[1], path.join(SOURCE, entry)])
+        .filter(([date]) => date !== undefined);
+    const chosen = targets(args, editions);
+
+    if (chosen.length === 0)
+    {
+        console.error(`No edition matched${args.only ? ` for ${args.only}` : ""} in ${SOURCE}.`);
+        process.exit(1);
+    }
+
+    const history = readHistory(editions);
+    let errors = 0;
+    let warnings = 0;
+
+    for (const [date, file] of chosen)
+    {
+        const findings = checkEdition(date, file, history);
+
+        errors += findings.filter((entry) => entry.level === "error").length;
+        warnings += findings.filter((entry) => entry.level === "warn").length;
+
+        console.log(`\n${date} — ${findings.length === 0 ? "clean" : `${findings.length} finding${findings.length === 1 ? "" : "s"}`}`);
+
+        for (const { check, level, message } of findings)
+        {
+            console.log(`  ${level === "error" ? "✖" : "⚠"} ${check.padEnd(12)} ${message}`);
+        }
+    }
+
+    console.log(`\n${chosen.length} edition${chosen.length === 1 ? "" : "s"} checked: ${errors} error${errors === 1 ? "" : "s"}, ${warnings} warning${warnings === 1 ? "" : "s"}.`);
+    process.exit(errors > 0 ? 1 : 0);
+}
+
+// Guarded so the tests can import the checks without running one.
+if (process.argv[1] === fileURLToPath(import.meta.url))
+{
+    main(process.argv.slice(2));
+}

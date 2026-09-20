@@ -1,0 +1,209 @@
+import { describe, expect, it } from "vitest";
+
+import { checkBody, checkFrontMatter, checkLedgerHistory, collectUrls, longDateFor, measure, readEdition, weekdayFor } from "./doctor.mjs";
+
+/** A frontmatter that passes every check, for a test to break one field of. */
+function valid(overrides: Record<string, unknown> = {})
+{
+    return {
+        coverage: Array.from({ length: 8 }, (_, index) => ({
+            id: `story-${"abcdefgh"[index]}`,
+            line: "Something happened, and here is the one factual sentence about it.",
+            status: "new",
+            url: `https://example.com/${index}`,
+        })),
+        description: "A short, honest meta line well under the hundred and fifty-five characters that Google is willing to show.",
+        headline: "Step 5 Hits the Pareto Frontier",
+        tags: ["ai", "bulletin", "news", "morning-briefing"],
+        teaser: "x".repeat(350),
+        title: "AI Morning Bulletin — 2026-09-20",
+        topics: ["open-weights", "china"],
+        type: "note",
+        ...overrides,
+    };
+}
+
+/** The messages of every finding at a level, for asserting on one rule at a time. */
+function at(findings: { check: string; level: string; message: string }[], level: string, check: string)
+{
+    return findings.filter((entry) => entry.level === level && entry.check === check).map((entry) => entry.message);
+}
+
+describe("measure", () =>
+{
+    it("counts what a reader sees, not what YAML folding wrote", () =>
+    {
+        expect(measure("one\n  two\n  three")).toBe(13);
+    });
+});
+
+describe("weekdayFor / longDateFor", () =>
+{
+    it("names the weekday a masthead has to agree with", () =>
+    {
+        expect(weekdayFor("2026-09-20")).toBe("Sunday");
+    });
+
+    it("spells the date the way the pre-contract editions did", () =>
+    {
+        expect(longDateFor("2026-07-08")).toBe("July 8, 2026");
+    });
+});
+
+describe("checkFrontMatter", () =>
+{
+    it("passes a conforming edition", () =>
+    {
+        expect(checkFrontMatter(valid(), "2026-09-20")).toEqual([]);
+    });
+
+    it("errors on a teaser past the hero clamp, and warns on a short one", () =>
+    {
+        expect(at(checkFrontMatter(valid({ teaser: "x".repeat(391) }), "2026-09-20"), "error", "teaser")).toHaveLength(1);
+        expect(at(checkFrontMatter(valid({ teaser: "x".repeat(319) }), "2026-09-20"), "warn", "teaser")).toHaveLength(1);
+    });
+
+    it("measures the teaser after folding, so a wrapped scalar is not counted twice", () =>
+    {
+        expect(at(checkFrontMatter(valid({ teaser: `${"x".repeat(200)}\n  ${"y".repeat(150)}` }), "2026-09-20"), "error", "teaser")).toEqual([]);
+    });
+
+    it("errors on a description over the meta limit or carrying HN metadata", () =>
+    {
+        expect(at(checkFrontMatter(valid({ description: "x".repeat(156) }), "2026-09-20"), "error", "description")).toHaveLength(1);
+        expect(at(checkFrontMatter(valid({ description: "A thread (488 pts) said so." }), "2026-09-20"), "error", "description")).toHaveLength(1);
+    });
+
+    it("errors on a headline that repeats what `title` already carries", () =>
+    {
+        expect(at(checkFrontMatter(valid({ headline: "AI Morning Bulletin — the day in AI" }), "2026-09-20"), "error", "headline")).toHaveLength(1);
+    });
+
+    it("errors on a missing key", () =>
+    {
+        expect(at(checkFrontMatter(valid({ coverage: undefined }), "2026-09-20"), "error", "frontmatter")).toEqual(["missing `coverage`"]);
+    });
+
+    it("errors on a ledger id that carries a date, because tomorrow cannot match it", () =>
+    {
+        const dated = valid({ coverage: [{ id: "stepfun-step-5-sep-2026", line: "x", status: "new", url: "https://example.com" }] });
+
+        expect(at(checkFrontMatter(dated, "2026-09-20"), "error", "coverage")).toHaveLength(1);
+    });
+
+    it("errors on a duplicate id and on a status outside the three", () =>
+    {
+        const entry = { id: "a-story", line: "x", url: "https://example.com" };
+        const broken = valid({ coverage: [{ ...entry, status: "new" }, { ...entry, status: "ongoing" }] });
+
+        expect(at(checkFrontMatter(broken, "2026-09-20"), "error", "coverage")).toHaveLength(2);
+    });
+});
+
+describe("checkLedgerHistory", () =>
+{
+    const history = new Map([["gemini-irregular-breakout", ["2026-09-19"]]]);
+
+    it("errors when a story marked new was already covered — the serial restarts", () =>
+    {
+        const coverage = [{ id: "gemini-irregular-breakout", status: "new" }];
+
+        expect(at(checkLedgerHistory(coverage, history, true), "error", "continuity")).toHaveLength(1);
+    });
+
+    it("errors on a carryover with no precedent once the lookback is all ledger", () =>
+    {
+        const coverage = [{ id: "invented-story", status: "carryover" }];
+
+        expect(at(checkLedgerHistory(coverage, history, true), "error", "continuity")).toHaveLength(1);
+    });
+
+    it("only warns about it while the lookback predates the ledger", () =>
+    {
+        const coverage = [{ id: "invented-story", status: "carryover" }];
+
+        expect(at(checkLedgerHistory(coverage, history, false), "error", "continuity")).toEqual([]);
+        expect(at(checkLedgerHistory(coverage, history, false), "warn", "continuity")).toHaveLength(1);
+    });
+
+    it("passes a carryover that continues a story the ledger knows", () =>
+    {
+        expect(checkLedgerHistory([{ id: "gemini-irregular-breakout", status: "carryover" }], history, true)).toEqual([]);
+    });
+});
+
+describe("checkBody", () =>
+{
+    const body = [
+        "# ☀️ AI Morning Bulletin — Sunday, 2026-09-20",
+        "",
+        "> *An epigraph.*",
+        "",
+        "## TL;DR — the 60-second version",
+        "",
+        "- **A story** — what happened — ([Source](https://example.com/a)).",
+        "",
+        "## 🔮 The strategic read",
+        "",
+        "1. A thread.",
+        "",
+        "## 🧠 Models on the move",
+        "## 💻 AI & Coding",
+        "## 🚀 New apps & services",
+        "## 👀 What to watch this week",
+        "## 📰 Notable context & opinion",
+        "",
+    ].join("\n");
+
+    it("passes a conforming body", () =>
+    {
+        expect(checkBody(body, "2026-09-20", true)).toEqual([]);
+    });
+
+    it("errors when the masthead names the wrong weekday", () =>
+    {
+        expect(at(checkBody(body.replace("Sunday", "Monday"), "2026-09-20", true), "error", "masthead")).toHaveLength(1);
+    });
+
+    it("accepts the pre-contract long date only when not strict", () =>
+    {
+        const legacy = body.replace("Sunday, 2026-09-20", "Sunday, September 20, 2026");
+
+        expect(at(checkBody(legacy, "2026-09-20", false), "error", "masthead")).toEqual([]);
+        expect(at(checkBody(legacy, "2026-09-20", true), "error", "masthead")).toHaveLength(1);
+    });
+
+    it("errors on internal leakage a reader must never see", () =>
+    {
+        expect(at(checkBody(`${body}\nSee [[doc:bulletins/x.md]].`, "2026-09-20", true), "error", "leakage")).toHaveLength(1);
+        expect(at(checkBody(`${body}\n*Compiled at 6am.*`, "2026-09-20", true), "error", "leakage")).toHaveLength(1);
+    });
+
+    it("errors when the strategic read grows a subtitle back", () =>
+    {
+        const subtitled = body.replace("## 🔮 The strategic read", "## 🔮 The strategic read — three threads");
+
+        expect(at(checkBody(subtitled, "2026-09-20", true), "error", "sections")).toHaveLength(1);
+    });
+
+    it("errors on a TL;DR bullet without exactly one link, but not before the rule existed", () =>
+    {
+        const unlinked = body.replace(" — ([Source](https://example.com/a))", "");
+
+        expect(at(checkBody(unlinked, "2026-09-20", true), "error", "tldr")).toHaveLength(1);
+        expect(at(checkBody(unlinked, "2026-09-20", false), "error", "tldr")).toEqual([]);
+    });
+});
+
+describe("readEdition / collectUrls", () =>
+{
+    it("reports frontmatter that does not parse, rather than throwing", () =>
+    {
+        expect(readEdition("---\ntitle: [unclosed\n---\nbody\n").error).toMatch(/not valid YAML/);
+    });
+
+    it("deduplicates urls, because provenance asks about each one once", () =>
+    {
+        expect(collectUrls("a https://x.test/1 b https://x.test/1 c https://x.test/2)")).toEqual(["https://x.test/1", "https://x.test/2"]);
+    });
+});
