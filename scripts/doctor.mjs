@@ -52,6 +52,14 @@ const REQUIRED_SECTIONS = [
     "Notable context & opinion",
 ];
 
+/* The layers a reader passes through before reaching any detail. They restate each
+   other far more than any of them restates a section below — see checkRestatement. */
+const SUMMARY_LAYERS = ["teaser", "TL;DR", "strategic read", "Big Picture"];
+
+/* Words too common to make a phrase distinctive. Short enough to stay readable: the
+   check wants repeated *claims*, and a claim survives losing its function words. */
+const FILLER = new Set("a an and are as at be been but by can could for from had has have in is it its ll not of on or re s so t than that the then this to ve was were will with".split(" "));
+
 /** `--key=value` / `--flag` parsed into a flat record. */
 function parseArgv(argv)
 {
@@ -426,6 +434,119 @@ export function sectionBullets(body, heading)
     return section === undefined ? [] : section.split(/\n(?=- )/).filter((chunk) => chunk.startsWith("- "));
 }
 
+/** Prose reduced to the words that make a phrase distinctive. */
+function contentWords(text)
+{
+    return String(text ?? "")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/https?:\/\/\S+/gu, " ")
+        .replace(/[^A-Za-z0-9 ]/gu, " ")
+        .toLowerCase()
+        .split(/\s+/)
+        .filter((word) => word.length > 0 && !FILLER.has(word));
+}
+
+/** The standfirst, then one entry per `##` section, each named as a reader would name it. */
+function layersOf(teaser, body)
+{
+    const out = [{ name: "teaser", words: contentWords(teaser) }];
+
+    for (const chunk of body.split(/^##\s/mu).slice(1))
+    {
+        const [head, ...rest] = chunk.split("\n");
+        const name = head.replace(/[*#`]/gu, "").replace(/[\p{Extended_Pictographic}️]/gu, "").split(/[—:]/u)[0].trim();
+
+        out.push({ name, words: contentWords(rest.join(" ")) });
+    }
+
+    return out;
+}
+
+/** Two phrases welded at their overlap, or `undefined` when they do not overlap. */
+function welded(left, right)
+{
+    const a = left.split(" ");
+    const b = right.split(" ");
+
+    if (a.slice(-2).join(" ") === b.slice(0, 2).join(" ")) { return [...a, ...b.slice(2)].join(" "); }
+    if (b.slice(-2).join(" ") === a.slice(0, 2).join(" ")) { return [...b, ...a.slice(2)].join(" "); }
+
+    return undefined;
+}
+
+/**
+ * Overlapping n-grams from the same layers collapsed into the phrase they spell.
+ *
+ * "researching recursive self" and "recursive self improvement" are one repetition,
+ * and reporting them as two hides how long the restated phrase actually is.
+ */
+function weld(repeated)
+{
+    const out = [];
+
+    for (const [phrase, names] of repeated)
+    {
+        const key = names.join("|");
+        const grown = out.find((entry) => entry.key === key && welded(entry.phrase, phrase) !== undefined);
+
+        if (grown === undefined) { out.push({ key, names, phrase }); }
+        else { grown.phrase = welded(grown.phrase, phrase); }
+    }
+
+    return out;
+}
+
+/**
+ * The same claim told over and over as the reader moves down the page.
+ *
+ * The four summary layers each compress the whole day, and nothing in the format says
+ * what one may contain that the others may not — so on a day with a dominant story all
+ * four restate its framing before the reader reaches the section that has the detail.
+ * Measured over the ledgered editions, the three worst-restating pairs are all inside
+ * that stack.
+ *
+ * Naming a story is free: a reader needs the name to follow it across layers, and the
+ * ledger already says what the names are. What must not repeat is the claim.
+ */
+export function checkRestatement(meta, body)
+{
+    const named = new Set((meta.coverage ?? []).flatMap((entry) => String(entry?.id ?? "").split("-")));
+    const where = new Map();
+
+    for (const layer of layersOf(meta.teaser, body))
+    {
+        const seen = new Set();
+
+        for (let index = 0; index + 3 <= layer.words.length; index++)
+        {
+            const gram = layer.words.slice(index, index + 3);
+
+            if (!gram.every((word) => named.has(word)))
+            {
+                seen.add(gram.join(" "));
+            }
+        }
+
+        for (const gram of seen)
+        {
+            where.set(gram, [...(where.get(gram) ?? []), layer.name]);
+        }
+    }
+
+    const summary = (name) => SUMMARY_LAYERS.some((layer) => name.includes(layer));
+    const repeated = [...where]
+        .filter(([, names]) => names.length >= 3 && names.filter(summary).length >= 2)
+        .sort((left, right) => right[1].length - left[1].length || left[0].localeCompare(right[0]));
+
+    /* Ranked only once the welding is done: how much got restated is the length of the
+       phrase it spells, which no single n-gram knows. */
+    const worst = weld(repeated).sort((left, right) =>
+        right.names.length - left.names.length || right.phrase.length - left.phrase.length);
+
+    return worst.slice(0, 5).map(({ names, phrase }) =>
+        finding("warn", "restatement", `"${phrase}" is told again in ${names.length} layers (${names.join(", ")}) — state it once, where the detail is`));
+}
+
 /** Every TL;DR bullet carries exactly one link — the skim layer's whole contract. */
 function checkTldr(body)
 {
@@ -633,6 +754,7 @@ function checkEdition(date, file, history)
         ...checkFrontMatter(meta, date),
         ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date)),
         ...checkBody(body, date, true),
+        ...checkRestatement(meta, body),
         ...checkProvenance(collectUrls(source), date),
     ];
 }

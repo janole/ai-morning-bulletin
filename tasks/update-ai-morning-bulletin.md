@@ -255,6 +255,40 @@ non-obvious and substantial**. Format:
   capability type the regime is really drawing the line at; a big-lab launch → the
   distribution advantage or branding read.
 
+## Say it once
+
+`teaser`, TL;DR, 🔮 and 🏛️ are four summaries of the same day, read one after another
+before the reader reaches a single detail. Nothing in the format says what one of them may
+contain that the others may not, so on a day with a dominant story all four restate its
+framing and the edition reads as a stuck record. It is the most common defect in the
+archive: across the ledgered editions the three worst-restating pairs of sections are all
+inside that stack.
+
+**Naming a story is free; stating a fact about it is not.** Repeat a name as often as a
+reader needs to follow the thread. A given fact belongs to exactly one layer, and the
+others point at it.
+
+Give each layer the job the others cannot do:
+
+- **`teaser`** — why the day mattered. It may name the day's stories; it carries no
+  figure, roster or claim that appears below.
+- **TL;DR** — what happened. Past tense, the fact and the link. Not the consequence.
+- **🔮 The strategic read** — the consequence. It may name the story in its opening clause
+  and must then leave the facts behind. *Test:* if deleting a thread loses a fact rather
+  than a claim, it is the TL;DR again with adjectives.
+- **🏛️ The Big Picture** — only what a single day cannot show. Every timeline row carries
+  a date other than today; a row restating today's news is the defect itself.
+- **The story's own section** — the detail, the numbers and the sources. This is where a
+  fact lives by default, and what every layer above refers to.
+
+Paraphrase is the same defect. Four sentences saying "Meta, OpenAI, Apple and xAI are
+racing for the user's persistent context" in four different word orders is one fact told
+four times, and the reader feels it exactly as they feel a repeated phrase.
+
+`pnpm run doctor` measures the literal half — a distinctive phrase reaching three layers,
+two of them summary layers — and names the phrase and the layers. It cannot see
+paraphrase; that one is yours.
+
 ## Output format
 
 Write these sections, in order. Match the voice of the previous bulletins (like
@@ -561,6 +595,9 @@ one.
    - Is the header a **single themed quote block** — and if sourced, are the words and the
      link both verbatim from the same result?
    - Is every CARRYOVER genuinely degraded to a line, rather than re-explained?
+   - **Take the lead story and read only its mentions, in order.** Does each one add a
+     fact the last did not, or is it the same frame in new word order? See **Say it
+     once** — doctor catches the repeated phrase, never the paraphrase.
    - Does the `teaser` read as prose a person would say out loud, and does its opening
      sentence stand alone? The listing shows only that sentence.
    - Does the `headline` describe the story the edition actually leads with?

@@ -17,7 +17,8 @@ pnpm run ok  # => build + typecheck + lint:fix + test
 For documentation-only changes, do not run the full gate by default.
 
 **The gate says nothing about an edition.** `pnpm run doctor` is the one that reads
-`bulletins/`: measured budgets, ledger integrity against the editions before it, the
+`bulletins/`: measured budgets, ledger integrity against the editions before it, one claim
+restated across the summary layers, the
 output format, and every URL checked against the transcript of the run that wrote it.
 Errors are things provably wrong and set the exit code; warnings are editorial and do not.
 It checks the newest edition by default — `--only=`, `--since=` and `--all` widen it, and

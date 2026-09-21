@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { carryoverStreaks, checkBody, checkFrontMatter, checkLedgerHistory, checkStillDeveloping, collectUrls, longDateFor, measure, readEdition, sectionBullets, weekdayFor } from "./doctor.mjs";
+import { carryoverStreaks, checkBody, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, readEdition, sectionBullets, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -266,6 +266,80 @@ describe("checkStillDeveloping", () =>
     it("warns when a bullet's content is that nothing happened", () =>
     {
         expect(at(checkStillDeveloping(bullets(3, "no new filings this window.")), "warn", "still-developing")).toHaveLength(1);
+    });
+});
+
+describe("checkRestatement", () =>
+{
+    const edition = (...sections: string[]) => sections.join("\n\n");
+    const meta = (teaser: string) => ({ coverage: [{ id: "meta-muse-personal-agent" }], teaser });
+
+    it("passes a page that tells each story once", () =>
+    {
+        const body = edition(
+            "## TL;DR",
+            "- Meta shipped Muse with a Secure VM and a Sentinel approval system.",
+            "## 🔮 The strategic read",
+            "1. Distribution, not benchmarks, decides who wins the assistant.",
+            "## 🏛️ The Big Picture: the week",
+            "**Sep 8 — Samsung doubled HBM4 output.** The memory supply arrived first.",
+        );
+
+        expect(checkRestatement(meta("A weekend that moved the assistant race."), body)).toEqual([]);
+    });
+
+    it("warns when the summary layers restate one claim, and names them", () =>
+    {
+        const claim = "the four-player race for a user's persistent context";
+        const body = edition(
+            "## TL;DR",
+            `- Axios framed ${claim}.`,
+            "## 🔮 The strategic read",
+            `1. What matters is ${claim}.`,
+            "## 🏛️ The Big Picture: the week",
+            `**Sep 20.** Axios named ${claim}.`,
+        );
+        const found = at(checkRestatement(meta("A quiet morning."), body), "warn", "restatement");
+
+        expect(found).toHaveLength(1);
+        expect(found[0]).toContain("TL;DR, The strategic read, The Big Picture");
+    });
+
+    it("welds overlapping n-grams back into the phrase they spell", () =>
+    {
+        const claim = "a user's own persistent context window";
+        const body = edition("## TL;DR", `- One: ${claim}.`, "## 🔮 The strategic read", `1. Two: ${claim}.`, "## 🏛️ The Big Picture: x", `Three: ${claim}.`);
+        const found = at(checkRestatement(meta("Nothing."), body), "warn", "restatement");
+
+        expect(found[0]).toContain("\"user own persistent context window\"");
+    });
+
+    it("lets a story be named in every layer, because a reader needs the name", () =>
+    {
+        const body = edition(
+            "## TL;DR",
+            "- Meta Muse shipped with a Secure VM.",
+            "## 🔮 The strategic read",
+            "1. Meta Muse reaches WhatsApp before anyone else can.",
+            "## 🏛️ The Big Picture: the week",
+            "**Sep 8 — Meta Muse debuts.** The first of the four.",
+        );
+
+        expect(checkRestatement(meta("Muse landed."), body)).toEqual([]);
+    });
+
+    it("ignores a phrase shared only by detail sections", () =>
+    {
+        const body = edition(
+            "## 🧠 Models on the move",
+            "An open weights release under a research only licence.",
+            "## 💻 AI & Coding",
+            "Another open weights release under a research only licence.",
+            "## 🚀 New apps & services",
+            "A third open weights release under a research only licence.",
+        );
+
+        expect(checkRestatement(meta("Nothing."), body)).toEqual([]);
     });
 });
 
