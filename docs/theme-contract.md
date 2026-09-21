@@ -110,8 +110,9 @@ Everything shaped by *this site's content*. Today that is:
 - `source` · `sourceList` · `sourceTitle` · `sourcePublisher` · `sourceDate` · `sources` —
   these render a `sources:` frontmatter block. Most sites do not have one.
 - `tag` · `tagList` · `tags`
-- `indexSection` · `indexList` · `indexRow` · `indexDate` · `indexHeadline` · `indexSummary`
-  — the archive listing.
+- `indexSection` · `indexList` · `indexRow` · `indexHeadline` · `indexDek` · `indexSummary`
+  — the listing, plus one class per list that arranges those parts: `previewList`,
+  `stampList`, `archiveList`, `articleList`.
 
 A surface class **earns promotion into the theme when a second surface needs it, and not
 before.** One caller is not evidence of reuse; it is evidence of one caller. Promote on the

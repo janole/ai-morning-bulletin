@@ -205,7 +205,9 @@ shell wraps it, not which design they use.
   which is the whole of the sharing: the component is not shared and a structural change
   to one still has to be made twice.
 - `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the colophon
-  and renders the shared masthead; both pages wanted the same ones.
+  and renders the shared masthead; both pages wanted the same ones. `/articles/` is a
+  **front, not an archive**: it leads with the newest piece and lists the rest with their
+  standfirsts. `/archive/` stays leadless on purpose, and the page says why.
 - `theme/swiss/` — the theme, in four layers. See `docs/theme-contract.md`.
 - `app/furniture.module.css` — what this site adds on top of the theme: the sources
   index, the tag row, the dated listing, the masthead's narrow-width menu. It sits at the
@@ -214,6 +216,9 @@ shell wraps it, not which design they use.
 - `app/masthead.tsx` — the wordmark and navigation band, shared by `(site)` and
   `(article)`. A server component, because it counts the editions. It lives at the root of
   `app/` for the reason `furniture.module.css` does: two route groups render it.
+- `app/hero.tsx` — the lead piece of a front, shared by `/` and `/articles/`. At the root
+  of `app/` for the reason the masthead is: two route groups render it. A bulletin has no
+  dek, so that part of it renders on the article index only.
 - `app/nav-menu.tsx` — the narrow-width disclosure menu. A `<details>`, so it opens with
   no JavaScript; the client boundary exists only to close the panel after a client-side
   navigation, which `/` ↔ `/archive/` do without remounting the layout.

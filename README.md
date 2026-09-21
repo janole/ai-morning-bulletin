@@ -31,7 +31,7 @@ no tool result.
 | `/` | The front page: the latest bulletin, then recent articles beside recent editions |
 | `/archive/` | Every edition, newest first |
 | `/YYYY-MM-DD/` | One morning's bulletin |
-| `/articles/` | The long-form pieces, newest first |
+| `/articles/` | The articles front: the newest piece, then the rest with their standfirsts |
 | `/articles/<slug>` | One article |
 
 All five render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
@@ -40,6 +40,10 @@ says what the theme owns and what a page owns; read it before moving anything vi
 Four of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
 into a disclosure menu. The bulletin pages are the exception: they carry Nextra's own
 navbar, so a change to the site header does not reach them.
+
+`/` and `/articles/` also share the lead in `app/hero.tsx`: both are fronts, so both open
+with one piece at the size it carries on its own page. `/archive/` deliberately does not —
+an archive's job is to hold every edition, and a lead there is row one printed twice.
 
 ## Content is generated
 

@@ -4,7 +4,8 @@ import bands from "../../theme/swiss/bands.module.css";
 import primitives from "../../theme/swiss/primitives.module.css";
 import { formatArticleDate, readArticles } from "../(article)/article-source";
 import styles from "../furniture.module.css";
-import { type Bulletin, listBulletins, splitBulletinDate } from "./bulletin-list";
+import { Hero } from "../hero";
+import { listBulletins, splitBulletinDate } from "./bulletin-list";
 import { Stamp } from "./stamp";
 
 /* How many editions follow the hero in the bulletins column. THE NUMBER THAT DECIDES THE
@@ -13,30 +14,6 @@ import { Stamp } from "./stamp";
    columns. Raise it as the articles column grows — the two are meant to end near each
    other. Nothing is hidden by keeping it small; `/archive/` has the complete run. */
 const FRONT_BULLETINS = 5;
-
-/** The newest bulletin, printed at the scale it carries on its own page. */
-function Hero({ bulletin }: { bulletin: Bulletin })
-{
-    return (
-        <Link className={styles.hero} href={bulletin.route}>
-            <span className={styles.heroText}>
-                {/* THE FRONT PAGE'S H1. It was the wordmark, which was a workaround: the page
-                    needed a heading and its own title was the only candidate once the tagline
-                    went. Now that the wordmark is a link in a shared layout, the honest answer
-                    is the one a newspaper gives — a front page's heading is its lead story. */}
-                <h1 className={`${primitives.headline} ${styles.heroHeadline}`}>{bulletin.headline}</h1>
-                {/* No stamp up here: the hero is one story, so a calendar block sizing a rail
-                    beside it was a listing's furniture on a page that is not a listing. The
-                    date rides the kicker instead, quieter than the label it follows. */}
-                <span className={`${bands.metaLabel} ${bands.kicker} ${styles.heroKicker}`}>
-                    Latest edition
-                    <span className={styles.heroDate}> — <time dateTime={bulletin.date}>{splitBulletinDate(bulletin.date).line}</time></span>
-                </span>
-                {bulletin.summary && <span className={styles.heroSummary}>{bulletin.summary}</span>}
-            </span>
-        </Link>
-    );
-}
 
 /**
  * The front page: the lead bulletin, then the recent of both kinds.
@@ -70,7 +47,16 @@ export default async function HomePage()
                 </div>
             </header>
 
-            {latest && <Hero bulletin={latest} />}
+            {latest && (
+                <Hero
+                    date={latest.date}
+                    dateLabel={splitBulletinDate(latest.date).line}
+                    headline={latest.headline}
+                    href={latest.route}
+                    kicker="Latest edition"
+                    summary={latest.summary}
+                />
+            )}
 
             {/* Articles lead. The bulletins already open the page with the hero and say by the
                 meta row's count how many there are; what needed the width was the writing. */}

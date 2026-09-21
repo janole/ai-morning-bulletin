@@ -492,6 +492,10 @@
     border-top: 2px solid var(--rule-strong);
 }
 
+/* THE TRACKS HERE ARE A DEFAULT NO LIST TAKES. Each of the four — `previewList`,
+   `stampList`, `archiveList`, `articleList` — states its own, because what a row puts in a
+   rail is what separates them; this pair is what a fifth would start from. Everything else
+   in the rule is the row itself and is used by all four. */
 .indexRow
 {
     display: grid;
@@ -506,17 +510,6 @@
 .indexRow:hover .indexHeadline
 {
     color: var(--accent);
-}
-
-.indexDate
-{
-    padding-top: 0.35em;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
 }
 
 /* Sized through a property so a listing can raise it without overriding a rule here; the
@@ -782,13 +775,13 @@
 
 /* ---- hero ---------------------------------------------------------------- */
 
-/* The newest bulletin, above the two columns and at the scale it carries on its own page.
-   A front page that opens with two section heds is an index; one that opens with a story is
-   a front page.
+/* The lead piece of a front, at the scale it carries on its own page: the newest bulletin
+   above the front page's two columns, the newest article above the article index. A page
+   that opens with a section hed is an index; one that opens with a story is a front.
 
-   Its edition is therefore dropped from the column below (`slice(1, …)` in page.tsx) — the
-   lead repeating directly under itself reads as a bug. This page is then the only one that
-   omits it, which is why `/archive/` lists every edition including the newest: the hero is a
+   The lead is therefore dropped from the listing below it on both — the lead repeating
+   directly under itself reads as a bug. Those two pages are then the only ones that omit
+   anything, which is why `/archive/` lists every edition including the newest: the hero is a
    placement, not a filter, and the complete run has to be complete somewhere.
 
    A block, not a grid, and deliberately without the stamp the listing below carries — a rail
@@ -843,6 +836,33 @@
 {
     display: block;
     margin-bottom: 0.875rem;
+}
+
+/* The lead's dek, between the hed and the standfirst. Only an article has one — a bulletin's
+   frontmatter carries a single summary — so this renders on the article index and never on
+   the front page.
+ *
+ * SET IN THE DISPLAY FACE, unlike `indexDek` in the listing below, and the size is the whole
+ * reason: Inter Tight is drawn for large type, so at the listing's 16px it is merely pinched
+ * and at this size it is what the article's own page uses for the same line. The dek follows
+ * the hed it sits under rather than the row it sits in.
+ *
+ * The clamp is a guard against a subtitle written as a paragraph, not a length. */
+.heroDek
+{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    max-width: 44rem;
+    margin-bottom: 0.875rem;
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink-soft);
+    text-wrap: pretty;
 }
 
 /* The lead edition's standfirst, set as a paragraph rather than a caption: five lines
@@ -1123,6 +1143,96 @@
     {
         grid-column: 2;
         align-self: end;
+        margin-top: 0.375rem;
+    }
+}
+
+/* ---- article index ------------------------------------------------------- */
+
+/* The front page's article preview, given the width of a page: hed and dek in one track,
+   the standfirst beside them in another. Same rows, same three parts, same wire dateline
+   opening the standfirst — what changes is only where the third part sits, which is the
+   move `archiveList` makes for the bulletin listing one section up.
+
+   NO DATE RAIL, though this page had one before and the archive has one. A stamp is 4.75rem
+   and a spelled-out date is 9.5rem, which is the reason the front page's article column
+   cannot afford the rail; but the deeper one is that articles are occasional. A column of
+   dates down the left edge promises a rhythm a reader can scan, and three pieces a quarter
+   do not have one. The date stays inside the standfirst, where it is read rather than
+   scanned.
+
+   A separate list class rather than a modifier on `previewList`, following `archiveList`: a
+   row belongs to one list, and only one of these selectors can ever match it. See the note
+   there for what a shared selector would cost.
+
+   The headline is a step above the front page's preview, which is itself a step above the
+   index row — this is the widest the row ever gets and the only page where an article
+   headline is not competing with a bulletin's. */
+.articleList
+{
+    composes: indexList;
+    --index-headline-size: 1.75rem;
+}
+
+.articleList .indexRow
+{
+    /* Fixed rather than fractional, like the archive's: the standfirsts then start on the
+       same line in every row, which is the point of the second track. 28rem is what a 28px
+       hed needs to hold two lines rather than three — the dek under it is the shorter line
+       of the two and does not set the width. */
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+    padding: 1.5rem 0;
+}
+
+/* Placed rather than auto-flowed: the standfirst spans both text rows, so leaving the hed
+   and the dek to auto-placement would push one of them into the second track behind it. */
+.articleList .indexHeadline
+{
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.articleList .indexDek
+{
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.articleList .indexExcerpt
+{
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+}
+
+/* Below the wide layout the second track has nothing left to be, and the row folds back to
+   exactly the front page's preview: hed, dek, standfirst, stacked. The two are the same row
+   at two widths, which is the whole point of building it from the same parts.
+
+   Written out rather than shared with `previewList` by a selector list, for the reason
+   `archiveList` states: `previewList` wants the stacked form at every width and this wants
+   it only here, so a shared rule would need undoing above 64rem — an undo at equal
+   specificity is a cascade tie decided by emission order. */
+@media (max-width: 64rem)
+{
+    .articleList .indexRow
+    {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.25rem;
+    }
+
+    .articleList .indexHeadline,
+    .articleList .indexDek,
+    .articleList .indexExcerpt
+    {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .articleList .indexExcerpt
+    {
         margin-top: 0.375rem;
     }
 }
