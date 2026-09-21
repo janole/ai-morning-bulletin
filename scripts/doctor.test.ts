@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkBody, checkFrontMatter, checkLedgerHistory, collectUrls, longDateFor, measure, readEdition, weekdayFor } from "./doctor.mjs";
+import { carryoverStreaks, checkBody, checkFrontMatter, checkLedgerHistory, checkStillDeveloping, collectUrls, longDateFor, measure, readEdition, sectionBullets, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -192,6 +192,80 @@ describe("checkBody", () =>
 
         expect(at(checkBody(unlinked, "2026-09-20", true), "error", "tldr")).toHaveLength(1);
         expect(at(checkBody(unlinked, "2026-09-20", false), "error", "tldr")).toEqual([]);
+    });
+});
+
+describe("sectionBullets", () =>
+{
+    it("reads a section to its end, not to the first capital Z", () =>
+    {
+        const body = [
+            "## 🔁 Still developing",
+            "",
+            "- **ZCode** (carryover) — Z.ai's pledge to open-source it awaited delivery.",
+            "- **Another** (carryover) — still open.",
+            "",
+        ].join("\n");
+
+        expect(sectionBullets(body, "Still developing")).toHaveLength(2);
+    });
+
+    it("returns nothing for a section the edition dropped", () =>
+    {
+        expect(sectionBullets("## TL;DR\n\n- one\n", "Still developing")).toEqual([]);
+    });
+});
+
+describe("carryoverStreaks", () =>
+{
+    const history = [
+        { date: "2026-09-19", ids: ["a", "b"], statuses: new Map([["a", "carryover"], ["b", "new"]]) },
+        { date: "2026-09-20", ids: ["a", "b"], statuses: new Map([["a", "carryover"], ["b", "carryover"]]) },
+        { date: "2026-09-21", ids: ["a", "b"], statuses: new Map([["a", "carryover"], ["b", "carryover"]]) },
+    ];
+
+    it("counts the editions a story has run without news", () =>
+    {
+        expect(carryoverStreaks(history, "2026-09-21")).toEqual(new Map([["a", 3], ["b", 2]]));
+    });
+
+    it("breaks the run at a gap, so a story nobody recorded is not retired", () =>
+    {
+        const gapped = [
+            { date: "2026-09-19", ids: ["a"], statuses: new Map([["a", "carryover"]]) },
+            { date: "2026-09-20", ids: [], statuses: new Map() },
+            { date: "2026-09-21", ids: ["a"], statuses: new Map([["a", "carryover"]]) },
+        ];
+
+        expect(carryoverStreaks(gapped, "2026-09-21")).toEqual(new Map([["a", 1]]));
+    });
+
+    it("warns once a story is dormant, and keeps quiet before that", () =>
+    {
+        const dormant = new Map([["a", 3]]);
+
+        expect(at(checkLedgerHistory([], new Map(), true, dormant), "warn", "dormant")).toHaveLength(1);
+        expect(at(checkLedgerHistory([], new Map(), true, new Map([["a", 2]])), "warn", "dormant")).toEqual([]);
+    });
+});
+
+describe("checkStillDeveloping", () =>
+{
+    const bullets = (count: number, text: string) => ["## 🔁 Still developing", "", ...Array.from({ length: count }, (_, index) => `- **Story ${index}** (carryover) — ${text}`), ""].join("\n");
+
+    it("passes six live bullets", () =>
+    {
+        expect(checkStillDeveloping(bullets(6, "the hearing is Oct 1."))).toEqual([]);
+    });
+
+    it("warns when the section outgrows the page", () =>
+    {
+        expect(at(checkStillDeveloping(bullets(7, "the hearing is Oct 1.")), "warn", "still-developing")).toHaveLength(1);
+    });
+
+    it("warns when a bullet's content is that nothing happened", () =>
+    {
+        expect(at(checkStillDeveloping(bullets(3, "no new filings this window.")), "warn", "still-developing")).toHaveLength(1);
     });
 });
 

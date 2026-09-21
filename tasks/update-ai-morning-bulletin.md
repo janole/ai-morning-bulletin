@@ -59,6 +59,30 @@ story. Before drafting, classify every candidate story against the previous edit
   one-line bullet in **🔁 Still developing**, or a "(carryover)" row in the models table.
   Never re-explain a carryover.
 
+### Retiring a carryover
+
+**A carryover stops being printed long before it stops being remembered.** The ledger and
+the page have different readers: `coverage` is tomorrow's classifier and costs a line of
+YAML, 🔁 Still developing is a person at 6am and costs their attention. So a story leaves
+the page on its own schedule and **keeps its `coverage` entry either way** — that is what
+lets it come back as ESCALATING months later with its serial intact.
+
+Two limits, and the tighter one wins:
+
+- **Third strike.** A story that is CARRYOVER in three consecutive editions has stopped
+  developing. From the third, keep the id in `coverage` with a `carryover` status and
+  **stop printing it**. If it produces a new primary fact later it is ESCALATING again and
+  returns to the page on its own merit.
+- **Six bullets.** 🔁 Still developing prints **at most six** — the ones with something at
+  stake this week: a date, a hearing, a promised release, a pending response. The rest
+  stay in the ledger unprinted.
+
+The test is the sentence you are about to write. "No new filings", "stayed in focus", "no
+new figure", "awaited delivery" — a bullet whose content is *that nothing happened* is not
+an ongoing-story ledger, it is a status board, and the 2026-09-21 edition printed eleven of
+them in a row. A reader tracking a story is served by six live ones; the other five taught
+them nothing and cost them the page.
+
 **The TL;DR is delta-first:** a story covered in a previous edition earns a TL;DR bullet
 only when it is ESCALATING.
 
@@ -258,7 +282,8 @@ Write these sections, in order. Match the voice of the previous bulletins (like
 9. **🚀 New apps & services:** the standout launch gets a paragraph; smaller ones get
    one-line bullets.
 10. **🔁 Still developing:** one-line bullets for CARRYOVER stories — the ongoing-story
-    ledger a reader can track day to day. Drop when empty.
+    ledger a reader can track day to day. **At most six**, and nothing on its third
+    consecutive carryover; see **Retiring a carryover**. Drop the section when empty.
 11. **👀 What to watch this week:** 4-5 numbered items — imminent launches, cliffs,
     expected follow-ons.
 12. **📰 Notable context & opinion:** 3-5 bullets of analysis pieces / Tell HN / research.
@@ -460,6 +485,11 @@ bullet and the GPT-6 Astra cipher dispute as a models-table row with neither id 
 `coverage`. Tomorrow those two read as NEW and get re-explained from the top — the exact
 failure this field exists to prevent, caused by the cap rather than by inattention. The cap
 is there to stop the ledger becoming a second edition; it was never meant to ration ids.
+
+**The reverse does not hold: the ledger may carry what the page does not.** A story retired
+under **Retiring a carryover** keeps its entry here, unprinted, with a `line` that says
+where it stands. Dropping the id instead would save one line of YAML and cost the serial —
+the story would read NEW the next time it moves.
 
 | key | meaning |
 | --- | ------- |

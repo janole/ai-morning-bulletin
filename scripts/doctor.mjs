@@ -380,21 +380,58 @@ export function checkBody(body, date, strict)
         out.push(finding("warn", "footer", "ends on a `---` divider, which is how a footer starts"));
     }
 
-    return strict ? [...out, ...checkTldr(body)] : out;
+    return strict ? [...out, ...checkTldr(body), ...checkStillDeveloping(body)] : out;
+}
+
+/**
+ * 🔁 Still developing prints at most six, and none of them says nothing happened.
+ *
+ * The section grows on its own unless something prunes it — every carryover is a
+ * candidate and none of them ever finishes. The 2026-09-21 edition printed eleven
+ * bullets, and all eleven reported that there was no news.
+ */
+export function checkStillDeveloping(body)
+{
+    const out = [];
+    const bullets = sectionBullets(body, "Still developing");
+
+    if (bullets.length > 6)
+    {
+        out.push(finding("warn", "still-developing", `${bullets.length} bullets, over the six the format prints — retire the ones with nothing at stake this week`));
+    }
+
+    /* Not "does this read as filler", which is a judgement, but "does it say outright
+       that there is no news", which is a phrase. */
+    const idle = bullets.filter((bullet) => /no new |nothing new|stayed in |remained |awaited |held as |unchanged/i.test(bullet));
+
+    if (idle.length > 0)
+    {
+        out.push(finding("warn", "still-developing", `${idle.length} of ${bullets.length} bullets report that nothing happened — that is a status board, not an ongoing story`));
+    }
+
+    return out;
+}
+
+/**
+ * The bullets of one `##` section, by a substring of its heading.
+ *
+ * Split rather than matched to the next heading: a lazy match needs an end anchor, and
+ * the obvious one is a last-section trap — `\Z` is not JavaScript, so it reads as a
+ * literal "Z" and cuts 🔁 Still developing short at the first mention of Z.ai.
+ */
+export function sectionBullets(body, heading)
+{
+    const section = body.split(/^##\s/m).find((chunk) => chunk.split("\n")[0].includes(heading));
+
+    return section === undefined ? [] : section.split(/\n(?=- )/).filter((chunk) => chunk.startsWith("- "));
 }
 
 /** Every TL;DR bullet carries exactly one link — the skim layer's whole contract. */
 function checkTldr(body)
 {
     const out = [];
-    const section = /^##\s+.*TL;DR[^\n]*\n([\s\S]*?)(?=^##\s)/m.exec(body);
 
-    if (!section)
-    {
-        return out;
-    }
-
-    for (const bullet of section[1].split(/\n(?=- )/).filter((line) => line.startsWith("- ")))
+    for (const bullet of sectionBullets(body, "TL;DR"))
     {
         const links = bullet.match(/\]\(https?:\/\/[^)]+\)/g) ?? [];
 
@@ -415,9 +452,17 @@ function checkTldr(body)
  * following. Both are invisible to a reader and to the build, and both are one set
  * comparison away from being caught.
  */
-export function checkLedgerHistory(coverage, history, provable)
+export function checkLedgerHistory(coverage, history, provable, streaks = new Map())
 {
     const out = [];
+
+    for (const [id, streak] of streaks)
+    {
+        if (streak >= 3)
+        {
+            out.push(finding("warn", "dormant", `\`${id}\` has been carryover ${streak} editions running — keep the ledger entry, stop printing it`));
+        }
+    }
 
     for (const entry of Array.isArray(coverage) ? coverage : [])
     {
@@ -487,12 +532,49 @@ function readHistory(entries)
     for (const [date, file] of entries)
     {
         const { meta } = readEdition(fs.readFileSync(file, "utf8"));
-        const ids = (Array.isArray(meta?.coverage) ? meta.coverage : []).map((entry) => entry?.id).filter(Boolean);
+        const ledger = (Array.isArray(meta?.coverage) ? meta.coverage : []).filter((entry) => entry?.id);
 
-        history.push({ date, ids });
+        history.push({ date, ids: ledger.map((entry) => entry.id), statuses: new Map(ledger.map((entry) => [entry.id, entry.status])) });
     }
 
     return history;
+}
+
+/**
+ * How many editions in a row each of this edition's stories has been a carryover.
+ *
+ * An id missing from an edition's ledger breaks the run: a story nobody recorded is a
+ * story that was not carried, and counting through the gap would retire something the
+ * reader last saw a fortnight ago.
+ */
+export function carryoverStreaks(history, date)
+{
+    const upTo = history.filter((edition) => edition.date <= date).reverse();
+    const streaks = new Map();
+
+    for (const [id, status] of upTo[0]?.statuses ?? [])
+    {
+        if (status !== "carryover")
+        {
+            continue;
+        }
+
+        let streak = 0;
+
+        for (const edition of upTo)
+        {
+            if (edition.statuses.get(id) !== "carryover")
+            {
+                break;
+            }
+
+            streak += 1;
+        }
+
+        streaks.set(id, streak);
+    }
+
+    return streaks;
 }
 
 /** Ids covered strictly before a date, mapped to the dates that covered them. */
@@ -549,7 +631,7 @@ function checkEdition(date, file, history)
 
     return [
         ...checkFrontMatter(meta, date),
-        ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date)),
+        ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date)),
         ...checkBody(body, date, true),
         ...checkProvenance(collectUrls(source), date),
     ];
