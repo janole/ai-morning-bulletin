@@ -12,6 +12,7 @@
     },
     "scripts": {
         "build": "next build",
+        "clean": "node scripts/clean.mjs",
         "dev": "next dev",
         "doctor": "node scripts/doctor.mjs",
         "import": "node scripts/import-bulletins.mjs",
