@@ -84,6 +84,19 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* No rail to hang the numeral in, so `--block-cols` collapses to one track and the
+   numeral would take a row of its own above the words. Keep it beside them instead: an
+   auto track just wide enough for two figures, and the heading hangs its own turnover
+   lines under itself rather than under the numeral. */
+@media (max-width: 44rem)
+{
+    .prose > h2
+    {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 0.625rem;
+    }
+}
+
 .prose > h2:first-child
 {
     margin-top: 0;
