@@ -201,7 +201,9 @@ shell wraps it, not which design they use.
   colophon and renders the shared masthead; both pages wanted the same ones.
 - `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs` dressed in Swiss.
   **These carry Nextra's own navbar, not `app/masthead.tsx`** — a change to the site's
-  header does not reach them.
+  header does not reach them. Its links borrow the masthead's classes so the two match,
+  which is the whole of the sharing: the component is not shared and a structural change
+  to one still has to be made twice.
 - `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the colophon
   and renders the shared masthead; both pages wanted the same ones.
 - `theme/swiss/` — the theme, in four layers. See `docs/theme-contract.md`.

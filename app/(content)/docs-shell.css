@@ -81,19 +81,96 @@ body > div:has(> .nextra-toc) > div:first-child:empty
     padding-inline: var(--shell-gutter-start) var(--shell-gutter-end);
 }
 
-/* The masthead link, in the shell's bar. `bands.mastheadLinks` cannot be used here — it
-   styles its anchors as descendants, so it would have to wrap them, and the shell decides
-   the layout of its own navbar children. The two declarations it would have contributed
-   are restated instead; that is the whole of it. */
-.nextra-navbar [data-nav-link]
+/* THE WORDMARK IS THE ONLY THING IN THE BAR THAT GIVES, and it is the one thing that must
+   not. Every other child is fixed — the search input is `w-64`, the icons are square — so
+   as the viewport narrows the shell takes the whole squeeze out of the logo slot, and the
+   publication's name wraps to two and three lines inside a bar that stays 64px tall. It
+   did this from 768px down to about 860px before anything here changed; the band was just
+   narrow enough to miss.
+
+   So the name is made rigid and the search is made elastic, which is the right way round:
+   a search field is useful at any width and a wordmark is not a wordmark once it breaks.
+   At 768px the field lands at about 150px and still takes a query. Matched through
+   `.nextra-search` rather than the wrapper's utility classes, which are escaped Tailwind
+   and cannot be written in a plain stylesheet.
+
+   Rigid only from 22.5rem, the width at which the name and the two remaining controls
+   still fit. Narrower than that it has to give way somewhere, and a wordmark on two lines
+   reads better than one shunted off the left edge — which is what a rigid item does when
+   the bar runs out, since the logo slot is the one carrying `me-auto`. */
+@media (min-width: 22.5rem)
 {
-    color: var(--ink);
-    text-decoration: none;
+    .nextra-navbar nav > a:first-child
+    {
+        flex-shrink: 0;
+    }
 }
 
+.nextra-navbar nav > div:has(.nextra-search)
+{
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.nextra-navbar .nextra-search input
+{
+    width: 100%;
+}
+
+/* The masthead links, in the shell's bar. `bands.mastheadLinks` now wraps them and brings
+   their colour, their missing underline and the 1.5rem between them, so the only thing
+   left to state is the hover — `bands` carries that on `.masthead a:hover`, and this shell
+   has no `.masthead` to scope it to. */
 .nextra-navbar [data-nav-link]:hover
 {
     color: var(--accent);
+}
+
+/* THE BAR CANNOT HOLD THEM ON A PHONE. The shell's logo slot shrinks before its trailing
+   children do, so the two links do not overflow — they squeeze the wordmark instead, which
+   wraps to three lines and slides off the left edge (x = -80 at 320px) while the bar keeps
+   its 64px. Hiding them costs nothing: Nextra's hamburger appears at exactly this width
+   and its panel already lists Archive, Articles and every edition.
+
+   48rem, not the 44rem `app/masthead.tsx` swaps at. That one hands over to `NavMenu`,
+   which this shell does not render; this one hands over to the hamburger, so the width
+   that takes the links out of the bar is the width that puts the panel in. It is also
+   already this file's own breakpoint, above. */
+.nextra-navbar [data-nav-links]
+{
+    display: none;
+}
+
+@media (min-width: 48rem)
+{
+    .nextra-navbar [data-nav-links]
+    {
+        display: flex;
+    }
+}
+
+/* The repository link goes with them, and it is what actually buys the wordmark its line.
+   Hiding the two links alone leaves 390px — the commonest phone there is — with 234px of
+   wordmark, three controls and three gaps summing to exactly the 358px available, so it
+   still wrapped. This is the 40px that settles it, and it is the right 40px: what remains
+   in the bar is the wordmark home, the scheme switch and the hamburger holding every
+   route, and the repository is the one control that is none of those. Selected by
+   `target="_blank"` because Nextra renders it from a prop and it carries no hook of its
+   own; the logo is the bar's only other anchor and it points inward.
+
+   Below about 22rem the wordmark wraps again rather than overflowing, which is deliberate
+   — `app/masthead.tsx` degrades at the same width by stacking its own row. */
+.nextra-navbar nav > a[target="_blank"]
+{
+    display: none;
+}
+
+@media (min-width: 48rem)
+{
+    .nextra-navbar nav > a[target="_blank"]
+    {
+        display: block;
+    }
 }
 
 /* The bar closes with the same hairline the masthead draws under the article's nameplate.

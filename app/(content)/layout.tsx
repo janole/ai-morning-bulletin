@@ -64,12 +64,22 @@ export default async function ContentLayout({ children }: { children: ReactNode 
                     navbar={(
                         <Navbar logo={<span className={bands.wordmark}>{site.name}</span>} projectLink={repository}>
                             {/* The wordmark links home, which reaches neither of these
-                                without a stop on the way. `data-nav-link` is what
-                                `docs-shell.css` paints them by, for the same reason as the
-                                colophon: the class is hashed and a global stylesheet cannot
-                                name it. */}
-                            <Link className={primitives.label} data-nav-link="" href="/archive/">Archive</Link>
-                            <Link className={primitives.label} data-nav-link="" href="/articles/">Articles</Link>
+                                without a stop on the way.
+
+                                The same wrapper and the same classes as `app/masthead.tsx`,
+                                so the two headers differ in shell and not in design — they
+                                were a size and a weight apart while each stated its own
+                                type. Wrapping is what `bands.mastheadLinks` needs, since it
+                                styles its anchors as descendants; the wrapper is one flex
+                                child and the shell still lays out its own navbar.
+
+                                `data-nav-links` and `data-nav-link` are what `docs-shell.css`
+                                reaches them by, for the same reason as the colophon: the
+                                class is hashed and a global stylesheet cannot name it. */}
+                            <span className={`${bands.metaLabel} ${bands.mastheadLinks}`} data-nav-links="">
+                                <Link data-nav-link="" href="/archive/">Archive</Link>
+                                <Link data-nav-link="" href="/articles/">Articles</Link>
+                            </span>
                             <ThemeSwitch lite />
                         </Navbar>
                     )}
