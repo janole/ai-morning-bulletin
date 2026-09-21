@@ -24,6 +24,8 @@ that renders what it produces. A frontmatter field and the surface that reads it
 change in one commit. The scheduler's own state — cron, executor, credentials — is not
 here; it stays with the scheduled task.
 
+*Editing this file rather than running it? Read `docs/bulletin-task.md` first.*
+
 ## Target document
 
 - A **new** dated file each run: `bulletins/ai-morning-bulletin-YYYY-MM-DD.md`

@@ -107,6 +107,12 @@ field, say who reads it — and expect the old editions not to have it. The site
 (`teaser` falls back to `description`, `topics` to `tags` minus the base four); it does not
 assume.
 
+**Read `docs/bulletin-task.md` before changing that file.** It is a contract with two
+consumers — this site and tomorrow's run — not a prompt, and the doc says how a rule earns
+its place there, which rules belong in `doctor` instead, and what is missing from it on
+purpose. It also records where the file came from, because the session that produced it is
+gone.
+
 ## Known traps
 
 These cost real time to rediscover. Do not "clean them up".
