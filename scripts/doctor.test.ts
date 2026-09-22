@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { carryoverStreaks, checkBody, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, readEdition, sectionBullets, weekdayFor } from "./doctor.mjs";
+import { carryoverStreaks, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, printedIds, readEdition, sectionBullets, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -240,12 +240,12 @@ describe("carryoverStreaks", () =>
         expect(carryoverStreaks(gapped, "2026-09-21")).toEqual(new Map([["a", 1]]));
     });
 
-    it("warns once a story is dormant, and keeps quiet before that", () =>
+    it("warns once a story is dormant and still printed, and keeps quiet before that", () =>
     {
-        const dormant = new Map([["a", 3]]);
+        const printed = new Set(["a"]);
 
-        expect(at(checkLedgerHistory([], new Map(), true, dormant), "warn", "dormant")).toHaveLength(1);
-        expect(at(checkLedgerHistory([], new Map(), true, new Map([["a", 2]])), "warn", "dormant")).toEqual([]);
+        expect(at(checkLedgerHistory([], new Map(), true, new Map([["a", 3]]), printed), "warn", "dormant")).toHaveLength(1);
+        expect(at(checkLedgerHistory([], new Map(), true, new Map([["a", 2]]), printed), "warn", "dormant")).toEqual([]);
     });
 });
 
@@ -353,5 +353,134 @@ describe("readEdition / collectUrls", () =>
     it("deduplicates urls, because provenance asks about each one once", () =>
     {
         expect(collectUrls("a https://x.test/1 b https://x.test/1 c https://x.test/2)")).toEqual(["https://x.test/1", "https://x.test/2"]);
+    });
+});
+
+/** A 🔁 Still developing section carrying the given bullets, as the format prints it. */
+function stillDeveloping(...bullets: string[])
+{
+    return ["## 🔁 Still developing", "", ...bullets, "", "## 📰 Notable context & opinion"].join("\n");
+}
+
+describe("printedIds", () =>
+{
+    const coverage = [
+        { id: "stepfun-step-5-preview", line: "StepFun held its October 15 date.", status: "carryover" },
+        { id: "gemini-irregular-breakout", line: "No new technical detail.", status: "carryover" },
+    ];
+
+    it("returns nothing when the section was dropped, which is exact rather than a guess", () =>
+    {
+        expect(printedIds(coverage, "## TL;DR\n\n- Something.\n")).toEqual(new Set());
+        expect(printedIds(coverage, stillDeveloping())).toEqual(new Set());
+    });
+
+    it("matches a bullet to the ledger id by the id's own words", () =>
+    {
+        const body = stillDeveloping("- **StepFun Step 5 Preview** (carryover) — the open-weights preview held its date.");
+
+        expect(printedIds(coverage, body)).toEqual(new Set(["stepfun-step-5-preview"]));
+    });
+
+    it("does not match a bullet that merely shares one common word", () =>
+    {
+        const body = stillDeveloping("- **Gemini** (carryover) — a step forward for something else entirely.");
+
+        expect(printedIds(coverage, body).has("stepfun-step-5-preview")).toBe(false);
+    });
+});
+
+describe("checkLedgerHistory — dormant", () =>
+{
+    const streaks = new Map([["gemini-irregular-breakout", 3]]);
+
+    it("stays quiet when the third-strike story was retired from the page", () =>
+    {
+        expect(at(checkLedgerHistory([], new Map(), false, streaks, new Set()), "warn", "dormant")).toEqual([]);
+    });
+
+    it("fires when the third-strike story is still printed", () =>
+    {
+        const findings = at(checkLedgerHistory([], new Map(), false, streaks, new Set(["gemini-irregular-breakout"])), "warn", "dormant");
+
+        expect(findings).toHaveLength(1);
+        expect(findings[0]).toMatch(/still printed on its 3th consecutive carryover/);
+    });
+});
+
+describe("checkDatedCarryovers", () =>
+{
+    const entry = (line: string, id = "stepfun-step-5-preview") => [{ id, line, status: "carryover" }];
+
+    it("catches a dated commitment dropped from the page", () =>
+    {
+        const findings = at(checkDatedCarryovers(entry("Held its October 15 release date."), "", "2026-09-22"), "warn", "pending");
+
+        expect(findings).toHaveLength(1);
+        expect(findings[0]).toMatch(/October 15 pending in 23 days/);
+    });
+
+    it("stays quiet once the story is printed again", () =>
+    {
+        const body = stillDeveloping("- **StepFun Step 5 Preview** (carryover) — October 15 still holds.");
+
+        expect(checkDatedCarryovers(entry("Held its October 15 release date."), body, "2026-09-22")).toEqual([]);
+    });
+
+    it("ignores a date that has already passed", () =>
+    {
+        expect(checkDatedCarryovers(entry("Shipped on September 19."), "", "2026-09-22")).toEqual([]);
+    });
+
+    it("ignores a bare year, which is a plan and not a commitment", () =>
+    {
+        expect(checkDatedCarryovers(entry("Plans to double output in 2027."), "", "2026-09-22")).toEqual([]);
+    });
+
+    it("ignores a date beyond the horizon, which re-arms as it nears", () =>
+    {
+        expect(checkDatedCarryovers(entry("Due December 1."), "", "2026-09-22")).toEqual([]);
+    });
+
+    it("reads an already-passed month as next year's date", () =>
+    {
+        const findings = at(checkDatedCarryovers(entry("Due January 5."), "", "2026-12-20"), "warn", "pending");
+
+        expect(findings).toHaveLength(1);
+    });
+
+    it("says nothing about a story that is not a carryover", () =>
+    {
+        const escalating = [{ id: "x-y-zulu", line: "Lands October 15.", status: "escalating" }];
+
+        expect(checkDatedCarryovers(escalating, "", "2026-09-22")).toEqual([]);
+    });
+});
+
+describe("checkEmDashes", () =>
+{
+    it("passes a bullet using a dash pair as the parenthesis it is", () =>
+    {
+        expect(checkEmDashes("- **A thing happened** — with an aside — and then it resolved ([Source](https://x.test/1)).\n")).toEqual([]);
+    });
+
+    it("catches a third dash, where the reader cannot tell if the aside closed", () =>
+    {
+        const findings = at(checkEmDashes("- **A thing** — an aside — another clause — ([Source](https://x.test/1)).\n"), "warn", "em-dash");
+
+        expect(findings.join(" ")).toMatch(/chain three or more em dashes/);
+    });
+
+    it("catches the decorative dash before a link attribution", () =>
+    {
+        const findings = at(checkEmDashes("- **A thing** happened — ([Source](https://x.test/1)).\n"), "warn", "em-dash");
+
+        expect(findings).toHaveLength(1);
+        expect(findings[0]).toMatch(/introduced by a dash/);
+    });
+
+    it("leaves prose alone, counting bullets only", () =>
+    {
+        expect(checkEmDashes("A paragraph — with one aside — and another — and a third.\n")).toEqual([]);
     });
 });

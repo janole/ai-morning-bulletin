@@ -85,6 +85,20 @@ an ongoing-story ledger, it is a status board, and the 2026-09-21 edition printe
 them in a row. A reader tracking a story is served by six live ones; the other five taught
 them nothing and cost them the page.
 
+**And a floor, which the two limits above do not give you.** Both of them only ever say
+print *less*, so the safe reading of this section is to print nothing — which is what
+2026-09-22 did, dropping the section whole while two carryovers held dated commitments,
+one of them nine days out. An over-long section is visible; the bullet that was never
+printed is not.
+
+- **A pending date keeps a story on the page.** A CARRYOVER whose ledger `line` names a
+  day-precision date still ahead — a release, a hearing, a summit, a deadline — is printed
+  regardless of its streak, because the date is the thing at stake. It leaves the page
+  when the date passes or the story resolves, not on a count.
+- A bare year is a plan, not a commitment: "doubling output in 2027" earns nothing.
+- **Zero bullets is a real answer**, but only when no carryover holds a pending date.
+  `doctor` checks exactly this and reports it as `pending`.
+
 **The TL;DR is delta-first:** a story covered in a previous edition earns a TL;DR bullet
 only when it is ESCALATING.
 
@@ -203,7 +217,8 @@ took. HN discussion is the lead; web search is the catcher.
   the quote's source (URL copied verbatim from a tool result). The editorial-epigraph form
   carries no link. This link may be a story's first mention; the same story can still carry
   its own link again below.
-- **Body items:** link the attribution inline — "(per [The Verge](https://…))". For
+- **Body items:** link the attribution inline — "(per [The Verge](https://…))", with no
+  em dash introducing the parenthesis; see **Output format**. For
   HN-sourced items link both the artifact and the discussion:
   `([article](https://…) · [HN](https://news.ycombinator.com/item?id=<id>))`.
 - **Models table:** put the links in the Source column.
@@ -332,6 +347,21 @@ Write these sections, in order. Match the voice of the previous bulletins (like
 
 Drop any section that has no content this run (e.g. no big-lab launch). Keep tables tight.
 Use emoji section markers consistently so the eye can navigate.
+
+**The em dash is not the only connector.** The archive runs at roughly 2.8 per hundred
+words and every edition is near that, so this is a habit rather than a bad day. Two rules,
+both mechanical:
+
+- **A dash pair is a parenthesis, and parentheses do not chain.** One pair, or one solo
+  dash, per bullet. After a second dash a reader cannot tell whether the aside closed or a
+  new one opened, and a third clause welded on is a sentence that never resolves. The
+  third clause is a new sentence, or a comma, or it was not needed.
+- **No dash before a link.** Write `… faster third-party runners ([Linear](https://…)).`
+  The parenthesis already separates the attribution; the dash in front of it is
+  decoration. The same edition writes it both ways — 8 with the dash and 12 without on
+  2026-09-22 — so this is a consistency rule, not a taste one.
+
+`doctor` counts both and reports them as `em-dash`.
 
 **No link leakage.** The bulletin body and footer must **never** contain `[[doc:...]]`
 wikilinks, internal document paths, vault paths, or task/spec references. Those are an

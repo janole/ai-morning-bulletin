@@ -573,15 +573,18 @@ function checkTldr(body)
  * following. Both are invisible to a reader and to the build, and both are one set
  * comparison away from being caught.
  */
-export function checkLedgerHistory(coverage, history, provable, streaks = new Map())
+export function checkLedgerHistory(coverage, history, provable, streaks = new Map(), printed = new Set())
 {
     const out = [];
 
     for (const [id, streak] of streaks)
     {
-        if (streak >= 3)
+        /* Only when the story is still on the page. The streak alone says the rule
+           applies, not that it was broken — and a warning that fires on an edition which
+           obeyed is one nobody reads by the second week. */
+        if (streak >= 3 && printed.has(id))
         {
-            out.push(finding("warn", "dormant", `\`${id}\` has been carryover ${streak} editions running — keep the ledger entry, stop printing it`));
+            out.push(finding("warn", "dormant", `\`${id}\` is still printed on its ${streak}th consecutive carryover — keep the ledger entry, drop the bullet`));
         }
     }
 
@@ -604,6 +607,127 @@ export function checkLedgerHistory(coverage, history, provable, streaks = new Ma
         {
             out.push(finding("error", "continuity", `\`${entry.id}\` is new but was covered on ${before.join(", ")} — the serial restarts`));
         }
+    }
+
+    return out;
+}
+
+/**
+ * The ledger ids a reader would say are printed in 🔁 Still developing.
+ *
+ * Two tiers, because they carry different confidence. An absent or empty section is
+ * exact: nothing is printed, so no id is, and that is the common case now that stories
+ * retire. With bullets present the join is a prose match on the id's own words — the
+ * ledger records no line number, and asking the run to emit one would be a field with a
+ * second consumer. A miss only silences a warning, which is why the heuristic is allowed
+ * to be one.
+ */
+export function printedIds(coverage, body)
+{
+    const bullets = sectionBullets(body, "Still developing").map((bullet) => bullet.toLowerCase());
+
+    if (bullets.length === 0)
+    {
+        return new Set();
+    }
+
+    const printed = new Set();
+
+    for (const entry of Array.isArray(coverage) ? coverage : [])
+    {
+        const id = String(entry?.id ?? "");
+        const words = id.split("-").filter((word) => word.length >= 4 && !FILLER.has(word));
+        const needed = words.length < 2 ? words.length : Math.max(2, Math.ceil(words.length / 2));
+
+        if (words.length > 0 && bullets.some((bullet) => words.filter((word) => bullet.includes(word)).length >= needed))
+        {
+            printed.add(id);
+        }
+    }
+
+    return printed;
+}
+
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec";
+const DATED = new RegExp(`\\b(${MONTHS})\\.?\\s+(\\d{1,2})\\b`, "i");
+const HORIZON_DAYS = 30;
+
+/**
+ * The floor under **Retiring a carryover**: a pending date keeps a story on the page.
+ *
+ * The rule has a ceiling — six bullets, nothing on its third strike — and until now no
+ * floor, so the safe move was always to print less. That asymmetry is invisible in a way
+ * the old one was not: eleven bullets look bloated, but the bullet that was never printed
+ * looks like nothing at all. On 2026-09-22 the section was dropped whole while two
+ * carryovers held dated commitments, one of them nine days out.
+ *
+ * Only day-precision dates count. A bare year is a plan, not a commitment, and beyond the
+ * horizon a date is scheduled rather than pending — it re-enters on its own as it nears,
+ * which is the property that keeps this from nagging for a year about 2027.
+ */
+export function checkDatedCarryovers(coverage, body, date)
+{
+    const out = [];
+    const printed = printedIds(coverage, body);
+    const today = new Date(`${date}T00:00:00Z`);
+
+    for (const entry of Array.isArray(coverage) ? coverage : [])
+    {
+        if (entry?.status !== "carryover" || printed.has(entry.id))
+        {
+            continue;
+        }
+
+        const match = DATED.exec(String(entry?.line ?? ""));
+
+        if (!match)
+        {
+            continue;
+        }
+
+        const due = new Date(`${match[1]} ${match[2]}, ${today.getUTCFullYear()} UTC`);
+
+        /* No year in the prose, so a month already past means next year's. */
+        if (due < today) { due.setUTCFullYear(due.getUTCFullYear() + 1); }
+
+        const days = Math.round((due - today) / 86400000);
+
+        if (days >= 0 && days <= HORIZON_DAYS)
+        {
+            out.push(finding("warn", "pending", `\`${entry.id}\` is carryover with ${match[0]} pending in ${days} day${days === 1 ? "" : "s"} and is not printed — a dated commitment is what 🔁 Still developing is for`));
+        }
+    }
+
+    return out;
+}
+
+/**
+ * The em dash, which this archive reaches for as its only connector.
+ *
+ * Density is flat across the archive at roughly 2.8 per hundred words, so this is a
+ * standing habit rather than a regression. Two shapes are worth naming. A pair of dashes
+ * is a parenthesis and parentheses do not chain: after the second dash a reader cannot
+ * tell whether the aside closed or a new one opened. And the dash before a link
+ * attribution is decoration — the parenthesis already separates it, which is why the
+ * linking rules write `(per [The Verge](…))` with no dash and the same edition writes it
+ * both ways.
+ */
+export function checkEmDashes(body)
+{
+    const out = [];
+    const bullets = body.split("\n").filter((line) => /^\s*(?:[-*]|\d+\.)\s/.test(line));
+    const crowded = bullets.filter((bullet) => (bullet.match(/—/g) ?? []).length >= 3);
+
+    if (crowded.length > 0)
+    {
+        out.push(finding("warn", "em-dash", `${crowded.length} bullet${crowded.length === 1 ? "" : "s"} chain three or more em dashes — a dash pair is a parenthesis and does not chain: ${crowded[0].trim().slice(0, 60)}…`));
+    }
+
+    const decorative = (body.match(/—\s+\(\[/g) ?? []).length;
+
+    if (decorative > 0)
+    {
+        out.push(finding("warn", "em-dash", `${decorative} link attribution${decorative === 1 ? " is" : "s are"} introduced by a dash — the parenthesis already separates it, so write \` ([Source](…))\``));
     }
 
     return out;
@@ -752,8 +876,10 @@ function checkEdition(date, file, history)
 
     return [
         ...checkFrontMatter(meta, date),
-        ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date)),
+        ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date), printedIds(meta.coverage, body)),
+        ...checkDatedCarryovers(meta.coverage, body, date),
         ...checkBody(body, date, true),
+        ...checkEmDashes(body),
         ...checkRestatement(meta, body),
         ...checkProvenance(collectUrls(source), date),
     ];
