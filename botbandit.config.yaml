@@ -105,7 +105,22 @@ extensions:
         # task has an HN-only fallback for when it doesn't.
         webSearch:
 
+    # THREE MODES, and the default is the wrong one for a task that always researches.
+    # `gated` (what you get by omitting this) puts only `research_activate` in the tool
+    # list and a note saying the rest can be loaded; the model then spends a turn asking
+    # for tools the Procedure's step 2 is about to use. `auto` starts them loaded but
+    # keeps `research_deactivate`, which is one more judgement call in an unattended run.
+    # `fixed` loads them for the whole session and removes both meta-tools, so there is
+    # nothing to activate, nothing to switch off, and the same tool list on every turn.
+    #
+    # The cost is the research prompt and ~11 tool schemas carried past the research
+    # phase into writing and the doctor loop. That is the trade being made deliberately:
+    # a fixed context is worth more here than a smaller one.
+    #
+    # `research_activate` therefore does not exist in this configuration, and the task
+    # must not tell the model to call it.
     research:
+        mode: fixed
         githubToken: env:CODE_BANDIT_GH_TOKEN
 
     compaction:

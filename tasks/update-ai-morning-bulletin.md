@@ -99,8 +99,9 @@ Editions written before `coverage` existed have none. Fall back to reading their
 
 ## Approval / unattended execution
 
-This task runs **unattended on a schedule**. Use the research tools (activate with
-`research_activate` if necessary).
+This task runs **unattended on a schedule**. The research tools are loaded from the first
+turn and cannot be switched off — `botbandit.config.yaml` runs that extension in `fixed`
+mode — so use them directly; there is no `research_activate` to call.
 
 The `profile:` and `model:` in the frontmatter above are read straight off this document —
 `run-task` takes them from top-level frontmatter or from a `scheduled:` block, whichever is
@@ -553,8 +554,9 @@ one.
 1. **Get the date.** Read today's date from the session's current-date context, not from
    `date` — the approval policy does not allow it, and the context already has it. That is
    the `YYYY-MM-DD` for the filename and the header.
-2. **Enable research + gather HN.** Call `research_activate`, then run HN searches (top +
-   models + coding + apps) **in parallel**. Use a ~7-day `created_at_i` window.
+2. **Gather HN.** Run the HN searches (top + models + coding + apps) **in parallel**. Use a
+   ~7-day `created_at_i` window. The research tools need no enabling — see **Approval /
+   unattended execution**.
 3. **Dig deeper into the biggest items.** For the 3-5 highest-signal items, fetch
    `hackernews_thread` (depth 1, ~10-12 comments) to extract nuance and the sharpest takes.
 4. **Mine the threads → derive queries.** Scan those threads' comments for
