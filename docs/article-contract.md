@@ -170,3 +170,16 @@ more checks, and is the strongest argument for the fact-checking pass in
 
 **How an article cites.** Undecided on purpose; the three published articles disagree. See
 `docs/citation-affordance.md` before making one match another.
+
+**The standfirst, by any of the prose rules.** `checkDatedClaims`, `checkEmphasis` and
+`checkReveals` all read the body. `excerpt` is frontmatter, so none of them sees it — and
+`excerpt` is **exactly where the failure that motivated the first rule occurred.** The
+original standfirst said "its most capable model", the body inherited the vagueness, and
+three errors rode out a clean run underneath it.
+
+This is not hard to fix and is deliberately left alone for now: the three checks take a
+body string, and widening them to a body-plus-standfirst string would change every call
+site and every test to close a gap that one attentive reader closes for free. Worth doing
+the next time any of them is touched for another reason. Until then, **read the standfirst
+against the same rules by hand** — it is one paragraph, and for most readers it will be the
+only paragraph they ever see.
