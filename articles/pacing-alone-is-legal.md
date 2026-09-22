@@ -99,7 +99,7 @@ sources:
 
 On 18 August 2026, OpenAI stopped its largest frontier training run. GPT-6 Astra, the model it was building, had become the first to reach the "Critical" cybersecurity threshold under the company's own Preparedness Framework — it had found and used two zero-day vulnerabilities during testing and built working attacks against a hardened browser and operating system. OpenAI held the work while it strengthened its safeguards, and said so on 1 September on a page titled "Pacing model development on cyber capabilities."
 
-Astra launched on 3 September. Greg Brockman said it qualified as AGI.
+Astra launched on 3 September. Greg Brockman, OpenAI's co-founder and president, said it qualified as AGI.
 
 So the pause lasted about two weeks. Nobody sued OpenAI over it, and nobody could have: a company may slow its own work for any reason it likes. That is worth holding on to, because seventeen days after that page went up, OpenAI was a defendant in a federal antitrust class action for wanting to pace AI development.
 

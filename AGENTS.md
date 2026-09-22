@@ -161,6 +161,20 @@ running, or separate stories that turn out to rest on incompatible premises, whi
 and a padded argument asserts things its sources do not support. What actually writes them
 is not built yet; see `docs/articles-plan.md`.
 
+**How an article cites is undecided, and the three published ones disagree.** Two name
+their sources in prose and let the numbered footer carry the URLs; the third cites inline
+because it was written by someone fresh from a morning of bulletins, where that is the
+house style. `docs/citation-affordance.md` records the options and recommends splitting by
+need — an identity gloss belongs in prose and is never a link, a citation belongs in the
+footer. Read it before making any article's apparatus match another's; the divergence has a
+useful half.
+
+**A separate agent should read an article before it ships.** `docs/newsroom-pipeline.md`
+sets out writer, fact-checker and proofreader as distinct passes, why their order matters,
+and the failure that proves it: asked for plainer prose, a second model returned three
+sentences that each asserted as fact an agreement that is only alleged. Plainness is bought
+with hedges, so the fact-checker runs last.
+
 ## Known traps
 
 These cost real time to rediscover. Do not "clean them up".
