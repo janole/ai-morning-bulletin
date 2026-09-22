@@ -336,3 +336,7 @@ otherwise untouched. Read what was removed before believing the count.
   up, so the next reader can tell "decided against for now" from "nobody has thought about
   it". `docs/bulletin-versioning.md` is the pattern — read it before building per-edition
   revision history, which is less obvious than it looks.
+- A parked idea also records a thing that is **liked and must not be tidied away**.
+  `docs/external-link-icon.md` is that case: the measurement argues for removing Nextra's
+  outbound arrow from bulletin pages, and the decision was to keep it. Read it before
+  touching link affordance on any surface.
