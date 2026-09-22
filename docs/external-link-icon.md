@@ -46,27 +46,82 @@ are zero is not evidence of a rule; it is evidence that two of the rows never ex
 
 ## The defect found underneath it
 
-Nextra emits the arrow **inside** the anchor, after a literal space:
+**The symptom is real and reproducible.** In a body that mixes links with prose, a line can
+end on a link and the next line begin with the punctuation that closed the clause —
+`↗, and`. Measured on `/articles/pacing-alone-is-legal/`, across nine viewport widths, 14
+links are followed immediately by punctuation and **9 link/width combinations orphan it**.
 
-    <a href="…">We Must Pace the Frontier<!-- --> <svg …></a>, and
+77 bulletins never surfaced it because they are almost entirely links, so the bad wrap
+lands somewhere harmless.
 
-That space is an ordinary break opportunity, so the icon can wrap to the next line and drag
-the following punctuation with it. The rendered result is a line ending on the link text
-and the next beginning `↗, and` — a comma that has detached from the clause it closes.
+### What was wrongly written here, and is now retracted
 
-It is a genuine rendering bug rather than a preference, and it is invisible until a body
-mixes links with prose, which is why 77 bulletins never surfaced it: they are almost
-entirely links, so the wrap lands somewhere harmless.
+An earlier version of this section stated that Nextra emits the arrow "after a literal
+space" and that "that space is an ordinary break opportunity". **Both claims are false.**
+`nextra/dist/client/mdx-components/anchor.js` emits `"\xA0"` — a *non-breaking* space.
+Nextra is already doing the right thing there, and no fix should start by "removing the
+space", because there is no breaking space to remove.
 
-It was **not fixed**, for the reason the rest of this file is parked. Every route to a fix
-is a change to link affordance itself, and each one is the decision this file says should
-be made once:
+The claim came from grepping the built HTML for `<!-- -->\s<svg` in Python, where `\s`
+matches `\xa0`. The measurement could not distinguish a literal space from a non-breaking
+one, and the conclusion was written as though it could.
 
-- `white-space: nowrap` on the anchor stops the break and also stops long URLs wrapping.
-- CSS cannot reach the offending text node; nothing selects it.
-- Suppressing Nextra's `<svg>` and re-adding the arrow as `::after` generated content does
-  fix it — generated content is appended with no space and cannot break away — but that is
-  the theme taking ownership of the icon, which is precisely the open question below.
+### What is actually known
+
+Little, and it is worth being exact about which is which.
+
+| variant | orphans (14 links × 9 widths) |
+| --- | --- |
+| baseline | 9 |
+| `display: ruby` on the anchor | 7 |
+| Nextra's `<svg>` hidden entirely — **control** | 1 |
+| arrow as a text glyph in `::after` | 0 |
+| arrow as a `background-image` on the anchor | 2 |
+
+Two things follow, and the second is easy to miss:
+
+- **The icon causes most of it but not all.** With no icon at all the count is 1, not 0. So
+  a residual orphan exists independent of link affordance and cannot be fixed here.
+- **A score of 0 is *below* the control, which means the winning variant is partly lucky.**
+  Anything that changes the icon's advance width reshuffles where every line breaks. A
+  variant can beat the no-icon floor only by moving text around, not by removing a break
+  opportunity. `display: ruby` behaves the same way — it fixes the passage that prompted
+  this and *introduces* a new orphan at 480px.
+
+So none of these is established as a *mechanical* fix. They are rankings on one page, and
+a change that reflows text will always score partly on luck.
+
+### Why these numbers deserve suspicion
+
+The investigation that produced them made four measurement errors in a row, each of which
+produced a confident and wrong conclusion. They are recorded because the failure mode is
+general, not because the details matter:
+
+1. `\s` matching `\xa0`, above.
+2. An orphan probe that did `if (!rects.length) continue`, so a change that destroyed every
+   link scored a perfect 0.
+3. A repaired probe that compared element widths against a reference captured at a single
+   viewport, so it reported a collapse for a rule that only set `padding-right`.
+4. A selector built as `sel + " svg"` where `sel` already contained a comma. That parses as
+   `article a[…]{display:none}`, so several "controls" were measuring a page whose links had
+   been hidden.
+
+Every one is the same shape: **a derived metric with a degenerate state that scores well.**
+This is the failure the self-comparison oracle in `compare-layout.mjs` exists to prevent,
+and none of these ad-hoc probes had one. Any future attempt should start by running its
+metric against an unmodified export and asserting it reproduces the baseline above.
+
+### What a fix has to satisfy
+
+The requirement is an icon **the theme owns and can restyle**, which rules out the text
+glyph however well it scores — a font glyph's weight and shape are the typeface's choice,
+not ours. `background-image` on the anchor keeps the real SVG and takes it out of the
+inline flow entirely; its costs are that the gap needs tuning, that a data-URI cannot use
+`currentColor` so the stroke is hardcoded per colour scheme, and that it scored 2 rather
+than the control's 1.
+
+It was **not fixed**, for the reason the rest of this file is parked: every route is a
+change to link affordance itself, which is the decision this file says should be made once.
 
 So the defect strengthens the case for the last bullet under **What would trigger picking
 this up**, and should be fixed as part of it rather than patched around beforehand.
