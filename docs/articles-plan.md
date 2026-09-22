@@ -48,29 +48,84 @@ Candidate triggers, none of them implemented:
 Expect that to fire two to four times a week. If more volume is wanted later, the honest
 move is to **widen the trigger**, not to add a quota underneath it.
 
+## What writing one by hand established
+
+`pacing-alone-is-legal` was written by hand on 2026-09-22 specifically to find out what the
+automation would have to do. Three things came out of it, and the first contradicts the
+list above.
+
+**The streak trigger would have missed it.** `ai-pacing-antitrust-lawsuit` read *no new
+filings this window* for four consecutive editions. By any per-id measure the thread was
+dormant on the morning it was most worth writing about. What was actually moving were
+*neighbouring* ids — the math advisory group, the Reuters IPO report, the FINRA-style body,
+Zuckerberg's refusal — none of which had a streak either. So:
+
+> **An article's unit is a thread across ledger entries. A streak is a property of one
+> entry, and the two are not the same shape.** A trigger that ranks ids will score a
+> thread as quiet precisely when its separate parts are each quiet and their conjunction
+> is not.
+
+**The bulletin already names the thread, in a known place.** The 2026-09-22 edition's
+`💡 Insider take` reads *"the only brakes being built are advisory"*, and the `The
+synthesis` paragraph enumerates phases across stories. Those two blocks exist to say the
+thing that spans the day's separate items, which is the same job an article does at a
+longer range. They are the honest candidate signal: **an insider take or synthesis that
+cross-references two or more `coverage` ids, recurring across editions.** That is
+computable from `bulletins/` alone and it selects for "noticed but not explained" rather
+than for loudest, which is what blocker (1) was asking for.
+
+**The research was archival, not open-web, and that was a choice.** Every source in the
+piece was already in `bulletins/` and had passed `doctor`'s provenance check on the day it
+was published. Mining the archive for a thread's URLs and then re-reading the primaries is
+cheaper than starting from a search engine and starts from material already verified. The
+cost is that an article built this way inherits the archive's errors — which is not
+hypothetical: the check that would have caught a fabricated citation was searching the
+whole run transcript, including the run's own prose, until it was narrowed to tool results
+on the same day this piece was written.
+
+The keystone of the argument was not found by searching at all. Chris Lehane saying no
+antitrust waiver was needed, and Bloomberg Law reporting that Anthropic's waiver request
+had already been refused, were published in two different editions three days apart. The
+article is the first place they are set against each other. **A generator that summarises
+the archive will not find that; one that reads it for contradictions might.** That is the
+same faculty `a-tool-not-a-person` needed, and it is the part least likely to survive being
+specified as a checklist.
+
+Measured shape, for whatever writes the next one: about 1,850 words, eight sections, 18
+sources, one figure, one pull quote, one caution note — and roughly an hour of reading the
+archive before the first sentence.
+
 ## What blocks building it
 
 Not much, deliberately — the gate was put in first. What remains is the hard part, and it
 is editorial rather than mechanical:
 
-1. **Choosing the thread.** A trigger that fires on a carryover streak is easy to compute
-   and will mostly select the *loudest* story, which is the one least in need of another
-   thousand words. Ranking by "has been reported and not explained" is the actual
-   requirement and nobody has written it down.
-2. **Research depth.** The two founding articles run to 40-odd sources including primary
+1. ~~**Choosing the thread.**~~ Answered above: cross-referenced ids in the synthesis and
+   insider-take blocks, not streaks. Still needs implementing, but it is no longer an open
+   question. What remains open is the **threshold** — how many co-occurrences over how many
+   editions — and that cannot be set from one example.
+2. **Research depth.** The founding articles run to 40-odd sources including primary
    documents — a 1934 Supreme Court case, an executive order, a circuit opinion. A run
    that reads five news summaries and writes confidently produces something that passes
    `doctor:articles` and is worthless. The checker verifies that sources are *listed*, not
-   that they were *read*, and it cannot be made to.
+   that they were *read*, and it cannot be made to. Building from the archive narrows this
+   without closing it: the URLs are provenance-checked, but nothing checks that the piece
+   understood them.
 3. **Review.** A bulletin ends its run dirty on purpose, so a human reads it before it
    becomes a deploy. An article needs more of that, not less, and no lighter process has
-   been designed.
+   been designed. Note that an article is *worse* placed than a bulletin here: a weak
+   bulletin is superseded tomorrow, and a weak article stays on the front of `/articles/`
+   until another one displaces it.
 
 ## What would trigger picking this up
 
-A written answer to (1) — which ledger condition selects a thread worth explaining — is
-the thing standing in the way. The rest follows the bulletin task's shape closely enough
-to copy.
+Two more articles written by hand. One example gave a selection rule and no threshold for
+it; the rule above is a hypothesis fitted to a single point. Writing the next two the same
+way — by hand, recording what the trigger *would* have said — is what turns it into
+something worth encoding, and it is cheap compared to debugging a generator that picks the
+wrong thread.
+
+The rest follows the bulletin task's shape closely enough to copy.
 
 Until then, an article is written by hand, checked with `pnpm run doctor:articles`, and
 committed like any other change.
