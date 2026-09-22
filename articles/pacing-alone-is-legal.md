@@ -1,7 +1,7 @@
 ---
 title: "Pacing Alone Is Legal"
-subtitle: Slowing down was never the legal risk — saying it together was
-excerpt: On 1 September, OpenAI delayed its most capable model and published a page explaining why. Seventeen days later it was a defendant in a federal antitrust suit for calling to slow AI down. The conduct did not change; the complaint does not say it did. What became actionable was the coordination — which leaves unilateral restraint as the only lawful brake, and a Reuters report about an IPO explains why nobody takes it.
+subtitle: One lab slowing down is legal. Four labs agreeing to slow down is not.
+excerpt: In August, OpenAI stopped its largest training run, because the model had learned to find zero-day exploits by itself. Two weeks later it shipped the model anyway, and a co-founder called it AGI. Nobody sued. Two weeks after that, OpenAI was in federal court for wanting to slow AI down, alongside Anthropic, Google and SpaceXAI. What changed is that this time they asked each other.
 date: 2026-09-22
 tags:
   - ai-policy
@@ -14,6 +14,18 @@ sources:
     publisher: OpenAI
     date: 2026-09-01
     url: https://openai.com/index/pacing-model-development-cyber-capabilities/
+  - title: "Path to Astra"
+    publisher: OpenAI
+    date: 2026-09-01
+    url: https://openai.com/index/path-to-astra/
+  - title: "GPT-6 Astra"
+    publisher: OpenAI
+    date: 2026-09-03
+    url: https://openai.com/index/gpt-6-astra/
+  - title: "OpenAI's Brockman says Astra qualifies as AGI"
+    publisher: Axios
+    date: 2026-09-03
+    url: https://www.axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman
   - title: "Anthropic's Amodei: we must pace the frontier"
     publisher: Axios
     date: 2026-09-12
@@ -84,17 +96,13 @@ sources:
     url: https://terrytao.wordpress.com/2026/09/21/advisory-group-on-mathematics-and-artificial-intelligence/
 ---
 
-On 1 September 2026, OpenAI slowed down. It disclosed that Astra was the first of its models to reach the "Critical" cybersecurity threshold under its Preparedness Framework, that the model had found and used two zero-days during evaluation, and that it had [delayed parts of Astra's development and release](https://openai.com/index/pacing-model-development-cyber-capabilities/) while it strengthened safeguards. The largest frontier reinforcement-learning run at the company went on hold. The page was titled "Pacing model development on cyber capabilities."
+On 18 August 2026, OpenAI stopped its largest frontier training run. GPT-6 Astra, the model it was building, had become the first to reach the "Critical" cybersecurity threshold under the company's own Preparedness Framework — it had found and used two zero-day vulnerabilities during testing and built working attacks against a hardened browser and operating system. OpenAI held the work while it strengthened its safeguards, and said so on 1 September on a page titled "Pacing model development on cyber capabilities."
 
-Seventeen days later, on 18 September, OpenAI was named as a defendant in a federal antitrust class action for wanting to pace AI development.
+Astra launched on 3 September. Greg Brockman said it qualified as AGI.
 
-Nothing about the conduct changed in between. What changed is that in the interval, the industry started saying it out loud and in concert — and that, not the pause, is what the complaint is about.
+So the pause lasted about two weeks. Nobody sued OpenAI over it, and nobody could have: a company may slow its own work for any reason it likes. That is worth holding on to, because seventeen days after that page went up, OpenAI was a defendant in a federal antitrust class action for wanting to pace AI development.
 
-<Figure
-    src="/articles/pacing-exits.svg"
-    alt="Four routes out of the AI race — ask the government, coordinate with rivals, build a private referee, abstain unilaterally — with the first three struck through and dated, and only the fourth left open and marked unaffordable."
-    caption="Four ways to slow down. Three were closed in eleven days; the fourth was never closed at all."
-/>
+The lawsuit is not about pausing. It is about four companies asking each other to pause at the same time.
 
 ## What the complaint actually alleges
 
@@ -114,7 +122,7 @@ Nothing in *Buist* has been adjudicated. The complaint contains allegations; no 
 
 The sharpest response to Amodei's essay came the next day from David Sacks, Trump's former AI czar, under the heading that OpenAI and Anthropic ["don't need regulations to pace frontier models"](https://twitter.com/DavidSacks/status/2098973625252708460). If they want to slow down, they can simply slow down.
 
-This was received as a jab, and it is one. It is also a correct statement of antitrust law, and the proof had been sitting on OpenAI's website for eleven days. On 1 September OpenAI paced unilaterally: no coalition, no standards body, no waiver, no agreement with anyone. It delayed its most capable model, said so publicly, and faced no legal consequence whatsoever. Whatever else the pacing debate is about, it is not about whether a lab is permitted to stop.
+This was received as a jab, and it is one. It is also a correct statement of the law, and OpenAI had already proved it. The company paused Astra for about two weeks in August, published its reasons, shipped the model on 3 September, and faced no legal consequence at any point. No coalition, no standards body, no waiver, no agreement with anyone. The pacing debate is not about whether a lab is permitted to stop.
 
 So the enumeration is short. There are four ways a frontier lab can slow the frontier, and only one of them is a matter of law:
 
@@ -124,7 +132,7 @@ So the enumeration is short. There are four ways a frontier lab can slow the fro
 
 3. **Build a private referee to do it for you.** OpenAI, Anthropic and Google DeepMind spent weeks discussing a FINRA-style standards body ([Axios](https://www.axios.com/2026/09/15/ai-trust-safety-anthropic-openai) · [TechCrunch](https://techcrunch.com/2026/09/15/openai-anthropic-google-have-been-in-talks-on-ai-safety-for-weeks/)). On 16 September Mark Zuckerberg [refused to join a coordinated slowdown](https://apnews.com/article/b61f28b6212338e88c0baec31f661701), arguing that each company should manage its own safety obligations and that liability supplies the incentive ([AP](https://apnews.com/article/2f4eab05b1e931456d00ebc2fe93c989)). A referee that the largest consumer-AI provider declines to recognise is not a referee.
 
-4. **Abstain unilaterally.** Never closed. Never challenged. Demonstrated to work on 1 September.
+4. **Abstain unilaterally.** Never closed, never challenged, and already done: OpenAI paused Astra for two weeks in August.
 
 Three of the four were shut in eleven days. The fourth was left standing, and it is the one nobody uses.
 
@@ -161,7 +169,7 @@ So the four routes reduce to a bind that is tidier than it looks:
 - An agreement without a waiver is what Section 1 prohibits.
 - The waiver was requested and refused.
 
-OpenAI's 1 September pause is the exception that shows the shape of the rule. It paced on a *specific capability*, against a threshold in its own published framework, on a model it had not yet shipped — a narrow, defensible, auditable pause with a stated end condition. That is what unilateral pacing can look like. What it cannot look like is a general slowing of the frontier by one firm while three others accelerate.
+The August pause shows what unilateral pacing can do, and also what it cannot. OpenAI paused on one named capability, against a threshold in its own published framework, on a model it had not yet shipped. It was narrow, auditable, and had a clear end condition. Then the model shipped and the company declared the AGI era. Two weeks is what unilateral restraint looks like when a firm is competitive and knows it. It does not look like one company slowing the frontier while three others accelerate, and nobody has claimed otherwise.
 
 ## What is left is advisory
 
@@ -178,4 +186,4 @@ That is the shape of the thing. Not a conspiracy to slow AI down, and not a regi
 - **Whether the defendants move to dismiss on the advocacy point.** The strongest defence is that public statements urging restraint are protected independent advocacy, not an agreement. If that motion is filed and granted, the enumeration above reopens at route two.
 - **Whether discovery reaches the standards-body discussions.** Axios and TechCrunch both reported recurring talks over a period of weeks. Those are communications, not essays, and they are the difference between a case about speeches and a case about conduct.
 - **Whether anyone revives the waiver.** It is the one instrument that would reconcile safety coordination with Section 1. It has been asked for once and refused once; a second attempt, or a congressional safe harbour, would be the first genuine change to the situation rather than another reaction to it.
-- **Whether a second lab paces unilaterally.** OpenAI's 1 September pause remains the only demonstration that the open route is real. A second one would establish it as a practice; continued silence will establish the opposite.
+- **Whether a second lab paces unilaterally.** OpenAI's August pause is still the only demonstration that the open route is real, and it ended in a launch. A second one would make it a practice; continued silence will make it an anecdote.
