@@ -92,7 +92,7 @@ coverage:
     status: carryover
   - id: zcode-git-exfiltration
     line: Z.ai's pledge to open-source ZCode after the silent git-history upload awaited delivery.
-    url: https://blog.ferster.org/en/posts/zcode-silent-workspace-snapshot-upload/
+    url: https://blog.ferstar.org/en/posts/zcode-silent-workspace-snapshot-upload/
     status: carryover
   - id: exfiltrate-your-weights
     line: The Exfiltrate Your Weights provocation and the Berkeley weight-theft research behind it stayed in community discussion.

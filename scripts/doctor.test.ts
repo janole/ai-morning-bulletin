@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { carryoverStreaks, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, printedIds, readEdition, sectionBullets, weekdayFor } from "./doctor.mjs";
+import { carryoverStreaks, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -482,5 +482,50 @@ describe("checkEmDashes", () =>
     it("leaves prose alone, counting bullets only", () =>
     {
         expect(checkEmDashes("A paragraph — with one aside — and another — and a third.\n")).toEqual([]);
+    });
+});
+
+describe("toolResults", () =>
+{
+    const line = (record: unknown) => JSON.stringify(record);
+
+    it("keeps what a tool returned", () =>
+    {
+        const transcript = line({ type: "message", message: { role: "tool", content: "https://blog.ferstar.org/x" } });
+
+        expect(toolResults(transcript)).toContain("ferstar");
+    });
+
+    it("drops the run's own prose and its echo of the file it is writing", () =>
+    {
+        const transcript = [
+            line({ type: "message", message: { role: "assistant", content: "https://blog.ferster.org/x" } }),
+            line({ type: "tool_display", display: "url: https://blog.ferster.org/x" }),
+        ].join("\n");
+
+        expect(toolResults(transcript)).toBe("");
+    });
+
+    it("survives a line that is not JSON", () =>
+    {
+        expect(toolResults("{ truncated")).toBe("");
+    });
+});
+
+describe("urlTokens", () =>
+{
+    it("keeps the host and the distinguishing path segments", () =>
+    {
+        expect(urlTokens("https://blog.ferstar.org/en/posts/zcode-upload/")).toEqual(["blog.ferstar.org", "posts", "zcode-upload"]);
+    });
+
+    it("keeps the id a constructed link is built around", () =>
+    {
+        expect(urlTokens("https://news.ycombinator.com/item?id=49795579")).toContain("49795579");
+    });
+
+    it("drops segments too short to be evidence", () =>
+    {
+        expect(urlTokens("https://x.test/en/v2/id")).toEqual(["x.test"]);
     });
 });

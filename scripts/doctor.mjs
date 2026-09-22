@@ -740,11 +740,59 @@ export function collectUrls(source)
 }
 
 /**
+ * Reduce a transcript to what the run was *told*, discarding what the run said.
+ *
+ * Only `message/tool` records carry a tool's return value. Everything else — the
+ * assistant's prose, and the `tool_display` echo of the file it is writing — is the run
+ * quoting itself, which is exactly the text a fabricated URL lives in.
+ */
+export function toolResults(transcript)
+{
+    const out = [];
+
+    for (const line of transcript.split("\n"))
+    {
+        if (!line.includes("\"tool\"")) continue;
+
+        let record;
+        try { record = JSON.parse(line); } catch { continue; }
+
+        if (record?.type === "message" && (record.message?.role ?? record.role) === "tool") out.push(line);
+    }
+
+    return out.join("\n");
+}
+
+/**
+ * Split a URL into the parts that have to be evidenced, discarding the boilerplate.
+ *
+ * Not every cited URL is returned whole. A search tool hands back a Hacker News item id
+ * or a model repository name and the run builds the link around it, so demanding the
+ * whole string verbatim would reject a correct citation. Every *distinguishing* part of
+ * it, though — the host and each path or query segment — has to have come from somewhere.
+ */
+export function urlTokens(url)
+{
+    let parsed;
+    try { parsed = new URL(url); } catch { return [url]; }
+
+    const parts = [parsed.hostname, ...`${parsed.pathname}${parsed.search}`.split(/[/?&=#.]+/)];
+
+    /* Short segments are `en`, `id`, `v2` and the like: they carry no evidence and they
+       match something in any transcript, so requiring them only adds noise. */
+    return [...new Set(parts.map((part) => part.trim()).filter((part) => part.length >= 4))];
+}
+
+/**
  * Check every URL against the transcript of the run that wrote the edition.
  *
- * The sourcing rule is that a URL is copied verbatim from a tool result, and a transcript
- * is the only record of what the tools actually returned. This needs no network and it is
- * the one check that can catch an invented citation, so it is worth the file scan.
+ * The sourcing rule is that a URL is copied from a tool result, and a transcript is the
+ * only record of what the tools actually returned. This needs no network and it is the one
+ * check that can catch an invented citation, so it is worth the file scan.
+ *
+ * It must read the tool results alone. Searching the whole transcript passes any URL the
+ * run wrote down, including one it mistyped and then quoted back to itself — which is how
+ * a dead link reached the published 2026-09-22 sources index with this check green.
  */
 function checkProvenance(urls, date)
 {
@@ -757,16 +805,33 @@ function checkProvenance(urls, date)
     const transcripts = fs.readdirSync(SESSIONS)
         .filter((entry) => entry.endsWith(".jsonl"))
         .map((entry) => fs.readFileSync(path.join(SESSIONS, entry), "utf8"))
-        .filter((text) => text.includes(marker));
+        .filter((text) => text.includes(marker))
+        .map((text) => toolResults(text).toLowerCase());
 
     if (transcripts.length === 0)
     {
         return [finding("warn", "provenance", `no transcript wrote ${marker} — sourcing unverified`)];
     }
 
-    return urls
-        .filter((url) => !transcripts.some((text) => text.includes(url)))
-        .map((url) => finding("error", "provenance", `${url} appears in no tool result of the run that wrote this edition`));
+    const out = [];
+
+    for (const url of urls)
+    {
+        if (transcripts.some((text) => text.includes(url.toLowerCase()))) continue;
+
+        /* One transcript has to account for the whole URL. Taking the union across runs
+           would let a host from one and a path from another vouch for a link neither saw. */
+        const unevidenced = transcripts
+            .map((text) => urlTokens(url).filter((token) => !text.includes(token.toLowerCase())))
+            .sort((a, b) => a.length - b.length)[0];
+
+        if (unevidenced.length > 0)
+        {
+            out.push(finding("error", "provenance", `${url} — no tool result of this run mentions ${unevidenced.map((token) => `\`${token}\``).join(", ")}`));
+        }
+    }
+
+    return out;
 }
 
 /** Read every edition's ledger, so an edition can be checked against the ones before it. */
