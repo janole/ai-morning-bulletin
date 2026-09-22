@@ -134,6 +134,45 @@
     text-decoration-color: currentColor;
 }
 
+/* Nextra marks external links with an `<svg>` arrow inside the anchor. A replaced element
+   at the end of an inline box takes a line-break opportunity with it, so a link followed by
+   punctuation can leave the comma stranded at the start of the next line. Painting the same
+   arrow as the anchor's own background takes it out of the inline flow entirely: it is
+   decoration, not a box, and nothing can break after it.
+
+   `:has(> svg)` is what keeps this off the hand-written anchors in the sources footer,
+   which carry `target="_blank"` too but no icon. Matching on the icon rather than the
+   attribute means this rule only ever restyles what Nextra already decorated.
+
+   The stroke is a literal colour because a data-URI cannot read `currentColor` or a custom
+   property, and `light-dark()` switches colours, not `url()`. So one muted grey has to read
+   on both: #7d7d7d measures 4.1:1 on the light paper and 4.8:1 on the dark one, both clear
+   of the 3:1 a graphical element needs. It is also the better look, since the arrow is an
+   aside rather than part of the sentence.
+
+   To restyle the icon, edit the `d` attributes below. It is a real SVG, which is the whole
+   reason for preferring this over a `↗` glyph: a font's arrow is the typeface's choice. */
+/* .prose a:has(> svg)
+{
+    padding-right: 0.78em;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d7d7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17L17 7'/><path d='M7 7h10v10'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0rem top 0rem;
+    background-size: 1rem 1rem;
+} */
+.prose a:has(> svg) > svg
+{
+    display: none;
+}
+
+.prose a:has(> svg)::after {
+    content: "";
+    display: inline;
+    padding-inline-end: 0.8rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='butt' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M7 7h10v10'/%3E%3C/svg%3E") center top / 1em 1em no-repeat;
+}
+
 .prose ul,
 .prose ol
 {
