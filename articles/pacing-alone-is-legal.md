@@ -1,7 +1,7 @@
 ---
 title: "Pacing Alone Is Legal"
 subtitle: One lab slowing down is legal. Four labs agreeing to slow down is not.
-excerpt: In August, OpenAI stopped its largest training run because the model had learned to find zero-day exploits by itself. Two weeks later it shipped the model anyway and a co-founder called it AGI. Nobody sued. Two weeks after that, OpenAI was in federal court for wanting to slow AI down, alongside Anthropic, Google and SpaceXAI. The lawsuit says they agreed to pause together, and that is what antitrust law forbids.
+excerpt: In August, OpenAI stopped training GPT-6 Astra because the model had taught itself to break into computers. Two weeks later it shipped Astra anyway, and co-founder Greg Brockman called it AGI. Nobody sued. Two weeks after that, OpenAI was in federal court for wanting to slow AI down, alongside Anthropic, Google and SpaceXAI. The lawsuit says the four agreed to pause together, and that is what antitrust law forbids.
 date: 2026-09-22
 tags:
   - ai-policy
