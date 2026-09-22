@@ -152,14 +152,6 @@
 
    To restyle the icon, edit the `d` attributes below. It is a real SVG, which is the whole
    reason for preferring this over a `↗` glyph: a font's arrow is the typeface's choice. */
-/* .prose a:has(> svg)
-{
-    padding-right: 0.78em;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d7d7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17L17 7'/><path d='M7 7h10v10'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right 0rem top 0rem;
-    background-size: 1rem 1rem;
-} */
 .prose a:has(> svg) > svg
 {
     display: none;
