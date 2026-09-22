@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkFrontMatter, checkLayers, checkMdx, checkReveals, checkSources, checkTags, readArticle } from "./doctor-articles.mjs";
+import { checkDatedClaims, checkEmphasis, checkFrontMatter, checkLayers, checkMdx, checkReveals, checkSources, checkTags, readArticle } from "./doctor-articles.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -246,5 +246,85 @@ describe("checkReveals", () =>
     {
         expect(checkReveals(thrice("A waiver is the only thing separating a lawful safety standard from a cartel."))).toEqual([]);
         expect(checkReveals(thrice("The demand for coordination is evidence that the route is closed by economics."))).toEqual([]);
+    });
+});
+
+describe("checkEmphasis", () =>
+{
+    /** A bolded claim long enough to clear the length floor. */
+    const claim = (n: number) => `The coalition is evidence that route ${n} is closed by economics.`;
+
+    /** N emphasised claims, each inside a paragraph rather than opening one. */
+    const claims = (n: number) => Array.from({ length: n }, (_, i) => `Context first. **${claim(i)}**`).join("\n\n");
+
+    it("passes a piece that stays inside the budget", () =>
+    {
+        expect(checkEmphasis(claims(4))).toEqual([]);
+    });
+
+    it("warns once the budget is exceeded", () =>
+    {
+        const out = at(checkEmphasis(claims(5)), "warn", "emphasis");
+
+        expect(out).toHaveLength(1);
+        expect(out[0]).toContain("5 bolded conclusions");
+    });
+
+    it("does not count a bolded term", () =>
+    {
+        expect(checkEmphasis(claims(4) + "\n\nBrought under **Section 1 of the Sherman Act**, it alleges a cartel.")).toEqual([]);
+    });
+
+    it("does not count a label opening a list item or a paragraph", () =>
+    {
+        const labels = ["1. **" + claim(9) + "** And then the body.", "**" + claim(8) + "** Body follows."].join("\n\n");
+
+        expect(checkEmphasis(claims(4) + "\n\n" + labels)).toEqual([]);
+    });
+
+    it("ignores fenced code", () =>
+    {
+        expect(checkEmphasis("```\n" + claims(9) + "\n```")).toEqual([]);
+    });
+});
+
+describe("checkDatedClaims", () =>
+{
+    it("passes a dated claim that names its subject", () =>
+    {
+        expect(checkDatedClaims("On 18 August 2026, OpenAI stopped its largest training run.")).toEqual([]);
+    });
+
+    it("passes when the name opens the sentence", () =>
+    {
+        expect(checkDatedClaims("Astra shipped two weeks later, on 3 September.")).toEqual([]);
+    });
+
+    it("warns when the subject is left unnamed", () =>
+    {
+        const out = at(checkDatedClaims("On 1 September the company paused its most capable model."), "warn", "dated");
+
+        expect(out).toHaveLength(1);
+        expect(out[0]).toContain("never name their subject");
+    });
+
+    it("does not mistake a month or a sentence-opener for a name", () =>
+    {
+        expect(checkDatedClaims("By 22 September the response had settled.")).toHaveLength(1);
+    });
+
+    it("ignores a link target, which names a host and not a subject", () =>
+    {
+        expect(checkDatedClaims("On 3 September it [shipped](https://openai.com/index/gpt-6-astra/).")).toHaveLength(1);
+    });
+
+    it("ignores a fragment left by an abbreviation, whose subject was cut off", () =>
+    {
+        expect(checkDatedClaims("*FTC v. Keppel*, 291 U.S. 304, decided on 5 February 1934, is about candy.")).toEqual([]);
+    });
+
+    it("ignores headings and fenced code", () =>
+    {
+        expect(checkDatedClaims("## What happened on 4 August 2026\n\n```\nOn 4 August 2026 it moved.\n```")).toEqual([]);
     });
 });

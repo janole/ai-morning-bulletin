@@ -102,7 +102,7 @@ The second answer arrived from *Amazon.com Services LLC v. Perplexity AI*, No. 2
 
 Amazon sued in November 2025, alleging that Perplexity's Comet browser assistant covertly accessed password-protected customer accounts. Amazon had told Perplexity its agents were not authorised to interact with the Amazon Store; Perplexity had declined to adopt a user-agent string that would have let Amazon identify and block it. In March 2026 Judge Maxine Chesney granted a preliminary injunction.
 
-On 4 August 2026 a unanimous panel vacated it. Writing for the court, Judge Milan D. Smith Jr. held that on this record it is Amazon's customers, not Perplexity, who "access" Amazon's computers within the meaning of the CFAA. Even where Perplexity took account information from users and used it to drive the assistant, that fell short of the control needed to attribute the access to the developer.
+On 4 August 2026 a unanimous Ninth Circuit panel vacated it. Writing for the court, Judge Milan D. Smith Jr. held that on this record it is Amazon's customers, not Perplexity, who "access" Amazon's computers within the meaning of the CFAA. Even where Perplexity took account information from users and used it to drive the assistant, that fell short of the control needed to attribute the access to the developer.
 
 The line worth keeping:
 

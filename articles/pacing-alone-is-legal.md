@@ -165,7 +165,7 @@ The suit did not invent a novel legal risk. It collected one that had been lying
 
 If unilateral pacing is lawful, demonstrated, and unchallenged, the interesting question is not legal at all. It is why exactly one lab has done it once.
 
-The answer arrived on 19 September, the day after the lawsuit. Reuters reported that Anthropic was [considering releasing a new model ahead of its IPO](https://www.reuters.com/business/anthropic-considers-releasing-new-ai-model-ahead-ipo-sources-say-2026-09-19/) to counter OpenAI's momentum — the same company whose chief executive had, seven days earlier, asked the industry to pace the frontier.
+The answer arrived on 19 September, the day after the Buist complaint was filed. Reuters reported that Anthropic was [considering releasing a new model ahead of its IPO](https://www.reuters.com/business/anthropic-considers-releasing-new-ai-model-ahead-ipo-sources-say-2026-09-19/) to counter OpenAI's momentum — the same company whose chief executive had, seven days earlier, asked the industry to pace the frontier.
 
 Amodei asked for *coordinated* restraint, not restraint on its own. A lab that pauses alone hands its lead to the labs that did not, and a lab pricing an IPO hands over its valuation with it. Asking for a coalition is an admission that pausing alone is unaffordable.
 
@@ -194,7 +194,7 @@ The August pause shows what unilateral pacing can do, and also what it cannot. O
 
 ## What is left is advisory
 
-By 22 September the governance response had settled into a recognisable form. OpenAI announced an [Advisory Group on Mathematics and Artificial Intelligence](https://openai.com/index/advisory-group-on-mathematics-and-ai/), alongside a claim that a model has now resolved more than a hundred long-standing open problems across most areas of mathematics. [Terence Tao wrote about the group](https://terrytao.wordpress.com/2026/09/21/advisory-group-on-mathematics-and-artificial-intelligence/), whose remit is to review and communicate results.
+By 22 September OpenAI's own governance response had settled into a recognisable form. OpenAI announced an [Advisory Group on Mathematics and Artificial Intelligence](https://openai.com/index/advisory-group-on-mathematics-and-ai/), alongside a claim that a model has now resolved more than a hundred long-standing open problems across most areas of mathematics. [Terence Tao wrote about the group](https://terrytao.wordpress.com/2026/09/21/advisory-group-on-mathematics-and-artificial-intelligence/), whose remit is to review and communicate results.
 
 The group is explicitly not to advise on the pace of internal progress.
 

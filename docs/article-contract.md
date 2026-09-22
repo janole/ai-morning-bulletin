@@ -124,3 +124,49 @@ they are safe, and the check knows it.
 
 No opening `# Heading`: the surface renders the title from frontmatter, so one in the body
 prints the hed twice and puts a second `<h1>` in the document outline.
+
+## The prose rules, and why these four are checked
+
+Four habits earned a check by being caught on a real article rather than imagined in
+advance. They are **warnings, not errors** — every one of them is a matter of degree, and a
+piece that breaks one on purpose is having an argument the checker cannot referee. But a
+rule that lives here **binds whoever writes next**, which is the point: the generator may
+be a different model in a month, with its own mannerisms and no memory of these.
+
+**A dated claim names its subject.** `checkDatedClaims`. The article that prompted this
+shipped an opening with three errors in one sentence, survived a full `doctor:articles`
+pass and a self-review, and was caught by a reader who happened to remember a launch date.
+It could hide because the sentence said "its most capable model" and never said *Astra*. A
+named subject can be checked against `bulletins/`; a pronoun cannot. So vagueness here is
+not a style problem — **it is where a wrong date lives**.
+
+**Bold is capped at four.** `checkEmphasis`, `EMPHASIS_CAP`. Emphasis is a budget: four
+marked conclusions tell a reader which four matter, ten tell them the writer found
+everything interesting. Only emphasised *sentences inside a paragraph* count — a bolded
+term is a definition and a bolded lead-in is a label.
+
+**The withheld noun is capped at two.** `checkReveals`, `REVEAL_CAP`. "X is the tell", "is
+the only difference" — the sentence points at a noun instead of saying it and the reader
+supplies the missing word. Once it lands; ten times it is a tic, and it is the first thing
+a non-native reader trips on. Set the constant to `0` to ban it.
+
+**The three layers say three different things.** `checkLayers`. `title`, `subtitle` and
+`excerpt` render in sequence, so a reader who learns nothing from the second and third has
+read one sentence three times.
+
+### What is deliberately not checked
+
+**First mention carries a gloss** — a person gets their role, a case gets what it is, a term
+of art gets a plain sentence. This is the highest-value rule on the page and it resists
+mechanisation: a checker cannot tell a glossed name from a bare one without knowing which
+words are names. It is written down in `AGENTS.md` under **The reader is not in your
+session**, and enforced by a reader.
+
+**Whether a source says what the sentence claims.** `checkSources` proves every body link
+appears in the footer, and `doctor`'s provenance check proves a bulletin's URLs came from a
+tool result. Neither reads the page at the other end. That gap is real, does not close with
+more checks, and is the strongest argument for the fact-checking pass in
+`docs/newsroom-pipeline.md`.
+
+**How an article cites.** Undecided on purpose; the three published articles disagree. See
+`docs/citation-affordance.md` before making one match another.

@@ -264,6 +264,105 @@ export function checkReveals(body)
     return [finding("warn", "reveal", `${hits.length} sentences withhold the noun instead of saying it, past the ${REVEAL_CAP} allowed — ${sample}`)];
 }
 
+/* Bold is a budget, not a highlighter. Four emphasised conclusions in a piece and a reader
+   knows which four matter; ten and the emphasis says only that the writer found everything
+   interesting. Like REVEAL_CAP the number is editorial, so it is a constant. */
+const EMPHASIS_CAP = 4;
+
+/* Only a *sentence* counts. A bolded term ("**Section 1 of the Sherman Act**") is a
+   definition and a bolded lead-in at the start of a bullet is a label; neither competes for
+   the reader's attention the way an emphasised claim mid-paragraph does. The length floor
+   separates the term from the claim, and the line-start exclusion separates the label. */
+const EMPHASIS_MIN = 40;
+
+/**
+ * Warn when more conclusions are bolded than a reader can hold.
+ *
+ * Counts emphasised runs that sit inside a paragraph, not those opening a line or a list
+ * item — a label and a claim look identical to a regex and nothing alike to a reader.
+ */
+export function checkEmphasis(body)
+{
+    const prose = body.replace(/```[\s\S]*?```/g, "");
+    const hits = [];
+
+    for (const line of prose.split("\n"))
+    {
+        const text = line.replace(/^\s*(?:[-*+]|\d+\.)\s+/, "");
+
+        for (const [, run] of text.matchAll(/\*\*([^*]+)\*\*/g))
+        {
+            if (run.length < EMPHASIS_MIN) continue;
+            if (text.startsWith(`**${run}**`)) continue;
+
+            hits.push(run);
+        }
+    }
+
+    if (hits.length <= EMPHASIS_CAP) return [];
+
+    const sample = hits.slice(0, 3).map((run) => `"${run.slice(0, 50)}…"`).join(", ");
+
+    return [finding("warn", "emphasis", `${hits.length} bolded conclusions, past the ${EMPHASIS_CAP} allowed — ${sample}`)];
+}
+
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
+
+const DATED = new RegExp(`\\b(?:\\d{1,2}\\s+(?:${MONTHS})|(?:${MONTHS})\\s+\\d{1,2}|\\d{4}-\\d{2}-\\d{2})\\b`);
+
+/* Words that open a sentence and capitalise for that reason alone. Without this list every
+   sentence beginning "The" or "Seventeen" would look like it named someone. */
+const NOT_A_NAME = new Set([
+    "a", "after", "an", "and", "as", "at", "before", "both", "but", "by", "each", "every",
+    "five", "for", "four", "from", "given", "he", "her", "his", "if", "in", "it", "its",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "neither", "nobody", "none", "of", "on", "one", "or", "seventeen", "she", "since", "six",
+    "so", "that", "the", "their", "then", "there", "they", "this", "three", "to", "two",
+    "under", "until", "what", "when", "where", "which", "while", "who", "why", "with",
+    ...`${MONTHS}`.toLowerCase().split("|"),
+]);
+
+/**
+ * Warn when a sentence asserts a date without naming what the date is about.
+ *
+ * This is the Astra rule. `pacing-alone-is-legal` shipped a review pass with three errors in
+ * one sentence because it said "its most capable model" and never said Astra — an unnamed
+ * subject cannot be checked against the archive, so vagueness is not merely unclear, it is
+ * where a wrong date survives. Naming one costs six words.
+ */
+export function checkDatedClaims(body)
+{
+    const prose = body
+        .replace(/```[\s\S]*?```/g, "")
+        .replace(/\]\([^)]*\)/g, "]")
+        .replace(/^#+\s.*$/gm, "");
+
+    const bare = [];
+
+    for (const raw of prose.split(/(?<=[.!?])\s+|\n+/))
+    {
+        const sentence = raw.trim();
+
+        /* A legal citation ("294 U.S. 304, decided on 5 February 1934") splits at the
+           abbreviation and leaves a fragment starting mid-clause. A fragment is not a claim,
+           and its subject is in the half that was cut off. */
+        if (!/^[A-Z]/.test(sentence)) continue;
+
+        if (!DATED.test(sentence)) continue;
+
+        const named = [...sentence.matchAll(/\b[A-Z][A-Za-z0-9.'-]*\b/g)]
+            .some(([word]) => !NOT_A_NAME.has(word.toLowerCase()));
+
+        if (!named) bare.push(sentence);
+    }
+
+    if (bare.length === 0) return [];
+
+    const sample = bare.slice(0, 3).map((s) => `"${s.slice(0, 60)}…"`).join(", ");
+
+    return [finding("warn", "dated", `${bare.length} dated claim(s) never name their subject — ${sample}`)];
+}
+
 export function checkLayers(meta, body)
 {
     const out = [];
@@ -345,6 +444,8 @@ async function checkArticle(slug, file)
         ...checkSources(meta.sources, body),
         ...checkLayers(meta, body),
         ...checkReveals(body),
+        ...checkEmphasis(body),
+        ...checkDatedClaims(body),
         ...await checkMdx(body, slug),
     ];
 }
