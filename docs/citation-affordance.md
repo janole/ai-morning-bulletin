@@ -27,13 +27,15 @@ separate needs and want separate answers.
 | --- | --- | --- | --- |
 | `a-tool-not-a-person` | none; sources named in prose | 9 | 0 |
 | `us-frontier-ai-release-controls` | none | 41 | 0 |
-| `pacing-alone-is-legal` | 37, inline | 21 | 38 |
+| `pacing-alone-is-legal` | 22, inline | 21 | 22 |
 
 The third is the odd one, and it was not a decision. It was written by someone who had
 spent the morning reading bulletins, where inline citation is the house style, and the
-habit carried over. Its 38 external-link icons are Nextra's, appended inside each anchor
+habit carried over. Its 22 external-link icons are Nextra's, appended inside each anchor
 after a literal space — which is what produced a line break in front of a comma and made
-the divergence visible in the first place. See `docs/external-link-icon.md`.
+the divergence visible in the first place. See `docs/external-link-icon.md`, which also
+records why the footer's 21 sources carry no icon: they are a hand-written `<a>`, not
+compiled MDX.
 
 ## What the footer already is
 
