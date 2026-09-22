@@ -61,7 +61,7 @@ const SUMMARY_LAYERS = ["teaser", "TL;DR", "strategic read", "Big Picture"];
 const FILLER = new Set("a an and are as at be been but by can could for from had has have in is it its ll not of on or re s so t than that the then this to ve was were will with".split(" "));
 
 /** `--key=value` / `--flag` parsed into a flat record. */
-function parseArgv(argv)
+export function parseArgv(argv)
 {
     const args = {};
 
@@ -79,7 +79,7 @@ function parseArgv(argv)
 }
 
 /** One finding. `level` decides the exit code; `check` names the rule that produced it. */
-function finding(level, check, message)
+export function finding(level, check, message)
 {
     return { check, level, message };
 }

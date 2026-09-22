@@ -31,9 +31,9 @@ export type Article = {
 /**
  * Split a `---` frontmatter block from the body.
  *
- * Deliberately not a package: the shape is fixed by `scripts/import-articles.mjs`,
- * which writes the block itself, so a malformed one is a bug in the importer and
- * should throw rather than degrade.
+ * Deliberately not a package: the shape is fixed by `docs/article-contract.md` and
+ * enforced by `pnpm run doctor:articles`, so a malformed block has already failed a
+ * check by the time it reaches here and should throw rather than degrade.
  */
 function splitFrontMatter(source: string): { frontMatter: string; body: string }
 {
@@ -53,7 +53,9 @@ function toArticle(file: string): Article
     const data = parseYaml(frontMatter) as Record<string, unknown>;
 
     return {
-        slug: String(data.slug ?? file.replace(/\.md$/, "")),
+        // The filename is the slug. A `slug:` key would be the same fact in two places,
+        // and the check that they agree is a check that need not exist.
+        slug: file.replace(/\.md$/, ""),
         date: String(data.date ?? ""),
         title: String(data.title ?? ""),
         subtitle: typeof data.subtitle === "string" ? data.subtitle : undefined,

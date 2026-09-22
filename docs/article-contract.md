@@ -1,0 +1,126 @@
+# The article contract
+
+An article is a file in `articles/`. Unlike a bulletin it is **authored in this
+repository and rendered from where it sits** — there is no compile step, no second copy
+in `content/`, and nothing imports it from anywhere else. `app/(article)/article-source.ts`
+reads the directory at build time and that is the whole pipeline.
+
+This file is the agreement between an article and the surfaces that render it. It is
+enforced by `pnpm run doctor:articles`, which is the reason it can be specific.
+
+## Why it is not the bulletin contract
+
+A bulletin is a **log**: dated, continuous, and worth little on its own — the ledger in
+its frontmatter is written for tomorrow's run to read. An article is a **claim**. Nothing
+downstream consumes it, no later piece reads its frontmatter, and its whole value is that
+the argument holds. So the two contracts pull in opposite directions: the bulletin's
+guards continuity between editions, this one guards that a single piece is honest about
+what it is asserting and where it got it.
+
+That is why there is no `coverage` here, no carryover, no restatement check across
+summary layers, and why `sources` is required when the bulletin has no such field at all.
+
+## The fields
+
+Every field has exactly one consumer. That rule is here because the bulletin contract
+broke it: `description` was both the public standfirst and the machine-readable memory the
+next morning read, the machine won, and 73 editions carry an inventory the front page
+prints as prose. A field with two readers gets optimised for one of them.
+
+| field | required | the one thing that reads it |
+| --- | --- | --- |
+| `title` | yes | the hed — `<h1>`, `<title>`, the OG title, the index row |
+| `subtitle` | yes | the dek — the "Argument" band, and the index row's summary line |
+| `excerpt` | yes | the standfirst — the `description` meta tag, the OG description, the front-page hero |
+| `date` | yes | the dateline, and the sort order of every listing |
+| `tags` | yes | the tag row in the article footer |
+| `sources` | yes | the Sources index in the article footer |
+
+**The filename is the slug.** `articles/a-tool-not-a-person.md` is `/articles/a-tool-not-a-person/`.
+A `slug:` key would be the same fact written twice, so there isn't one.
+
+No other key is permitted. That is a hard check rather than a soft one because the two
+founding articles arrived from a document vault carrying its taxonomy — `type: note`,
+`related: [[doc:...]]`, a duplicate `slug:` — none of which anything here reads. An
+unknown key is either a field whose consumer was never built or a field whose consumer
+was deleted, and both are worth an error.
+
+### `title`
+
+The hed. Display-sized, so it is set in a large face and breaks badly when long.
+
+### `subtitle`
+
+The dek: **one line saying what the piece argues**, not what it is about. "Three
+incompatible answers to who is liable when an agent acts" is a dek. "AI liability" is a
+topic. The surface labels this band `Argument`, which is the standard to meet.
+
+### `excerpt`
+
+The standfirst: a paragraph a reader meets before the piece, and the only one a search
+result or a social card ever sees. It has to work detached from the article.
+
+It must not merely restate `title` or `subtitle` — the three are read in a row, one after
+another, and a reader who learns nothing new from the second and third has read the same
+sentence three times.
+
+### `date`
+
+`YYYY-MM-DD`. The day the piece was researched, not the day it was committed. Articles
+sort by it, so a wrong one silently reorders `/articles/` and the front page.
+
+### `tags`
+
+Lower-case kebab. These are this site's taxonomy, not a vault's: `blog`, `note`,
+`botbandit-ng` and a bare year mean nothing to any reader here.
+
+### `sources`
+
+A list, each entry `title`, `url`, and `publisher`; `date` when the source is dated.
+
+A source date may be `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, because a source is sometimes
+datable only to a month — an analyst note, a law-firm alert — and rounding it up to the
+first of the month invents a fact to satisfy a format. The article's own `date` stays
+strict, since every listing sorts on it.
+
+The footer renders the list as the piece's citation apparatus.
+
+**Sources live here and nowhere else.** An article does not carry a `## References` or
+`## Sources` heading in its body — the footer already prints that list, and a body copy
+is the same fact in two places, drifting from the moment one of them is edited.
+
+**Every URL in the body must also be in `sources`.** A piece may not cite something it
+does not list. This is the article's version of the check `doctor` runs against a
+bulletin's run transcript: not proof that a claim is true, but proof that the piece is
+not quietly resting on something the reader cannot follow.
+
+## Budgets
+
+Measured against the rendered string, with YAML's folding undone — the same method
+`doctor` uses on a bulletin, and for the same reason: a folded scalar carries newlines
+the site never shows.
+
+| | error above | warn above | measured today |
+| --- | --- | --- | --- |
+| `title` | 80 | 70 | 20, 66 |
+| `subtitle` | 110 | 90 | 62, 65 |
+| `excerpt` | 500 | 420 | 353, 441 |
+
+The ceilings are set from the two articles that exist, with headroom. They are typographic
+limits, not editorial ones: above them the hed wraps to three lines and the standfirst
+stops being a standfirst. They are not a target, and nothing checks a floor — a short hed
+is a good hed.
+
+## The body
+
+Markdown, compiled as MDX and **not entity-escaped**, which is the one way an article
+differs from a bulletin in how it is processed. That is deliberate: an article may use
+`<PullQuote>`, `<Figure>` and `<Note>`, and escaping would turn a component into text.
+
+The cost is that a bare `<` or `{` in prose is a JSX opener and fails `pnpm run build`
+with an error that names no source file. `doctor:articles` catches those first, with the
+line, because the build's own message is close to unreadable. Inside code spans and fences
+they are safe, and the check knows it.
+
+No opening `# Heading`: the surface renders the title from frontmatter, so one in the body
+prints the hed twice and puts a second `<h1>` in the document outline.

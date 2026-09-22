@@ -26,6 +26,14 @@ It checks the newest edition by default — `--only=`, `--since=` and `--all` wi
 Editions written before the frontmatter contract are checked only against the rules that
 predate them.
 
+**`pnpm run doctor:articles` is the same idea for `articles/`,** against
+`docs/article-contract.md`: the fields and their budgets, a source list that covers every
+link in the body, and the body compiled through the real MDX compiler rather than a
+guess at one. It checks every article by default — `--only=<slug>` narrows it — and is
+clean today at 0 errors. It is a separate command because the two contracts guard
+opposite things: a bulletin's checks are about continuity between editions, an article's
+about whether one piece stands up alone.
+
 The gate cannot see a styling regression: a build that lost half a stylesheet still
 typechecks, still lints, and emits near-identical HTML. For a change that only moves CSS
 around, build the previous commit too and compare against it —
@@ -112,6 +120,39 @@ consumers — this site and tomorrow's run — not a prompt, and the doc says ho
 its place there, which rules belong in `doctor` instead, and what is missing from it on
 purpose. It also records where the file came from, because the session that produced it is
 gone.
+
+## Articles
+
+**An article is authored in `articles/` and rendered from where it sits.** There is no
+compile step and no second copy in `content/` — `app/(article)/article-source.ts` reads
+the directory at build time and that is the whole pipeline. It is the opposite arrangement
+to the bulletins, where the authored form is compiled into a generated page, and the
+difference is deliberate: a bulletin is escaped and stripped on the way through, an
+article is authored MDX and must not be touched.
+
+**`docs/article-contract.md` is the agreement, and `pnpm run doctor:articles` enforces
+it.** Every frontmatter field named there has exactly one consumer — the rule the bulletin
+contract broke. The filename is the slug; there is no `slug:` key.
+
+**Sources live in frontmatter and nowhere else.** The footer renders them, and every URL
+in the body must appear in the list. That last check is the article's version of the
+transcript check `doctor` runs on a bulletin: not proof a claim is true, but proof the
+piece is not resting on something the reader cannot follow.
+
+**These began life in a document vault and `pnpm run import:articles` copied them out.**
+That importer is gone. It was a bare bulk copy with no `--only=` and an unconditional
+overwrite, pointed at the same store the **Known traps** warn about — the one that
+receives content by remote sync from another host. The bulletin importer learned that
+lesson and grew a `--only=`; this one never did, and retiring it was cheaper than
+guarding it. The two founding articles were verified to reproduce from the vault byte for
+byte before it was deleted, so nothing was lost.
+
+**The cadence is a trigger, not a quota.** An article is written when a thread in the
+bulletins' `coverage` ledger earns one — a carryover that has escalated several mornings
+running, or separate stories that turn out to rest on incompatible premises, which is how
+`a-tool-not-a-person` came about. A fixed articles-per-day number would be met by padding,
+and a padded argument asserts things its sources do not support. What actually writes them
+is not built yet; see `docs/articles-plan.md`.
 
 ## Known traps
 
@@ -225,10 +266,12 @@ shell wraps it, not which design they use.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
 - `bulletins/*.md` — the authored form of every edition since 2026-09-20, plus the frozen
   reference edition the generator matches its structure and voice against.
-- `articles/*.md` — long-form pieces, generated; authored MDX, not escaped.
+- `articles/*.md` — long-form pieces, authored in place; authored MDX, not escaped.
+  See **Articles**.
 - `scripts/import-bulletins.mjs` — compiles `bulletins/` into `content/`. See **Content**.
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
+- `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
 - `tasks/update-ai-morning-bulletin.md` — what that agent is told to do.

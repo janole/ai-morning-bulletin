@@ -1,0 +1,363 @@
+#!/usr/bin/env node
+/**
+ * Check an article against `docs/article-contract.md`.
+ *
+ * Run: pnpm run doctor:articles                          # every article
+ *      pnpm run doctor:articles -- --only=<slug>          # one piece
+ *
+ * Separate from `doctor.mjs` because the two contracts guard opposite things. A bulletin
+ * is a log and its checks are about continuity between editions — the ledger, carryover
+ * streaks, a claim restated down the summary stack. An article is a claim and nothing
+ * downstream reads it, so what is worth checking is whether one piece is honest on its
+ * own: that it lists what it cites, that the three layers a reader meets in a row each
+ * say something new, and that nothing of the document vault these began in survived.
+ *
+ * Errors are things provably wrong and set the exit code. Warnings are editorial.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { parse as parseYaml } from "yaml";
+
+import { finding, measure, parseArgv } from "./doctor.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SOURCE = path.join(ROOT, "articles");
+
+const REQUIRED_KEYS = ["title", "subtitle", "excerpt", "date", "tags", "sources"];
+const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+/* A source is allowed to be datable only to a month or a year — an analyst note carries
+   no day, and rounding one up to the first of the month invents a fact. The article's own
+   `date` stays strict: every listing sorts on it. */
+const ISO_PARTIAL = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
+
+/* Measured from the two founding articles, with headroom. Typographic ceilings, not
+   editorial ones: above them the hed wraps to three lines and the standfirst stops
+   being a standfirst. Nothing checks a floor — a short hed is a good hed. */
+const BUDGETS = {
+    title: { error: 80, warn: 70 },
+    subtitle: { error: 110, warn: 90 },
+    excerpt: { error: 500, warn: 420 },
+};
+
+/* Taxonomy from the vault the first two articles were written in. None of it means
+   anything to a reader here, and `blog` on a site that is entirely a blog means less. */
+const VAULT_TAGS = new Set(["blog", "note", "task", "project", "botbandit-ng", "research"]);
+
+/** Split an article into its parsed frontmatter and its body. */
+export function readArticle(source)
+{
+    const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
+
+    if (!match)
+    {
+        return { error: "no frontmatter block" };
+    }
+
+    try
+    {
+        return { body: match[2], meta: parseYaml(match[1]) ?? {} };
+    }
+    catch (cause)
+    {
+        return { error: `frontmatter is not valid YAML — ${cause.message.split("\n")[0]}` };
+    }
+}
+
+/** Presence, the measured budgets, and the vault keys that must not have survived. */
+export function checkFrontMatter(meta, slug)
+{
+    const out = [];
+
+    for (const key of REQUIRED_KEYS)
+    {
+        if (meta[key] === undefined || meta[key] === null || meta[key] === "")
+        {
+            out.push(finding("error", "contract", `\`${key}\` is missing — every article carries it`));
+        }
+    }
+
+    for (const key of Object.keys(meta))
+    {
+        if (!REQUIRED_KEYS.includes(key))
+        {
+            /* Hard rather than soft: an unknown key is either a field whose consumer was
+               never built or one whose consumer was deleted, and both are worth an error.
+               `slug` is the common one — the filename already says it. */
+            out.push(finding("error", "contract", `\`${key}\` has no consumer — ${key === "slug" ? "the filename is the slug" : "remove it or build the surface that reads it"}`));
+        }
+    }
+
+    for (const [key, budget] of Object.entries(BUDGETS))
+    {
+        const length = meta[key] === undefined ? 0 : measure(meta[key]);
+
+        if (length > budget.error)
+        {
+            out.push(finding("error", "budget", `\`${key}\` is ${length} characters, over the ${budget.error} ceiling`));
+        }
+        else if (length > budget.warn)
+        {
+            out.push(finding("warn", "budget", `\`${key}\` is ${length} characters, past the ${budget.warn} mark`));
+        }
+    }
+
+    if (meta.date !== undefined && !ISO.test(String(meta.date)))
+    {
+        out.push(finding("error", "date", `\`date\` is "${meta.date}" — every listing sorts on it, so it must be YYYY-MM-DD`));
+    }
+    else if (meta.date !== undefined && String(meta.date) > new Date().toISOString().slice(0, 10))
+    {
+        out.push(finding("error", "date", `\`date\` is ${meta.date}, in the future — it would pin the piece to the top of every listing`));
+    }
+
+    if (!KEBAB.test(slug))
+    {
+        out.push(finding("error", "slug", `"${slug}" is the URL and is not kebab-case`));
+    }
+
+    return [...out, ...checkTags(meta.tags)];
+}
+
+/** This site's taxonomy, not the vault's. */
+export function checkTags(tags)
+{
+    if (!Array.isArray(tags))
+    {
+        return tags === undefined ? [] : [finding("error", "tags", "`tags` is not a list")];
+    }
+
+    const out = [];
+
+    for (const tag of tags.map(String))
+    {
+        if (VAULT_TAGS.has(tag))
+        {
+            out.push(finding("error", "tags", `\`${tag}\` is vault taxonomy — it says nothing to a reader here`));
+        }
+        else if (/^\d{4}$/.test(tag))
+        {
+            out.push(finding("error", "tags", `\`${tag}\` is a bare year — the dateline already carries it`));
+        }
+        else if (!KEBAB.test(tag))
+        {
+            out.push(finding("error", "tags", `\`${tag}\` is not lower-case kebab`));
+        }
+    }
+
+    if (tags.length > 0 && tags.length < 3)
+    {
+        out.push(finding("warn", "tags", `${tags.length} tag${tags.length === 1 ? "" : "s"} — the footer row reads as an accident below three`));
+    }
+
+    if (tags.length > 10)
+    {
+        out.push(finding("warn", "tags", `${tags.length} tags — past ten the row stops being a taxonomy and becomes a word cloud`));
+    }
+
+    return out;
+}
+
+/**
+ * The citation apparatus: well formed, listed once, and covering everything the body cites.
+ *
+ * The last of those is the article's version of the check `doctor` runs against a
+ * bulletin's run transcript. It is not proof that a claim is true. It is proof that the
+ * piece is not quietly resting on something the reader cannot follow.
+ */
+export function checkSources(sources, body)
+{
+    if (!Array.isArray(sources) || sources.length === 0)
+    {
+        return sources === undefined ? [] : [finding("error", "sources", "`sources` is empty — an article carries the apparatus that makes it citable")];
+    }
+
+    const out = [];
+    const seen = new Map();
+
+    for (const [index, source] of sources.entries())
+    {
+        const where = `source ${index + 1}`;
+
+        for (const key of ["title", "url", "publisher"])
+        {
+            if (!source?.[key])
+            {
+                out.push(finding(key === "publisher" ? "warn" : "error", "sources", `${where} has no \`${key}\``));
+            }
+        }
+
+        const url = String(source?.url ?? "");
+
+        if (url !== "" && !/^https?:\/\/\S+$/.test(url))
+        {
+            out.push(finding("error", "sources", `${where} has "${url}", which is not an http(s) URL`));
+        }
+
+        if (source?.date !== undefined && !ISO_PARTIAL.test(String(source.date)))
+        {
+            out.push(finding("error", "sources", `${where} is dated "${source.date}" — use YYYY-MM-DD, YYYY-MM or YYYY, or leave it out when the source carries none`));
+        }
+
+        if (seen.has(url))
+        {
+            out.push(finding("error", "sources", `${where} repeats the URL of source ${seen.get(url)}`));
+        }
+        else
+        {
+            seen.set(url, index + 1);
+        }
+    }
+
+    for (const cited of new Set(body.match(/https?:\/\/[^\s)\]<>"']+/g) ?? []))
+    {
+        if (!seen.has(cited.replace(/[.,;]$/, "")))
+        {
+            out.push(finding("error", "citation", `the body links ${cited} and \`sources\` does not list it`));
+        }
+    }
+
+    return out;
+}
+
+/**
+ * The three layers a reader meets in a row, and the apparatus the body must not duplicate.
+ *
+ * `title`, `subtitle` and `excerpt` render one after another above the piece. A reader
+ * who learns nothing new from the second and the third has read the same sentence three
+ * times, which is the failure the bulletin contract records under a different name.
+ */
+export function checkLayers(meta, body)
+{
+    const out = [];
+    const normalise = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    const [title, subtitle, excerpt] = [meta.title, meta.subtitle, meta.excerpt].map(normalise);
+
+    if (subtitle !== "" && title !== "" && subtitle.includes(title))
+    {
+        out.push(finding("warn", "layers", "`subtitle` restates `title` — the dek says what the piece argues, not what it is called"));
+    }
+
+    if (excerpt !== "" && subtitle !== "" && excerpt.includes(subtitle))
+    {
+        out.push(finding("error", "layers", "`excerpt` contains `subtitle` word for word — the standfirst is read directly after it"));
+    }
+
+    const opening = normalise(body.split("\n\n").find((block) => block.trim() !== "" && !block.startsWith("#")) ?? "");
+
+    if (excerpt !== "" && opening !== "" && (opening.startsWith(excerpt) || excerpt.startsWith(opening)))
+    {
+        out.push(finding("warn", "layers", "the body opens on the standfirst — a reader has just read it"));
+    }
+
+    for (const heading of body.match(/^##+\s+(references|sources|citations)\s*$/gim) ?? [])
+    {
+        out.push(finding("error", "apparatus", `\`${heading.trim()}\` duplicates the footer's source list — sources live in the frontmatter and nowhere else`));
+    }
+
+    if (/^#\s+/m.test(body.split("\n")[0] ?? ""))
+    {
+        out.push(finding("error", "body", "the body opens with an `#` heading — the surface renders `title`, so this prints the hed twice"));
+    }
+
+    if ((body.match(/^##\s+/gm) ?? []).length === 0)
+    {
+        out.push(finding("warn", "body", "no `##` sections — a long piece without them has no table of contents and no way in"));
+    }
+
+    return out;
+}
+
+/**
+ * Compile the body exactly as the page does.
+ *
+ * Not a heuristic: an article is authored MDX and is deliberately *not* entity-escaped,
+ * so a bare `<` or `{` in prose is a JSX opener that fails `pnpm run build` with an error
+ * naming no source file. Running the real compiler here is the only check that cannot
+ * disagree with the build, and it names the file.
+ */
+export async function checkMdx(body, slug)
+{
+    const { compileMdx } = await import("nextra/compile");
+
+    try
+    {
+        await compileMdx(body, { filePath: `articles/${slug}.md` });
+        return [];
+    }
+    catch (cause)
+    {
+        const line = cause?.line === undefined ? "" : ` (line ${cause.line})`;
+
+        return [finding("error", "mdx", `does not compile${line} — ${String(cause.message).split("\n")[0]}`)];
+    }
+}
+
+/** Every check for one article, in the order a reader would hit them. */
+async function checkArticle(slug, file)
+{
+    const { body, error, meta } = readArticle(fs.readFileSync(file, "utf8"));
+
+    if (error)
+    {
+        return [finding("error", "frontmatter", error)];
+    }
+
+    return [
+        ...checkFrontMatter(meta, slug),
+        ...checkSources(meta.sources, body),
+        ...checkLayers(meta, body),
+        ...await checkMdx(body, slug),
+    ];
+}
+
+async function main(argv)
+{
+    const args = parseArgv(argv);
+
+    if (!fs.existsSync(SOURCE))
+    {
+        console.error(`No such directory: ${SOURCE}.`);
+        process.exit(1);
+    }
+
+    const articles = fs.readdirSync(SOURCE).sort()
+        .filter((entry) => entry.endsWith(".md"))
+        .map((entry) => [entry.replace(/\.md$/, ""), path.join(SOURCE, entry)])
+        .filter(([slug]) => !args.only || slug === args.only);
+
+    if (articles.length === 0)
+    {
+        console.error(`No article matched${args.only ? ` for ${args.only}` : ""} in ${SOURCE}.`);
+        process.exit(1);
+    }
+
+    let errors = 0;
+    let warnings = 0;
+
+    for (const [slug, file] of articles)
+    {
+        const findings = await checkArticle(slug, file);
+
+        errors += findings.filter((entry) => entry.level === "error").length;
+        warnings += findings.filter((entry) => entry.level === "warn").length;
+
+        console.log(`\n${slug} — ${findings.length === 0 ? "clean" : `${findings.length} finding${findings.length === 1 ? "" : "s"}`}`);
+
+        for (const { check, level, message } of findings)
+        {
+            console.log(`  ${level === "error" ? "✖" : "⚠"} ${check.padEnd(12)} ${message}`);
+        }
+    }
+
+    console.log(`\n${articles.length} article${articles.length === 1 ? "" : "s"} checked: ${errors} error${errors === 1 ? "" : "s"}, ${warnings} warning${warnings === 1 ? "" : "s"}.`);
+    process.exit(errors > 0 ? 1 : 0);
+}
+
+// Guarded so the tests can import the checks without running one.
+if (process.argv[1] === fileURLToPath(import.meta.url))
+{
+    await main(process.argv.slice(2));
+}

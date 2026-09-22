@@ -17,12 +17,19 @@ pnpm run import  # compile bulletins/ into content/
 pnpm run dev     # http://localhost:3000
 pnpm run ok      # build + typecheck + lint + test
 pnpm run doctor  # check the newest edition (--only= / --since= / --all)
+pnpm run doctor:articles  # check every article (--only=<slug>)
 ```
 
 `ok` checks the code; `doctor` checks an edition — measured frontmatter budgets, the
 continuity ledger against the editions before it, the output format, and every URL against
 the transcript of the run that wrote it, which is what catches a citation that came from
 no tool result.
+
+`doctor:articles` is the same idea for `articles/`, against `docs/article-contract.md`:
+the fields and their budgets, a source list covering every link in the body, and the body
+put through the real MDX compiler. It is separate because the two contracts guard opposite
+things — a bulletin's checks are about continuity between editions, an article's about
+whether one piece stands up alone.
 
 ## Surfaces
 

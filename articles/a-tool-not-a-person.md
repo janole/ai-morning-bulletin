@@ -11,11 +11,6 @@ tags:
   - agents
   - law
   - analysis
-  - 2026
-related:
-  - "[[doc:bulletins/ai-morning-bulletin-2026-09-15.md]]"
-  - "[[doc:bulletins/ai-morning-bulletin-2026-09-13.md]]"
-  - "[[doc:bulletins/ai-morning-bulletin-2026-09-12.md]]"
 sources:
   - title: "Ex-FTC boss Khan urges Uncle Sam to break out the handcuffs for AI CEOs, citing 1934 precedent"
     publisher: The Register
@@ -53,7 +48,6 @@ sources:
     publisher: Kelley Drye
     url: https://www.kelleydrye.com/viewpoints/articles/responsible-corporate-officer-doctrine-strict-criminal-liability-for-regulatory-violations
 date: 2026-09-15
-slug: a-tool-not-a-person
 ---
 
 Within about seventy-two hours in mid-September 2026, three institutions answered the same question — who is responsible when an AI agent does something harmful — and gave three answers that cannot all be true at once.
