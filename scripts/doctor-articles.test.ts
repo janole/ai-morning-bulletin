@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkFrontMatter, checkLayers, checkMdx, checkSources, checkTags, readArticle } from "./doctor-articles.mjs";
+import { checkFrontMatter, checkLayers, checkMdx, checkReveals, checkSources, checkTags, readArticle } from "./doctor-articles.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -213,5 +213,38 @@ describe("checkMdx", () =>
     it("leaves a `<` inside a code span alone, where it is meant literally", async () =>
     {
         expect(await checkMdx("priced at `<half` the cost\n", "slug")).toEqual([]);
+    });
+});
+
+describe("checkReveals", () =>
+{
+    /** Three of a line, so a rule capped at two has something to complain about. */
+    const thrice = (line: string) => [line, line, line].join("\n");
+
+    it("passes prose that stays under the cap", () =>
+    {
+        expect(checkReveals("It is the injury.\nThat is the shape of the thing.\n")).toEqual([]);
+    });
+
+    it("catches the placeholder left at the end of a sentence", () =>
+    {
+        expect(checkReveals(thrice("It is the injury."))).toHaveLength(1);
+        expect(checkReveals(thrice("That is the shape of the thing."))).toHaveLength(1);
+    });
+
+    it("counts a heading, which is read cold", () =>
+    {
+        expect(checkReveals(thrice("## The waiver is the tell"))).toHaveLength(1);
+    });
+
+    it("sees through an adjective, where the noun is still withheld", () =>
+    {
+        expect(checkReveals(thrice("A waiver separates them, and it is the only difference."))).toHaveLength(1);
+    });
+
+    it("leaves a sentence that names what it means", () =>
+    {
+        expect(checkReveals(thrice("A waiver is the only thing separating a lawful safety standard from a cartel."))).toEqual([]);
+        expect(checkReveals(thrice("The demand for coordination is evidence that the route is closed by economics."))).toEqual([]);
     });
 });

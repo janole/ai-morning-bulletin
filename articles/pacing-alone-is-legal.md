@@ -1,11 +1,12 @@
 ---
 title: "Pacing Alone Is Legal"
 subtitle: One lab slowing down is legal. Four labs agreeing to slow down is not.
-excerpt: In August, OpenAI stopped its largest training run, because the model had learned to find zero-day exploits by itself. Two weeks later it shipped the model anyway, and a co-founder called it AGI. Nobody sued. Two weeks after that, OpenAI was in federal court for wanting to slow AI down, alongside Anthropic, Google and SpaceXAI. What changed is that this time they asked each other.
+excerpt: In August, OpenAI stopped its largest training run because the model had learned to find zero-day exploits by itself. Two weeks later it shipped the model anyway and a co-founder called it AGI. Nobody sued. Two weeks after that, OpenAI was in federal court for wanting to slow AI down, alongside Anthropic, Google and SpaceXAI. The lawsuit says they agreed to pause together, and that is what antitrust law forbids.
 date: 2026-09-22
 tags:
   - ai-policy
   - antitrust
+  - regulatory-capture
   - frontier-ai
   - regulation
   - analysis
@@ -102,7 +103,7 @@ Astra launched on 3 September. Greg Brockman said it qualified as AGI.
 
 So the pause lasted about two weeks. Nobody sued OpenAI over it, and nobody could have: a company may slow its own work for any reason it likes. That is worth holding on to, because seventeen days after that page went up, OpenAI was a defendant in a federal antitrust class action for wanting to pace AI development.
 
-The lawsuit is not about pausing. It is about four companies asking each other to pause at the same time.
+The lawsuit targets four companies for urging each other to pause at the same time. Pausing alone drew no legal challenge at all.
 
 ## What the complaint actually alleges
 
@@ -113,6 +114,8 @@ The evidence it points at is not a memo or a meeting. It is Dario Amodei's 12 Se
 That is the whole of the theory, and it is worth being precise about its shape, because the popular version of this story — *the labs are being sued for trying to be safe* — misstates it in a way that matters.
 
 Section 1 does not reach unilateral conduct. It reaches **agreements**. A single firm may restrict its own output for any reason it likes, or none: it may pause a training run, decline to ship a model, or shut down entirely, and Section 1 has nothing to say about it. What Section 1 forbids is two or more firms agreeing to do so together. The legal question in *Buist* is therefore not whether pacing is good or bad, or whether the defendants were sincere. It is whether four executives publicly urging the same restraint amounts to an agreement, or to four instances of independent advocacy that happen to coincide.
+
+That gives the bind this piece is about. A company may slow its own work for any reason. The law forbids rivals from agreeing to do it together. And the waiver that would have made such an agreement lawful was asked for and refused.
 
 <Note kind="caution" label="Allegations, not findings">
 Nothing in *Buist* has been adjudicated. The complaint contains allegations; no court has found that any agreement existed. The argument below concerns what the filing makes *legally risky to attempt*, which is a separate question from whether the plaintiffs will win — and in antitrust, one that is frequently answered before any ruling.
@@ -134,9 +137,9 @@ So the enumeration is short. There are four ways a frontier lab can slow the fro
 
 4. **Abstain unilaterally.** Never closed, never challenged, and already done: OpenAI paused Astra for two weeks in August.
 
-Three of the four were shut in eleven days. The fourth was left standing, and it is the one nobody uses.
+Three of the four were shut in eleven days. The fourth route, pausing alone, stayed open. No lab has taken it since.
 
-## The waiver is the tell
+## Why the waiver matters
 
 There is an instrument designed for exactly this problem. Competitors who need to coordinate for a reason the law should tolerate — a safety standard, a recall, a shared testing regime — can seek an antitrust waiver or business-review clearance, which is what converts a cartel into a standards body.
 
@@ -148,7 +151,7 @@ OpenAI's policy chief Chris Lehane said publicly that **no antitrust waiver was 
 One company said the permission was unnecessary. The other had already been refused it. Three days later they were co-defendants.
 </PullQuote>
 
-This is the most underreported fact of the ten days, and it decides the case's significance. A waiver is the difference between coordinated pacing and an output-restricting cartel, and it is the only difference. Anthropic understood that and asked. Washington declined. OpenAI's position — that the question did not arise — was then tested by four consumers in the Northern District of California, who answered it the way the law answers it when no waiver exists.
+This is the most underreported fact of the ten days, and it decides the case's significance. A waiver is the only thing separating a lawful safety standard from a cartel. Anthropic understood that and asked. Washington declined. OpenAI's position — that the question did not arise — was then tested by four consumers in the Northern District of California, who answered it the way the law answers it when no waiver exists.
 
 The suit did not invent a novel legal risk. It collected one that had been lying in the open since the waiver was refused.
 
@@ -158,9 +161,9 @@ If unilateral pacing is lawful, demonstrated, and unchallenged, the interesting 
 
 The answer arrived on 19 September, the day after the lawsuit. Reuters reported that Anthropic was [considering releasing a new model ahead of its IPO](https://www.reuters.com/business/anthropic-considers-releasing-new-ai-model-ahead-ipo-sources-say-2026-09-19/) to counter OpenAI's momentum — the same company whose chief executive had, seven days earlier, asked the industry to pace the frontier.
 
-It would be easy and wrong to file this as hypocrisy. It is closer to a proof.
+Amodei asked for *coordinated* restraint, not restraint on its own. A lab that pauses alone hands its lead to the labs that did not, and a lab pricing an IPO hands over its valuation with it. Asking for a coalition is an admission that pausing alone is unaffordable.
 
-Amodei's essay asked for *coordinated* restraint, and the reason to ask for coordination rather than simply practising restraint is that unilateral restraint does not work. A lab that pauses alone transfers its lead to the labs that did not, and if it is pricing an IPO it transfers its valuation with it. The critics were right that the coalition was in the labs' commercial interest; they drew the wrong conclusion from it. The [Dario, Please](https://pop.rdi.sh/dario-please/) essay read the coalition as regulatory capture — the labs slowing everyone else while continuing to build. But a firm that could afford to slow down alone would not need the coalition in the first place. The demand for coordination is evidence that the unilateral option is economically unavailable, which is the same reason Zuckerberg could reject the slowdown without arguing about safety at all. His position was not that pacing is wrong. It was that his incentives differ — and with open weights and a commoditisation strategy, they do.
+That also answers the loudest criticism the essay drew. [Dario, Please](https://pop.rdi.sh/dario-please/), the most-read response to it, called the coalition regulatory capture: the labs slowing everyone else while continuing to build themselves. The critics were right that a coalition served the labs' commercial interest. They drew the wrong conclusion from it. A firm that could afford to slow down alone would never need a coalition, so the demand for one is evidence that the lawful route is closed by economics rather than by law.
 
 So the four routes reduce to a bind that is tidier than it looks:
 
@@ -177,9 +180,9 @@ By 22 September the governance response had settled into a recognisable form. Op
 
 The group is explicitly not to advise on the pace of internal progress.
 
-Read against the preceding three weeks, that exclusion is not timidity. It is compliance. An advisory body convened by one firm, which does not coordinate with competitors and does not touch pace, is the largest governance structure that can be built without raising the question *Buist* asks. Every other brake on offer during those ten days — a federal requirement, a coalition, a private referee — was either refused by government or is now evidence in a complaint. What remains is the category of intervention that cannot restrict output, which is to say, the category that is not a brake.
+Given the lawsuit, leaving pace out of the group's remit is a compliance decision. An advisory body convened by one firm, which does not coordinate with competitors and does not touch pace, is the largest governance structure that can be built without raising the question *Buist* asks. Every other brake on offer during those ten days — a federal requirement, a coalition, a private referee — was either refused by government or is now evidence in a complaint. What remains is advisory bodies, which cannot restrict output and therefore cannot slow anything down.
 
-That is the shape of the thing. Not a conspiracy to slow AI down, and not a regime that forbids slowing down. A set of rules under which the only lawful way to pace is the one that costs a company its position, and every affordable way runs through an agreement that nobody will authorise.
+So this is not a conspiracy to slow AI down, and not a regime that forbids slowing down. It is a set of rules under which the only lawful way to pace is the one that costs a company its position, and every affordable way runs through an agreement that nobody will authorise.
 
 ## What to watch
 

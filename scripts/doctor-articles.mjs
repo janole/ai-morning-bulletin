@@ -229,6 +229,41 @@ export function checkSources(sources, body)
  * who learns nothing new from the second and the third has read the same sentence three
  * times, which is the failure the bulletin contract records under a different name.
  */
+/* The reveal is a real device and a bad habit. "X is the tell", "is the only difference",
+   "is the shape of the thing" — the sentence points at a noun instead of saying it, and the
+   reader supplies the missing word to feel the click. Once or twice it lands. Ten times it
+   is a mannerism, and it is the first thing a non-native reader trips on. The cap is a
+   constant because the right number is an editorial choice, not a fact: raise it to loosen
+   the rule, set it to 0 to ban the device outright. */
+const REVEAL_CAP = 2;
+
+/* The placeholder has to be *near the end* to count. "It is the injury." withholds; "is the
+   only thing separating a safety standard from a cartel" names what it means and merely
+   starts the same way. Three words of tail is the difference between the two, and without
+   that bound the rule fires on prose it should leave alone. */
+const REVEAL = /\b(?:is|was|are|remains) the (?:only |whole |real |same |actual )?(?:tell|point|injury|proof|shape|thing|difference|exception|one|question|reason|answer|evidence)\b(?:\s+\S+){0,3}[\s.!?;:,]*$/i;
+
+/**
+ * Warn when the withheld-noun reveal is used more often than the cap allows.
+ *
+ * Headings are counted with prose deliberately: a heading is read cold, by someone who has
+ * not yet earned the context the reveal depends on.
+ */
+export function checkReveals(body)
+{
+    const hits = body
+        .replace(/```[\s\S]*?```/g, "")
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map((line) => line.trim())
+        .filter((line) => REVEAL.test(line));
+
+    if (hits.length <= REVEAL_CAP) return [];
+
+    const sample = hits.slice(0, 3).map((line) => `"${line.replace(/^#+\s*/, "").slice(0, 60)}…"`).join(", ");
+
+    return [finding("warn", "reveal", `${hits.length} sentences withhold the noun instead of saying it, past the ${REVEAL_CAP} allowed — ${sample}`)];
+}
+
 export function checkLayers(meta, body)
 {
     const out = [];
@@ -309,6 +344,7 @@ async function checkArticle(slug, file)
         ...checkFrontMatter(meta, slug),
         ...checkSources(meta.sources, body),
         ...checkLayers(meta, body),
+        ...checkReveals(body),
         ...await checkMdx(body, slug),
     ];
 }
