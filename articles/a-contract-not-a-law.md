@@ -1,7 +1,7 @@
 ---
 title: "A Contract, Not a Law"
-subtitle: "A private contract held where no law did — and the government banned the vendor"
-excerpt: On 28 February 2026, a U.S. missile struck an Iranian school, killing more than 120 children. A Pentagon review tied AI overreliance to the deaths. A day earlier, the government had banned Anthropic, which refused to let Claude be used for autonomous lethal targeting. A court later ruled the ban illegal. Every public brake on AI in a kill chain is advisory or unbuilt. The one control that held was a private contract.
+subtitle: "The only limit on record was a private contract — and the government banned its vendor"
+excerpt: On 28 February 2026, a U.S. missile struck an Iranian school, killing more than 120 children. A Pentagon review tied AI overreliance to the deaths. A day earlier, the government had banned Anthropic, which refused to let Claude be used for autonomous lethal targeting. A court later ruled the ban illegal. Every public brake on AI in a kill chain is advisory or unbuilt. The one known control was a private contract.
 date: 2026-09-23
 tags:
   - ai-policy
@@ -89,7 +89,7 @@ The strike on the Iranian school came the day after the directive.
 
 A federal judge later ruled the ban illegal. The government has appealed an earlier ruling in the case and is expected to appeal this one. And every public mechanism that could prevent the next strike — a bilateral incident channel, a kill-switch order, an advisory body — is advisory, has no operator, or has not been built.
 
-**The only binding limit on how a frontier lab's AI could be used in military targeting was not a law. It was a private contract — and the government banned the vendor who wrote it.**
+**On the public record, the only binding limit on how a frontier lab's AI could be used in military targeting was not a law. It was a private contract — and the government banned the vendor who wrote it.**
 
 ## The kill chain
 
@@ -118,7 +118,7 @@ The court's reasoning is worth stating plainly. The statute the Pentagon invoked
 The government had already appealed Judge Lin's March preliminary injunction to the Ninth Circuit. The August merits ruling is headed the same way. The ban is lifted, but the appeal means the legal question — whether the government can punish a vendor for refusing to remove its safeguards — is not settled.
 
 <PullQuote>
-A vendor's contractual red line was the one control that did bind, and the government's answer was to remove the vendor.
+A vendor's contractual red line was the one control on the record that did bind, and the government's answer was to remove the vendor.
 </PullQuote>
 
 ## The gap between what binds and what advises
@@ -135,7 +135,7 @@ The same week, OpenAI announced an Advisory Group on Mathematics and Artificial 
 
 And the one public mechanism with actual teeth — Section 1 of the Sherman Act — was pointed the other way. On 18 September 2026, four consumers filed *Buist v. Anthropic PBC*, No. 3:26-cv-10693, in the Northern District of California, accusing Anthropic, OpenAI, SpaceXAI and Google of colluding to slow AI development ([Bloomberg Law](https://news.bloomberglaw.com/ip-law/openai-anthropic-google-spacexai-hit-with-antitrust-lawsuit) · [CBS News](https://www.cbsnews.com/news/ai-slowdown-lawsuit-openai-anthropic-google/)). The suit treats public calls to slow down as evidence of an unlawful agreement. The law with teeth punishes the attempt to restrain; the law without teeth proposes to study it.
 
-So the enumeration is short. Every public brake on AI in a kill chain is one of three things: a proposal with no operator, a framework with no enforcement, or a lawsuit that punishes slowing down. **The one mechanism that actually constrained AI use in military targeting was a private contract — and the government tried to remove it, a court ruled that removal illegal, and the government has appealed an earlier ruling in the case.**
+So the enumeration is short. Every public brake on AI in a kill chain is one of three things: a proposal with no operator, a framework with no enforcement, or a lawsuit that punishes slowing down. **The one mechanism on the public record that actually constrained AI use in military targeting was a private contract — and the government tried to remove it, a court ruled that removal illegal, and the government has appealed an earlier ruling in the case.**
 
 ## The objection: the system worked
 
@@ -149,14 +149,14 @@ Both objections are correct, and neither dissolves the argument.
 
 The court restored Anthropic's ability to do business with the government. It did not fix the kill chain. It did not create a public mechanism for constraining AI in military targeting. It said the government could not punish a vendor for its speech — which is a First Amendment ruling, not a safety regulation. The ban is gone, but the government is appealing the ruling that removed it. If the appeal succeeds, the contract falls, and nothing public replaces it.
 
-The non-causality point is the one to take most seriously. The argument is not that Anthropic's contract would have prevented the strike. It is that the only mechanism with the authority to constrain AI use in military targeting was a private contract, and the government tried to remove it. Whether Claude was in the chain or not, the chain operated without any public restraint, and the public mechanisms that could provide one do not exist. The contract was the binding constraint on one vendor's model in one domain. The kill chain operated outside it, and nothing public filled the gap.
+The non-causality point is the one to take most seriously. The argument is not that Anthropic's contract would have prevented the strike. It is that the only mechanism on the public record that constrained AI use in military targeting was a private contract, and the government tried to remove it. Whether Claude was in the chain or not, the chain operated without any public restraint, and the public mechanisms that could provide one do not exist. The contract was the binding constraint on one vendor's model in one domain. The kill chain operated outside it, and nothing public filled the gap.
 
 ## What to watch
 
-**Does the government's appeal succeed?** If the Ninth Circuit overturns Judge Lin's ruling, the Pentagon can again designate vendors as supply-chain risks for refusing to remove their safeguards. The contract that held would fall, and the First Amendment protection that kept it in place would narrow. The appeal is the live threat to the one mechanism that bound.
+**Does the government's appeal succeed?** If the Ninth Circuit overturns Judge Lin's ruling, the Pentagon can again designate vendors as supply-chain risks for refusing to remove their safeguards. The contract that held would fall, and the First Amendment protection that kept it in place would narrow. The appeal is the live threat to the one known mechanism that bound.
 
 **Does the bilateral incident channel get an operator?** The Trump-Xi summit on 24 September is the test. If the channel is endorsed with a named operator and a defined threshold, it becomes the first public mechanism for AI incidents that cross a national-security line. If it stays a proposal, the Iran strike remains a case where no public system existed to catch it.
 
-**Does any lab publish its military-use terms?** Anthropic's contract was the one restraint that bound, and it became visible only because the company sued when the government tried to remove it. If OpenAI, Google, or SpaceXAI publish their own military-use restrictions — or confirm they have none — the private-constraint landscape becomes legible for the first time. Until then, the public knows about one vendor's terms because that vendor went to court.
+**Does any lab publish its military-use terms?** Anthropic's contract was the one restraint on the record that bound, and it became visible only because the company sued when the government tried to remove it. If OpenAI, Google, or SpaceXAI publish their own military-use restrictions — or confirm they have none — the private-constraint landscape becomes legible for the first time. Until then, the public knows about one vendor's terms because that vendor went to court.
 
 **Does the Pentagon release its review?** The investigation described by Bloomberg is unreleased. A published report would let the public see what the kill chain actually contained — which AI systems were used, where the human checkpoints failed, and whether any vendor's terms were in place. An unreleased review leaves the chain opaque, and the accountability gap exactly where it is.
