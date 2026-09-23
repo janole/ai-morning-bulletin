@@ -95,7 +95,7 @@ A federal judge later ruled the ban illegal. The government is appealing. And ev
 
 The Pentagon review, reported by Bloomberg in September 2026, describes a targeting chain in which no single node bears responsibility.
 
-Officials expected Maven Smart System to flag stale records or contradictions in the intelligence assembled for potential targets — though, as the LA Times reported, it is not clear why they thought the system would do that. The system was designed to fuse and present intelligence, not to verify its currency. The team responsible for vetting the target list had been reduced and was never consulted on this target. The Pentagon blames heavy reliance on AI-enabled systems. Palantir has reportedly argued that Maven was not responsible for the underlying intelligence, and that there is no evidence the software itself malfunctioned.
+Officials expected Maven Smart System to flag stale records or contradictions in the intelligence assembled for potential targets — though, as the LA Times reported, it is not clear why they thought the system would do that. The system was designed to fuse and present intelligence, not to verify its currency. The team responsible for vetting the target list had been reduced and was never consulted on this target. The Pentagon blames heavy reliance on AI-enabled systems.
 
 And Dario Amodei, Anthropic's CEO, told Bloomberg's *The Circuit* in June 2026 that Anthropic "don't know exactly how these models were used" and could not say whether Claude played a role in the strike ([Bloomberg Law](https://news.bloomberglaw.com/artificial-intelligence/anthropic-ceo-doesnt-know-if-claude-used-in-iran-school-strike)).
 
@@ -103,7 +103,7 @@ And Dario Amodei, Anthropic's CEO, told Bloomberg's *The Circuit* in June 2026 t
 The Pentagon review described by Bloomberg has not been publicly released. The reporting rests on officials familiar with the investigation, not on a published Pentagon report. The review identifies overreliance on AI as one contributing factor among several, including stale intelligence and a gutted vetting team. It does not establish that an AI system autonomously selected or ordered the strike.
 </Note>
 
-U.N.-backed investigators concluded there were reasonable grounds to believe the strike was an indiscriminate attack and potentially a war crime ([AP](https://apnews.com/article/99e690efd1e818e835d4f5a00e0d261b)). But the chain's structure is the part that matters here: a model maker who cannot see how his model is used, a military that blames the AI, a vendor that blames the input data, a vetting team that was never asked, and no node that can be tried.
+U.N.-backed investigators concluded there were reasonable grounds to believe the strike was an indiscriminate attack and potentially a war crime ([AP](https://apnews.com/article/99e690efd1e818e835d4f5a00e0d261b)). But the chain's structure is the part that matters here: a model maker who cannot see how his model is used, a military that blames the AI, a vendor whose software fused the picture, a vetting team that was never asked, and no node that can be tried.
 
 ## The lab that drew a line
 
