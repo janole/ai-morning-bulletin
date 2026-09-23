@@ -1,6 +1,6 @@
 ---
 title: "A Contract, Not a Law"
-subtitle: "The only limit on record was a private contract — and the government banned its vendor"
+subtitle: "Anthropic put a limit on military AI in its contract, and was banned for it"
 excerpt: On 28 February 2026, a U.S. missile struck an Iranian school, killing more than 120 children. A Pentagon review tied AI overreliance to the deaths. A day earlier, the government had banned Anthropic, which refused to let Claude be used for autonomous lethal targeting. A court later ruled the ban illegal. Every public brake on AI in a kill chain is advisory or unbuilt. The one known control was a private contract.
 date: 2026-09-23
 tags:
