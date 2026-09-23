@@ -143,7 +143,12 @@
    `:has(> svg)` keeps this off hand-written sources-footer links, which have no icon.
    The mask supplies only the shape; `currentColor` supplies the link's colour, including
    on hover and in either colour scheme. Only the SVG stroke's alpha matters, not its black
-   colour. Edit its path to restyle the arrow without depending on a font glyph. */
+   colour. Edit its path to restyle the arrow without depending on a font glyph.
+
+   The colour is painted as a gradient sized to the mask tile, never as `background-color`.
+   WebKit treats the area outside a `no-repeat` mask tile on an inline box as unmasked, and
+   the empty inline is taller than the 1em tile, so a full-box colour leaks out as a thick
+   bar under the arrow in Safari. Painting only where the mask is keeps both in step. */
 .prose a:has(> svg) > svg
 {
     display: none;
@@ -153,7 +158,7 @@
     content: "";
     display: inline;
     padding-inline-end: 0.8rem;
-    background-color: currentColor;
+    background: linear-gradient(currentColor, currentColor) center top / 1em 1em no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='butt' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M7 7h10v10'/%3E%3C/svg%3E") center top / 1em 1em no-repeat;
 }
 
