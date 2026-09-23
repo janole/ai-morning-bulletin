@@ -90,6 +90,30 @@ The same doctrine now appears at two levels, and both arrived by breaking it fir
 When adding anything, name its single consumer. If it has two, it will be written for the
 machine and the reader will get the leftovers.
 
+## The second reader
+
+Step 5 above leaves the uncountable half of a rule to the run itself, and the run grades it
+in the context that wrote the sentence. For most rules that is the best available. For one
+class it is not: whether a sentence says what its source says. 2026-09-23 passed `doctor`
+with zero errors and still had four defects a cold reader found in minutes. The worst was
+"Palantir blames bad data", which was one anonymous HN comment carrying three paragraphs of
+argument.
+
+So `tasks/proofread-ai-morning-bulletin.md` runs after the writer as a separate session,
+under the same profile, with `pnpm run evidence` to see what the writer's tools actually
+returned about a phrase and which tool returned it. It edits by patch, never removes a
+qualifier, and logs every change in `reviews/<date>.md`.
+
+The reviews feed step 1 of **How a rule earns its place**. A defect that shows up in a
+month of reviews is chronic and earns a rule for the writer. One that shows up once was a
+bad day. Today's four are already in the writer's task, because the reference review found
+each of them in a published edition.
+
+What it does not buy: a different model. It runs on the writer's model today, and a
+fresh context is most of the gain. `docs/newsroom-pipeline.md` has evidence that a second
+*model* catches more. That is a one-line change in the task's frontmatter once there is a
+provider for it in `botbandit.config.yaml`.
+
 ## Deliberately absent
 
 - **Committing and pushing.** Not in the agent's allowlist and not an oversight: pushing

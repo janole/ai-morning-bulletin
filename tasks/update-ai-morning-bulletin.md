@@ -144,7 +144,8 @@ stalling it. What it grants, and the whole of it:
 | --- | --- |
 | `fs_read`, `fs_ls`, `grep` | reading the repo — past editions, the reference, this contract |
 | `fs_write(bulletins/*)`, `fs_patch(bulletins/*)` | writing today's edition, and only that |
-| `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
+| `bash(pnpm run doctor*)`, `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
+| `bash(pnpm run evidence*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
 | `bash(git status*)`, `bash(git diff*)`, `bash(ls *)`, `bash(cat *)` | reading back what the import produced |
 
 Nothing else — no network beyond the research tools, no `git commit`, no `git push`. A run
@@ -204,6 +205,11 @@ took. HN discussion is the lead; web search is the catcher.
 3. **Verify model/version claims against multiple sources** where possible. HN commenters'
    version numbers (e.g. "GPT-5.5", "Opus 4.8") are sentiment, not fact — attribute as
    community framing or omit.
+   **The same holds for what a named party did or said.** A comment is evidence of what the
+   commenter said, never of a company's, person's or agency's position. "Per the thread" is
+   not attribution when the thread is one comment, and such a claim may not carry an
+   argument. 2026-09-23 built a strategic read, a Big Picture paragraph and an Insider take
+   on "Palantir blames bad data", which was one anonymous comment paraphrasing both sides.
 4. **No invention.** Don't fabricate launches, prices, or dates. If a rumor can't be
    sourced, drop it.
 5. **Significance over volume.** A 500-pt HN thread or an Axios scoop leads; a low-pt Show
@@ -268,6 +274,12 @@ non-obvious and substantial**. Format:
   GPT-5.6) — that's the connective tissue that makes it feel "insider."
 - **Be concrete and opinionated**, not hedged filler. "This is a retention counter-move
   timed to the launch" beats "this may have strategic implications."
+- **Opinionated about consequence, never about motive.** A take argues what a fact means or
+  leads to. It does not say what someone *intended* (*not by accident*, *deliberately*,
+  *by design*) unless a source says so; that is the one place confidence turns into a claim
+  about a named party that nothing supports.
+- **A take adds what its section does not.** A take that retells the paragraph above it is
+  the same fact told again (see **Say it once**).
 - **Examples of good takes:** a model release → which coding surface it lands in; an
   access-policy change → which competitor move it counters; a gating decision → what
   capability type the regime is really drawing the line at; a big-lab launch → the
@@ -635,6 +647,9 @@ one.
    - Does the `teaser` read as prose a person would say out loud, and does its opening
      sentence stand alone? The listing shows only that sentence.
    - Does the `headline` describe the story the edition actually leads with?
+   - **Every "X, not Y" in a summary layer:** does the section with the detail say not-Y?
+     2026-09-23's TL;DR had the frontier getting "cheaper, not smarter" above a body
+     reporting Opus 5.5 at Fable 5.1's level.
    - **Ledger completeness:** does every id this edition prints — including every 🔁 Still
      developing bullet and every "(carryover)" table row — appear in `coverage`? Those
      entries sit *above* the 8-12, so there is never a reason to drop one.
@@ -666,6 +681,9 @@ one.
 ## Post-run
 
 - Do **not** modify previous bulletins or this task document.
+- A second run, `tasks/proofread-ai-morning-bulletin.md`, reads the edition cold after you
+  and logs what it corrects in `reviews/`. That is not a reason to check less: everything
+  it finds is a defect that reached it.
 - Do **not** commit, push, or touch anything outside `bulletins/` and the `content/` files
   the import regenerates. The run ends with a dirty working tree on purpose: a human reads
   the edition before it becomes a deploy.

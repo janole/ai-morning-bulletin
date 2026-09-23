@@ -16,6 +16,7 @@
         "dev": "next dev",
         "doctor": "node scripts/doctor.mjs",
         "doctor:articles": "node scripts/doctor-articles.mjs",
+        "evidence": "node scripts/evidence.mjs",
         "import": "node scripts/import-bulletins.mjs",
         "lint": "eslint . --cache --cache-strategy content",
         "lint:fix": "eslint . --cache --cache-strategy content --fix",

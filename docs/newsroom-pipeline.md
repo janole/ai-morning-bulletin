@@ -113,6 +113,10 @@ Two more articles written by hand, per `docs/articles-plan.md`. The roles above 
 hypotheses fitted to a single article; a second and third would show which of them keep
 earning their pass and which fire once and never again.
 
+The bulletins got one first: `tasks/proofread-ai-morning-bulletin.md`, which is a
+fact-checker and a proofreader in one pass, scoped to corrections. It records its changes in
+`reviews/` and is the nearest working model for this page. See `docs/bulletin-task.md`.
+
 The proofreader is the one to build first regardless. It needs no new infrastructure, it
 was the highest-yield of the three on the only trial available, and a second model reading
 cold is the single cheapest thing on this page.

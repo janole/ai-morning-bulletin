@@ -18,6 +18,7 @@ pnpm run dev     # http://localhost:3000
 pnpm run ok      # build + typecheck + lint + test
 pnpm run doctor  # check the newest edition (--only= / --since= / --all)
 pnpm run doctor:articles  # check every article (--only=<slug>)
+pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
 ```
 
 `ok` checks the code; `doctor` checks an edition — measured frontmatter budgets, the
@@ -76,7 +77,14 @@ a new field and its surface change in one commit.
 
 ```bash
 boba run-task tasks/update-ai-morning-bulletin.md   # from the repository root
+git commit …                                        # the edition exactly as written
+boba run-task tasks/proofread-ai-morning-bulletin.md
 ```
+
+The second task reads the edition cold, corrects what a writer cannot see in its own prose
+(a claim about a named party that no tool returned, a summary the body contradicts, a
+point made three times) and logs every change in `reviews/<date>.md`. Committing the
+edition in between is what turns the proofreader's work into a readable diff.
 
 That config is loaded because it sits in the working directory, and it **replaces** the
 global one rather than merging with it — so it governs any agent session started here, not

@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+
+import { findEvidence, resultParts } from "./evidence.mjs";
+
+describe("findEvidence", () =>
+{
+    const results = [
+        JSON.stringify([{ output: { comments: [{ by: "banubis", text: "Palantir says it was bad data" }] }, toolName: "hackernews_thread", type: "tool-result" }]),
+        JSON.stringify([{ output: "Opus 5.5 was evaluated by METR", toolName: "web_search", type: "tool-result" }]),
+    ].join("\n");
+
+    it("names the tool, and the commenter when a thread said it", () =>
+    {
+        const hits = findEvidence(resultParts(results), "palantir");
+
+        expect(hits).toHaveLength(1);
+        expect(hits[0]?.tool).toBe("hackernews_thread, by banubis");
+    });
+
+    it("matches without regard to case and reports every hit", () =>
+    {
+        expect(findEvidence(resultParts(results), "metr").map((hit) => hit.tool)).toEqual(["web_search"]);
+    });
+
+    it("finds nothing for a phrase no tool returned", () =>
+    {
+        expect(findEvidence(resultParts(results), "not by accident")).toEqual([]);
+    });
+
+    it("undoes the entities a thread comes back with", () =>
+    {
+        const escaped = JSON.stringify([{ output: "it&#x27;s Palantir&#x27;s fault", toolName: "hackernews_thread" }]);
+
+        expect(findEvidence(resultParts(escaped), "palantir's fault")).toHaveLength(1);
+    });
+});
