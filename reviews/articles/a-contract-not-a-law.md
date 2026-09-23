@@ -43,3 +43,29 @@ written: 2026-09-23
 | 2026-09-21 | UN investigators | Conclude reasonable grounds to believe Iran school strike was indiscriminate attack, potentially a war crime | 2026-09-23 |
 | 2026-09-21 | LA Times | Publishes "Inside the U.S. kill chain that destroyed an Iranian school" | 2026-09-23 |
 | 2026-09-22 | Axios | Reports no operating procedures for the US-China incident channel; "red phone" framing is media shorthand | 2026-09-23 |
+
+## Fact-check
+
+None.
+
+## Proofread
+
+None.
+
+## Questions for the editor
+
+- **Supply-chain-risk designation date.** The body says "President Trump directed federal agencies to stop using the company's technology on 27 February 2026, and the Pentagon designated Anthropic a 'supply-chain risk to national security'." The 08-28 bulletin separates the two: "a Feb 27 Presidential Directive" and "a March 3 supply-chain-risk designation." The date 27 February applies grammatically to the directive only, but a casual reader could read it as covering the designation too. The Timeline correctly has March 3 for the designation. The 09-23 bulletin has the same structure, so the article inherited the ambiguity. Fixing it cleanly requires reordering the paragraph so the designation follows the strike — a restructure that is the writer's call.
+
+- **"Palantir has reportedly argued" provenance.** The article says "Palantir has reportedly argued that Maven was not responsible for the underlying intelligence, and that there is no evidence the software itself malfunctioned." The 09-23 bulletin's own strategic read says this claim came from "one HN commenter" who "summarized the software vendor's position as blaming bad input data, a claim no outlet in today's reporting carries." The `evidence` tool confirms the same sentence in a web_search result from a Reddit post (r/QuiverQuantitative) and in an HN comment by banubis — not from any news outlet. The article uses "reportedly" as a hedge and does not rest an argument on the claim, but it presents the claim as Palantir's own position rather than as one commenter's summary. The editor may want to decide whether "reportedly" is sufficient or whether the attribution should be more explicit.
+
+## Checked and left alone
+
+Dates checked against bulletins and `pnpm run evidence`: 28 February 2026 (strike, confirmed by Bloomberg and AP sources via 09-23 evidence), 27 February 2026 (Presidential Directive, confirmed by 08-28 bulletin), 27 August 2026 (merits ruling — confirmed against the 08-28 bulletin, NYT source date 2026-08-27 and Ars Technica evidence; the 09-23 bulletin says "August 28" but the ruling was August 27 per the 08-28 bulletin and the evidence), 18 September 2026 (Buist filing, confirmed by 09-19 bulletin), 24 September 2026 (Trump-Xi summit, confirmed by 09-22 and 09-21 bulletins), June 2026 (Amodei interview, confirmed by Bloomberg Law source date 2026-06-10), March 2026 (Anthropic lawsuit, confirmed by 08-28 bulletin and Justia dockets), March 26 2026 (preliminary injunction, confirmed by Ars Technica evidence), April 2 2026 (preliminary injunction appeal, confirmed by FindLaw evidence).
+
+Named-party claims checked: Anthropic's two contractual safeguards (09-23 bulletin, Courthouse News PDF), Hegseth's "all lawful use" ultimatum (09-23 bulletin, "reportedly" hedged), the supply-chain-risk designation and 10 U.S.C. § 3252 (08-28 bulletin, FindLaw and Ars Technica evidence), Judge Lin's ruling on three grounds (08-28 bulletin, NYT and FindLaw evidence), the Ninth Circuit appeal of the preliminary injunction, docket No. 26-2011 (FindLaw evidence), Maven Smart System / Palantir / 150+ data sources (Bloomberg via 09-23 evidence), Amodei's Bloomberg interview (09-23 bulletin, Bloomberg Law source), the U.N. investigators' finding (09-23 bulletin, AP source), Bessent's China channel proposal (09-21 and 09-22 bulletins, Washington Post source), Newsom's kill-switch order (09-19 bulletin, Axios source), OpenAI's math advisory group and its pacing exclusion (09-22 bulletin, OpenAI source), OpenAI's global standards call (09-22 bulletin, OpenAI source), the Buist suit under Section 1 of the Sherman Act, No. 3:26-cv-10693 (09-19 bulletin, Bloomberg Law and CBS News sources), Anthropic PBC v. U.S. Department of War, No. 3:26-cv-01996-RFL (08-28 bulletin, Justia dockets evidence).
+
+The excerpt's "the government is appealing" follows the 09-23 bulletin's "the government is appealing," though the 08-28 bulletin (which reported the ruling) says "expected to appeal." The body hedges with "The August merits ruling is headed the same way." The 09-23 bulletin was published nearly a month after the ruling; the appeal may have been filed in the interim.
+
+The "as the LA Times reported" attribution for "it is not clear why they thought the system would do that" could not be independently verified — the 09-23 bulletin does not attribute this detail to the LA Times specifically — but the LA Times article is one of the named sources for the kill chain reporting, and the article links to it at the end of that paragraph.
+
+All 15 source URLs verified against the bulletins (Bloomberg, LA Times, AP ×2, Bloomberg Law ×2, Courthouse News, Washington Post ×2, NYT, Axios ×2, OpenAI ×2, CBS News). Every URL in the body appears in the `sources` list. The thesis — that the only binding limit on AI use in military targeting was a private contract, and every public mechanism is advisory, unbuilt, or pointed the other way — holds against the evidence.
