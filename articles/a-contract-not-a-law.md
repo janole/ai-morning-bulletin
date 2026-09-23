@@ -83,9 +83,9 @@ What the reporting did not set beside the strike was a story that had been devel
 
 In February 2026, the AI lab Anthropic refused to remove two contractual safeguards from its agreement with the Defense Department. One barred mass surveillance of Americans. The other barred fully autonomous lethal weapons — including AI in targeting or firing decisions without meaningful human control ([Courthouse News](https://www.courthousenews.com/wp-content/uploads/2026/03/anthropic-supply-chain-risk-lawsuit.pdf)).
 
-Defense Secretary Pete Hegseth reportedly gave Anthropic an ultimatum to accept an "all lawful use" provision. When Anthropic refused, President Trump directed federal agencies to stop using the company's technology on 27 February 2026, and the Pentagon designated Anthropic a "supply-chain risk to national security" ([Washington Post](https://www.washingtonpost.com/politics/2026/08/27/anthropic-pentagon-lawsuit-supply-chain-risk/dd2dce3a-a28d-11f1-8606-1d40ad00172e_story.html)).
+Defense Secretary Pete Hegseth reportedly gave Anthropic an ultimatum to accept an "all lawful use" provision. When Anthropic refused, President Trump directed federal agencies to stop using the company's technology on 27 February 2026. On 3 March, the Pentagon designated Anthropic a "supply-chain risk to national security" ([Washington Post](https://www.washingtonpost.com/politics/2026/08/27/anthropic-pentagon-lawsuit-supply-chain-risk/dd2dce3a-a28d-11f1-8606-1d40ad00172e_story.html)).
 
-The strike on the Iranian school came the next day.
+The strike on the Iranian school came the day after the directive.
 
 A federal judge later ruled the ban illegal. The government has appealed an earlier ruling in the case and is expected to appeal this one. And every public mechanism that could prevent the next strike — a bilateral incident channel, a kill-switch order, an advisory body — is advisory, has no operator, or has not been built.
 
