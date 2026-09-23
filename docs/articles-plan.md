@@ -1,11 +1,13 @@
-# Writing articles: the trigger, and what is not built
+# Writing articles: the trigger, and why there is no schedule
 
-An article surface exists, two articles are published, and `docs/article-contract.md` says
-what a valid one looks like. **Nothing writes them.** There is no `tasks/` file for an
-article the way there is for a bulletin, and no schedule that would run one.
+An article surface exists, three articles are published, and `docs/article-contract.md`
+says what a valid one looks like. **Two tasks write them, and they run by hand:**
+`tasks/write-article.md` chooses a thread (or declines to) and writes one new file, and
+`tasks/review-article.md` fact-checks and proofreads it in a fresh session. **Nothing
+schedules them.**
 
-This records the decision behind that gap, so a later reader can tell "decided against for
-now" from "nobody has thought about it".
+This records why, and what the tasks were built from, so a later reader can tell "decided
+against for now" from "nobody has thought about it".
 
 ## What already exists
 
@@ -117,15 +119,35 @@ is editorial rather than mechanical:
    bulletin is superseded tomorrow, and a weak article stays on the front of `/articles/`
    until another one displaces it.
 
-## What would trigger picking this up
+## What was built, and what is still waiting
 
-Two more articles written by hand. One example gave a selection rule and no threshold for
-it; the rule above is a hypothesis fitted to a single point. Writing the next two the same
-way — by hand, recording what the trigger *would* have said — is what turns it into
-something worth encoding, and it is cheap compared to debugging a generator that picks the
-wrong thread.
+The plan here was two more articles by hand before writing a task. It was changed on
+2026-09-23: the tasks were written after one, on the condition that they run **by hand**
+with a human reading each result, which is what the hand-written examples would have
+provided anyway.
 
-The rest follows the bulletin task's shape closely enough to copy.
+What the tasks encode from the one example:
 
-Until then, an article is written by hand, checked with `pnpm run doctor:articles`, and
-committed like any other change.
+- **Selection** reads the strategic reads, insider takes and synthesis paragraphs for a
+  point spanning two or more ids, then looks for contradictions between editions. Declining
+  to write is a successful run.
+- **Research** starts in `bulletins/` and builds a dated timeline, keeping *happened*,
+  *disclosed* and *shipped* apart, before any prose.
+- **The review** is one session running fact-check → proofread → hedge check, per
+  `docs/newsroom-pipeline.md`. It patches, never rewrites, and flags anything structural.
+- **Every run leaves a selection record** in `reviews/articles/<slug>.md`: the thread, the
+  signal that found it, and the candidates passed over. That is the data the threshold
+  question above needs.
+
+Still waiting, and what would trigger each:
+
+- **A schedule.** When several selection records show the writer choosing threads a human
+  would have chosen, and declining when it should.
+- **A threshold for the trigger.** It can only be read off those records.
+- **A different model for the writer.** Both tasks name `glm-5.2:cloud` because it is the
+  only model in `botbandit.config.yaml`. The reference article was written with Claude
+  Opus 5 in an interactive session. Adding Claude here is not one line: botbandit's
+  `claude` provider runs Claude Code's own file and shell tools under Claude's classifier,
+  not under this config's allowlist, so a profile for it has to disable those tools and
+  leave only the bridged ones this policy governs. Worth doing if the GLM-written
+  articles are weaker than the reference, and worth testing once before trusting.

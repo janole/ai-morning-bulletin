@@ -1,9 +1,12 @@
-# The newsroom pipeline — parked
+# The newsroom pipeline
 
-**Status: parked, and not started.** An article is written by hand today, checked with
-`pnpm run doctor:articles`, and committed. This records a way it could be produced instead,
-because the first hand-written article demonstrated the argument for it by failing in
-exactly the places the missing roles would have covered.
+**Status: partly built.** The roles below are now two tasks. `tasks/write-article.md` is the
+writer. `tasks/review-article.md` is the fact-checker, proofreader and hedge check in one
+session, in the order argued for below. The human editor is the operator reading the
+result. Still not built: separate sessions per role, a second *model* for the reviewer,
+and the marking interface. This page records why the roles exist, because the first
+hand-written article demonstrated the argument for them by failing in exactly the places
+the missing roles would have covered.
 
 ## The idea
 
@@ -107,16 +110,18 @@ way and worked.
 - The `bulletins/` archive — pre-verified URLs and a per-day record that a date claim can
   be checked against. This is what caught the Astra error, once someone thought to look.
 
-## What would trigger picking this up
+## What would trigger the rest
 
-Two more articles written by hand, per `docs/articles-plan.md`. The roles above are
-hypotheses fitted to a single article; a second and third would show which of them keep
-earning their pass and which fire once and never again.
+The roles are hypotheses fitted to a single article. `reviews/articles/<slug>.md` now
+records, for every article the tasks produce, what the reviewer changed under each pass.
+Read across a few of them, that shows which roles keep earning their pass and which fire
+once and never again. That is when to split a role into its own session, or drop one.
 
-The bulletins got one first: `tasks/proofread-ai-morning-bulletin.md`, which is a
-fact-checker and a proofreader in one pass, scoped to corrections. It records its changes in
-`reviews/` and is the nearest working model for this page. See `docs/bulletin-task.md`.
+The model is the other open lever. The strongest evidence on this page, a cold reader
+finding the buried thesis, came from a *different* model than the writer. Both tasks run on
+`glm-5.2:cloud` today, because it is the only model this repository's config defines; the
+fresh context is what they get. `docs/articles-plan.md` says what adding a second model
+would take.
 
-The proofreader is the one to build first regardless. It needs no new infrastructure, it
-was the highest-yield of the three on the only trial available, and a second model reading
-cold is the single cheapest thing on this page.
+The bulletins' `tasks/proofread-ai-morning-bulletin.md` is the sibling of the review task:
+a fact-checker and a proofreader in one pass, scoped to corrections, logging to `reviews/`.

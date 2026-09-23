@@ -1,4 +1,4 @@
-# botbandit.config.yaml — the agent configuration for writing a bulletin.
+# botbandit.config.yaml — the agent configuration for writing a bulletin (and, by hand, an article).
 #
 # READ THIS BEFORE RUNNING `boba` IN THIS DIRECTORY.
 #
@@ -151,6 +151,15 @@ extensions:
             # The proofread task's log of what it changed, one file per edition. It
             # runs under this same profile; see tasks/proofread-ai-morning-bulletin.md.
             - { match: fs_write(reviews/*), action: allow }
+
+            # Articles. tasks/write-article.md and tasks/review-article.md run under this
+            # profile too, by hand. The writer creates one file under `articles/` and its
+            # selection record under `reviews/articles/`; the reviewer patches both. The
+            # prefix lets fs_write overwrite a published article, so "new file only" is
+            # the writer task's rule, not the policy's.
+            - { match: fs_write(articles/*), action: allow }
+            - { match: fs_patch(articles/*), action: allow }
+            - { match: fs_patch(reviews/*), action: allow }
 
             # Prove it. These are the whole difference between a run that can check its
             # own output and one that can only hope. `doctor` is the important one: it

@@ -165,11 +165,19 @@ guarding it. The two founding articles were verified to reproduce from the vault
 byte before it was deleted, so nothing was lost.
 
 **The cadence is a trigger, not a quota.** An article is written when a thread in the
-bulletins' `coverage` ledger earns one — a carryover that has escalated several mornings
-running, or separate stories that turn out to rest on incompatible premises, which is how
-`a-tool-not-a-person` came about. A fixed articles-per-day number would be met by padding,
-and a padded argument asserts things its sources do not support. What actually writes them
-is not built yet; see `docs/articles-plan.md`.
+bulletins earns one: a point the strategic reads and insider takes keep making across
+several `coverage` ids without explaining it, or two editions whose facts contradict each
+other, which is how both `a-tool-not-a-person` and `pacing-alone-is-legal` came about. A
+streak on one id is not the signal; the second article's thread looked dormant by that
+measure. A fixed articles-per-day number would be met by padding, and a padded argument
+asserts things its sources do not support.
+
+**Two tasks write and review them, run by hand.** `tasks/write-article.md` picks a thread
+(or declines to), researches it from `bulletins/` outward and writes one new file.
+`tasks/review-article.md` then fact-checks, proofreads and re-checks hedges in a fresh
+session, logging to `reviews/articles/<slug>.md`. There is no schedule on purpose: the
+trigger is fitted to one example, and each run's selection record is the evidence for
+tuning it. See `docs/articles-plan.md`.
 
 **How an article cites is undecided, and the three published ones disagree.** Two name
 their sources in prose and let the numbered footer carry the URLs; the third cites inline

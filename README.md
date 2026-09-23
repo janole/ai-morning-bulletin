@@ -86,6 +86,19 @@ The second task reads the edition cold, corrects what a writer cannot see in its
 point made three times) and logs every change in `reviews/<date>.md`. Committing the
 edition in between is what turns the proofreader's work into a readable diff.
 
+Articles have the same two-step shape, run by hand rather than every morning:
+
+```bash
+boba run-task tasks/write-article.md    # picks a thread, or declines to
+git commit …                            # the article exactly as written
+boba run-task tasks/review-article.md   # fact-check, proofread, hedge check
+```
+
+To steer it at a theme, write `briefs/article.md` with today's `date:` in its frontmatter
+and a few sentences below. The writer searches inside that theme but may still decline, and
+it ignores a brief dated any other day. The writer records why it chose the thread in `reviews/articles/<slug>.md`, and the
+reviewer appends what it changed. `docs/articles-plan.md` says why there is no schedule.
+
 That config is loaded because it sits in the working directory, and it **replaces** the
 global one rather than merging with it — so it governs any agent session started here, not
 just the bulletin run. Transcripts land in `.sessions/` (gitignored), beside the edition

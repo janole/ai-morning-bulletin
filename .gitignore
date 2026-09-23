@@ -11,3 +11,7 @@ out/
 next-env.d.ts
 # Agent transcripts, written here by botbandit.config.yaml's session store.
 .sessions/
+
+# The operator's steer for the next article run; its text is copied into the run's
+# selection record in reviews/articles/, so the file itself is scratch.
+briefs/
