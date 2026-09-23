@@ -518,6 +518,26 @@ describe("toolResults", () =>
         expect(toolResults(transcript)).toBe("");
     });
 
+    it("drops a read-back of the edition under check, and doctor's own report", () =>
+    {
+        const call = (toolCallId: string, input: unknown) => line({ type: "message", message: { role: "assistant", content: [{ type: "tool-call", toolCallId, input }] } });
+        const result = (toolCallId: string, output: string) => line({ type: "message", message: { role: "tool", content: [{ type: "tool-result", toolCallId, output }] } });
+        const transcript = [
+            call("a", { path: "bulletins/ai-morning-bulletin-2026-09-23.md" }),
+            result("a", "https://invented.example/read-back"),
+            call("b", { command: "pnpm run doctor -- --only=2026-09-23" }),
+            result("b", "https://invented.example/echoed — no tool result of this run mentions"),
+            call("c", { path: "bulletins/ai-morning-bulletin-2026-09-22.md" }),
+            result("c", "https://blog.ferstar.org/yesterday"),
+        ].join("\n");
+
+        const kept = toolResults(transcript, "2026-09-23");
+
+        expect(kept).not.toContain("invented.example");
+        expect(kept).toContain("ferstar");
+        expect(toolResults(transcript)).toContain("invented.example");
+    });
+
     it("survives a line that is not JSON", () =>
     {
         expect(toolResults("{ truncated")).toBe("");

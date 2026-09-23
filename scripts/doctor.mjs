@@ -752,19 +752,68 @@ export function collectUrls(source)
  * Only `message/tool` records carry a tool's return value. Everything else — the
  * assistant's prose, and the `tool_display` echo of the file it is writing — is the run
  * quoting itself, which is exactly the text a fabricated URL lives in.
+ *
+ * Some tool results are the run quoting itself too, one step removed: reading back the
+ * edition under check, and this script's own output, which names every URL it could not
+ * find. With a `date`, those results are dropped. Without it, one `fs_read` of the finished
+ * file would evidence every link in it — and a proofreading session, which reads the whole
+ * edition by design, would launder the lot.
+ *
+ * Only the source counts as an echo, not the compiled `content/<date>.mdx`. The run that
+ * wrote 2026-09-19 read a compiled page of that date before its own source existed — an
+ * earlier edition of the same day, which was an input to it rather than a copy of it.
  */
-export function toolResults(transcript)
+export function toolResults(transcript, date)
 {
+    const lines = transcript.split("\n");
+    const echoes = new Set();
+
+    if (date)
+    {
+        const self = `ai-morning-bulletin-${date}`;
+
+        for (const line of lines)
+        {
+            if (!line.includes("tool-call")) continue;
+
+            let record;
+            try { record = JSON.parse(line); } catch { continue; }
+
+            for (const part of Array.isArray(record?.message?.content) ? record.message.content : [])
+            {
+                const input = JSON.stringify(part?.input ?? "");
+
+                if (part?.type === "tool-call" && (input.includes(self) || /pnpm run (doctor|evidence)/.test(input)))
+                {
+                    echoes.add(part.toolCallId);
+                }
+            }
+        }
+    }
+
     const out = [];
 
-    for (const line of transcript.split("\n"))
+    for (const line of lines)
     {
         if (!line.includes("\"tool\"")) continue;
 
         let record;
         try { record = JSON.parse(line); } catch { continue; }
 
-        if (record?.type === "message" && (record.message?.role ?? record.role) === "tool") out.push(line);
+        if (record?.type !== "message" || (record.message?.role ?? record.role) !== "tool") continue;
+
+        const content = record.message?.content;
+
+        if (echoes.size > 0 && Array.isArray(content))
+        {
+            const kept = content.filter((part) => !echoes.has(part?.toolCallId));
+
+            if (kept.length > 0) out.push(JSON.stringify(kept));
+        }
+        else
+        {
+            out.push(line);
+        }
     }
 
     return out.join("\n");
@@ -790,6 +839,22 @@ export function urlTokens(url)
     return [...new Set(parts.map((part) => part.trim()).filter((part) => part.length >= 4))];
 }
 
+/** Every transcript in `.sessions/` that touched an edition's source file. */
+export function transcriptsFor(date)
+{
+    if (!fs.existsSync(SESSIONS))
+    {
+        return [];
+    }
+
+    const marker = `bulletins/ai-morning-bulletin-${date}.md`;
+
+    return fs.readdirSync(SESSIONS)
+        .filter((entry) => entry.endsWith(".jsonl"))
+        .map((entry) => fs.readFileSync(path.join(SESSIONS, entry), "utf8"))
+        .filter((text) => text.includes(marker));
+}
+
 /**
  * Check every URL against the transcript of the run that wrote the edition.
  *
@@ -809,11 +874,7 @@ function checkProvenance(urls, date)
     }
 
     const marker = `bulletins/ai-morning-bulletin-${date}.md`;
-    const transcripts = fs.readdirSync(SESSIONS)
-        .filter((entry) => entry.endsWith(".jsonl"))
-        .map((entry) => fs.readFileSync(path.join(SESSIONS, entry), "utf8"))
-        .filter((text) => text.includes(marker))
-        .map((text) => toolResults(text).toLowerCase());
+    const transcripts = transcriptsFor(date).map((text) => toolResults(text, date).toLowerCase());
 
     if (transcripts.length === 0)
     {
