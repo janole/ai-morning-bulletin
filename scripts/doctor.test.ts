@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { carryoverStreaks, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
+import { carryoverStreaks, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -404,7 +404,14 @@ describe("checkLedgerHistory — dormant", () =>
         const findings = at(checkLedgerHistory([], new Map(), false, streaks, new Set(["gemini-irregular-breakout"])), "warn", "dormant");
 
         expect(findings).toHaveLength(1);
-        expect(findings[0]).toMatch(/still printed on its 3th consecutive carryover/);
+        expect(findings[0]).toMatch(/still printed on carryover 3 in a row/);
+    });
+
+    it("stays quiet when a pending date is what keeps the story on the page", () =>
+    {
+        const id = "gemini-irregular-breakout";
+
+        expect(at(checkLedgerHistory([], new Map(), false, streaks, new Set([id]), new Set([id])), "warn", "dormant")).toEqual([]);
     });
 });
 
@@ -447,6 +454,11 @@ describe("checkDatedCarryovers", () =>
         const findings = at(checkDatedCarryovers(entry("Due January 5."), "", "2026-12-20"), "warn", "pending");
 
         expect(findings).toHaveLength(1);
+    });
+
+    it("names the held ids the dormant check has to spare", () =>
+    {
+        expect([...pendingCarryovers(entry("Held its October 15 release date."), "2026-09-23").keys()]).toEqual(["stepfun-step-5-preview"]);
     });
 
     it("says nothing about a story that is not a carryover", () =>

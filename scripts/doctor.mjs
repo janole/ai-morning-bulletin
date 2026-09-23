@@ -573,7 +573,7 @@ function checkTldr(body)
  * following. Both are invisible to a reader and to the build, and both are one set
  * comparison away from being caught.
  */
-export function checkLedgerHistory(coverage, history, provable, streaks = new Map(), printed = new Set())
+export function checkLedgerHistory(coverage, history, provable, streaks = new Map(), printed = new Set(), held = new Set())
 {
     const out = [];
 
@@ -581,10 +581,12 @@ export function checkLedgerHistory(coverage, history, provable, streaks = new Ma
     {
         /* Only when the story is still on the page. The streak alone says the rule
            applies, not that it was broken — and a warning that fires on an edition which
-           obeyed is one nobody reads by the second week. */
-        if (streak >= 3 && printed.has(id))
+           obeyed is one nobody reads by the second week. A pending date overrides the
+           count — that is the floor `checkDatedCarryovers` enforces, and warning here too
+           would make the two rules disagree about the same bullet. */
+        if (streak >= 3 && printed.has(id) && !held.has(id))
         {
-            out.push(finding("warn", "dormant", `\`${id}\` is still printed on its ${streak}th consecutive carryover — keep the ledger entry, drop the bullet`));
+            out.push(finding("warn", "dormant", `\`${id}\` is still printed on carryover ${streak} in a row — keep the ledger entry, drop the bullet`));
         }
     }
 
@@ -667,18 +669,23 @@ const HORIZON_DAYS = 30;
  */
 export function checkDatedCarryovers(coverage, body, date)
 {
-    const out = [];
     const printed = printedIds(coverage, body);
+
+    return [...pendingCarryovers(coverage, date)]
+        .filter(([id]) => !printed.has(id))
+        .map(([id, { phrase, days }]) =>
+            finding("warn", "pending", `\`${id}\` is carryover with ${phrase} pending in ${days} day${days === 1 ? "" : "s"} and is not printed — a dated commitment is what 🔁 Still developing is for`));
+}
+
+/** Carryover ids whose ledger line names a day-precision date within the horizon. */
+export function pendingCarryovers(coverage, date)
+{
+    const pending = new Map();
     const today = new Date(`${date}T00:00:00Z`);
 
     for (const entry of Array.isArray(coverage) ? coverage : [])
     {
-        if (entry?.status !== "carryover" || printed.has(entry.id))
-        {
-            continue;
-        }
-
-        const match = DATED.exec(String(entry?.line ?? ""));
+        const match = entry?.status === "carryover" ? DATED.exec(String(entry?.line ?? "")) : null;
 
         if (!match)
         {
@@ -694,11 +701,11 @@ export function checkDatedCarryovers(coverage, body, date)
 
         if (days >= 0 && days <= HORIZON_DAYS)
         {
-            out.push(finding("warn", "pending", `\`${entry.id}\` is carryover with ${match[0]} pending in ${days} day${days === 1 ? "" : "s"} and is not printed — a dated commitment is what 🔁 Still developing is for`));
+            pending.set(entry.id, { phrase: match[0], days });
         }
     }
 
-    return out;
+    return pending;
 }
 
 /**
@@ -941,7 +948,7 @@ function checkEdition(date, file, history)
 
     return [
         ...checkFrontMatter(meta, date),
-        ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date), printedIds(meta.coverage, body)),
+        ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date), printedIds(meta.coverage, body), new Set(pendingCarryovers(meta.coverage, date).keys())),
         ...checkDatedCarryovers(meta.coverage, body, date),
         ...checkBody(body, date, true),
         ...checkEmDashes(body),
