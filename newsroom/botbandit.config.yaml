@@ -131,6 +131,13 @@ extensions:
     memory:
         provider: compact-agent
 
+    # Not for the workspace tools (no profile loads them): the web's directory picker lists an
+    # agent's repositories from this key, and without it the Newsroom offered only its own scratch
+    # directory. A root that is itself a checkout is listed as that one repository.
+    workspace:
+        repoRoots:
+            - ~/projekte/ai-morning-bulletin
+
     subAgents:
         agents:
             writer:
