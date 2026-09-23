@@ -69,3 +69,18 @@ The excerpt's "the government is appealing" follows the 09-23 bulletin's "the go
 The "as the LA Times reported" attribution for "it is not clear why they thought the system would do that" could not be independently verified — the 09-23 bulletin does not attribute this detail to the LA Times specifically — but the LA Times article is one of the named sources for the kill chain reporting, and the article links to it at the end of that paragraph.
 
 All 15 source URLs verified against the bulletins (Bloomberg, LA Times, AP ×2, Bloomberg Law ×2, Courthouse News, Washington Post ×2, NYT, Axios ×2, OpenAI ×2, CBS News). Every URL in the body appears in the `sources` list. The thesis — that the only binding limit on AI use in military targeting was a private contract, and every public mechanism is advisory, unbuilt, or pointed the other way — holds against the evidence.
+## Editor
+
+Applied after the review, one commit each on the article branch:
+
+- Cut the Palantir position, which rested on a Reddit post and one HN comment.
+- The appeal: the Ninth Circuit appeal (No. 26-2011) is of the March preliminary injunction.
+  No notice of appeal of the 27 August merits ruling was found, so "the government is
+  appealing" became what is documented.
+- The dates: the directive was 27 February 2026, the supply-chain-risk designation 3 March
+  (2026-08-28 edition). The draft put both on 27 February.
+- The thesis: "the only binding limit" was an absence claim, because other labs' military-use
+  terms are not public. It now says "on the public record".
+
+Also: the selection record's "Two editions, seven months apart" is wrong. 2026-08-28 and
+2026-09-23 are four weeks apart. It is left as written because it is the writer's record.
