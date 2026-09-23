@@ -1,0 +1,182 @@
+# newsroom/botbandit.config.yaml — the Newsroom agent: a second, separately addressable botbandit
+# agent on this machine that writes and reviews articles with a Claude manager and GLM sub-agents.
+#
+# Start it from THIS directory, not the repository root:
+#
+#     cd newsroom && boba daemon            # foreground; run it in a tmux window
+#     cd newsroom && boba daemon status     # or: stop / logs
+#
+# `boba daemon restart` would start it in the background, but in the npm-installed boba 0.0.30
+# the background process dies at once with "too many arguments. Expected 0 arguments but got 2"
+# (apparently daemon/spawn.ts passing argv[1] along; not yet confirmed). Until that
+# is fixed, run the daemon in the foreground.
+#
+# The repository root has its own botbandit.config.yaml, the bulletin's, and botbandit loads the
+# first config it finds in the working directory. From the root you get the bulletin config; from
+# here you get this one. The two never mix: the daemon reads its config once, from the directory
+# it was started in, and a session it runs in the repository does not re-read the root config.
+#
+# This file is the first real user of `home:` (plan 307 in the botbandit vault).
+
+# The agent's identity. Its own installation id, daemon socket, logs, sessions, document vault and
+# provider logins all live here, so it appears on the web as an agent of its own and never attaches
+# to the default one in ~/.botbandit. Outside the repository on purpose: logins and transcripts
+# are not site content.
+home: ~/.botbandit-newsroom
+
+service:
+    enabled: true
+
+sessions:
+    defaultProfile: newsroom
+    profiles: [newsroom]
+    # Where the web offers to start a session. The work happens in the repository, one level up.
+    projectsDir: ~/projekte
+
+# ------------------------------------------------------------------------------
+# Profiles
+# ------------------------------------------------------------------------------
+
+profiles:
+    # The manager: Claude through the Agent SDK, fully capable. Claude's own tools are approved by
+    # its classifier (`permissionMode: auto` on the provider); botbandit's bridged tools go through
+    # the approval policy below, which falls back to asking the operator on the web.
+    newsroom:
+        provider: claude
+        extensions:
+            - supabaseBridge
+            - context
+            - memory
+            - approval: { policyNotice: off }
+            - compaction
+            - documents
+            - terminalTools
+            - subAgents
+            - browser
+            - research: { mode: fixed }
+            - sessionMeta
+            - goal
+
+    # The workers: GLM-5.2, the model that writes the bulletins, so an article keeps the house voice.
+    # Writer and reviewer are the same model in separate sessions. What separates them is a fresh
+    # context and the task file each one is handed, not a different model.
+    writer:
+        provider: ollama
+        extensions: [supabaseBridge, systemPrompt, context, baseTools, research, approval, compaction, sessionMeta, selfHeal]
+
+    reviewer:
+        provider: ollama
+        extensions: [supabaseBridge, systemPrompt, context, baseTools, research, approval, compaction, sessionMeta, selfHeal]
+
+# ------------------------------------------------------------------------------
+# Providers
+# ------------------------------------------------------------------------------
+
+providers:
+    claude:
+        permissionMode: auto
+        autoCompactEnabled: true
+        autoCompactWindow: 300000
+        models:
+            claude-opus-5-5:
+        # Delegation goes through botbandit's sub-agents, so it shows on the web and runs on GLM,
+        # not through Claude's own Agent tool.
+        disallowedTools: [Agent]
+
+    ollama:
+        models:
+            glm-5.2:cloud:
+                promptGuidance: "Always answer in English, never in Chinese."
+                enableThinking: max
+        baseURL: https://llm.x.heippa.de
+        basicAuth:
+            username: env:OLLAMA_BASIC_AUTH_USERNAME
+            password: env:OLLAMA_BASIC_AUTH_PASSWORD
+
+    compact-agent:
+        baseProvider: ollama
+        models:
+            glm-5.3-flash:cloud:
+                promptGuidance: "Always answer in English, never in Chinese."
+                enableThinking: max
+
+# ------------------------------------------------------------------------------
+# Extensions
+# ------------------------------------------------------------------------------
+
+extensions:
+    systemPrompt:
+    context:
+    sessionMeta:
+    selfHeal:
+    documents:
+    terminalTools:
+    browser:
+
+    baseTools:
+        filesystem:
+        shell:
+        # The default engine (`openai-codex`) reads a ChatGPT login from `<home>/openai-auth.json`,
+        # and this home has none. `codex` runs the Codex CLI with its own login instead: slower per
+        # search, but no second copy of an OAuth token for two daemons to refresh against each other.
+        webSearch:
+            engine: codex
+
+    research:
+        mode: fixed
+        githubToken: env:CODE_BANDIT_GH_TOKEN
+
+    compaction:
+        provider: compact-agent
+
+    memory:
+        provider: compact-agent
+
+    subAgents:
+        agents:
+            writer:
+                profile: writer
+                description: |
+                    Writes or revises one article under articles/. Hand it tasks/write-article.md and
+                    the operator's brief. Powered by GLM-5.2.
+            reviewer:
+                profile: reviewer
+                description: |
+                    Fact-checks and proofreads one article in a fresh context. Hand it
+                    tasks/review-article.md and never the writer's reasoning. Powered by GLM-5.2.
+
+    # Anything not listed parks for a decision: the manager's agent_approve for a sub-agent, the
+    # operator on the web for the manager. Committing and pushing are deliberately absent: pushing
+    # main publishes the site.
+    approval:
+        rules:
+            - { match: fs_read, action: allow }
+            - { match: fs_ls, action: allow }
+            - { match: grep, action: allow }
+            - { match: fs_write(articles/*), action: allow }
+            - { match: fs_patch(articles/*), action: allow }
+            - { match: fs_write(reviews/*), action: allow }
+            - { match: fs_patch(reviews/*), action: allow }
+            - { match: bash(pnpm run doctor*), action: allow }
+            - { match: bash(pnpm run evidence*), action: allow }
+            - { match: bash(pnpm run build), action: allow }
+            - { match: bash(pnpm run ok*), action: allow }
+            - { match: bash(git status*), action: allow }
+            - { match: bash(git diff*), action: allow }
+            - { match: bash(git log*), action: allow }
+            - { match: bash(git show*), action: allow }
+            - { match: bash(ls *), action: allow }
+            - { match: bash(cat *), action: allow }
+
+    supabaseBridge:
+        agentName: Newsroom
+        url: env:CODE_BANDIT_SERVER_URL
+        pat: env:CODE_BANDIT_SERVER_PAT
+        terminalEnabled: true
+        # Mirrors the shared vault into <home>/docs. The vault also holds the DB-synced bulletin
+        # store that AGENTS.md warns about: never copy a bulletin out of it into this repository.
+        syncDocuments: true
+        sessionTools: true
+        sessionSend: true
+        fsBrowserRoots:
+            - ~/projekte/ai-morning-bulletin

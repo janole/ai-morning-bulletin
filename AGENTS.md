@@ -313,6 +313,11 @@ shell wraps it, not which design they use.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
+- `newsroom/botbandit.config.yaml` — a second agent, "Newsroom", for articles: a Claude
+  manager with GLM-5.2 writer and reviewer sub-agents, reachable from the botbandit web page.
+  Its `home:` key (`~/.botbandit-newsroom`) gives it an identity of its own. Start it
+  **from `newsroom/`**: from the repository root you get the bulletin's config instead.
+  Experimental; the file's header says how to run it.
 - `tasks/update-ai-morning-bulletin.md` — what that agent is told to do.
 - `site.config.ts` — name, description, repository, footer, `noindex`. Edit this,
   not the layouts.
