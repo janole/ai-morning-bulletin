@@ -3,13 +3,12 @@
 #
 # Start it from THIS directory, not the repository root:
 #
-#     cd newsroom && boba daemon            # foreground; run it in a tmux window
+#     cd newsroom && boba daemon            # foreground: logs in this terminal, Ctrl-C stops it
+#     cd newsroom && boba daemon restart    # background: starts it, or restarts it if running
 #     cd newsroom && boba daemon status     # or: stop / logs
 #
-# `boba daemon restart` would start it in the background, but in the npm-installed boba 0.0.30
-# the background process dies at once with "too many arguments. Expected 0 arguments but got 2"
-# (apparently daemon/spawn.ts passing argv[1] along; not yet confirmed). Until that
-# is fixed, run the daemon in the foreground.
+# Every one of these has to run from this directory. Anywhere else, `boba` finds a different
+# config and talks to a different daemon. Background start needs boba 0.0.31 or later.
 #
 # The repository root has its own botbandit.config.yaml, the bulletin's, and botbandit loads the
 # first config it finds in the working directory. From the root you get the bulletin config; from
