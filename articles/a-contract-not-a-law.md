@@ -1,7 +1,7 @@
 ---
 title: "A Contract, Not a Law"
 subtitle: "A private contract held where no law did — and the government banned the vendor"
-excerpt: On 28 February 2026, a U.S. missile struck an Iranian school, killing more than 120 children. A Pentagon review tied AI overreliance to the deaths. Anthropic had refused to let Claude be used for autonomous lethal targeting, and the Pentagon banned the company for it. A court ruled the ban illegal; the government is appealing. Every public brake on AI in a kill chain is advisory or unbuilt. The one control that held was a private contract.
+excerpt: On 28 February 2026, a U.S. missile struck an Iranian school, killing more than 120 children. A Pentagon review tied AI overreliance to the deaths. A day earlier, the government had banned Anthropic, which refused to let Claude be used for autonomous lethal targeting. A court later ruled the ban illegal. Every public brake on AI in a kill chain is advisory or unbuilt. The one control that held was a private contract.
 date: 2026-09-23
 tags:
   - ai-policy
@@ -87,7 +87,7 @@ Defense Secretary Pete Hegseth reportedly gave Anthropic an ultimatum to accept 
 
 The strike on the Iranian school came the next day.
 
-A federal judge later ruled the ban illegal. The government is appealing. And every public mechanism that could prevent the next strike — a bilateral incident channel, a kill-switch order, an advisory body — is advisory, has no operator, or has not been built.
+A federal judge later ruled the ban illegal. The government has appealed an earlier ruling in the case and is expected to appeal this one. And every public mechanism that could prevent the next strike — a bilateral incident channel, a kill-switch order, an advisory body — is advisory, has no operator, or has not been built.
 
 **The only binding limit on how a frontier lab's AI could be used in military targeting was not a law. It was a private contract — and the government banned the vendor who wrote it.**
 
@@ -135,7 +135,7 @@ The same week, OpenAI announced an Advisory Group on Mathematics and Artificial 
 
 And the one public mechanism with actual teeth — Section 1 of the Sherman Act — was pointed the other way. On 18 September 2026, four consumers filed *Buist v. Anthropic PBC*, No. 3:26-cv-10693, in the Northern District of California, accusing Anthropic, OpenAI, SpaceXAI and Google of colluding to slow AI development ([Bloomberg Law](https://news.bloomberglaw.com/ip-law/openai-anthropic-google-spacexai-hit-with-antitrust-lawsuit) · [CBS News](https://www.cbsnews.com/news/ai-slowdown-lawsuit-openai-anthropic-google/)). The suit treats public calls to slow down as evidence of an unlawful agreement. The law with teeth punishes the attempt to restrain; the law without teeth proposes to study it.
 
-So the enumeration is short. Every public brake on AI in a kill chain is one of three things: a proposal with no operator, a framework with no enforcement, or a lawsuit that punishes slowing down. **The one mechanism that actually constrained AI use in military targeting was a private contract — and the government tried to remove it, a court ruled that removal illegal, and the government is appealing.**
+So the enumeration is short. Every public brake on AI in a kill chain is one of three things: a proposal with no operator, a framework with no enforcement, or a lawsuit that punishes slowing down. **The one mechanism that actually constrained AI use in military targeting was a private contract — and the government tried to remove it, a court ruled that removal illegal, and the government has appealed an earlier ruling in the case.**
 
 ## The objection: the system worked
 
