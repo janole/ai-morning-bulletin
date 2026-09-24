@@ -52,11 +52,17 @@ The full flow:
 
 Step 2 is what makes the reviewer's changes a readable diff.
 
+A revision (see **Revision mode**) runs the same flow on an existing slug. In step 1 this
+task rewrites `articles/<slug>.md` and appends `## Revision N` to its review log. In step 2
+the commit reads *"Revise <slug>: <new thesis in a few words>"*. In step 3 the reviewer
+picks the article up again because the log's last section is a revision.
+
 ## What you may touch
 
 - `articles/<slug>.md`: **a new file only.** Check with `fs_ls articles` that the slug is
   free. The policy allows `fs_write` anywhere under `articles/`, so this task's rule is the
-  only thing that keeps you from overwriting a published piece.
+  only thing that keeps you from overwriting a published piece. The one exception is
+  **Revision mode**, which rewrites exactly the slug it was handed.
 - `reviews/articles/<slug>.md`, which you create (see **The selection record**).
 - Not `briefs/`. The brief is the operator's to write and delete.
 
@@ -81,6 +87,57 @@ search. Keep that in mind when you check a source.
    throughout.
 4. The `title` and `subtitle` of every file in `articles/`, so you do not write a thread
    that already has an article.
+
+## Revision mode
+
+**Only when you are handed a revision:** a slug that exists under `articles/`, **and** a
+*finding*, meaning the reason the argument must change, with its sources. They come in the
+instructions that started this run. `run-task` passes nothing but this file, so an
+unattended run never enters this mode. A slug without a finding, a finding without a slug,
+or a slug that does not exist is not a revision. Run the task as if neither had been given,
+and say so in your report.
+
+In revision mode:
+
+- **Skip *Choosing the thread*.** The thread is chosen. Everything else still applies:
+  *Read first*, *Research* (from the finding outward, then the archive), *Writing*, the
+  hedges, and the doctor and build steps.
+- **Test the finding; do not just adopt it.** Check its sources yourself before you cite
+  them. If you were given a suggested new thesis, it is one reading, not an instruction.
+  You may find a better one, or conclude the finding is wrong, and say which.
+- **Rewrite that one file** with `fs_write`, keeping the slug. The thesis, structure,
+  `title`, `subtitle` and `excerpt` may all change. Change the `title` or `subtitle` only
+  if the new thesis makes it false, and say so in the revision record. Keep `date` as it
+  is.
+- **Do not quietly drop an earlier correction.** Read the review log's `## Editor` section
+  and every fact-check before you write. Each correction listed there stays in the new
+  text, unless the finding shows it wrong. If so, say which and why in the revision record.
+- **Append the revision record** to `reviews/articles/<slug>.md` with `fs_patch`, below
+  everything already there. Do not touch the earlier sections. `N` is one more than the
+  highest `## Revision` already in the log, or 1:
+
+```markdown
+## Revision N
+
+**Revised:** YYYY-MM-DD
+
+**Finding:** <one paragraph: what was wrong and the sources that show it>
+
+**Old thesis:** <the one sentence from Selection, or the last revision>
+
+**New thesis:** <the one sentence>
+
+**Cut:** <what came out, and why>
+
+**Added:** <what went in>
+
+**New sources:** <every URL added to `sources`, one per line>
+
+**Title, subtitle, excerpt:** <unchanged, or what changed and why>
+```
+
+Add timeline rows for any new dates under the record, as a `### Timeline` table in the same
+shape as the original. Do not edit the original table.
 
 ## Choosing the thread
 
@@ -277,7 +334,7 @@ The timeline is the part the fact-checker will use. Include every date the artic
 2. **Read** everything under **Read first**.
 3. **Choose the thread**, inside the brief's theme if there is a current one, and test the
    candidates. If none passes, go to **Post-run** and
-   write nothing.
+   write nothing. In **Revision mode**, skip this step and read the review log instead.
 4. **Research**, and write the timeline down as you build it.
 5. **Draft** the article.
 6. **Verify what only you can.** `doctor:articles` counts what can be counted, so spend your
@@ -291,7 +348,8 @@ The timeline is the part the fact-checker will use. Include every date the artic
      the bulletin know what it is?
    - Is every URL copied from `bulletins/` or from one of your own tool results? Never
      build one.
-7. **Write** `articles/<slug>.md` and `reviews/articles/<slug>.md`.
+7. **Write** `articles/<slug>.md` and `reviews/articles/<slug>.md`. In **Revision mode**,
+   overwrite the article and append `## Revision N` to the log.
 8. **Check it:** `pnpm run doctor:articles -- --only=<slug>`. Errors fail the run; fix
    them. Read each warning and decide. They are editorial; do not silence one reflexively.
 9. **Prove it renders:** `pnpm run build`. If either step fails, fix your article and run
@@ -304,3 +362,6 @@ The timeline is the part the fact-checker will use. Include every date the artic
   one sentence; the candidates passed over; and whether `doctor:articles` and the build
   passed. If you wrote nothing, report the candidates and the test each one failed. That is
   the evidence the trigger is tuned from.
+- **In a revision, report instead:** the slug, the revision number, the old thesis and the
+  new one, whether the `title` or `subtitle` changed and why, any earlier correction you
+  reversed, and whether `doctor:articles` and the build passed.

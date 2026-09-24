@@ -2,9 +2,9 @@
 
 An article surface exists, three articles are published, and `docs/article-contract.md`
 says what a valid one looks like. **Two tasks write them, and they run by hand:**
-`tasks/write-article.md` chooses a thread (or declines to) and writes one new file, and
-`tasks/review-article.md` fact-checks and proofreads it in a fresh session. **Nothing
-schedules them.**
+`tasks/write-article.md` chooses a thread (or declines to) and writes one new file, or,
+handed a slug and a finding, revises that one; `tasks/review-article.md` fact-checks and
+proofreads it in a fresh session. **Nothing schedules them.**
 
 This records why, and what the tasks were built from, so a later reader can tell "decided
 against for now" from "nobody has thought about it".

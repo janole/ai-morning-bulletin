@@ -174,6 +174,8 @@ asserts things its sources do not support.
 
 **Two tasks write and review them, run by hand.** `tasks/write-article.md` picks a thread
 (or declines to), researches it from `bulletins/` outward and writes one new file.
+Handed a slug and a finding instead, it revises that one article and appends
+`## Revision N` to its review log.
 `tasks/review-article.md` then fact-checks, proofreads and re-checks hedges in a fresh
 session, logging to `reviews/articles/<slug>.md`. There is no schedule on purpose: the
 trigger is fitted to one example, and each run's selection record is the evidence for
