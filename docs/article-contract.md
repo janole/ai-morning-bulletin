@@ -115,7 +115,16 @@ is a good hed.
 
 Markdown, compiled as MDX and **not entity-escaped**, which is the one way an article
 differs from a bulletin in how it is processed. That is deliberate: an article may use
-`<PullQuote>`, `<Figure>` and `<Note>`, and escaping would turn a component into text.
+`<PullQuote>` and `<Note>`, and escaping would turn a component into text.
+
+**No `<Figure>`, for now.** The theme still has one, but the only figure an article ever
+carried — a diagram in `a-tool-not-a-person` — was not up to the standard of the prose
+around it, and it was removed along with its SVG. Until figures are made to a standard,
+articles are text. Two things enforce it: `tasks/write-article.md` forbids the component,
+and `/articles/<slug>/article.md`, the plain-markdown form of each article, fails the build
+on any component it cannot render as markdown, `<Figure>` included. Lifting the rule means
+teaching `app/markdown-source.ts` a figure, with an absolute image URL — a root-relative
+one loses `basePath` outside the page.
 
 The cost is that a bare `<` or `{` in prose is a JSX opener and fails `pnpm run build`
 with an error that names no source file. `doctor:articles` catches those first, with the

@@ -12,7 +12,7 @@ export function generateStaticParams()
 
 /**
  * An article as plain markdown: its frontmatter rendered as a heading and a source list,
- * its MDX blocks as their markdown equivalents. See `app/markdown-source.ts`.
+ * its `Note` and `PullQuote` blocks as blockquotes. See `app/markdown-source.ts`.
  *
  * A folder named `article.md` beside the page rather than `/articles/<slug>.md`: that URL
  * would need a second dynamic segment at the page's level, and Next refuses two slug names
@@ -21,8 +21,6 @@ export function generateStaticParams()
 export async function GET(_request: Request, props: { params: Promise<{ slug: string }> })
 {
     const { slug } = await props.params;
-    // Absolute, because a root-relative figure path loses `basePath` outside the page.
-    const markdown = articleMarkdown(readArticle(slug)!, process.env.NEXT_PUBLIC_SITE_URL ?? "");
 
-    return new Response(markdown, { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
+    return new Response(articleMarkdown(readArticle(slug)!), { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
 }

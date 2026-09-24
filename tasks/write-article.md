@@ -316,8 +316,8 @@ and not a target: six `##` sections, about twenty sources, one `<PullQuote>`, on
   Do not add a `## Sources` heading in the body. `docs/citation-affordance.md` explains why
   the three articles differ; follow the reference.
 - **Bold at most four sentences**, and only the conclusions the piece rests on.
-- **No `# heading`** in the body; the page renders the title. **No `<Figure>`:** it needs a
-  file in `public/`, which you cannot write. `<PullQuote>` and `<Note>` are available.
+- **No `# heading`** in the body; the page renders the title. **No `<Figure>`:** articles carry
+  no figures for now (`docs/article-contract.md`). `<PullQuote>` and `<Note>` are available.
 - **A bare `<` or `{` in prose breaks the MDX build.** Write "less than" or use a code span.
 
 ## The selection record

@@ -56,12 +56,6 @@ Former FTC chair Lina Khan said the company and its executives, under laws alrea
 
 The third answer is the one that matters most, and it is the one nobody argued about.
 
-<Figure
-    src="/articles/three-answers.svg"
-    alt="Three columns — Khan's FTC Act theory, the Ninth Circuit's CFAA ruling, and the RubyGems retrospective — resolving to the firm, the user and nobody, all resting on a dashed band labelled attribution."
-    caption="Three frameworks, three defendants, one shared assumption."
-/>
-
 ## What Khan actually said
 
 The story that travelled was "handcuffs for AI CEOs." That framing comes from *The Register*'s headline, and it is a reasonable gloss on the mood but a poor description of the argument.

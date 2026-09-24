@@ -6,8 +6,6 @@ import { describe, expect, it } from "vitest";
 import { type Article, readArticles } from "./(article)/article-source";
 import { articleMarkdown, bulletinMarkdown } from "./markdown-source";
 
-const SITE = "https://example.github.io/ai-morning-bulletin";
-
 function article(overrides: Partial<Article> = {}): Article
 {
     return {
@@ -50,7 +48,7 @@ describe("articleMarkdown", () =>
 {
     it("renders the header and a numbered source list, and leaves out excerpt and tags", () =>
     {
-        const markdown = articleMarkdown(article(), SITE);
+        const markdown = articleMarkdown(article());
 
         expect(markdown).toBe([
             "# The Hed",
@@ -62,7 +60,7 @@ describe("articleMarkdown", () =>
         ].join("\n\n"));
     });
 
-    it("rewrites Note, PullQuote and Figure as plain markdown", () =>
+    it("rewrites Note and PullQuote as plain markdown", () =>
     {
         const body = [
             "<Note kind=\"caution\" label=\"Alleged\">",
@@ -78,32 +76,25 @@ describe("articleMarkdown", () =>
             "<PullQuote cite=\"The gap\">",
             "Louder.",
             "</PullQuote>",
-            "",
-            "<Figure",
-            "    src=\"/articles/chart.svg\"",
-            "    alt=\"A chart\"",
-            "    caption=\"What it shows.\"",
-            "/>",
         ].join("\n");
 
-        const markdown = articleMarkdown(article({ body }), SITE);
+        const markdown = articleMarkdown(article({ body }));
 
         expect(markdown).toContain("> **Alleged**\n>\n> First line.\n>\n> Second line.");
         expect(markdown).toContain("> **Key point**\n>\n> Keyed.");
         expect(markdown).toContain("> Louder.\n>\n> — The gap");
-        expect(markdown).toContain(`![A chart](${SITE}/articles/chart.svg)\n\n*What it shows.*`);
     });
 
     it("refuses a component it has no markdown form for", () =>
     {
-        expect(() => articleMarkdown(article({ body: "<Aside>\nHi\n</Aside>\n" }), SITE)).toThrow("<Aside>");
+        expect(() => articleMarkdown(article({ body: "<Figure src=\"/a.svg\" alt=\"\" />\n" }))).toThrow("<Figure>");
     });
 
     it("renders every article in articles/ with no JSX left and every source listed", () =>
     {
         for (const piece of readArticles())
         {
-            const markdown = articleMarkdown(piece, SITE);
+            const markdown = articleMarkdown(piece);
 
             expect(markdown, piece.slug).toMatch(new RegExp(`^# ${piece.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\n`));
             expect(markdown, piece.slug).not.toMatch(/^<\/?[A-Z]/m);

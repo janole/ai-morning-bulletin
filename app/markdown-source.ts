@@ -26,12 +26,13 @@ function quote(text: string): string
 }
 
 /**
- * The three Swiss blocks rewritten as the plain markdown nearest to what they render.
+ * `Note` and `PullQuote` rewritten as the plain markdown nearest to what they render.
  *
  * Throws on any other capitalised tag: a new component should be taught here, not
- * shipped to a `.md` reader as raw JSX.
+ * shipped to a `.md` reader as raw JSX. That includes `Figure`, which articles do not use
+ * for now (see `docs/article-contract.md`).
  */
-function plainBlocks(body: string, siteUrl: string): string
+function plainBlocks(body: string): string
 {
     const plain = body
         .replace(/^<Note\b([^>]*)>\n([\s\S]*?)\n<\/Note>$/gm, (_match, tag: string, content: string) =>
@@ -46,14 +47,6 @@ function plainBlocks(body: string, siteUrl: string): string
             const { cite } = attributes(tag);
 
             return quote(cite ? `${content}\n\n— ${cite}` : content);
-        })
-        .replace(/^<Figure\b([\s\S]*?)\/>$/gm, (_match, tag: string) =>
-        {
-            const { src = "", alt = "", caption, credit } = attributes(tag);
-            const url = src.startsWith("/") ? `${siteUrl}${src}` : src;
-            const line = [caption, credit].filter(Boolean).join(" ");
-
-            return line ? `![${alt}](${url})\n\n*${line}*` : `![${alt}](${url})`;
         });
 
     const leftover = /^<([A-Z]\w*)/m.exec(plain);
@@ -73,7 +66,7 @@ function plainBlocks(body: string, siteUrl: string): string
  * and its footer citations exist only in `sources:`. `excerpt` and `tags` are left out:
  * the one is the body in brief, the other is navigation.
  */
-export function articleMarkdown(article: Article, siteUrl: string): string
+export function articleMarkdown(article: Article): string
 {
     const header = [
         `# ${article.title}`,
@@ -90,5 +83,5 @@ export function articleMarkdown(article: Article, siteUrl: string): string
 
     const footer = sources.length > 0 ? `\n\n## Sources\n\n${sources.join("\n")}` : "";
 
-    return `${header}\n\n${plainBlocks(article.body, siteUrl).trim()}${footer}\n`;
+    return `${header}\n\n${plainBlocks(article.body).trim()}${footer}\n`;
 }
