@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { bulletinMarkdown } from "../../../markdown-source";
+
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -17,7 +19,8 @@ export function generateStaticParams()
 }
 
 /**
- * An edition's authored markdown from `bulletins/`, not the escaped MDX in `content/`.
+ * An edition's authored body from `bulletins/`, not the escaped MDX in `content/`, and
+ * without the frontmatter, which is written for the next run rather than a reader.
  *
  * Under `/bulletins/` rather than beside the page at `/<date>/`, because the bulletin pages
  * are a required catch-all and nothing can be nested after one. Only the params listed
@@ -29,5 +32,5 @@ export async function GET(_request: Request, props: { params: Promise<{ file: st
     const { file } = await props.params;
     const source = fs.readFileSync(path.join(BULLETINS, `ai-morning-bulletin-${file}`), "utf8");
 
-    return new Response(source, { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
+    return new Response(bulletinMarkdown(source), { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
 }

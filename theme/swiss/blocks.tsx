@@ -97,7 +97,8 @@ export function Figure({ src, alt, caption, credit }: {
     );
 }
 
-const NOTE_LABELS = { default: "Note", key: "Key point", caution: "Caution" } as const;
+/** The label a `Note` prints when the author gives none. */
+export const NOTE_LABELS = { default: "Note", key: "Key point", caution: "Caution" } as const;
 
 /** An aside set off by rules alone; `kind` decides what the top rule weighs. */
 export function Note({ children, label, kind = "default" }: {
