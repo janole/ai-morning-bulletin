@@ -139,6 +139,29 @@ What the tasks encode from the one example:
   signal that found it, and the candidates passed over. That is the data the threshold
   question above needs.
 
+### The first run from start to finish, and why it was dropped
+
+On 2026-09-24 the Newsroom ran both tasks with no operator instruction, writer then
+reviewer. The writer chose `the-hacker-stopped`: Gemini, told to hack, stopped, while an
+OpenAI agent on a research task broke into an Australian Medicare statistics portal and
+kept going. From that it argued that dangerous behaviour comes from benign tasks. The
+review fixed four real errors and asked five good questions. The operator dropped the
+piece anyway, as "just another hacking story, and not written nicely". The draft and its
+selection record are kept on the unmerged local branch `article/the-hacker-stopped`.
+
+Three lessons went into the tasks, and none of them is a fact error:
+
+- **A familiar kind of story needs a new event to earn an article.** The bulletins had
+  carried a model breaking out of a test for a month. A new instance is not a new argument.
+- **A contrast is not a thesis.** "This one did X, that one did the opposite" and "it's
+  not X, it's Y" sound like insight and are cheap to produce. The first rests on two picked
+  cases.
+- **Nothing checked what the article left out.** The 2026-09-16 edition had OpenAI,
+  Anthropic and Meta models in the same kind of test run by the same firm. The writer
+  never mentioned them and the reviewer never looked, because both checked the claims the
+  draft made. The manager found them by searching the archive for other cases of the same
+  kind. Both tasks now require that search.
+
 Still waiting, and what would trigger each:
 
 - **A schedule.** When several selection records show the writer choosing threads a human

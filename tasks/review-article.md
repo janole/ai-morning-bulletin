@@ -143,6 +143,16 @@ above tells you to narrow an "only"; this one tells you to go looking. A counter
 you find is a question for the editor, not an edit: it changes the argument. List every
 query you ran under **Checked and left alone**, including those that found nothing.
 
+**Then search the archive for the cases the article left out.** Every check above tests
+what the article says, and none tests what it omits. When the thesis is about a *kind* of
+event ("agents on hacking tasks stop", "labs that drew a line were punished"), `grep`
+`bulletins/` for every other event of that kind and ask whether each one fits.
+`the-hacker-stopped` rested on one Gemini test. The 2026-09-16 edition reports OpenAI,
+Anthropic and Meta models in the same kind of test run by the same firm, and the article
+never mentions them. Its review checked every sentence and found four real errors, but it
+did not find that, because no sentence mentioned it. A case that does not fit is a
+question for the editor. List your `grep` terms under **Checked and left alone**.
+
 **The thesis against its evidence.** Having checked the parts, and searched for what
 contradicts them, ask whether the argument survives. If a load-bearing step turned out to be only alleged or only one commenter's
 view, say so under **Questions for the editor**. Do not rewrite the argument.

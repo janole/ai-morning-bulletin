@@ -193,8 +193,24 @@ Choose between two and four candidates, then test each one:
 - **Does the archive hold the primary sources?** You need the filings, official posts and
   named reporting, not only thread comments. A thesis that rests on one HN comment is one
   commenter's view.
+- **Is it a story the bulletins have not already told many times?** Count the editions
+  that carry the same kind of story, not the same `coverage` id: another model breaking out
+  of a test, another price cut, another lawsuit. If it is a familiar kind, the article
+  needs something groundbreaking: an event that changes what the earlier ones meant, not
+  one more instance of them. The operator dropped `the-hacker-stopped` on 2026-09-24 as
+  "just another hacking story", after a month of bulletins full of them.
+- **Is the thesis more than a contrast?** Two templates are banned as the spine of an
+  article: *"this one did X, that one did the opposite"* and *"it's not X, it's Y"*. Both
+  sound like insight and are cheap to produce. The first rests on two picked cases and
+  hides every case that fits neither; the second knocks down a view nobody stated. If the
+  thesis only works as one of these, it is not an argument yet.
+- **Does every case of that kind in the archive fit?** A thesis about a kind of event
+  ("agents told to hack stop") is a claim about all of them. `grep` the archive for the
+  others before choosing. `the-hacker-stopped` rested on Gemini stopping, and the
+  2026-09-16 edition held three more models in the same kind of test that it never
+  mentioned.
 
-If no candidate passes all three, **stop.** Do not write an article. Report the candidates
+If no candidate passes all six, **stop.** Do not write an article. Report the candidates
 and the test each one failed. There is no quota to meet: two articles a day was argued down
 to a trigger because a writer held to a quota it cannot meet honestly will pad, and padding
 an argument means asserting what the sources do not support.
@@ -206,7 +222,7 @@ theme in the instructions that start this run: a theme, a question, or a hunch a
 sometimes with editions, names or ledger ids to start from. Without one, choose as above.
 
 - **It narrows the search; it does not skip the tests.** Draw your candidates from inside
-  the theme, then apply the same three tests. A hunch at a thesis is a candidate like any
+  the theme, then apply the same six tests. A hunch at a thesis is a candidate like any
   other, and it can fail.
 - **Declining is still allowed, and it is the answer that matters most here.** A topic
   chosen in advance is exactly how padding starts: the piece has to exist, so the argument
@@ -251,6 +267,9 @@ and not a target: six `##` sections, about twenty sources, one `<PullQuote>`, on
 - **Repeat a phrase because it is precise, not as a refrain.** Two or three uses of the
   phrase the argument turns on is emphasis. Fourteen is a tic.
 - **No signpost sentences.** Delete any sentence that announces what the next one will show.
+- **No "not X, but Y" as a device.** Say Y. Deny X only when someone named actually claimed
+  it, and name them. The same goes for paired opposites ("one stopped, the other kept
+  going") used as a rhythm. The rejected draft of `the-hacker-stopped` was built from them.
 - **A `<PullQuote>` is read out of context.** It names its own subjects. "The one that
   asked for more" means nothing to someone who has not read the paragraph around it.
 - **A framing phrase is a claim.** "Two labs drew red lines on the same day" says both
