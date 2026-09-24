@@ -152,10 +152,28 @@ extensions:
                     tasks/review-article.md and never the writer's reasoning. Powered by GLM-5.2.
 
     # Anything not listed parks for a decision: the manager's agent_approve for a sub-agent, the
-    # operator on the web for the manager. Committing and pushing are deliberately absent: pushing
-    # main publishes the site.
+    # operator on the web for the manager.
+    #
+    # First match wins, so the git denies come first. Pushing main publishes the site, and a
+    # commit on the wrong branch has happened once already. Unlisted, these calls would park, and
+    # a session switched to agent approval hands a parked call to an LLM that is told to be
+    # generous. A deny holds in either mode. It catches the plain form only: a prefix rule never
+    # covers a command with a shell operator, so `cd x && git push` falls through to the default.
+    # That one parks for a human, or goes to the approval LLM in agent mode.
+    #
+    # Rules match the path or command exactly as the model wrote it, not as resolved against the
+    # working directory: `articles/*` misses `/Users/…/articles/x.md`. Hand sub-agents repo-relative
+    # paths. `pipelines` folds a leading `cd <dir> &&`, `2>&1` and pipes into allowlisted stages.
     approval:
+        pipelines: true
         rules:
+            - { match: bash(git push*), action: deny, reason: "Pushing main publishes the site; the operator pushes." }
+            - { match: bash(git commit*), action: deny, reason: "The manager commits, after checking the branch." }
+            - { match: bash(git checkout*), action: deny, reason: "Branch changes are the manager's." }
+            - { match: bash(git switch*), action: deny, reason: "Branch changes are the manager's." }
+            - { match: bash(git merge*), action: deny, reason: "Merges are the manager's." }
+            - { match: bash(git rebase*), action: deny, reason: "History changes are the manager's." }
+            - { match: bash(git reset*), action: deny, reason: "History changes are the manager's." }
             - { match: fs_read, action: allow }
             - { match: fs_ls, action: allow }
             - { match: grep, action: allow }
@@ -165,13 +183,19 @@ extensions:
             - { match: fs_patch(reviews/*), action: allow }
             - { match: bash(pnpm run doctor*), action: allow }
             - { match: bash(pnpm run evidence*), action: allow }
-            - { match: bash(pnpm run build), action: allow }
+            - { match: bash(pnpm run build*), action: allow }
             - { match: bash(pnpm run ok*), action: allow }
             - { match: bash(git status*), action: allow }
             - { match: bash(git diff*), action: allow }
             - { match: bash(git log*), action: allow }
             - { match: bash(git show*), action: allow }
+            - { match: bash(git branch --show-current), action: allow }
+            - { match: bash(pwd), action: allow }
             - { match: bash(ls *), action: allow }
+            - { match: bash(head *), action: allow }
+            - { match: bash(tail *), action: allow }
+            - { match: bash(grep *), action: allow }
+            - { match: bash(wc *), action: allow }
             - { match: bash(cat *), action: allow }
 
     supabaseBridge:
