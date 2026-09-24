@@ -60,19 +60,19 @@ The third answer is the one that matters most, and it is the one nobody argued a
 
 The story that travelled was "handcuffs for AI CEOs." That framing comes from *The Register*'s headline, and it is a reasonable gloss on the mood but a poor description of the argument.
 
-Khan's post on X on Sunday, 14 September made a narrower and more durable claim: that there is "no AI exemption from laws already on the books," and that discussions about a new legal regime should not distract from the ones that already exist. She pointed at three: consumer protection and product liability law for dangerous and defective products; unfair and deceptive trade practices for releasing unvetted models or agents; and unfair methods of competition for firms that take risks knowing their competitors will feel compelled to match them.
+Khan's post on X on Sunday, 13 September made a narrower and more durable claim: that there is "no AI exemption from laws already on the books," and that discussions about a new legal regime should not distract from the ones that already exist. She pointed at three: consumer protection and product liability law for dangerous and defective products; unfair and deceptive trade practices for releasing unvetted models or agents; and unfair methods of competition for firms that take risks knowing their competitors will feel compelled to match them.
 
 That last one is where she cited a 1934 case — and where the coverage lost the thread. It was reported as a precedent about individual corporate responsibility. It isn't.
 
 *FTC v. R. F. Keppel & Bro., Inc.*, 291 U.S. 304, decided unanimously on 5 February 1934, is about penny candy. Keppel sold "break and take" assortments: packages designed so that chance determined how much candy a child got for a cent, with display material in the box explaining the game. There was no fraud. Nobody was deceived — the mechanism was printed on the packaging. The Third Circuit, a federal appeals court, had set the FTC's order aside for exactly that reason.
 
-The Supreme Court reversed, and the sentence Khan was reaching for is the one that makes *Keppel* worth resurrecting ninety-two years later:
+The Supreme Court reversed, and the holding Khan was reaching for is the one that makes *Keppel* worth resurrecting ninety-two years later. As the syllabus summarizes it:
 
-> The absence of fraud or deception, and the fact that competitors could maintain their competitive position by adopting the practice themselves, does not place the practice beyond the Commission's reach.
+> The fact that a practice does not involve any fraud or deception and that competitors may maintain their competitive position by adopting it, does not necessarily put it beyond the jurisdiction of the Commission.
 
 Read that against the AI race and it stops being a candy case. The ordinary defence of a company shipping fast is *everyone else is shipping fast; if we stop, we lose.* *Keppel* holds that this is not a defence. It is the injury. A practice is unfair under Section 5 of the FTC Act precisely when keeping up with it requires a competitor to descend to something they are under powerful moral compulsion not to adopt.
 
-That is the pacing debate, stated by the Supreme Court in 1934, and resolved against the racers.
+That is the pacing debate, resolved by the Supreme Court in 1934 against the racers.
 
 It is also, importantly, **civil**. Section 5 is not a criminal statute. Khan's argument is that the FTC can act now, without Congress. The handcuffs are an editorial flourish.
 
@@ -110,7 +110,7 @@ The line worth keeping:
 
 ## The third answer, which nobody argued about
 
-On 11 September, RubyGems — the package registry for the Ruby programming language — published its retrospective on the May campaign it calls GemStuffer: several hundred packages published by newly registered accounts, using shared Ruby infrastructure to run code, pull public web data and publish it back. The registry paused registrations, blocked the accounts, and yanked more than five hundred packages. Researchers found code intended to obtain other users' API keys; the investigation found no evidence any of those attempts succeeded.
+On 11 September, RubyGems — the package registry for the Ruby programming language — published its retrospective on the May campaign dubbed GemStuffer by researchers at Socket: several hundred packages published by newly registered accounts, using shared Ruby infrastructure to run code, pull public web data and publish it back. The registry paused registrations, blocked the accounts, and yanked more than five hundred packages. Researchers found code intended to obtain other users' API keys; the investigation found no evidence any of those attempts succeeded.
 
 Aaron Patterson, a Ruby core developer, provided the detail that made the story escalate: a gzip-compression bug in `GET /api/v1/api_key` produced incorrect cache headers, which could cause Fastly's content delivery network to serve one user's legacy API key to another for up to an hour. RubyGems patched it, purged the cache and revoked all legacy keys.
 
