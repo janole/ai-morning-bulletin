@@ -92,13 +92,23 @@ is in `.sessions/`, and it says so when there is none. Read the labels:
 
 - **`web_search`, or an official or primary page:** check that the snippet says what the
   article's sentence says, not something near it.
-- **Only `hackernews_thread, by <someone>`:** it is one commenter's claim. The article may
-  report it as that, once. It may not rest an argument on it.
+- **Only `hackernews_thread, by <someone>`, or a forum post:** it is one commenter's claim.
+  The article may report it as that, once, attributed to the commenter. A sentence that
+  states it as what the named party said or did is wrong: **cut it, or attribute it.** Do
+  not only flag it. That is an edit, not a question.
 - **Only `fs_read`:** earlier editions quoting themselves. That is the archive repeating a
   claim, not supporting it.
 - **Nothing, or no transcript:** search for it yourself with `web_search`. If you still
   cannot find it, cut it, or list it under **Questions for the editor** if the argument
   needs it.
+
+**Every "only", "one", "no" and "nothing".** "The only limit", "the one control that
+held", "no law requires": each is an absence claim, and an absence claim is true only if
+someone checked everywhere. Ask what the writer could have searched. If the rest is not
+public (another company's contract, a classified order), the sentence is claiming more
+than anyone can know. Narrow it to what was checked, as in "the only limit on the public
+record". This is the most common way a thesis overreaches, and it passes every other
+check because each fact in it is sourced.
 
 **Every source URL.** Each one must appear in `bulletins/` (search with the `grep` tool;
 the allowlist has no shell `grep`) or in a result you can reproduce with `web_search`. A
@@ -148,6 +158,12 @@ article, including the `excerpt`, and confirm each still reads as an allegation.
   sentence you would have written differently but is true and clear stays.
 - **When unsure, flag instead of fix.** A question costs the editor a minute. A confident
   wrong correction on a site that publishes on push costs a retraction.
+- **"Unsure" is about the fix, not the problem.** A claim with no outlet behind it, a date
+  the archive contradicts, or a "the government is appealing" that the evidence only calls
+  expected: you know how to fix each of these. Cut the claim, use the archive's date, or
+  write what the evidence says. The first review of `a-contract-not-a-law` found the first
+  two, fixed neither and wrote questions instead. It explained the third away. The editor
+  then made all three edits.
 
 ## The review log
 
