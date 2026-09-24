@@ -159,3 +159,17 @@
     text-wrap: balance;
 }
 
+/* On a phone the dek sits at its 24px minimum, where 1.08 leading and -0.03em tracking read
+   as pinched: Inter Tight is already condensed, and the tight values are optical correction
+   for 48px type. Here it gets text-like spacing and a step up, so it still leads the
+   standfirst under it. */
+@media (max-width: 44rem)
+{
+    .subtitle
+    {
+        font-size: max(var(--dek-floor), calc(1.625rem * var(--dek-scale)));
+        line-height: 1.22;
+        letter-spacing: -0.01em;
+    }
+}
+

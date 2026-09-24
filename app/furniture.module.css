@@ -874,6 +874,20 @@
     text-wrap: balance;
 }
 
+/* On a phone the clamp bottoms out at 20px, where the display face's tight setting pinches,
+   as it does on the article page's dek (`primitives.subtitle`). Same relief here, and a
+   third line, because the larger size wraps a two-line subtitle into three. */
+@media (max-width: 44rem)
+{
+    .heroDek
+    {
+        -webkit-line-clamp: 3;
+        font-size: 1.375rem;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+    }
+}
+
 /* The lead edition's standfirst, set as a paragraph rather than a caption: five lines
    against the listing's two, at reading size, in a measure it can be read across.
 
