@@ -84,3 +84,36 @@ Applied after the review, one commit each on the article branch:
 
 Also: the selection record's "Two editions, seven months apart" is wrong. 2026-08-28 and
 2026-09-23 are four weeks apart. It is left as written because it is the writer's record.
+
+## Revision 1
+
+**Revised:** 2026-09-24
+
+**Finding:** The article argued in about eight places that Anthropic's contract was "the only binding limit on the public record" on AI in military targeting. Two public limits were missed because the bulletin archive does not mention either: OpenAI's Pentagon agreement, announced 27 February 2026 (the same day Anthropic was banned), which published red lines on mass domestic surveillance and directing autonomous weapons systems (OpenAI, Axios); and DoD Directive 3000.09, "Autonomy in Weapon Systems," binding Pentagon policy since 2012, updated January 2023, which requires "appropriate levels of human judgment over the use of force" but does not ban autonomous weapons (DoD). Jessica Tillipman, a law dean at George Washington University, told MIT Technology Review that OpenAI's terms do "not give OpenAI an Anthropic-style, free-standing right to prohibit otherwise-lawful government use" — they restate existing law and policy (MIT Technology Review). All four sources were checked via web_search and verified.
+
+**Old thesis:** The only binding limit on how a frontier lab's AI could be used in military targeting was a private contract — and the government's response to that contract was to ban the vendor who wrote it, while every public mechanism that could prevent the next strike remains advisory, under appeal, or unbuilt.
+
+**New thesis:** The government did not choose between a lab with limits and a lab without them. It chose between a lab whose limits restated the law and a lab whose limits went beyond it — and it banned the one that went beyond.
+
+**Cut:** The claim that Anthropic's contract was "the only binding limit on the public record," which appeared in about eight places (excerpt, opening thesis, PullQuote, governance section bold, objection section, two "What to watch" items). The enumeration of advisory mechanisms that supported the old thesis's "every public mechanism is advisory" argument: OpenAI's math advisory group, OpenAI's global standards call, and the Buist antitrust lawsuit. These were load-bearing when the article claimed no public limit existed; they are not when the article acknowledges DoD Directive 3000.09. The original PullQuote ("A vendor's contractual red line was the one control on the record that did bind") was replaced because it restated the old thesis.
+
+**Added:** OpenAI's Pentagon agreement and its red lines (no mass domestic surveillance, no directing autonomous weapons systems), announced 27 February 2026 — the same day Anthropic was banned. OpenAI's cloud-only deployment argument. DoD Directive 3000.09 as the legal baseline: binding Pentagon policy since November 2012, reissued January 2023, requiring "appropriate levels of human judgment over the use of force" but not banning autonomous weapons. Tillipman's distinction: OpenAI's terms restate existing law and policy; Anthropic's gave a "free-standing right to prohibit otherwise-lawful government use." The contrast between Anthropic's refusal to accept an "all lawful use" provision and OpenAI's acceptance of the Pentagon's framework. Two new sections: "Two red lines on the same day" and "What the law requires, and what it does not."
+
+**New sources:**
+- https://openai.com/index/our-agreement-with-the-department-of-war/
+- https://www.axios.com/2026/02/27/pentagon-openai-safety-red-lines-anthropic
+- https://www.esd.whs.mil/portals/54/documents/dd/issuances/dodd/300009p.pdf
+- https://www.technologyreview.com/2026/03/02/1133850/openais-compromise-with-the-pentagon-is-what-anthropic-feared/
+
+**Title, subtitle, excerpt:** Title changed from "A Contract, Not a Law" to "The Limit Beyond the Law" — the old title claimed there was no law, and the new thesis acknowledges DoD Directive 3000.09 as a binding public limit, making "Not a Law" false. Subtitle unchanged: "Anthropic put a limit on military AI in its contract, and was banned for it" remains accurate under the new thesis; Anthropic did put a limit in its contract and was banned for it. Excerpt rewritten to include the OpenAI contrast, the DoD directive, and the new thesis.
+
+**Earlier corrections reversed:** The editor's correction that changed "the only binding limit" to "the only binding limit on the public record" is superseded by the finding, which shows two public limits the archive did not mention (OpenAI's agreement and DoD Directive 3000.09). The editor's other corrections are preserved: the Palantir position remains cut (no "reportedly argued" claim; Maven Smart System is mentioned factually as developed by Palantir); the appeal wording is maintained (the Ninth Circuit appeal, No. 26-2011, is of the March preliminary injunction; no notice of appeal of the 27 August merits ruling was found); the 27 February / 3 March date distinction is maintained (directive on 27 February, supply-chain-risk designation on 3 March).
+
+### Timeline
+
+| date | subject | event | reported in |
+| --- | --- | --- | --- |
+| 2012-11-21 | DoD | Issues Directive 3000.09, "Autonomy in Weapon Systems," establishing Pentagon policy on autonomous weapons | web search (DoD) |
+| 2023-01-25 | DoD | Reissues and updates Directive 3000.09; Section 1.2(a) requires "appropriate levels of human judgment over the use of force" | web search (DoD) |
+| 2026-02-27 | OpenAI | Announces Pentagon agreement with red lines: no mass domestic surveillance, no directing autonomous weapons systems | web search (Axios, OpenAI) |
+| 2026-03-02 | MIT Technology Review | Publishes Tillipman analysis: OpenAI's terms restate existing law, do not give Anthropic-style free-standing right to prohibit | web search (MIT Technology Review, GW Law) |
