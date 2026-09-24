@@ -41,8 +41,10 @@ whether one piece stands up alone.
 | `/YYYY-MM-DD/` | One morning's bulletin |
 | `/articles/` | The articles front: the newest piece, then the rest with their standfirsts |
 | `/articles/<slug>` | One article |
+| `/articles/<slug>/article.md` | That article's markdown, verbatim from `articles/` |
+| `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
 
-All five render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
+The five HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.
 
 Four of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links

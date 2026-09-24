@@ -26,6 +26,8 @@ export type Article = {
     tags: string[];
     sources: ArticleSource[];
     body: string;
+    /** The whole file as authored, frontmatter included — what `/articles/<slug>/article.md` serves. */
+    source: string;
 };
 
 /**
@@ -49,7 +51,8 @@ function splitFrontMatter(source: string): { frontMatter: string; body: string }
 
 function toArticle(file: string): Article
 {
-    const { frontMatter, body } = splitFrontMatter(fs.readFileSync(path.join(ARTICLES, file), "utf8"));
+    const source = fs.readFileSync(path.join(ARTICLES, file), "utf8");
+    const { frontMatter, body } = splitFrontMatter(source);
     const data = parseYaml(frontMatter) as Record<string, unknown>;
 
     return {
@@ -63,6 +66,7 @@ function toArticle(file: string): Article
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
         sources: Array.isArray(data.sources) ? (data.sources as ArticleSource[]) : [],
         body,
+        source,
     };
 }
 
