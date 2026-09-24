@@ -29,9 +29,20 @@ fact-checker → proofreader → fact-checker order, in one session.*
 
 ## Which article
 
-The newest file in `articles/` whose `reviews/articles/<slug>.md` exists and has **no**
-`## Fact-check` section. That is the one `tasks/write-article.md` just wrote. If there is
-none, or more than one, stop and report what you found rather than guess.
+The newest file in `articles/` whose `reviews/articles/<slug>.md` exists and either:
+
+- has **no** `## Fact-check` section. That is a new article `tasks/write-article.md` just
+  wrote; or
+- has a **last** `##` section that is `## Revision N`. That is a revised article (see
+  **Revision mode** in `tasks/write-article.md`). It already has a fact-check, but of the
+  old text.
+
+If there is none, or more than one, stop and report what you found rather than guess.
+
+**A revision is reviewed in full,** not only where it changed: a new thesis moves the
+weight onto sentences the last review had no reason to doubt. Read `## Revision N` as the
+writer's input to check, the same as `## Selection`. Head your sections with the revision
+number, `## Fact-check (revision N)` and so on, and append them below the revision record.
 
 ## When to run
 
@@ -45,7 +56,8 @@ skipped.
 - `articles/<slug>.md`, **with `fs_patch` only.** Never `fs_write` the whole article: a
   rewrite cannot be reviewed.
 - `reviews/articles/<slug>.md`, **with `fs_patch` only.** Append your sections below the
-  writer's. Do not edit its `## Selection` or `## Timeline`.
+  writer's. Do not edit its `## Selection`, `## Timeline` or `## Revision N`, or any
+  earlier review.
 
 Write both paths relative to the repository root. The profile and allowlist are the
 bulletin's; see **Approval / unattended execution** in
@@ -115,8 +127,19 @@ the allowlist has no shell `grep`) or in a result you can reproduce with `web_se
 URL in neither place may be invented. List it as a question. Do not delete a source a
 sentence still cites; ask instead.
 
-**The thesis against its evidence.** Having checked the parts, ask whether the argument
-survives. If a load-bearing step turned out to be only alleged or only one commenter's
+**Search for counterexamples to the thesis, even when the archive supports every part of
+it.** The archive is one run's reading of one morning's news; what it never mentioned, you
+cannot find by `grep`. Run at least one `web_search` that states the thesis's opposite. For
+"Anthropic's contract was the only limit on military AI", that is *another AI company's
+Pentagon contract with limits on autonomous weapons*, which finds OpenAI's deal of
+27 February 2026 in one query. The first review of `a-contract-not-a-law` ran no web
+search at all, and that is the whole reason it missed that deal. The absence-claim rule
+above tells you to narrow an "only"; this one tells you to go looking. A counterexample
+you find is a question for the editor, not an edit: it changes the argument. List every
+query you ran under **Checked and left alone**, including those that found nothing.
+
+**The thesis against its evidence.** Having checked the parts, and searched for what
+contradicts them, ask whether the argument survives. If a load-bearing step turned out to be only alleged or only one commenter's
 view, say so under **Questions for the editor**. Do not rewrite the argument.
 
 ## 2. Proofread
@@ -200,7 +223,13 @@ bulletin reviews; `reviews/2026-09-23.md` is the reference:
 ## Checked and left alone
 
 <one line: which dates and named-party claims you checked and found sourced>
+
+<the counterexample queries you ran, one per line, and what each found>
 ```
+
+For a revision, every heading carries the number: `## Fact-check (revision N)`,
+`## Proofread (revision N)`, `## Questions for the editor (revision N)`,
+`## Checked and left alone (revision N)`.
 
 An empty section is written as "None." Zero changes is a real answer, and the log records
 it: a clean article on the record is how anyone can tell this task ran.
@@ -208,7 +237,8 @@ it: a clean article on the record is how anyone can tell this task ran.
 ## Procedure
 
 1. **Find the article** (see **Which article**) and read it in full, frontmatter
-   included. Then read the writer's `## Selection` and `## Timeline`.
+   included. Then read the writer's `## Selection` and `## Timeline`, and for a revision
+   the last `## Revision N` and the corrections logged before it.
 2. **Fact-check**, then **proofread**, then **hedge check**, making each edit with
    `fs_patch`, one hunk per change.
 3. **Append the log** to `reviews/articles/<slug>.md`.
@@ -221,5 +251,6 @@ it: a clean article on the record is how anyone can tell this task ran.
 
 - Do **not** commit or push. The operator reads the diff and your log, marks the article,
   and commits.
-- **Report:** the slug, the number of fact-check changes, proofread changes and questions,
-  and whether `doctor:articles` and the build passed.
+- **Report:** the slug (and the revision number, if it was one), the number of fact-check
+  changes, proofread changes and questions, the counterexample queries you ran, and whether
+  `doctor:articles` and the build passed.
