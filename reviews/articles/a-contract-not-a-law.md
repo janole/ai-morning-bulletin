@@ -164,3 +164,42 @@ Counterexample queries run:
 - “Palantir Maven Smart System 150 data sources Pentagon AI targeting Iran” — confirmed Palantir's role and 150+ data sources (CSIS reports 179).
 - “10 U.S.C. 3252 supply chain risk definition adversarial sabotage malicious code subversion” — confirmed the statute's wording; “malicious code” is a narrowing paraphrase of “maliciously introduce unwanted function.”
 - “Judge Rita Lin Anthropic ruling exceeded statutory authority arbitrary and capricious supply-chain risk 2026” — confirmed the ruling found both “arbitrary and capricious” and “in excess of statutory authority.”
+
+## Revision 2
+
+**Revised:** 2026-09-24
+
+**Finding:** The review of revision 1 raised five points, all checked against primary sources. (1) Tillipman's second quoted phrase (“simply state that the Pentagon cannot use OpenAI technology to violate any of those laws and policies as currently laid out”) is MIT Technology Review's paraphrase, not her direct quote — confirmed via web search of the article, which shows it appears outside quotation marks as the journalist's sentence. The article used it in quotation marks twice, attributed to Tillipman. (2) The closing thesis (“Nothing public goes beyond the law's baseline”) was an unqualified absence claim; NSPM-11 (a June 2026 White House memorandum) is a public mechanism that goes beyond DoD Directive 3000.09 in scope — covering surveillance, vendor accountability, and cross-agency governance — though it operates on the government, not on vendors. (3) The second “What to watch” item read as if OpenAI had published no military-use restrictions, though the article discusses them. (4) OpenAI's agreement had three red lines, not two; the article named only the two that overlap with Anthropic's. (5) The reviewer's counterexample search found NSPM-11, Google DeepMind's AI Principles, and OpenAI's surveillance restriction as public mechanisms that may go beyond 3000.09. The editor added a sixth point: the third “What to watch” item named the Trump-Xi summit “on 24 September” as the test, which would go stale on 24 September; the 2026-09-24 bulletin confirms no leader-level agreement had been published as of that morning.
+
+**Old thesis:** The government did not choose between a lab with limits and a lab without them. It chose between a lab whose limits restated the law and a lab whose limits went beyond it — and it banned the one that went beyond.
+
+**New thesis:** The government did not choose between a lab with limits and a lab without them. It chose between a lab whose limits restated the law and a lab whose limits went beyond it — and it banned the one that went beyond. (Unchanged. The thesis was never the problem; the closing claim that extended it to all public mechanisms was.)
+
+**Cut:** The unqualified absence claim “Nothing public goes beyond the law's baseline,” which was falsified by NSPM-11. The second Tillipman quotation marks in both places the phrase appeared (opening and “What the law requires” sections); the phrase is now presented as MIT Technology Review's own analysis, not as Tillipman's words. The excerpt's “similar red lines,” replaced with “red lines of its own” to avoid implying the two labs had the same number. The “on 24 September” date pinning in the body and the third “What to watch” item, which would go stale. The “What to watch” item's implication that no lab had published military-use restrictions.
+
+**Added:** OpenAI's third red line (no high-stakes automated decisions, including social-credit systems), in the opening, “Two red lines on the same day,” and “What the law requires” sections. NSPM-11 as a public mechanism that goes beyond 3000.09 in scope (surveillance, vendor accountability, cross-agency governance) but operates on the government, not on vendors — it does not give a company the right to refuse a use the law permits. Google's 2018 AI Principles as a public limit that once went beyond 3000.09 (pledging not to design AI for weapons whose principal purpose is to cause injury), withdrawn in February 2025 — a public limit that went beyond the law was removed. The narrowed closing thesis: “No public mechanism on the record gives a vendor the right to refuse military use that the law permits.” The second “What to watch” item now acknowledges OpenAI has published red lines and asks whether any lab publishes terms that go further. The third “What to watch” item no longer pins to the summit date; it states the channel has no operator and the summit was its first real test.
+
+**New sources:**
+- https://www.whitehouse.gov/presidential-actions/2026/06/national-security-presidential-memorandum-nspm-11/
+- https://blog.google/innovation-and-ai/products/ai-principles/
+- https://blog.google/innovation-and-ai/products/responsible-ai-2024-report-ongoing-work/
+
+**Title, subtitle, excerpt:** Title unchanged (“The Limit Beyond the Law” — still accurate under the narrowed thesis). Subtitle unchanged. Excerpt changed in one phrase: “similar red lines” became “red lines of its own,” because OpenAI had three red lines and Anthropic had two, so “similar” understated the difference. The rest of the excerpt is unchanged; it does not make the unqualified absence claim.
+
+**Earlier corrections reversed:** None. The Palantir position remains cut. The appeal wording is maintained (the Ninth Circuit appeal, No. 26-2011, is of the March preliminary injunction; no notice of appeal of the 27 August merits ruling was found). The 27 February / 3 March date distinction is maintained. The revision 1 correction that added DoD Directive 3000.09 and OpenAI's agreement is preserved and built upon.
+
+### Counterexamples checked
+
+The reviewer's point 5 asked me to check three public mechanisms that may go beyond DoD Directive 3000.09 before relying on the thesis. Results:
+
+- **NSPM-11** (National Security Presidential Memorandum 11, June 5, 2026): Real and publicly available. Goes beyond 3000.09 in institutional scope (applies across the national-security enterprise, not just DoD), procurement leverage (directs agencies to terminate contracts with non-compliant companies), and subject matter (surveillance, vendor accountability, not just autonomous weapons). But it operates on the government — it does not give a vendor the right to refuse a use the law permits. It is mentioned in the body to acknowledge that public mechanisms beyond 3000.09 exist, and to distinguish them from the kind of limit Anthropic's contract provided.
+- **Google DeepMind AI Principles**: The 2018 principles pledged not to design or deploy AI for weapons whose principal purpose is to cause or directly facilitate injury — broader and more upstream than 3000.09. But Google removed that prohibition on February 4, 2025, replacing it with a general commitment to international law. A public limit that went beyond the law was withdrawn. This supports the thesis rather than undermining it, and is mentioned in the body.
+- **OpenAI's anti-surveillance restriction**: 3000.09 covers autonomous weapons, not surveillance, so OpenAI's surveillance red line goes beyond 3000.09's subject matter. But Tillipman's point is that OpenAI's terms do not go beyond “laws and policies as currently laid out,” which is broader than 3000.09 alone — NSPM-11 itself prohibits unlawful surveillance. So OpenAI's surveillance restriction likely restates NSPM-11 rather than going beyond it. Not mentioned separately in the body; the Tillipman analysis covers it.
+
+### Timeline
+
+| date | subject | event | reported in |
+| --- | --- | --- | --- |
+| 2018 | Google | Publishes AI Principles pledging not to design or deploy AI for weapons whose principal purpose is to cause injury | web search (Google) |
+| 2025-02-04 | Google | Removes weapons prohibition from AI Principles, replaces with general commitment to international law and human rights | web search (Google) |
+| 2026-06-05 | White House | Issues NSPM-11, directing agencies to terminate contracts with companies violating prohibitions on unlawful surveillance; applies across national-security enterprise | web search (White House) |
