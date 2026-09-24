@@ -1,7 +1,7 @@
 ---
 title: "The Limit Beyond the Law"
 subtitle: "Anthropic put a limit on military AI in its contract, and was banned for it"
-excerpt: On 28 February 2026, a U.S. missile struck an Iranian school, killing more than 120 children. A day earlier, the government banned Anthropic for refusing to let Claude be used for autonomous lethal targeting. That same day, OpenAI announced a Pentagon deal with red lines of its own. A Pentagon directive has required human judgment over autonomous weapons since 2012. Anthropic's limit went beyond it — and was banned.
+excerpt: On 28 February 2026, a U.S. strike hit an Iranian school, killing more than 120 children. A day earlier, the government banned Anthropic for refusing to let Claude be used for autonomous lethal targeting. That same day, OpenAI announced a Pentagon deal with red lines of its own. A Pentagon directive has required human judgment over autonomous weapons since 2012. Anthropic's limit went beyond it — and was banned.
 date: 2026-09-23
 tags:
   - ai-policy
@@ -85,7 +85,7 @@ sources:
     url: https://www.axios.com/2026/09/18/newsom-ai-2028-focus
 ---
 
-On 28 February 2026, a U.S. Tomahawk missile struck Shajareh Tayyebeh elementary school in Minab, a city in Iran's Hormozgan Province. The strike killed more than 120 children, according to Bloomberg's sources, or more than 165 people total, according to the Associated Press ([Bloomberg](https://www.bloomberg.com/graphics/2026-iran-school-attack/) · [AP](https://apnews.com/article/2ffff06808f7a584b0a03831897ab0b8)).
+On 28 February 2026, a U.S. strike hit Shajareh Tayyebeh elementary school in Minab, a city in Iran's Hormozgan Province. The strike killed more than 120 children, according to Bloomberg's sources, or more than 165 people total, according to the Associated Press ([Bloomberg](https://www.bloomberg.com/graphics/2026-iran-school-attack/) · [AP](https://apnews.com/article/2ffff06808f7a584b0a03831897ab0b8)).
 
 A day earlier, the government had made a choice about what limits it would accept on AI in military targeting. On 27 February 2026, it banned Anthropic, which had refused to remove two contractual safeguards from its Defense Department agreement: one barring mass surveillance of Americans, the other barring fully autonomous lethal weapons, including AI in targeting or firing decisions without meaningful human control ([Courthouse News](https://www.courthousenews.com/wp-content/uploads/2026/03/anthropic-supply-chain-risk-lawsuit.pdf)). The same day, OpenAI announced a Pentagon agreement of its own. OpenAI CEO Sam Altman said the Pentagon had accepted OpenAI's safety red lines. Axios reported that two of them — no mass domestic surveillance, and no directing autonomous weapons systems — were similar to Anthropic's. OpenAI's published agreement specified a third: no high-stakes automated decisions, including social-credit systems ([Axios](https://www.axios.com/2026/02/27/pentagon-openai-safety-red-lines-anthropic) · [OpenAI](https://openai.com/index/our-agreement-with-the-department-of-war/)).
 
@@ -147,7 +147,7 @@ The law required human judgment. Anthropic's contract required more than that. T
 
 Anthropic sued the government in March 2026, in *Anthropic PBC v. U.S. Department of War*, No. 3:26-cv-01996-RFL, filed in the Northern District of California. The company argued that the ban was retaliation for its protected speech — its public advocacy for restrictions on military AI use.
 
-On 27 August 2026, Judge Rita F. Lin agreed. She held that the government's actions constituted unlawful retaliation in violation of the First Amendment, that Anthropic was denied due process under the Fifth Amendment, and that the supply-chain-risk designation was "arbitrary and capricious" and exceeded the Secretary's statutory authority ([NYT](https://www.nytimes.com/2026/08/27/technology/anthropic-government-blacklisting-ruling.html)).
+On 27 August 2026, Judge Rita F. Lin agreed. She held that the government's actions constituted unlawful retaliation in violation of the First Amendment, that Anthropic was denied due process under the Fifth Amendment, and that the supply-chain-risk designation was "arbitrary and capricious" ([NYT](https://www.nytimes.com/2026/08/27/technology/anthropic-government-blacklisting-ruling.html)).
 
 The statute the Pentagon invoked — 10 U.S.C. § 3252 — defines supply-chain risks in terms of adversarial sabotage, malicious code, or subversion. A domestic company's refusal to let its model be used for autonomous killing is not any of those things. It is a vendor with terms.
 
@@ -183,8 +183,8 @@ In California, Governor Gavin Newsom issued an executive order directing proposa
 
 **Does the government's appeal succeed?** If the Ninth Circuit overturns Judge Lin's preliminary injunction, the Pentagon can again designate vendors as supply-chain risks for refusing to remove safeguards that go beyond the law. The limit that went beyond the law would fall, and the First Amendment protection that kept it in place would narrow.
 
-**Does any lab publish military-use terms that go beyond the law?** Anthropic's contract was the one published vendor restraint that gave a lab the right to refuse military use the law permits, and it became visible only because the company sued when the government tried to remove it. OpenAI has published its own red lines, but by Tillipman's reading they restate existing law and policy. If another lab publishes terms that go further — or confirms it has none — the landscape becomes legible. Until then, the public knows about one vendor's attempt to go beyond the law because that vendor went to court.
+**Does any lab publish military-use terms that go beyond the law?** Anthropic's contract was the one known vendor restraint that gave a lab the right to refuse military use the law permits, and it became visible only because the company sued when the government tried to remove it. OpenAI has published its own red lines, but by Tillipman's reading they restate existing law and policy. If another lab publishes terms that go further — or confirms it has none — the landscape becomes legible. Until then, the public knows about one vendor's attempt to go beyond the law because that vendor went to court.
 
-**Does the bilateral incident channel get an operator?** The proposed US-China AI incident-notification channel has no operator and no agreed thresholds. The Trump-Xi summit was its first real test. If the channel is endorsed with a named operator and a defined threshold, it becomes the first public mechanism for AI incidents that cross a national-security line. If it stays a proposal, the Iran strike remains a case where no public system existed to catch it.
+**Does the bilateral incident channel get an operator?** The proposed US-China AI incident-notification channel has no operator and no agreed thresholds. The Trump-Xi summit is its first real test. If the channel is endorsed with a named operator and a defined threshold, it becomes the first public mechanism for AI incidents that cross a national-security line. If it stays a proposal, the Iran strike remains a case where no public system existed to catch it.
 
 **Does the Pentagon release its review?** The investigation described by Bloomberg is unreleased. A published report would let the public see what the kill chain actually contained — which AI systems were used, where the human checkpoints failed, and whether any vendor's terms were in place. An unreleased review leaves the chain opaque, and the accountability gap exactly where it is.

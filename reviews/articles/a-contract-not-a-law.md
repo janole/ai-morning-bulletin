@@ -250,3 +250,22 @@ Counterexample queries run:
 - “NSPM-11 National Security Presidential Memorandum 11 2026 White House AI surveillance terminate contracts” — confirmed June 5, 2026 issuance; the termination trigger is broader than surveillance alone.
 - “Google AI Principles 2018 weapons prohibition removed February 2025 international law” — confirmed 2018 prohibition and February 4, 2025 removal.
 - “Judge Rita Lin Anthropic ruling exceeded statutory authority arbitrary and capricious supply-chain risk 2026” — found “exceeded statutory authority” was about the Hegseth Directive, not the supply-chain-risk designation. See Questions for the editor.
+
+## Editor (revision 2)
+
+Applied after the review of revision 2, in one commit on the article branch. Each edit narrows
+or removes a claim; none adds one.
+
+- The strike: "a U.S. Tomahawk missile struck Shajareh Tayyebeh elementary school" became "a
+  U.S. strike hit", and the excerpt's "a U.S. missile struck" likewise. The verified March
+  footage shows the Tomahawk hitting the adjacent IRGC compound, and Amnesty cannot confirm
+  which munition hit the school (review of revision 2, question 1). The death toll and the
+  kill-chain argument do not depend on the munition.
+- The ruling: dropped "and exceeded the Secretary's statutory authority" from the designation.
+  It may be Judge Lin's holding on the directive instead (question 2). That leaves three
+  holdings, matching "three independent grounds" in the objection section (question 3). The
+  statutory argument stays in the next paragraph, in the article's own voice.
+- "What to watch": "the one published vendor restraint" became "the one known vendor
+  restraint", since the same sentence says it became visible only through the lawsuit; and "The
+  Trump-Xi summit was its first real test" became "is", because the summit is on the article's
+  publication week and its outcome is not yet known.
