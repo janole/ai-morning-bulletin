@@ -805,11 +805,18 @@
     color: var(--accent);
 }
 
-/* The measure, not the column: at the page's full width a 64px hed would run past 30 words
-   to the line. The rail already holds the left edge; this holds the right. */
+/* TWO MEASURES, on purpose. The hed runs wide: a 64px line at the text's measure breaks a
+   front-page headline into three stacked lines, and `balance` already keeps it from
+   stranding a word. The dek and the standfirst under it share one right edge, set here once
+   so they cannot drift apart again — they used to carry one each, in rem and in ch, and the
+   26px dek came out narrower than the 18px standfirst below it. 48rem is what that
+   standfirst's former 68ch came to at 18px, so its line length is unchanged.
+
+   A property rather than a `max-width` on this span, which is inline inside the link and so
+   would ignore one — as the rule that stood here did. */
 .heroText
 {
-    max-width: 52rem;
+    --hero-measure: 48rem;
 }
 
 /* Between the hed and the summary, not above the hed. Above, it was a third thing competing
@@ -847,14 +854,16 @@
  * and at this size it is what the article's own page uses for the same line. The dek follows
  * the hed it sits under rather than the row it sits in.
  *
- * The clamp is a guard against a subtitle written as a paragraph, not a length. */
+ * The clamp is a guard against a subtitle written as a paragraph, not a length. `balance`,
+ * as on the hed, because a dek is one or two lines: `pretty` only refuses a lone last word,
+ * so it happily leaves "for it" hanging under a full line. */
 .heroDek
 {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
-    max-width: 44rem;
+    max-width: var(--hero-measure);
     margin-bottom: 0.875rem;
     font-family: var(--display);
     font-size: clamp(1.25rem, 2.2vw, 1.625rem);
@@ -862,7 +871,7 @@
     line-height: 1.15;
     letter-spacing: -0.025em;
     color: var(--ink-soft);
-    text-wrap: pretty;
+    text-wrap: balance;
 }
 
 /* The lead edition's standfirst, set as a paragraph rather than a caption: five lines
@@ -872,7 +881,8 @@
    to the line, which is twice a comfortable measure and reads as a thin band under a 68px
    headline — the reason a longer teaser did not fix this on its own. Capping it turns the
    same words into a block a reader can enter, and it is why the clamp can afford five lines
-   without the summary swallowing the page.
+   without the summary swallowing the page. The cap is `--hero-measure`, shared with the dek
+   above so the two end on one edge.
 
    Five, matching `indexExcerpt`: this and the article preview are the two places on the
    front page where a reader learns what something says before opening it, and they should
@@ -887,7 +897,7 @@
     composes: indexSummary;
     -webkit-line-clamp: 5;
     grid-column: auto;
-    max-width: 68ch;
+    max-width: var(--hero-measure);
     margin-top: 0;
     font-size: 1.125rem;
     line-height: 1.55;
