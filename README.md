@@ -96,10 +96,12 @@ git commit …                            # the article exactly as written
 boba run-task tasks/review-article.md   # fact-check, proofread, hedge check
 ```
 
-To steer it at a theme, write `briefs/article.md` with today's `date:` in its frontmatter
-and a few sentences below. The writer searches inside that theme but may still decline, and
-it ignores a brief dated any other day. The writer records why it chose the thread in `reviews/articles/<slug>.md`, and the
-reviewer appends what it changed. `docs/articles-plan.md` says why there is no schedule.
+To steer it at a theme, or to send an article back with a finding, tell the Newsroom agent
+(`newsroom/botbandit.config.yaml`) in chat or through a work item; there is no file to
+write. Its manager hands the writer that instruction, and the writer searches inside the
+theme but may still decline. The writer copies the instruction verbatim into
+`reviews/articles/<slug>.md` with why it chose the thread, and the reviewer appends what it
+changed. `docs/articles-plan.md` says why there is no schedule.
 
 That config is loaded because it sits in the working directory, and it **replaces** the
 global one rather than merging with it — so it governs any agent session started here, not

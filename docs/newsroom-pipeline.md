@@ -108,9 +108,9 @@ The target is still the article view. The operator marks passages in botbandit's
 editor. Each mark routes by its kind: *is that really correct?* goes to the fact-checker,
 and the rest go to the writer. The loop runs until a read produces no marks. That gives
 the loop the stopping rule it is missing (blocker 2 below): it stops when the human has
-nothing left to mark. Until that exists, a round is a list of quoted passages in the brief.
-That is how the operator's critique of `a-contract-not-a-law`'s revision 2 reached its
-revision 3.
+nothing left to mark. Until that exists, a round is a list of quoted passages in the
+instruction the operator hands the Newsroom agent. That is how the operator's critique of
+`a-contract-not-a-law`'s revision 2 reached its revision 3.
 
 ## What blocks it
 

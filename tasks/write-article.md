@@ -42,6 +42,11 @@ store at `notes/review-pacing-alone-is-legal.md`, and the commits that fixed it 
 (see `docs/articles-plan.md`). Every run is also data for tuning it, which is why the run
 records what it selected and what it passed over.
 
+**The operator steers through the Newsroom agent, not a file.** The Newsroom's manager
+(`newsroom/botbandit.config.yaml`) starts this run with instructions: a theme, or a slug and
+a finding. A plain `boba run-task` passes nothing but this file, so it runs with no
+instruction and picks a thread or declines.
+
 The full flow:
 
 1. **This task** writes `articles/<slug>.md` and `reviews/articles/<slug>.md`, then
@@ -64,7 +69,6 @@ picks the article up again because the log's last section is a revision.
   only thing that keeps you from overwriting a published piece. The one exception is
   **Revision mode**, which rewrites exactly the slug it was handed.
 - `reviews/articles/<slug>.md`, which you create (see **The selection record**).
-- Not `briefs/`. The brief is the operator's to write and delete.
 
 Write both paths **relative to the repository root**, exactly as spelled. The approval
 policy matches the path you pass literally and refuses an absolute one. Nothing else is
@@ -125,12 +129,15 @@ In revision mode:
   baseline, unless the revision record says why. Count both with `wc -w`.
 - **Append the revision record** to `reviews/articles/<slug>.md` with `fs_patch`, below
   everything already there. Do not touch the earlier sections. `N` is one more than the
-  highest `## Revision` already in the log, or 1:
+  highest `## Revision` already in the log, or 1. Copy the instructions that started the
+  run into **Instruction** verbatim; **Finding** is your own summary of them:
 
 ```markdown
 ## Revision N
 
 **Revised:** YYYY-MM-DD
+
+**Instruction:** <the instructions that started this run, verbatim>
 
 **Finding:** <one paragraph: what was wrong and the sources that show it>
 
@@ -192,24 +199,12 @@ and the test each one failed. There is no quota to meet: two articles a day was 
 to a trigger because a writer held to a quota it cannot meet honestly will pad, and padding
 an argument means asserting what the sources do not support.
 
-### A brief from the operator
+### An instruction from the operator
 
-The operator can point you at a theme by writing `briefs/article.md` before the run. It is
-the only way to pass you input, because `run-task` takes nothing but this file. **Read it
-first if it exists:**
+The operator can point you at a theme through the Newsroom agent. Its manager puts the
+theme in the instructions that start this run: a theme, a question, or a hunch at a thesis,
+sometimes with editions, names or ledger ids to start from. Without one, choose as above.
 
-```markdown
----
-date: YYYY-MM-DD
----
-
-<a theme, a question, or a hunch at a thesis, in a few sentences. Optional: editions,
-names or ledger ids to start from.>
-```
-
-- **Use it only if its `date` is today.** You cannot delete it, so an old brief stays on
-  disk after its run. Ignore a stale one, choose as if there were none, and say in your
-  report that you ignored it.
 - **It narrows the search; it does not skip the tests.** Draw your candidates from inside
   the theme, then apply the same three tests. A hunch at a thesis is a candidate like any
   other, and it can fail.
@@ -335,7 +330,7 @@ written: YYYY-MM-DD
 
 ## Selection
 
-**Brief:** <the brief's text, verbatim, or "none", or "stale, ignored">
+**Instruction:** <the instructions that started this run, verbatim, or "none">
 
 **Thread:** <coverage ids, comma-separated>
 
@@ -360,7 +355,7 @@ The timeline is the part the fact-checker will use. Include every date the artic
 
 1. **Get the date** from the session's current-date context.
 2. **Read** everything under **Read first**.
-3. **Choose the thread**, inside the brief's theme if there is a current one, and test the
+3. **Choose the thread**, inside the instruction's theme if there is one, and test the
    candidates. If none passes, go to **Post-run** and
    write nothing. In **Revision mode**, skip this step and read the review log instead.
 4. **Research**, and write the timeline down as you build it.
@@ -386,10 +381,10 @@ The timeline is the part the fact-checker will use. Include every date the artic
 ## Post-run
 
 - Do **not** commit or push. A human reads the article before it becomes a deploy.
-- **Report:** whether a brief was used, ignored as stale, or absent; the slug; the thesis in
-  one sentence; the candidates passed over; and whether `doctor:articles` and the build
-  passed. If you wrote nothing, report the candidates and the test each one failed. That is
-  the evidence the trigger is tuned from.
+- **Report:** whether an instruction was given and how it narrowed the search; the slug;
+  the thesis in one sentence; the candidates passed over; and whether `doctor:articles` and
+  the build passed. If you wrote nothing, report the candidates and the test each one
+  failed. That is the evidence the trigger is tuned from.
 - **In a revision, report instead:** the slug, the revision number, the old thesis and the
   new one, whether the `title` or `subtitle` changed and why, any earlier correction you
   reversed, and whether `doctor:articles` and the build passed.

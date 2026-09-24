@@ -160,7 +160,7 @@ extensions:
                 profile: writer
                 description: |
                     Writes or revises one article under articles/. Hand it tasks/write-article.md and
-                    the operator's brief. Powered by GLM-5.2.
+                    the operator's instruction. Powered by GLM-5.2.
             reviewer:
                 profile: reviewer
                 description: |
