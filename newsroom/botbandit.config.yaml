@@ -59,13 +59,19 @@ profiles:
     # The workers: GLM-5.2, the model that writes the bulletins, so an article keeps the house voice.
     # Writer and reviewer are the same model in separate sessions. What separates them is a fresh
     # context and the task file each one is handed, not a different model.
+    #
+    # Both hand unlisted calls to the approval agent instead of parking them for the manager, which
+    # may be blocked in agent_wait for minutes or idle altogether. The inline override is merged over
+    # the shared `extensions.approval` block key by key, so its rules, denies included, still apply,
+    # and a call the approval agent rejects still parks for the manager's agent_approve. Safe as a
+    # profile default only because these two profiles are never used interactively.
     writer:
         provider: ollama
-        extensions: [supabaseBridge, systemPrompt, context, baseTools, research, approval, compaction, sessionMeta, selfHeal]
+        extensions: [supabaseBridge, systemPrompt, context, baseTools, research, { approval: { default: ask-agent } }, compaction, sessionMeta, selfHeal]
 
     reviewer:
         provider: ollama
-        extensions: [supabaseBridge, systemPrompt, context, baseTools, research, approval, compaction, sessionMeta, selfHeal]
+        extensions: [supabaseBridge, systemPrompt, context, baseTools, research, { approval: { default: ask-agent } }, compaction, sessionMeta, selfHeal]
 
 # ------------------------------------------------------------------------------
 # Providers
@@ -93,6 +99,16 @@ providers:
             password: env:OLLAMA_BASIC_AUTH_PASSWORD
 
     compact-agent:
+        baseProvider: ollama
+        models:
+            glm-5.3-flash:cloud:
+                promptGuidance: "Always answer in English, never in Chinese."
+                enableThinking: max
+
+    # The approval agent's model. Without a `provider:` on the approval extension it judges with the
+    # session's own provider, which for the manager is Opus. A verdict is a one-line ACCEPT or
+    # REJECT, so it gets the cheap flash model, named separately from compaction so either can move.
+    approval-agent:
         baseProvider: ollama
         models:
             glm-5.3-flash:cloud:
@@ -151,8 +167,9 @@ extensions:
                     Fact-checks and proofreads one article in a fresh context. Hand it
                     tasks/review-article.md and never the writer's reasoning. Powered by GLM-5.2.
 
-    # Anything not listed parks for a decision: the manager's agent_approve for a sub-agent, the
-    # operator on the web for the manager.
+    # Anything not listed goes to the approval agent for a sub-agent (see the writer and reviewer
+    # profiles) and parks for the operator on the web for the manager. A call the approval agent
+    # rejects parks for the manager's agent_approve.
     #
     # First match wins, so the git denies come first. Pushing main publishes the site, and a
     # commit on the wrong branch has happened once already. Unlisted, these calls would park, and
@@ -165,6 +182,7 @@ extensions:
     # working directory: `articles/*` misses `/Users/…/articles/x.md`. Hand sub-agents repo-relative
     # paths. `pipelines` folds a leading `cd <dir> &&`, `2>&1` and pipes into allowlisted stages.
     approval:
+        provider: approval-agent
         pipelines: true
         rules:
             - { match: bash(git push*), action: deny, reason: "Pushing main publishes the site; the operator pushes." }
