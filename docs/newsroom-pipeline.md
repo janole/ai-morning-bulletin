@@ -51,6 +51,26 @@ That is the strongest finding here. A helper does not degrade gracefully outside
 it was handed. So the roles cannot simply be run in sequence and trusted; **the
 fact-checker has to run after the proofreader**, because plainness is bought with hedges.
 
+**The line editor, which the table above does not have.** `a-contract-not-a-law` went
+through two rounds of revision. The writer revised and the reviewer checked facts, twice.
+Every fact got better, and the prose got worse:
+
+- the body grew from 1,973 to 2,536 words;
+- one paragraph appeared twice;
+- "beyond the law" ran to fourteen uses;
+- a section restated the standfirst;
+- a heading claimed two limits were drawn on the same day;
+- the first version's reveal was cut for no factual reason.
+
+The operator saw all of it in one read. The cause was structural. Every pass *adds*: a
+correction arrives as a new sentence, and a moved fact stays where it was too. The
+proofreader is scoped to smallest edits and told not to restyle, so no role owned the
+question "does this read worse than the version it replaced?" The task files now carry the
+cheap half of that role: a revision rewrites rather than patches, grows at most 10%, and
+the reviewer reads it against the previous version. A separate line-editing pass is the
+expensive half. It goes after the writer and before the fact-checker, because like the
+proofreader it can trade away a hedge.
+
 ## Ordering, which matters more than the roster
 
     writer → fact-checker → proofreader → fact-checker (hedges only) → human
@@ -83,6 +103,14 @@ interface and the part most likely to be over-built. What is actually required i
 way to address a passage and attach a mark to it. A review document with quoted passages
 already does this, at zero cost; the review of `pacing-alone-is-legal` was conducted that
 way and worked.
+
+The target is still the article view. The operator marks passages in botbandit's document
+editor. Each mark routes by its kind: *is that really correct?* goes to the fact-checker,
+and the rest go to the writer. The loop runs until a read produces no marks. That gives
+the loop the stopping rule it is missing (blocker 2 below): it stops when the human has
+nothing left to mark. Until that exists, a round is a list of quoted passages in the brief.
+That is how the operator's critique of `a-contract-not-a-law`'s revision 2 reached its
+revision 3.
 
 ## What blocks it
 

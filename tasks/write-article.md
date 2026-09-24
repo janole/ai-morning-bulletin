@@ -112,6 +112,17 @@ In revision mode:
 - **Do not quietly drop an earlier correction.** Read the review log's `## Editor` section
   and every fact-check before you write. Each correction listed there stays in the new
   text, unless the finding shows it wrong. If so, say which and why in the revision record.
+- **A revision rewrites; it does not patch.** Work from the whole text, not down the list
+  of corrections. A correction replaces a sentence, it does not follow one. When a fact
+  moves, delete it where it was. `a-contract-not-a-law` went through two patch rounds. It
+  grew from 1,973 to 2,536 words and repeated one paragraph almost word for word. It said
+  "beyond the law" fourteen times. Its opening lost the reveal that made the first version
+  read well. None of that was forced by a fact.
+- **Keep what read well.** If the instructions name a baseline version, read it with
+  `git show <commit>:articles/<slug>.md`. Keep its structure and its reveal wherever the
+  facts allow, and fit the corrections into it, not it into them.
+- **The body may not grow more than 10%** over the text you revise, or over the named
+  baseline, unless the revision record says why. Count both with `wc -w`.
 - **Append the revision record** to `reviews/articles/<slug>.md` with `fs_patch`, below
   everything already there. Do not touch the earlier sections. `N` is one more than the
   highest `## Revision` already in the log, or 1:
@@ -134,6 +145,8 @@ In revision mode:
 **New sources:** <every URL added to `sources`, one per line>
 
 **Title, subtitle, excerpt:** <unchanged, or what changed and why>
+
+**Length:** <words before> → <words after>, by `wc -w`; the reason if it grew more than 10%
 ```
 
 Add timeline rows for any new dates under the record, as a `### Timeline` table in the same
@@ -230,8 +243,23 @@ before its first sentence.
 
 ## Writing
 
-The reference's shape, as a guide and not a target: about 2,000 words of body, six `##`
-sections, about twenty sources, one `<PullQuote>`, one `<Note kind="caution">`.
+Aim for **1,200 to 1,500 words of body**. The reference ran to about 2,000, and the
+operator found that longer than the argument needed. Otherwise, take its shape as a guide
+and not a target: six `##` sections, about twenty sources, one `<PullQuote>`, one
+`<Note kind="caution">`.
+
+**Say each thing once**
+
+- **The `excerpt` states the thesis. The body argues it.** No section restates the
+  standfirst, and no heading repeats it. Put the thesis in bold once.
+- **Each fact appears once.** Refer back to it; do not tell it again.
+- **Repeat a phrase because it is precise, not as a refrain.** Two or three uses of the
+  phrase the argument turns on is emphasis. Fourteen is a tic.
+- **No signpost sentences.** Delete any sentence that announces what the next one will show.
+- **A `<PullQuote>` is read out of context.** It names its own subjects. "The one that
+  asked for more" means nothing to someone who has not read the paragraph around it.
+- **A framing phrase is a claim.** "Two labs drew red lines on the same day" says both
+  lines were drawn that day. If only the announcements fell on that day, say that.
 
 **Structure**
 

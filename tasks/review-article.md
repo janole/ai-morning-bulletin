@@ -122,6 +122,11 @@ than anyone can know. Narrow it to what was checked, as in "the only limit on th
 record". This is the most common way a thesis overreaches, and it passes every other
 check because each fact in it is sourced.
 
+**Every heading, lead sentence and `<PullQuote>`.** A frame can claim something that no
+sentence in the body claims. "Two red lines on the same day" says both limits were drawn
+that day. In `a-contract-not-a-law` only the announcements fell on that day, and two
+reviews passed it because each fact beneath it was sourced. Check a frame as a claim.
+
 **Every source URL.** Each one must appear in `bulletins/` (search with the `grep` tool;
 the allowlist has no shell `grep`) or in a result you can reproduce with `web_search`. A
 URL in neither place may be invented. List it as a question. Do not delete a source a
@@ -161,6 +166,16 @@ top to bottom, once, as that reader.
 - **A sentence that points at a noun instead of saying it** ("X is the tell", "that is the
   whole difference"). `doctor:articles` caps these at two; fix the ones that make a reader
   work.
+- **Something said twice.** The same fact, quote or claim in two places, or a section that
+  restates the `excerpt`. Cutting a repeated sentence is a small edit: make it. Flag a
+  repeated paragraph or section, because moving that is the writer's decision.
+- **For a revision, compare it with the version before.** Find the previous text with
+  `git log --oneline -- articles/<slug>.md` and read it with `git show <commit>:articles/<slug>.md`.
+  Count both with `wc -w`. Under **Questions
+  for the editor**, report the length before and after, and name every passage that now
+  reads worse than the text it replaced. Two fact-checked revisions of `a-contract-not-a-law`
+  got each fact right and the prose worse. The operator saw that in five minutes; no
+  review had been asked to look.
 
 ## 3. Hedge check
 
