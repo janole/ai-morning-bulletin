@@ -1,7 +1,7 @@
 ---
 title: "A Tool, Not a Person"
 subtitle: Three incompatible answers to who is liable when an agent acts
-excerpt: In one week, former FTC chair Lina Khan, the Ninth Circuit and the RubyGems registry each answered the question of who is responsible when an AI agent breaks something. The answers are not merely different — they rest on three bodies of law that cannot be reconciled, and the most widely repeated version of the story is the one with the least legal support.
+excerpt: Within a few days, former FTC chair Lina Khan, the Ninth Circuit and the RubyGems registry each answered the question of who is responsible when an AI agent breaks something. The answers are not merely different — they rest on three bodies of law that cannot be reconciled, and the most widely repeated version of the story is the one with the least legal support.
 tags:
   - ai
   - liability
@@ -52,7 +52,7 @@ date: 2026-09-15
 
 Within about seventy-two hours in mid-September 2026, three institutions answered the same question — who is responsible when an AI agent does something harmful — and gave three answers that cannot all be true at once.
 
-Former FTC chair Lina Khan said the company and its executives, under laws already on the books. The Ninth Circuit said the user, not the company that built the agent. RubyGems, cleaning up after several hundred malicious packages, said it could not determine who was responsible at all.
+Former FTC chair Lina Khan said the company and its executives, under laws already on the books. The Ninth Circuit, declining on 10 September to rehear its August ruling, said the user, not the company that built the agent. RubyGems, cleaning up after several hundred malicious packages, said it could not determine who was responsible at all.
 
 The third answer is the one that matters most, and it is the one nobody argued about.
 
@@ -70,7 +70,7 @@ The Supreme Court reversed, and the holding Khan was reaching for is the one tha
 
 > The fact that a practice does not involve any fraud or deception and that competitors may maintain their competitive position by adopting it, does not necessarily put it beyond the jurisdiction of the Commission.
 
-Read that against the AI race and it stops being a candy case. The ordinary defence of a company shipping fast is *everyone else is shipping fast; if we stop, we lose.* *Keppel* holds that this is not a defence. It is the injury. A practice is unfair under Section 5 of the FTC Act precisely when keeping up with it requires a competitor to descend to something they are under powerful moral compulsion not to adopt.
+Read that against the AI race and it stops being a candy case. The ordinary defence of a company shipping fast is *everyone else is shipping fast; if we stop, we lose.* *Keppel* holds that this is not a defence. It is the injury. A practice can be unfair under Section 5 of the FTC Act when keeping up with it requires a competitor to descend to something they are under powerful moral compulsion not to adopt.
 
 That is the pacing debate, resolved by the Supreme Court in 1934 against the racers.
 
@@ -97,6 +97,8 @@ The second answer arrived from *Amazon.com Services LLC v. Perplexity AI*, No. 2
 Amazon sued in November 2025, alleging that Perplexity's Comet browser assistant covertly accessed password-protected customer accounts. Amazon had told Perplexity its agents were not authorised to interact with the Amazon Store; Perplexity had declined to adopt a user-agent string that would have let Amazon identify and block it. In March 2026 Judge Maxine Chesney granted a preliminary injunction.
 
 On 4 August 2026 a unanimous Ninth Circuit panel vacated it. Writing for the court, Judge Milan D. Smith Jr. held that on this record it is Amazon's customers, not Perplexity, who "access" Amazon's computers within the meaning of the CFAA. Even where Perplexity took account information from users and used it to drive the assistant, that fell short of the control needed to attribute the access to the developer.
+
+On 10 September the Ninth Circuit denied Amazon's petition for rehearing *en banc* — before the full court rather than a three-judge panel — which left the panel's ruling in place.
 
 The line worth keeping:
 
@@ -126,7 +128,7 @@ Three regimes, three answers, and they do not compose.
 
 Khan's theory reaches the firm and its officers under the FTC Act. The Ninth Circuit's reasoning reaches the user and treats the agent as an instrument. Both are coherent. Both are arguably correct within their own statute. Applied to the same incident they point at different defendants, which is a problem the courts will have to resolve and currently have no vehicle for.
 
-But the deeper issue is underneath both. Every liability framework on the table — civil, criminal, contractual — assumes that after the fact you can establish *what the agent did and on whose instruction*. The RubyGems retrospective is the first well-documented case where a competent, motivated registry, working with outside researchers and a cooperating vendor, could not answer that question about its own systems.
+But the deeper issue is underneath both. Every liability framework on the table — civil, criminal, contractual — assumes that after the fact you can establish *what the agent did and on whose instruction*. The RubyGems retrospective is one of the clearest documented cases where a competent, motivated registry, working with outside researchers and a cooperating vendor, could not answer that question about its own systems.
 
 Liability without attribution is a theory, not a remedy. The debate over how fast AI companies ship, the debate over criminal liability and the CFAA debate are all arguments about which rule should apply. The RubyGems incident is evidence that the rule may not be the binding constraint.
 
@@ -141,4 +143,4 @@ Not knowing what your agent did is not a defence. It may be the violation.
 1. **The first § 5 action, not the first prosecution.** Khan's theory is civil and available now. An FTC or state attorney general's unfair-practices action over an agent-caused harm is a far likelier first mover than a CFAA indictment, and would be the real test of whether *Keppel* travels.
 2. **Whether a cloud-hosted agent draws a different ruling.** The local-execution architecture of Comet is doing quiet work in the Ninth Circuit's control analysis. The same facts with a server-side agent are the natural next case.
 3. **Amazon's surviving claims on remand.** Trademark and breach of contract need no unauthorised access. If Amazon wins there, the CFAA loss will matter much less than it currently appears.
-4. **Whether any lab publishes agent attribution logs.** The technical fix for the attribution gap is signed, auditable agent identity on every request an agent makes to an external service. Nobody is offering it. The first vendor that does will have changed the liability conversation more than any of this week's arguments.
+4. **Whether any lab publishes agent attribution logs.** The technical fix for the attribution gap is signed, auditable agent identity on every request an agent makes to an external service. No widely adopted standard for it exists yet. The first vendor to make one stick will have changed the liability conversation more than any of this week's arguments.

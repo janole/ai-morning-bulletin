@@ -147,3 +147,13 @@ The editor asked to check the next paragraph's phrase about competitors being "u
 ### 4. Khan's post date — Timeline discrepancy noted
 
 The editor confirmed the date fix (X status https://x.com/linamkhan/status/2099204390548639960, snowflake ID decodes to 2026-09-13 18:31:42 UTC, a Sunday). The writer's `## Timeline` row still says `2026-09-14 | Lina Khan | Posts on X arguing no AI exemption from existing laws`. This is the Register coverage date, not the post date. Per the review rules, the writer's section is not edited. The discrepancy is noted here for the editor.
+## Editor (revision 1)
+
+Operator decisions of 2026-09-24, taken from the review document in the vault and applied by the orchestrating session:
+
+1. **Time frame.** The "seventy-two hours" frame is kept, anchored on the Ninth Circuit's denial of rehearing *en banc* on 10 September (dated in the 2026-09-15 bulletin). The opening now names the denial, the Ninth Circuit section gains a sentence on it, and the excerpt's "In one week" became "Within a few days". The three events now fall on 10, 11 and 13 September.
+2. **"Nobody is offering it"** → "No widely adopted standard for it exists yet", and "The first vendor that does" → "The first vendor to make one stick".
+3. **"the first well-documented case"** → "one of the clearest documented cases".
+4. **"unfair … precisely when"** → "can be unfair … when". In *Keppel* the dilemma is one kind of unfairness, taken from *FTC v. Winsted Hosiery*, not its definition.
+
+Question 4 of the fact-check (the PYMNTS URL) needed no change: the listed URL returns HTTP 200.
