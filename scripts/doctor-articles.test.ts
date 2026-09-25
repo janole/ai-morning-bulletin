@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import { checkDatedClaims, checkEmphasis, checkFrontMatter, checkLayers, checkMdx, checkReveals, checkSources, checkTags, readArticle } from "./doctor-articles.mjs";
 
@@ -200,6 +200,14 @@ describe("checkLayers", () =>
 
 describe("checkMdx", () =>
 {
+    // The first compile imports Nextra's compiler and builds its highlighter: ~2.5 s on a
+    // laptop, past Vitest's 5 s default on a slow VPS. Paying it here keeps it off whichever
+    // test happens to run first. Every compile after it takes milliseconds.
+    beforeAll(async () =>
+    {
+        await checkMdx("warm-up\n", "slug");
+    }, 60_000);
+
     it("passes prose that compiles", async () =>
     {
         expect(await checkMdx("Ordinary **prose** with a [link](https://example.com).\n", "slug")).toEqual([]);
