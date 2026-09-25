@@ -388,6 +388,14 @@ describe("printedIds", () =>
 
         expect(printedIds(coverage, body).has("stepfun-step-5-preview")).toBe(false);
     });
+
+    it("ignores words that appear only inside a link target", () =>
+    {
+        const grok = [{ id: "xai-grok-4-7", line: "Stopped developing.", status: "carryover" }];
+        const body = stillDeveloping("- **The personal-agent race** heads toward a hearing ([Axios](https://www.axios.com/2026/09/20/muse-instinct-grok-apple)).");
+
+        expect(printedIds(grok, body)).toEqual(new Set());
+    });
 });
 
 describe("checkLedgerHistory — dormant", () =>

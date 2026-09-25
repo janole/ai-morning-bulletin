@@ -626,7 +626,10 @@ export function checkLedgerHistory(coverage, history, provable, streaks = new Ma
  */
 export function printedIds(coverage, body)
 {
-    const bullets = sectionBullets(body, "Still developing").map((bullet) => bullet.toLowerCase());
+    /* Link targets are dropped before matching: a URL slug is not something the reader
+       sees, and `…-muse-instinct-grok-apple` once made `xai-grok-4-7` count as printed. */
+    const bullets = sectionBullets(body, "Still developing")
+        .map((bullet) => bullet.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "").toLowerCase());
 
     if (bullets.length === 0)
     {
