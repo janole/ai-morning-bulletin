@@ -217,6 +217,20 @@ took. HN discussion is the lead; web search is the catcher.
    HN earns a one-line mention at most. Lead with what's *important*, not what's *newest*.
 6. **Link every story.** Inline markdown links per the Linking rules below — the reader
    must never have to Google a story the tools already returned a URL for.
+7. **Some outlets are a lead, not a fact.** `docs/source-reliability.md` lists them, each
+   with a tier that says what it can carry alone. `fs_read` it once per run and look up
+   any host you are about to cite. For a listed source, look for a second one: the
+   document it links, or an independent outlet. If you find one, cite that too. If you
+   do not, name the outlet in the sentence ("per a Klippenstein report") and keep its
+   *reading* of events out of the strategic read, the Big Picture and the Insider take.
+   Its documents can still go there, cited as what they are. A carryover adds no new
+   fact, so it does not count as a second source. 2026-09-24 and 09-25 both put
+   Klippenstein's link between a DOJ notice that names no movement and the
+   administration's view of AI critics into the strategic read, and 09-25 also put it
+   into the Insider take. At the end of the run, list in the run summary each listed
+   source you cited, its tier, and what you found to back it up (or "none").
+   *This is a soft rule on trial from 2026-09-26. The doc says when it will be judged
+   and how.*
 
 ### Linking rules
 

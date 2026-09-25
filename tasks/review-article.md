@@ -114,6 +114,14 @@ is in `.sessions/`, and it says so when there is none. Read the labels:
   cannot find it, cut it, or list it under **Questions for the editor** if the argument
   needs it.
 
+**Every source on the watch list.** Check each source host against
+`docs/source-reliability.md`. If a listed outlet is the only support for a claim, or its
+interpretation carries the thesis, handle it as the tier says. Add the missing second
+source if `web_search` finds one. Otherwise attribute the claim to the outlet by name, or
+put it under **Questions for the editor** if the argument depends on it. Compare the
+writer's **Listed sources:** line against what you found. This is a soft rule on trial
+from 2026-09-26.
+
 **Every "only", "one", "no" and "nothing".** "The only limit", "the one control that
 held", "no law requires": each is an absence claim, and an absence claim is true only if
 someone checked everywhere. Ask what the writer could have searched. If the rest is not

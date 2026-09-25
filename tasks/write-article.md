@@ -248,6 +248,14 @@ chosen thread:
 4. Use `web_search` to check what the archive may have compressed: a court filing's
    number, a quote's exact words, whether something reported as planned happened. You may
    also add a source the archive lacks, but only with a URL copied verbatim from a result.
+5. **Check every source's host against `docs/source-reliability.md`.** An archive link is
+   pre-verified in one sense only: a tool really returned it. It is not verified in the
+   sense that the outlet's claim holds. For a listed source, find what its tier requires,
+   usually the underlying document or an independent outlet, and cite that alongside it.
+   Without that, name the outlet in the sentence, and do not let its interpretation carry
+   the thesis. In the selection record, add a **Listed sources:** line after **Thesis**:
+   each listed host, its tier, and what backs it up (or "none").
+   *This is a soft rule on trial from 2026-09-26. The doc says when it will be judged.*
 
 Expect this to take most of the run. The reference article took about an hour of reading
 before its first sentence.
@@ -356,6 +364,8 @@ written: YYYY-MM-DD
 **Signal:** <what found it: which take, synthesis or contradiction, in which editions>
 
 **Thesis:** <the one sentence>
+
+**Listed sources:** <host: tier, what backs it up, or "none"> (see `docs/source-reliability.md`)
 
 **Passed over:**
 
