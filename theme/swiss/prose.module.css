@@ -70,9 +70,9 @@
     border-top: var(--hairline) solid var(--rule);
     counter-increment: section;
     font-family: var(--display);
-    font-size: clamp(1.625rem, 2.8vw, 2.375rem);
+    font-size: var(--section-size);
     font-weight: 600;
-    line-height: 1.02;
+    line-height: 1.1;
     letter-spacing: -0.03em;
     text-wrap: balance;
 }
@@ -387,7 +387,8 @@
 /* ---- quotes -------------------------------------------------------------- */
 
 /* Both quote kinds use the section-heading grid: mark in the rail, words in the
-   reading column. Only the pull quote's type is louder. */
+   reading column. A block quote is set in the text face and muted, so it reads as
+   commentary beside the body; the pull quote keeps the display face and full ink. */
 .prose > .quote
 {
     grid-column: rail-start / text-end;
@@ -403,12 +404,11 @@
     margin: 1.5rem 0;
     padding-top: 1rem;
     border-top: var(--hairline) solid var(--rule);
-    font-family: var(--display);
+    font-family: var(--text);
     font-size: 1.125rem;
     font-weight: 400;
     line-height: 1.5;
-    letter-spacing: -0.01em;
-    color: var(--ink-soft);
+    color: var(--ink-muted);
 }
 
 /* Sized off the rail's own furniture, not off the quote: the mark is the section
@@ -418,7 +418,7 @@
     width: clamp(1.5rem, 2.4vw, 2rem);
     height: auto;
     margin-top: 0.3rem;
-    color: var(--ink);
+    color: var(--accent);
     fill: currentColor;
 }
 
@@ -457,6 +457,7 @@
 .pullQuoteText
 {
     margin: 0;
+    font-family: var(--display);
     font-size: clamp(1.375rem, 2.6vw, 1.875rem);
     font-weight: 600;
     color: var(--ink);

@@ -80,6 +80,11 @@
     --headline-leading: 0.98;
     --headline-tracking: -0.035em;
 
+    /* The size a section head is read at, shared with the article dek so the second voice
+       under the hed matches the chapter heads below it rather than competing with the hed.
+       Size only: each keeps its own weight, leading and tracking. */
+    --section-size: clamp(1.625rem, 2.8vw, 2.375rem);
+
     /* The shared track list. Named lines let every block say which tracks it spans
        (`rail-start / text-end`) without knowing how many columns there are — on a
        phone the same names all sit on one track and every span collapses for free. */

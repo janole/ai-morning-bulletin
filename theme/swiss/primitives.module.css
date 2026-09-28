@@ -152,7 +152,7 @@
     max-width: 56rem;
     margin: 0;
     font-family: var(--display);
-    font-size: max(var(--dek-floor), calc(clamp(1.5rem, 3.4vw, 3rem) * var(--dek-scale)));
+    font-size: max(var(--dek-floor), calc(var(--section-size) * var(--dek-scale)));
     font-weight: var(--dek-weight);
     line-height: 1.08;
     letter-spacing: -0.03em;
