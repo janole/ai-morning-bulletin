@@ -56,27 +56,67 @@ body > div:has(> .nextra-toc) > div:first-child:empty
     display: none;
 }
 
-/* The nameplate and the colophon belong on the same left edge as everything between them —
-   the dateline, the headline, the rules — which is how the article reads. The shell pads
-   the navbar (a flat 1.5rem), the footer (another) and the article (`px-4 md:px-12`) from
-   three separate rules that agree at no width at all, so this states the article's pair
-   once and has the other two read it. `env()` is what holds them clear of a notch. */
-[data-theme="swiss"]
+/* THE BAR STANDS WHERE `app/masthead.tsx` STANDS, to the pixel, because the front page links
+   straight here: every difference between the two headers shows up as the page jumping on
+   that click. They were a 3–7px scatter at 1280px — wordmark, hairline, the row under it —
+   and about 25px sideways on a wide screen, where the two measures part.
+
+   So the shell takes the front page's geometry rather than stating its own: the measure is
+   `primitives.page`'s 88rem instead of Nextra's 90rem, and the gutter is its
+   `--page-gutter` clamp, restated because that variable lives on a class this shell does
+   not render. The navbar, the footer and the article all read it — the shell pads them from
+   three separate rules (`1.5rem`, `1.5rem`, `px-4 md:px-12`) that agree at no width at all.
+   `env()` is what holds them clear of a notch. */
+:root[data-theme="swiss"]
 {
-    --shell-gutter-start: max(env(safe-area-inset-left), 1rem);
-    --shell-gutter-end: max(env(safe-area-inset-right), 1rem);
+    --nextra-content-width: 88rem;
+    --shell-gutter-start: max(env(safe-area-inset-left), clamp(1.25rem, 4vw, 3.5rem));
+    --shell-gutter-end: max(env(safe-area-inset-right), clamp(1.25rem, 4vw, 3.5rem));
+
+    /* The masthead's box: `bands.masthead`'s padding, a 1.5rem line, the hairline. Stated
+       as a height because the shell sets it inline on the bar and reads it again for the
+       sticky contents list and the article's minimum height, so it has to be one number.
+       The masthead measures 64.17px, this 64px — which is also Nextra's own bar height. */
+    --nextra-navbar-height: calc(1.3125rem + 1.5rem + 1.125rem + var(--hairline));
 }
 
-@media (min-width: 48rem)
+/* Where the masthead hands its links to `NavMenu`, whose 26px toggle is taller than the
+   line and grows the band by 2px. Its breakpoint, not this file's 48rem. */
+@media (max-width: 44rem)
 {
-    [data-theme="swiss"]
+    :root[data-theme="swiss"]
     {
-        --shell-gutter-start: max(env(safe-area-inset-left), 3rem);
-        --shell-gutter-end: max(env(safe-area-inset-right), 3rem);
+        --nextra-navbar-height: calc(1.3125rem + 1.625rem + 1.125rem + var(--hairline));
     }
 }
 
+/* The bottom padding holds the hairline's pixel clear: the rule is the blur layer's border,
+   which sits inside the same box (see `.nextra-navbar-blur`). */
 .nextra-navbar nav
+{
+    align-items: baseline;
+    padding: 1.3125rem var(--shell-gutter-end) calc(1.125rem + var(--hairline)) var(--shell-gutter-start);
+}
+
+/* Baseline, like the masthead, so the links sit on the wordmark's line rather than centred
+   against it. The controls the masthead does not have — search, repository, scheme switch,
+   hamburger — have no baseline worth sharing and are centred on the line instead; they are
+   taller than it and overflow it evenly, which the fixed height above absorbs. */
+.nextra-navbar nav > :not(:first-child, [data-nav-links])
+{
+    align-self: center;
+}
+
+/* The contents list ends where the bar above it ends. Its column is a fixed 16rem flush
+   against the container's edge, and each block in it pads itself by 1rem — so its text
+   stopped 16px from the window while the bar's last control stopped a whole gutter in, 35px
+   apart at 1280px. The column keeps its width and its inner 1rem; this adds the difference. */
+.nextra-toc > div
+{
+    padding-inline-end: calc(var(--shell-gutter-end) - 1rem);
+}
+
+article:has([data-bulletin-heading])
 {
     padding-inline: var(--shell-gutter-start) var(--shell-gutter-end);
 }
@@ -134,8 +174,7 @@ body > div:has(> .nextra-toc) > div:first-child:empty
 
    48rem, not the 44rem `app/masthead.tsx` swaps at. That one hands over to `NavMenu`,
    which this shell does not render; this one hands over to the hamburger, so the width
-   that takes the links out of the bar is the width that puts the panel in. It is also
-   already this file's own breakpoint, above. */
+   that takes the links out of the bar is the width that puts the panel in. */
 .nextra-navbar [data-nav-links]
 {
     display: none;
@@ -173,11 +212,11 @@ body > div:has(> .nextra-toc) > div:first-child:empty
     }
 }
 
-/* The bar closes with the same hairline the masthead draws under the article's nameplate.
-   The theme's own border is a documentation grey that belongs to neither palette, and it
-   is the one line on the page that the scheme switch was leaving behind. Its translucent
-   ground is `--nextra-bg` at 70%, restated here against the one the page actually has —
-   otherwise the bar carries a faint cast of the grey the canvas no longer uses. */
+/* The bar closes with the masthead's hairline, edge to edge like the masthead's own. The
+   theme's border is a documentation grey that belongs to neither palette, and it was the one
+   line on the page that the scheme switch left behind. Its translucent ground is
+   `--nextra-bg` at 70%, restated here against the one the page actually has — otherwise the
+   bar carries a faint cast of the grey the canvas no longer uses. */
 .nextra-navbar-blur
 {
     border-bottom-color: var(--rule);

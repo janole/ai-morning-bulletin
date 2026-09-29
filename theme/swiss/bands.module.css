@@ -18,9 +18,24 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.25rem 2rem;
-    padding: 1.125rem 0 0.875rem;
+    padding: 1.3125rem 0 1.125rem;
     border-bottom: var(--hairline) solid var(--rule);
     white-space: nowrap;
+}
+
+/* THE HAIRLINE RUNS THE WIDTH OF THE WINDOW, not the measure. The bulletins' docs shell draws
+   its bar edge to edge and the two headers are meant to be one header, so this one does too.
+
+   The border stays on the box and the image paints it 100vmax past either side: a
+   `border-image-outset` is ink overflow, like a shadow, so it never creates a horizontal
+   scrollbar — which is what a `100vw` pseudo-element does on a browser with classic
+   scrollbars. */
+@supports (border-image-outset: 1px)
+{
+    .masthead
+    {
+        border-image: linear-gradient(var(--rule) 0 0) 0 0 1 0 / 0 0 var(--hairline) 0 / 0 100vmax;
+    }
 }
 
 /* Set in caps, but deliberately NOT on the label system's 0.14em: at wordmark size that
