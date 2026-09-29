@@ -204,6 +204,11 @@ top to bottom, once, as that reader.
 - **A sentence that points at a noun instead of saying it** ("X is the tell", "that is the
   whole difference"). `doctor:articles` caps these at two; fix the ones that make a reader
   work.
+- **"Not X, but Y" where nobody said X** ("It is not a memo. It is a waiver."). Delete the
+  denied half; that is a small edit, so make it. Keep a denial that answers a named
+  claimant. Flag, do not edit, a contrast in the `title` or `subtitle`, or one the thesis
+  rests on: changing those is the writer's decision. `doctor:articles` reports both as
+  `antithesis`.
 - **Something said twice.** The same fact, quote or claim in two places, or a section that
   restates the `excerpt`. Cutting a repeated sentence is a small edit: make it. Flag a
   repeated paragraph or section, because moving that is the writer's decision.

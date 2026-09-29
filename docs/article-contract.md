@@ -134,9 +134,9 @@ they are safe, and the check knows it.
 No opening `# Heading`: the surface renders the title from frontmatter, so one in the body
 prints the hed twice and puts a second `<h1>` in the document outline.
 
-## The prose rules, and why these four are checked
+## The prose rules, and why these five are checked
 
-Four habits earned a check by being caught on a real article rather than imagined in
+Five habits earned a check by being caught on a real article rather than imagined in
 advance. They are **warnings, not errors** — every one of them is a matter of degree, and a
 piece that breaks one on purpose is having an argument the checker cannot referee. But a
 rule that lives here **binds whoever writes next**, which is the point: the generator may
@@ -159,6 +159,16 @@ the only difference" — the sentence points at a noun instead of saying it and 
 supplies the missing word. Once it lands; ten times it is a tic, and it is the first thing
 a non-native reader trips on. Set the constant to `0` to ban it.
 
+**"Not X, but Y" is capped at one, and at none in a headline.** `checkAntitheses`, shared
+with `doctor` and capped by `ANTITHESIS_CAPS`. Style guides call it negative parallelism:
+deny a reading nobody offered, then assert the real one. The operator asked on 2026-09-29
+for less of it, and the count agreed. The articles then ran 0 to 4 in the body, and two of
+the first three titles were built on it ("A Tool, Not a Person", `a-contract-not-a-law`).
+The detector needs the second half ("but", "it is") to fire, so a plain scope hedge
+("remarks, not a rule") passes the body check. It is still counted in the title, subtitle,
+headings and pull quotes, because a reader meets those before the paragraph that earns the
+denial.
+
 **The three layers say three different things.** `checkLayers`. `title`, `subtitle` and
 `excerpt` render in sequence, so a reader who learns nothing from the second and third has
 read one sentence three times.
@@ -180,8 +190,8 @@ more checks, and is the strongest argument for the fact-checking pass in
 **How an article cites.** Undecided on purpose; the three published articles disagree. See
 `docs/citation-affordance.md` before making one match another.
 
-**The standfirst, by any of the prose rules.** `checkDatedClaims`, `checkEmphasis` and
-`checkReveals` all read the body. `excerpt` is frontmatter, so none of them sees it — and
+**The standfirst, by any of the prose rules.** `checkDatedClaims`, `checkEmphasis`,
+`checkReveals` and the body half of `checkAntitheses` all read the body. `excerpt` is frontmatter, so none of them sees it — and
 `excerpt` is **exactly where the failure that motivated the first rule occurred.** The
 original standfirst said "its most capable model", the body inherited the vagueness, and
 three errors rode out a clean run underneath it.

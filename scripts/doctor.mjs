@@ -743,6 +743,107 @@ export function checkEmDashes(body)
     return out;
 }
 
+/* "It's not X, it's Y" and its relatives, which style guides call negative parallelism: deny
+   a reading nobody offered, then assert the real one. It sounds like insight and costs
+   nothing, which is why a model reaches for it. Each shape needs its second half — the
+   "but", the "it is" — so a plain hedge ("these were remarks, not a rule") does not match;
+   that one is a scope statement, and the tasks say how to write it positively instead. */
+const ANTITHESIS = [
+    /\bnot (?:just|only|merely|simply)\b[^.!?\n]{1,80}?\bbut\b/gi,
+    /\b(?:is|was|are|were)(?:n't| not)\b[^.!?;\n]{1,70}?[,;:—.]\s*(?:(?:it|this|that|they)(?:'s| is| was|'re| are| were)|the \w+ (?:is|was|are|were))\b(?! not)/gi,
+    /(?:^|[—,(:]\s*|\b(?:is|was|are|were) )not (?!only|just|merely|simply)[^.!?;\n—]{1,60}?,? but (?!also)/gim,
+];
+
+/* In a headline-sized line the trailing form counts too: "the halt is the breach saga
+   reaching the pipeline, not the press cycle". "not yet" is a status, not a contrast. */
+const TRAILING_CONTRAST = /[,;—]\s*not\b(?! yet)|\brather than\b|\binstead of\b/i;
+
+/** Every negative parallelism in a stretch of prose, as the matched text, in order. */
+export function antitheses(text)
+{
+    const prose = text
+        .replace(/```[\s\S]*?```/g, "")
+        .replace(/`[^`\n]*`/g, "")
+        .replace(/\]\([^)\s]*\)/g, "]");
+    const matches = ANTITHESIS
+        .flatMap((pattern) => [...prose.matchAll(pattern)])
+        .sort((left, right) => left.index - right.index);
+    const out = [];
+    let end = -1;
+
+    for (const match of matches)
+    {
+        if (match.index < end) continue;
+
+        end = match.index + match[0].length;
+        out.push(match[0].trim());
+    }
+
+    return out;
+}
+
+/** Whether a headline-sized line is built on a contrast, the trailing "X, not Y" included. */
+export function isContrast(line)
+{
+    return TRAILING_CONTRAST.test(line) || antitheses(line).length > 0;
+}
+
+/**
+ * The lines of an edition a reader meets before its detail: headings, the header quote, every
+ * bold lead-in, and each Insider take's label.
+ */
+export function headlineSlots(body)
+{
+    const slots = [];
+
+    for (const line of body.split("\n"))
+    {
+        const match = line.match(/💡\s*\*\*Insider take\s*[—–-]\s*([^*]+)\*\*/)
+            ?? line.match(/^#{1,4}\s+(.+)/)
+            ?? line.match(/^>\s*\*([^*]+)\*\s*$/)
+            ?? line.match(/^\s*(?:\d+\.|[-*])\s+\*\*([^*]+)\*\*/);
+
+        if (match) slots.push(match[1].trim());
+    }
+
+    return slots;
+}
+
+/* Measured over the archive when the rule was written: a median of 3 negative parallelisms
+   per bulletin, 7 at worst, and 0 to 4 per article. That is about one per thousand words, and
+   the count is not what a reader notices. The headline slots are: 118 contrasts across 84
+   editions, and 68 of 494 Insider take labels. At these caps about half the archive warns,
+   which is the point. The caps are editorial, so they are constants. */
+export const ANTITHESIS_CAPS = { article: { body: 1, slots: 0 }, bulletin: { body: 2, slots: 1 } };
+
+/**
+ * Warn when a piece leans on "not X, but Y": more often than `caps.body` in its prose, or
+ * more than `caps.slots` times in the headline-sized lines a reader sees first.
+ */
+export function checkAntitheses(body, slots, caps)
+{
+    const out = [];
+    const hits = antitheses(body);
+
+    if (hits.length > caps.body)
+    {
+        const sample = hits.slice(0, 3).map((hit) => `"${hit.slice(0, 50)}…"`).join(", ");
+
+        out.push(finding("warn", "antithesis", `${hits.length} "not X, but Y" constructions, past the ${caps.body} allowed — say what it is: ${sample}`));
+    }
+
+    const framed = slots.filter(isContrast);
+
+    if (framed.length > caps.slots)
+    {
+        const sample = framed.slice(0, 3).map((slot) => `"${slot.slice(0, 60)}"`).join(", ");
+
+        out.push(finding("warn", "antithesis", `${framed.length} headline${framed.length === 1 ? " is" : "s are"} built on a contrast, past the ${caps.slots} allowed: ${sample}`));
+    }
+
+    return out;
+}
+
 /** Every URL in an edition, deduplicated, in document order. */
 export function collectUrls(source)
 {
@@ -1016,6 +1117,7 @@ function checkEdition(date, file, history)
         ...checkDatedCarryovers(meta.coverage, body, date),
         ...checkBody(body, date, true),
         ...checkEmDashes(body),
+        ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),
         ...checkProvenance(collectUrls(source), date),
     ];

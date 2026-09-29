@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { checkDatedClaims, checkEmphasis, checkFrontMatter, checkLayers, checkMdx, checkReveals, checkSources, checkTags, readArticle } from "./doctor-articles.mjs";
+import { articleSlots, checkDatedClaims, checkEmphasis, checkFrontMatter, checkLayers, checkMdx, checkReveals, checkSources, checkTags, readArticle } from "./doctor-articles.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -221,6 +221,16 @@ describe("checkMdx", () =>
     it("leaves a `<` inside a code span alone, where it is meant literally", async () =>
     {
         expect(await checkMdx("priced at `<half` the cost\n", "slug")).toEqual([]);
+    });
+});
+
+describe("articleSlots", () =>
+{
+    it("reads the hed, the dek, the headings and the pull quotes", () =>
+    {
+        const body = "## A heading\n\nProse.\n\n<PullQuote cite=\"x\">\nThe quote.\n</PullQuote>\n";
+
+        expect(articleSlots(valid(), body)).toEqual(["A Tool, Not a Person", "Three incompatible answers to who is liable when an agent acts", "A heading", "The quote."]);
     });
 });
 

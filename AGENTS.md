@@ -20,7 +20,7 @@ For documentation-only changes, do not run the full gate by default.
 `bulletins/`: measured budgets, ledger integrity against the editions before it, one claim
 restated across the summary layers, a carryover still printed past its third strike **or
 retired while it still holds a pending date**, em dashes chained past the pair that is a
-parenthesis, the
+parenthesis, "not X, but Y" past its cap, the
 output format, and every URL checked against the transcript of the run that wrote it.
 That last check reads the run's **tool results only** — never its own prose or the echo of
 the file it is writing, which is where a fabricated citation lives. It does not demand the
@@ -41,10 +41,10 @@ clean today at 0 errors. It is a separate command because the two contracts guar
 opposite things: a bulletin's checks are about continuity between editions, an article's
 about whether one piece stands up alone.
 
-**It also carries four prose rules, all warnings**, each earned by a real failure rather
+**It also carries five prose rules, all warnings**, each earned by a real failure rather
 than guessed at: a dated claim must name its subject, bold is capped at four, the
-withheld-noun reveal at two, and the three frontmatter layers must say three different
-things. The first is the load-bearing one — an article once shipped three errors in a
+withheld-noun reveal at two, "not X, but Y" at one (and at none in a title or heading),
+and the three frontmatter layers must say three different things. The first is the load-bearing one — an article once shipped three errors in a
 single sentence and survived a full pass because it said "its most capable model" instead
 of naming the model, and an unnamed subject cannot be checked against `bulletins/`. The
 caps are constants, so the right number stays an editorial choice. `docs/article-contract.md`

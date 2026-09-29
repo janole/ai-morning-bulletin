@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { carryoverStreaks, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverStreaks, checkAntitheses, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, headlineSlots, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -502,6 +502,73 @@ describe("checkEmDashes", () =>
     it("leaves prose alone, counting bullets only", () =>
     {
         expect(checkEmDashes("A paragraph — with one aside — and another — and a third.\n")).toEqual([]);
+    });
+});
+
+describe("antitheses", () =>
+{
+    it("finds the three shapes of \"not X, but Y\"", () =>
+    {
+        expect(antitheses("The threat is not just the exploit but the chaining.")).toHaveLength(1);
+        expect(antitheses("It is not a memo. It is a waiver.")).toHaveLength(1);
+        expect(antitheses("The frontier paused itself — not at a regulator's order but because it had to.")).toHaveLength(1);
+    });
+
+    it("leaves a plain hedge alone, because it has no second half", () =>
+    {
+        expect(antitheses("These were remarks, not a rule, and no enforcement followed.")).toEqual([]);
+        expect(antitheses("OpenAI has not certified the model, but Anthropic shipped.")).toEqual([]);
+    });
+
+    it("counts one sentence once when two shapes overlap", () =>
+    {
+        expect(antitheses("It is not just a price cut, but it is a signal.")).toHaveLength(1);
+    });
+
+    it("ignores code and link targets", () =>
+    {
+        expect(antitheses("`is not x, it is y` and [a link](https://x.test/is-not-this-it-is-that)")).toEqual([]);
+    });
+});
+
+describe("headlineSlots", () =>
+{
+    it("collects headings, the header quote, bold lead-ins and take labels", () =>
+    {
+        const body = [
+            "## 🔮 The strategic read",
+            "> *The day in one line.*",
+            "1. **The lead thread.** Detail.",
+            "> 💡 **Insider take — the label.** Analysis.",
+            "Plain prose is not a slot.",
+        ].join("\n");
+
+        expect(headlineSlots(body)).toEqual(["🔮 The strategic read", "The day in one line.", "The lead thread.", "the label."]);
+    });
+});
+
+describe("checkAntitheses", () =>
+{
+    const caps = { body: 1, slots: 0 };
+
+    it("counts the trailing contrast in a headline, where it is cheapest", () =>
+    {
+        expect(isContrast("the halt is the breach saga reaching the pipeline, not the press cycle.")).toBe(true);
+        expect(isContrast("a date, not yet confirmed")).toBe(false);
+    });
+
+    it("passes a piece under both caps", () =>
+    {
+        expect(checkAntitheses("It is not a memo. It is a waiver.", ["A plain headline"], caps)).toEqual([]);
+    });
+
+    it("warns separately for the prose and the headlines", () =>
+    {
+        const findings = at(checkAntitheses("It is not a memo. It is a waiver. It was not a pause; it was a halt.", ["review, not generation"], caps), "warn", "antithesis");
+
+        expect(findings).toHaveLength(2);
+        expect(findings[0]).toMatch(/2 "not X, but Y" constructions/);
+        expect(findings[1]).toMatch(/1 headline is built on a contrast/);
     });
 });
 

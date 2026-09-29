@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 
 import { parse as parseYaml } from "yaml";
 
-import { finding, measure, parseArgv } from "./doctor.mjs";
+import { ANTITHESIS_CAPS, checkAntitheses, finding, measure, parseArgv } from "./doctor.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "articles");
@@ -405,6 +405,19 @@ export function checkLayers(meta, body)
 }
 
 /**
+ * The lines an article's reader meets out of context: the hed, the dek, every section
+ * heading and every pull quote. A contrast is at its cheapest there, because nothing around
+ * it has earned the reading it denies.
+ */
+export function articleSlots(meta, body)
+{
+    const headings = [...body.matchAll(/^#{2,4}\s+(.+)$/gm)].map((match) => match[1]);
+    const quotes = [...body.matchAll(/<PullQuote[^>]*>([\s\S]*?)<\/PullQuote>/g)].map((match) => match[1].trim());
+
+    return [meta.title, meta.subtitle, ...headings, ...quotes].filter((slot) => typeof slot === "string" && slot !== "");
+}
+
+/**
  * Compile the body exactly as the page does.
  *
  * Not a heuristic: an article is authored MDX and is deliberately *not* entity-escaped,
@@ -444,6 +457,7 @@ async function checkArticle(slug, file)
         ...checkSources(meta.sources, body),
         ...checkLayers(meta, body),
         ...checkReveals(body),
+        ...checkAntitheses(body, articleSlots(meta, body), ANTITHESIS_CAPS.article),
         ...checkEmphasis(body),
         ...checkDatedClaims(body),
         ...await checkMdx(body, slug),

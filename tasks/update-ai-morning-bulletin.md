@@ -265,8 +265,9 @@ This is what turns a recap into a briefing. Use **both** layers, selectively.
 
 A numbered list of **2-3 cross-story threads** — the 30,000-ft synthesis no single item
 gives you. Each thread connects multiple news items into one strategic claim (e.g. "the
-frontier unbundles by capability *type*, not level"; "the real fight is model+coding-surface
-bundles, not models"; "retention warfare is live"). This is the signature of the bulletin;
+frontier now unbundles by capability *type*"; "the fight has moved to model-plus-coding-surface
+bundles"; "retention warfare is live"). State the claim; do not frame it against one
+nobody made (see **Say what it is**). This is the signature of the bulletin;
 always include it.
 
 ### Layer 2 — `💡 Insider take` (inline, only where earned)
@@ -296,8 +297,8 @@ non-obvious and substantial**. Format:
 - **A take adds what its section does not.** A take that retells the paragraph above it is
   the same fact told again (see **Say it once**).
 - **Examples of good takes:** a model release → which coding surface it lands in; an
-  access-policy change → which competitor move it counters; a gating decision → what
-  capability type the regime is really drawing the line at; a big-lab launch → the
+  access-policy change → which competitor move it counters; a gating decision → which
+  capability type the regime draws the line at; a big-lab launch → the
   distribution advantage or branding read.
 
 ## Say it once
@@ -389,6 +390,26 @@ both mechanical:
   2026-09-22 — so this is a consistency rule, not a taste one.
 
 `doctor` counts both and reports them as `em-dash`.
+
+**Say what it is.** "The halt is the breach saga reaching the pipeline, not the press
+cycle." "Not just a price cut but a signal." "It isn't a pause; it's a halt." Style guides
+call this *negative parallelism*: deny a reading nobody offered, then assert the real one.
+It sounds like insight and costs nothing, which is why a model reaches for it, and a reader
+who has seen it three times in one edition hears a machine. The archive runs at a median of
+3 per edition in the prose. What makes it feel constant is where it sits: 68 of 494 Insider
+take labels, and 118 contrasts across 84 editions' headlines, bold lead-ins and header
+quotes. The fix is almost always to delete the denied half:
+
+- *"the halt is the breach saga reaching the pipeline, not the press cycle"* → "the breach
+  saga has reached the training pipeline".
+- *"It is not a memo. It is a waiver."* → "It is a waiver."
+- *"these were remarks, not a rule"*, the scope hedge. It is often needed, but it reads
+  better as a status: "these were remarks; no rule or enforcement followed".
+
+Deny X only when someone named claimed X, and name them. Reporting a contrast someone else
+drew ("the FTC chair said developers, not agents, bear responsibility") is news, not the
+device. `doctor` warns past two in the prose and past one in the headline-sized lines, and
+reports both as `antithesis`.
 
 **No link leakage.** The bulletin body and footer must **never** contain `[[doc:...]]`
 wikilinks, internal document paths, vault paths, or task/spec references. Those are an

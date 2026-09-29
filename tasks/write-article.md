@@ -89,8 +89,9 @@ search. Keep that in mind when you check a source.
 3. The section **The reader is not in your session** in `AGENTS.md`. It is the most
    frequent failure in this repository, and the reference article's first draft failed it
    throughout.
-4. The `title` and `subtitle` of every file in `articles/`, so you do not write a thread
-   that already has an article.
+4. The `title`, `excerpt` and `tags` of every file in `articles/`, so you do not write a
+   thread that already has an article, argue again what one already argues, or add a
+   sixth piece to a beat that has five (see **Choosing the thread**).
 
 ## Revision mode
 
@@ -186,8 +187,9 @@ Each uses something only this site holds, or something only this run will bother
   release, "a possible launch by end of 2026" — is a promise on the record. When the date
   has passed, find out what happened. A promise that lapsed quietly is news that nobody
   else is watching for.
-- **The primary against the coverage.** A court opinion, a filing, a government readout or
-  a lab's own incident report, set beside what the coverage said it says.
+- **The primary against the coverage.** A lab's system card, model card or incident
+  report; a benchmark's own leaderboard; a pricing page; an earnings call; a court opinion
+  or a government readout. Set it beside what the coverage said it says.
   `a-tool-not-a-person` did this with *FTC v. R. F. Keppel & Bro.*, a 1934 Supreme Court
   case that the coverage reported as a precedent it is not. Its review found another: on
   25 September China's Foreign Ministry was reported as declining to confirm the US–China
@@ -201,7 +203,19 @@ Each uses something only this site holds, or something only this run will bother
 **Check that it is new.** Run at least two `web_search` queries that state the finding the
 way a headline would. If an outlet has already published it, the finding is theirs: cite
 them and look for what their piece lacks, or choose another candidate. Record every query
-in the selection record. "Nobody has published this" is an absence claim you cannot fully
+in the selection record.
+
+**A published finding is a starting point, not a dead end.** What the outlet counted up to
+its date, what happened after it, which cases it left out, what it said would happen next:
+each is a follow-up only the archive can do. Try that before you drop the candidate.
+
+**This check is easiest to pass with the weakest kind of finding.** A technical or incident
+finding (a benchmark claim, a disclosure lag) is usually published by someone within days.
+A synthesis that ties several stories together rarely is, because nobody else chose that
+combination. So "no outlet has published this" is the least informative for exactly the
+candidate most likely to survive it. On 2026-09-29 a run dropped a benchmark candidate and a
+disclosure-lag candidate as already published, then wrote a legal synthesis whose novelty
+was only its combination, and the operator deleted it the same day. "Nobody has published this" is an absence claim you cannot fully
 check, so the article never makes it (see below).
 
 **Show the work.** A finding that a reader cannot re-derive is an assertion. A count lists
@@ -271,14 +285,28 @@ Choose between two and four candidates, then test each one:
   article: *"this one did X, that one did the opposite"* and *"it's not X, it's Y"*. Both
   sound like insight and are cheap to produce. The first rests on two picked cases and
   hides every case that fits neither; the second knocks down a view nobody stated. If the
-  thesis only works as one of these, it is not an argument yet.
+  thesis only works as one of these, it is not an argument yet. The first template has a
+  third form: *"A was punished for doing X, while B faced nothing for doing Y."* Its
+  "nothing" half is an absence claim (no lawsuit, no enforcement, no response), and an
+  article cannot make one. The deleted 2026-09-29 piece was built on it.
+- **Has an article already argued it?** Read every existing `excerpt`. If one of them would
+  support your thesis as its conclusion, your candidate is a repeat, however new its facts
+  and title. The deleted 2026-09-29 piece argued that the law had reached labs for slowing
+  down but not for their agents' breaches. `the-labs-set-the-standard`, the day before, had
+  already argued that no regulator had made the labs answer for their agents.
+- **Is it off the last three articles' beat?** Read the `tags` of the three newest
+  articles. If a tag other than `ai` and `analysis` is on all three, and your candidate
+  would carry it too, pass it over. On 2026-09-29 all five articles carried `regulation`,
+  and the operator asked why every piece was about law. The beat is not banned; it has had
+  its turn. An operator's theme (see below) overrides this test and nothing else does. A
+  run that finds nothing off the beat writes nothing.
 - **Does every case of that kind in the archive fit?** A thesis about a kind of event
   ("agents told to hack stop") is a claim about all of them. `grep` the archive for the
   others before choosing. `the-hacker-stopped` rested on Gemini stopping, and the
   2026-09-16 edition held three more models in the same kind of test that it never
   mentioned.
 
-If no candidate passes all seven, **stop.** Do not write an article. Report the candidates
+If no candidate passes all nine, **stop.** Do not write an article. Report the candidates
 and the test each one failed. There is no quota to meet: two articles a day was argued down
 to a trigger because a writer held to a quota it cannot meet honestly will pad, and padding
 an argument means asserting what the sources do not support.
@@ -290,8 +318,9 @@ theme in the instructions that start this run: a theme, a question, or a hunch a
 sometimes with editions, names or ledger ids to start from. Without one, choose as above.
 
 - **It narrows the search; it does not skip the tests.** Draw your candidates from inside
-  the theme, then apply the same seven tests. A hunch at a thesis is a candidate like any
-  other, and it can fail.
+  the theme, then apply the same tests. The one exception is the beat test: a theme the
+  operator chose may sit on the last articles' beat. A hunch at a thesis is a candidate
+  like any other, and it can fail.
 - **Declining is still allowed, and it is the answer that matters most here.** A topic
   chosen in advance is exactly how padding starts: the piece has to exist, so the argument
   stretches to fit what the archive holds. If nothing in the theme passes, write nothing
@@ -335,8 +364,14 @@ before its first sentence.
 
 Aim for **1,200 to 1,500 words of body**. The reference ran to about 2,000, and the
 operator found that longer than the argument needed. Otherwise, take its shape as a guide
-and not a target: six `##` sections, about twenty sources, one `<PullQuote>`, one
-`<Note kind="caution">`.
+and not a target: six `##` sections, about twenty sources, one `<PullQuote>`. A
+`<Note kind="caution">` goes in only when the piece reports an unproven allegation (see
+**Hedges are not optional**).
+
+**Take the reference's form, not its subject.** Both examples named in *Read first* are
+legal arguments, and so are most of the examples below, because they are what this file
+was built from. They tell you how to structure, cite and hedge. They say nothing about what
+an article should be about.
 
 **Say each thing once**
 
@@ -349,6 +384,18 @@ and not a target: six `##` sections, about twenty sources, one `<PullQuote>`, on
 - **No "not X, but Y" as a device.** Say Y. Deny X only when someone named actually claimed
   it, and name them. The same goes for paired opposites ("one stopped, the other kept
   going") used as a rhythm. The rejected draft of `the-hacker-stopped` was built from them.
+  Style guides call this *negative parallelism*, and it is the most recognisable habit of
+  machine-written prose. It has three shapes, and each has a plain rewrite:
+  - *"It is not a memo. It is a waiver."* Delete the first sentence: "It is a waiver."
+  - *"not just a price cut but a signal"*: "a price cut, and a signal that …" Say what it
+    signals.
+  - *"a directive to propose, not a law"*, the scope hedge. This one is often needed, but
+    it reads better as a status: "a directive to propose one; no law has been drafted."
+- **No contrast in a line read out of context:** the `title`, the `subtitle`, a `##`
+  heading or a `<PullQuote>`. A reader meets those before the paragraph that earns the
+  denial. `doctor:articles` warns at one "not X, but Y" in the body and at any contrast in
+  those lines. The first two articles' titles, "A Tool, Not a Person" and the slug
+  `a-contract-not-a-law`, are the pattern.
 - **A `<PullQuote>` is read out of context.** It names its own subjects. "The one that
   asked for more" means nothing to someone who has not read the paragraph around it.
 - **A framing phrase is a claim.** "Two labs drew red lines on the same day" says both
@@ -365,8 +412,9 @@ and not a target: six `##` sections, about twenty sources, one `<PullQuote>`, on
   reference's is "The objection that would undo all of this".
 - **Give the load-bearing idea its own heading,** not a passing mention. In the reference
   that is regulatory capture.
-- **"What to watch" is plain questions**, each answered in one short paragraph: "Do the
-  labs try to have the case thrown out?" A human reader found the abstract version the
+- **"What to watch" is plain questions**, each answered in one short paragraph: "Does
+  StepFun publish the weights on 15 October?", "Do the labs try to have the case thrown
+  out?" A human reader found the abstract version the
   hardest section of the reference draft.
 
 **The reader has not read the archive**
@@ -443,6 +491,8 @@ written: YYYY-MM-DD
 **Prior reporting:** <each query run to check it is new, and what it found>
 
 **Listed sources:** <host: tier, what backs it up, or "none"> (see `docs/source-reliability.md`)
+
+**Beat:** <the tag the three newest articles share, or "none"; whether this piece carries it>
 
 **Passed over:**
 
