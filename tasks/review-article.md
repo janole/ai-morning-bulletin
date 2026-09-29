@@ -84,6 +84,26 @@ it to keep. **Plainness is bought with hedges**, so the check for hedges runs la
 
 Work in this order, which is roughly the order of damage.
 
+**The finding.** Every article carries one (see **What an article has to find** in
+`tasks/write-article.md`), and the writer's `**Finding:**`, `**Method:**`,
+`**Prior reporting:**` and `## Evidence` are its case. It is the claim the article exists
+for, so check it first and hardest:
+
+- **Re-derive it without trusting the evidence.** For a count, `grep` `bulletins/` for the
+  kind of event yourself and compare your list with the writer's. An instance they missed
+  or one that does not belong changes the number. Use your number if the editions show it
+  plainly; otherwise ask. For a primary against the coverage, find both passages in your
+  own tool results. For a follow-up, run the search again.
+- **Check that it is new, in your own words.** Run at least one `web_search` worded
+  differently from the writer's queries. If an outlet already published the finding, the
+  article is not wrong, but its reason to exist is: list it under **Questions for the
+  editor** with the URL.
+- **Cut the scoop words.** *Exclusive*, *first to report*, *revealed*, *we can reveal*,
+  *uncovered*, *nobody has noticed*: each is an unverifiable claim about every other
+  outlet. Deleting or rewording one is an edit, not a question.
+- **Check that the article says how the finding was established** where it first states
+  it. If it does not, flag it; adding a method sentence can change the argument's weight.
+
 **Every date.** For each dated claim, find the named subject in `bulletins/` with `grep`
 and confirm the date against the edition that reported it. Check the writer's
 `## Timeline` rows the same way; do not take them on trust. Keep three dates apart: when
@@ -255,9 +275,11 @@ bulletin reviews; `reviews/2026-09-23.md` is the reference:
 
 ## Checked and left alone
 
+<one line: how you re-derived the finding, and whether your result matched the writer's>
+
 <one line: which dates and named-party claims you checked and found sourced>
 
-<the counterexample queries you ran, one per line, and what each found>
+<the prior-reporting and counterexample queries you ran, one per line, and what each found>
 ```
 
 For a revision, every heading carries the number: `## Fact-check (revision N)`,
@@ -284,6 +306,6 @@ it: a clean article on the record is how anyone can tell this task ran.
 
 - Do **not** commit or push. The operator reads the diff and your log, marks the article,
   and commits.
-- **Report:** the slug (and the revision number, if it was one), the number of fact-check
-  changes, proofread changes and questions, the counterexample queries you ran, and whether
+- **Report:** the slug (and the revision number, if it was one), whether the finding
+  re-derived and held up as new, the number of fact-check changes, proofread changes and questions, the counterexample queries you ran, and whether
   `doctor:articles` and the build passed.

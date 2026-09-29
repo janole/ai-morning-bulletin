@@ -1,5 +1,5 @@
 ---
-title: Write an AI Morning Bulletin article — one thread, argued
+title: Write an AI Morning Bulletin article — one finding, argued
 type: task
 profile: bulletin
 model: glm-5.2:cloud
@@ -11,11 +11,11 @@ tags:
   - long-form
 ---
 
-# Write an article — one thread, argued
+# Write an article — one finding, argued
 
-Find **one thread in the bulletin archive that deserves an argument**, research it from the
-archive outward, and write it as a single article in `articles/`. If no thread earns one
-today, write nothing and say why. That is a successful run.
+Find **one thing the bulletin archive can show that nobody has published yet**, establish it
+from the archive outward, and argue what it means in a single article in `articles/`. If
+no candidate earns one today, write nothing and say why. That is a successful run.
 
 A bulletin is a log: a weak one is replaced tomorrow. An article is a claim. It stays at the
 top of `/articles/` until another one displaces it, and it argues about named companies on a
@@ -159,6 +159,66 @@ In revision mode:
 Add timeline rows for any new dates under the record, as a `### Timeline` table in the same
 shape as the original. Do not edit the original table.
 
+## What an article has to find
+
+**Every article carries a finding: something true, checkable from public sources, and not
+published anywhere else as far as your searches can tell.** The thesis says what the
+finding means. Without one, the piece is commentary on news every reader already had, and
+the bulletins already carry commentary every morning.
+
+*This rule dates from 2026-09-29. `the-labs-set-the-standard` passed every test below and
+was well sourced, but its signal was a strategic read that had already named its pattern,
+and every fact in it had been in the bulletins or the outlets they cite. The operator asked
+for unique angles, scoops and investigative work instead.*
+
+**What a scoop can mean here.** There are no sources to call and no documents leaked to
+this site, and the research tools search but cannot fetch a page. So a finding is
+established *by work on public material*, not handed over. Four kinds of work produce one.
+Each uses something only this site holds, or something only this run will bother to do:
+
+- **The archive as a record.** Every edition since 2026-07-08 is in `bulletins/`, dated;
+  the structured `coverage` ledger exists from 2026-09-19. Count across them: every agent
+  incident and the gap between when it happened and when it was disclosed; every launch
+  reported as planned and whether it shipped; every outlet's scoop and whether it held. A
+  pattern across three months of editions is invisible to an outlet that covered each
+  event once. Before 2026-09-19 a count is a `grep` of prose, so read every hit.
+- **The follow-up.** A ledger `line` that names a date — a hearing, a deadline, a promised
+  release, "a possible launch by end of 2026" — is a promise on the record. When the date
+  has passed, find out what happened. A promise that lapsed quietly is news that nobody
+  else is watching for.
+- **The primary against the coverage.** A court opinion, a filing, a government readout or
+  a lab's own incident report, set beside what the coverage said it says.
+  `a-tool-not-a-person` did this with *FTC v. R. F. Keppel & Bro.*, a 1934 Supreme Court
+  case that the coverage reported as a precedent it is not. Its review found another: on
+  25 September China's Foreign Ministry was reported as declining to confirm the US–China
+  AI-incident channel, and on the 26th its own readout confirmed it. Search results carry
+  snippets of primary pages; quote only what a snippet actually says.
+- **The contradiction.** Two editions or two outlets whose facts cannot both be true, or a
+  fact from one that changes what another meant. The first articles were found this way
+  (see **Choosing the thread**). It still counts, but only when the conjunction itself is
+  the finding and no edition drew it.
+
+**Check that it is new.** Run at least two `web_search` queries that state the finding the
+way a headline would. If an outlet has already published it, the finding is theirs: cite
+them and look for what their piece lacks, or choose another candidate. Record every query
+in the selection record. "Nobody has published this" is an absence claim you cannot fully
+check, so the article never makes it (see below).
+
+**Show the work.** A finding that a reader cannot re-derive is an assertion. A count lists
+every instance counted, with the edition that reported each, in the selection record's
+`## Evidence`. A primary-against-coverage finding quotes both passages. A follow-up records
+each search and what it found, including searches that found nothing. The article says in
+a sentence or two how the finding was established, where it first states it.
+
+**Never call it a scoop.** Do not write *exclusive*, *first to report*, *revealed*, *we can
+reveal*, *uncovered* or *nobody has noticed*. Each is a claim about every other outlet that
+nobody can check, and a finding that is real does not need the label. Write what was found
+and how.
+
+**A finding is not yet a thesis.** A table of disclosure lags is a fact. What it means is
+the argument, and every test below still applies to that. Some findings mean nothing
+beyond themselves. That is a bulletin item, not an article.
+
 ## Choosing the thread
 
 **An article's unit is a thread across ledger entries, not one entry.** Each bulletin's
@@ -185,8 +245,16 @@ refused. No edition set them side by side. `a-tool-not-a-person` came from the s
 faculty: three stories in one week answered the same liability question three
 incompatible ways. **Read the archive for contradictions, not for a summary.**
 
+Then look for the other three kinds of finding, which no take or synthesis will point at:
+ledger lines whose dates have passed, the same kind of event reported across many editions,
+and a primary document the coverage summarized. A thread from the strategic reads is where
+to start looking, not a finding in itself.
+
 Choose between two and four candidates, then test each one:
 
+- **Does it carry a finding** (see **What an article has to find**), and did your
+  searches for it come back without an outlet that already published it? A thread without
+  a finding is commentary, however well argued.
 - **Can you state the thesis in one sentence that no single edition says?** If an edition
   already says it, the article is a recap.
 - **Could a reasonable reader disagree with it?** If not, it is a fact, not an argument.
@@ -210,7 +278,7 @@ Choose between two and four candidates, then test each one:
   2026-09-16 edition held three more models in the same kind of test that it never
   mentioned.
 
-If no candidate passes all six, **stop.** Do not write an article. Report the candidates
+If no candidate passes all seven, **stop.** Do not write an article. Report the candidates
 and the test each one failed. There is no quota to meet: two articles a day was argued down
 to a trigger because a writer held to a quota it cannot meet honestly will pad, and padding
 an argument means asserting what the sources do not support.
@@ -222,7 +290,7 @@ theme in the instructions that start this run: a theme, a question, or a hunch a
 sometimes with editions, names or ledger ids to start from. Without one, choose as above.
 
 - **It narrows the search; it does not skip the tests.** Draw your candidates from inside
-  the theme, then apply the same six tests. A hunch at a thesis is a candidate like any
+  the theme, then apply the same seven tests. A hunch at a thesis is a candidate like any
   other, and it can fail.
 - **Declining is still allowed, and it is the answer that matters most here.** A topic
   chosen in advance is exactly how padding starts: the piece has to exist, so the argument
@@ -244,11 +312,14 @@ chosen thread:
    slowed down". The pause was 18 August, 1 September was the disclosure, and GPT-6 Astra
    shipped on 3 September. That was three errors in one sentence, all hidden behind "its
    most capable model".
-3. Collect each primary source's URL **from the edition that cited it**, copied verbatim.
-4. Use `web_search` to check what the archive may have compressed: a court filing's
+3. **Build the finding's evidence alongside the timeline**, in the shape **Show the work**
+   asks for. If the count, the follow-up or the primary reading does not come out, there is
+   no article; go back to choosing.
+4. Collect each primary source's URL **from the edition that cited it**, copied verbatim.
+5. Use `web_search` to check what the archive may have compressed: a court filing's
    number, a quote's exact words, whether something reported as planned happened. You may
    also add a source the archive lacks, but only with a URL copied verbatim from a result.
-5. **Check every source's host against `docs/source-reliability.md`.** An archive link is
+6. **Check every source's host against `docs/source-reliability.md`.** An archive link is
    pre-verified in one sense only: a tool really returned it. It is not verified in the
    sense that the outlet's claim holds. For a listed source, find what its tier requires,
    usually the underlying document or an independent outlet, and cite that alongside it.
@@ -285,8 +356,8 @@ and not a target: six `##` sections, about twenty sources, one `<PullQuote>`, on
 
 **Structure**
 
-- **Open on the concrete event**, in short paragraphs of one idea each, and **state the
-  thesis in the first quarter.** A cold reader (GLM 5.2) found the reference draft
+- **Open on the finding**, through its most concrete instance, in short paragraphs of
+  one idea each, and **state the thesis in the first quarter.** A cold reader (GLM 5.2) found the reference draft
   withholding its point until two-thirds of the way in.
 - **Close by returning to the opening event.** The reference article opens on the Astra
   pause and its last bullet returns to it.
@@ -365,11 +436,23 @@ written: YYYY-MM-DD
 
 **Thesis:** <the one sentence>
 
+**Finding:** <one sentence: what the article establishes that was not published>
+
+**Method:** <archive count | follow-up | primary against coverage | contradiction>, and how
+
+**Prior reporting:** <each query run to check it is new, and what it found>
+
 **Listed sources:** <host: tier, what backs it up, or "none"> (see `docs/source-reliability.md`)
 
 **Passed over:**
 
 - <candidate>: <which test it failed>
+
+## Evidence
+
+<for a count, a table of every instance, with the edition that reported each; for a
+primary against the coverage, both passages quoted; for a follow-up, each search and what
+it found>
 
 ## Timeline
 
@@ -378,7 +461,8 @@ written: YYYY-MM-DD
 | YYYY-MM-DD | <named subject> | <what happened> | <edition date> |
 ```
 
-The timeline is the part the fact-checker will use. Include every date the article states.
+The timeline and the evidence are the parts the fact-checker will use. Include every date
+the article states, and enough evidence that the finding can be re-derived without you.
 
 ## Procedure
 
@@ -400,6 +484,8 @@ The timeline is the part the fact-checker will use. Include every date the artic
      the bulletin know what it is?
    - Is every URL copied from `bulletins/` or from one of your own tool results? Never
      build one.
+   - Can the finding be re-derived from `## Evidence` alone? Does the article say how it
+     was established? Does any sentence call it a scoop?
 7. **Write** `articles/<slug>.md` and `reviews/articles/<slug>.md`. In **Revision mode**,
    overwrite the article and append `## Revision N` to the log.
 8. **Check it:** `pnpm run doctor:articles -- --only=<slug>`. Errors fail the run; fix
@@ -411,7 +497,7 @@ The timeline is the part the fact-checker will use. Include every date the artic
 
 - Do **not** commit or push. A human reads the article before it becomes a deploy.
 - **Report:** whether an instruction was given and how it narrowed the search; the slug;
-  the thesis in one sentence; the candidates passed over; and whether `doctor:articles` and
+  the finding and the method; the prior-reporting queries; the thesis in one sentence; the candidates passed over; and whether `doctor:articles` and
   the build passed. If you wrote nothing, report the candidates and the test each one
   failed. That is the evidence the trigger is tuned from.
 - **In a revision, report instead:** the slug, the revision number, the old thesis and the

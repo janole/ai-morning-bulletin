@@ -172,6 +172,14 @@ streak on one id is not the signal; the second article's thread looked dormant b
 measure. A fixed articles-per-day number would be met by padding, and a padded argument
 asserts things its sources do not support.
 
+**A thread is not enough: an article must carry a finding.** That means something the run
+established itself from public material and, as far as its searches show, nobody has
+published: a count across the archive, a follow-up on a dated promise, a primary document
+set against its coverage, or a contradiction no edition drew. The rule dates from
+2026-09-29, after a well-sourced piece turned out to know nothing its sources had not
+already said. `docs/articles-plan.md` says what "scoop" can and cannot mean for a site with
+no sources of its own.
+
 **Two tasks write and review them, run by hand.** `tasks/write-article.md` picks a thread
 (or declines to), researches it from `bulletins/` outward and writes one new file.
 Handed a slug and a finding instead, it revises that one article and appends

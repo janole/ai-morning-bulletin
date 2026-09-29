@@ -162,6 +162,46 @@ Three lessons went into the tasks, and none of them is a fact error:
   draft made. The manager found them by searching the archive for other cases of the same
   kind. Both tasks now require that search.
 
+### Findings, not syntheses (2026-09-29)
+
+`the-labs-set-the-standard` shipped on 2026-09-28 and passed every selection test. The
+operator's reaction was to ask for unique angles, scoops and investigative work. The
+tests had checked that the *thesis* appeared in no single edition. They never asked
+whether the article *knew* anything a reader of the bulletins and their outlets did not.
+That piece's signal was a strategic read that had already named its pattern, and every
+fact in it came from sources the archive had cited.
+
+So both tasks now require a **finding**: something established by the run's own work on
+public material, re-derivable from the selection record's `## Evidence`, and not published
+elsewhere as far as a search can tell. The writer checks that it is new with its own
+queries, and the reviewer checks again with different wording. `tasks/write-article.md`
+names four kinds of work that produce a finding: counting across the archive, following up
+a dated promise in the ledger, setting a primary document against its coverage, and the
+contradiction the first articles were built on.
+
+What "scoop" cannot mean here, and why the tasks ban the word: this site has no sources to
+call and no documents leaked to it, and its research tools search but do not fetch. A
+finding is therefore always one a diligent reader *could* have made. That limits what can
+be claimed, not what is worth reading. The same limit is why the article never says it
+is first: that is an absence claim about every other outlet, and nothing here can check
+it.
+
+Expect the rule to cut output further. That is the trigger doing its job, not failing.
+
+Deliberately not built, and what would change that:
+
+- **A page-fetch tool for the writer.** Reading a court opinion or a filing in full is the
+  core of primary-against-coverage work, and search snippets are a thin substitute. It is
+  left out because the allowlist is the bulletin's, and adding fetch there widens what the
+  daily run can do too. Build it, as a Newsroom-only profile, if selection records show
+  primary-document findings failing for lack of the full text.
+- **A ledger query for lapsed dates.** Follow-ups would be cheaper with a script that lists
+  every `coverage` line naming a date now past. Nothing mechanical is added before one
+  article shows the follow-up kind is worth it.
+- **An originality check in `doctor:articles`.** A checker can confirm a `## Evidence`
+  section exists, but not that the finding is true or new. Checking for the section alone
+  would reward writing one, so it is left out.
+
 Still waiting, and what would trigger each:
 
 - **A schedule.** When several selection records show the writer choosing threads a human
