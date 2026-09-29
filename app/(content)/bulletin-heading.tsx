@@ -18,19 +18,27 @@ export function BulletinHeading({ date, headline, children, className, ...props 
         return <h1 {...props} className={className}>{children}</h1>;
     }
 
-    const dateline = new Intl.DateTimeFormat("en-GB", {
-        weekday: "long",
+    const format = (length: "long" | "short") => new Intl.DateTimeFormat("en-GB", {
+        weekday: length,
         day: "numeric",
-        month: "long",
+        month: length,
         year: "numeric",
         timeZone: "UTC",
     }).format(parsed);
+
+    // Both forms are rendered and CSS shows one: the long date is 270px of tracked caps at
+    // its longest ("Wednesday, 30 September 2026") and wraps the row onto a second line at
+    // 390px, which drops the headline a line below where the front page's sits. The short
+    // one is hidden from the search index so an edition's date is not indexed twice.
 
     return (
         <>
             <div className={`${primitives.grid} ${bands.meta} ${styles.dateline}`}>
                 <span className={`${bands.metaLabel} ${bands.kicker}`}>Briefing</span>
-                <time className={bands.metaLabel} dateTime={iso}>{dateline}</time>
+                <time className={bands.metaLabel} dateTime={iso}>
+                    <span className={styles.dateLong}>{format("long")}</span>
+                    <span className={styles.dateShort} data-pagefind-ignore="">{format("short")}</span>
+                </time>
             </div>
             <h1 {...props} className={[styles.headline, className].filter(Boolean).join(" ")} data-bulletin-heading="">
                 {headline}

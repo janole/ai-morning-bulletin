@@ -23,6 +23,7 @@ describe("BulletinHeading", () =>
 
         expect(html).toContain("dateTime=\"2026-09-15\"");
         expect(html).toContain("Tuesday, 15 September 2026");
+        expect(html).toContain("Tue, 15 Sept 2026");
         expect(html).toContain("Briefing");
         expect(html).toContain("id=\"edition-title\"");
         expect(html).toContain("The Accountability Wave Replaces the Pacing Debate");
