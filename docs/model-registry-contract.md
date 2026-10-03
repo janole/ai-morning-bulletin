@@ -1,0 +1,480 @@
+# The model registry contract
+
+The model registry is a directory of files, `models/<id>.yaml`, one per model. Like an
+article, a model file is **authored in this repository and rendered from where it sits**.
+There is no compile step and no second copy. The pages that will read it, `/models/` and
+`/models/<id>/`, do not exist yet. Plan-008 in the operator's vault
+(`projects/ai-bulletin/plans/plan-008-models-page.md`) sequences them. This file is the
+agreement those pages and `pnpm run doctor:models` will be built against, which is why it
+comes first.
+
+Nothing here is enforced yet. `doctor:models` is a later work item, and the checks it will
+run are listed under **What `doctor:models` checks**. Until it exists, this document is the
+whole contract and a reader enforces it.
+
+## Why it is neither the bulletin nor the article contract
+
+A bulletin is a **log**: its frontmatter is written for tomorrow's run to read. An article
+is a **claim**: its value is that one argument holds up. A registry entry is a **record**.
+It makes many small factual claims (a date, a price, a context length), each of which can
+be checked on its own and each of which goes stale on its own. So the unit of sourcing is
+the field, not the document. That is the one structural idea this contract adds:
+**every factual field names the source that supports it.**
+
+The registry exists because the bulletin's "🧠 Models on the move" table is prose, not
+data. The extract measured it on 2026-10-03 (`data/model-extract/candidates.md`, written
+by `scripts/extract-models.mjs`): 724 rows in 88 editions, 216 distinct strings for 140
+models, 72 spellings for the makers, and a price in only 72 rows. **The specs cannot be
+harvested from the archive.** They need their own sources, and the archive contributes
+only names and mentions.
+
+## The operator decisions it rests on
+
+These were answered on the `decide` item of plan-008 on 2026-10-03. They are copied here
+because a reader of this repository cannot see the vault.
+
+- **Scope:** frontier and major open-weight LLMs first, roughly 30 to 50 models. Later
+  the index should offer a toggle: frontier, frontier plus major open, and everything.
+  That toggle is what `tier` is for.
+- **Benchmarks:** coding and agent benchmarks, from the set the extract proposed. See
+  **Benchmarks**.
+- **Maintenance:** a separate registry task after each bulletin, but run by hand for now,
+  as the bulletin currently is. The bulletin task gains no `models:` field.
+- **Release forecast grain:** a per-maker overview with a per-line drill-down. That is
+  what `maker` and `line` are for.
+- **Rumours:** a later phase, if at all. Nothing in a model file is a rumour.
+- **Gateway snapshots** (OpenRouter, models.dev): taken daily and committed. They are a
+  source kind here, never the registry itself.
+
+## The file
+
+`models/<id>.yaml`, plain YAML, no Markdown body. A model has no prose of its own beyond
+the one-line `strengths`, and a body would invite the claims this contract exists to
+source.
+
+**The filename is the id.** `models/claude-opus-5-5.yaml` is `/models/claude-opus-5-5/`.
+There is no `id:` key, for the reason articles have no `slug:` key: it would be the same
+fact twice.
+
+An id is the model's official name, lower-cased, with every run of spaces, dots and
+other punctuation turned into one `-`: `GPT-6.1 Sol` → `gpt-6-1-sol`, `Qwen3.8-Max` →
+`qwen3-8-max`. A brand the maker puts in the name stays in the id (`claude-`, `gemini-`).
+**An id is a URL, so it is never renamed.** A misspelled id is fixed by adding the
+correct spelling to `aliases`, not by moving the file.
+
+No key outside the table below is permitted. An unknown key is a field whose consumer was
+never built or has been deleted, and both are worth an error.
+
+## `unknown` and `none`
+
+Every factual field takes one of three kinds of value:
+
+- **a value**, with a source that supports it (see **Sources**);
+- **`unknown`**: the fact exists and this registry has not sourced it. The page prints a
+  dash and says "not yet sourced";
+- **`none`**: the fact does not exist. A gated model has no public release date, a model
+  without published pricing has no list price, a text-only model has no image output.
+  The page prints "none" or omits the row.
+
+The distinction matters because the two fail differently. `unknown` is a to-do the
+registry task can close. `none` is a finding, and it can be wrong, so `none` needs a
+source too: the page that shows the model is gated, or the pricing page that does not
+list it. **A blank cell is better than a guessed one**, so when in doubt the value is
+`unknown`. A seed that fills every field has guessed some of them.
+
+A missing key is not `unknown`. Every field in the table is written out in every file, so
+that a field nobody looked at cannot pass for a field somebody checked.
+
+## The fields
+
+Every field has one consumer, meaning one purpose on the page. That rule exists because
+the bulletin contract broke it: `description` was both the public standfirst and the
+machine-readable memory for the next morning, the machine won, and 73 editions carry an
+inventory where a sentence should be. Several surfaces may read the same field for the
+same purpose (the index and the detail page both print `released`), but no field serves
+two purposes.
+
+| field | sourced | the one thing that reads it |
+| --- | --- | --- |
+| `name` | yes | the display name: `<h1>`, `<title>`, the index row |
+| `aliases` | no | the name resolver, which maps archive spellings to this id |
+| `maker` | no | the maker grouping: index groups, the cycle panel's maker rows |
+| `line` | no | the cycle panel's per-line drill-down |
+| `variant_of` | no | the cycle panel, which does not count a variant as a release |
+| `tier` | no | the index's scope toggle |
+| `status` | yes | the status badge |
+| `announced` | yes | the detail page's timeline |
+| `released` | yes | the release date: cycle intervals, index sort, the dateline |
+| `open_weights` | yes | the open-weights badge and filter |
+| `context` | yes | the context column |
+| `max_output` | yes | the spec sheet |
+| `modalities` | yes | the spec sheet's input and output rows |
+| `tool_use` | yes | the spec sheet |
+| `pricing` | yes | the first-party list price |
+| `benchmarks` | per entry | the benchmark block |
+| `strengths` | per entry | the one-line summary on the index row |
+| `sources` | — | the Sources index on the detail page, and the per-field citations |
+
+Fields marked "no" are this site's own taxonomy, decided by this contract, so they need no
+outside source. Everything else is a claim about the world.
+
+### `name`
+
+The official spelling, from the maker's own announcement or documentation: `Qwen3.8-Max`
+or `Qwen 3.8 Max` is settled by Alibaba's page, not by which spelling the bulletin used
+more often. Budget: 40 characters.
+
+### `aliases`
+
+Every other string that means this model: the spellings the archive used (`Astra`,
+`Opus 5.5`), the maker's API identifier, and dated snapshots (`DeepSeek V4 Pro 0813`).
+The mention timeline and `doctor:models`' unresolved-name warning both go through the
+resolver built from this list. They are one consumer, not two.
+
+**An alias belongs to exactly one model.** `Astra` cannot point at both GPT-6 Astra and a
+later Astra 6.1. When a short name becomes ambiguous, it stays with the model the archive
+meant by it, and the newer model gets only its full name. An edition that later uses the
+short name for the newer model then credits the older one. That is the price of keeping
+past mentions stable, and the registry task should name such a case in its run summary.
+
+**A dated snapshot is an alias, not a model.** It is the same release served under a
+date-stamped name, and it does not start a new interval in the cycle panel. If a snapshot
+changes a priced or measured field, the field gets the new value and the new source.
+Spec history comes from the committed gateway snapshots, not from extra ids.
+
+The extract's `ALIASES` table in `scripts/extract-models.mjs` is the starting list. It
+carries a reason on each line, and three of its merges are judgement calls for the seed to
+confirm: `Luna` (2026-08-22) into GPT-5.6 Luna, `Mythos (Preview)` into Mythos 5, and
+`Astra 6.1` (2026-09-29) kept separate.
+
+### `maker`
+
+An id from the **Makers** table. That table fixes one spelling per maker; the archive has
+72 maker strings, eight of them for Z.ai.
+
+### `line`
+
+An id from the **Lines** table, or `none` for a model that belongs to no tracked line. A
+line is the sequence a reader waits on as "the next one", which is the unit the release
+cycle is measured in. See **Lines**.
+
+### `variant_of`
+
+The id of the model this one is a variant of, or `none`. A variant is a model shipped
+alongside or after a base model as a specialisation of it, rather than as a new
+generation: `GPT-5.6 Sol Ultrafast`, `Gemini 3.5 Flash Cyber`, `GPT-6 Astra for Law`. A
+variant gets its own file because it can have its own price and status, but it is not a
+release event in its line.
+
+### `tier`
+
+`frontier`, `open` or `other`. The index's scope toggle reads it: `frontier` alone,
+`frontier` plus `open`, or everything. It is an editorial grouping, not a fact, and the
+definitions are deliberately narrow:
+
+- **`frontier`**: a general-purpose model that, at its release, was among the strongest
+  available on the coding and agent benchmarks below. Open-weight models qualify; Kimi K3
+  is described in the archive as an open-weights frontier model.
+- **`open`**: an open-weight general-purpose LLM from a maker in the **Makers** table that
+  is not `frontier`. It requires `open_weights: true`.
+- **`other`**: everything else, including specialised and non-text models (speech, image,
+  weather, robotics). The first seed writes none of these. The value exists so that
+  widening the scope later is a seeding job, not a schema change.
+
+A model keeps the tier it had at release. Being overtaken does not demote it; `status`
+and the release date tell the reader it is old.
+
+### `status`
+
+One of `announced`, `preview`, `ga`, `gated`, `deprecated`, describing the model now.
+
+- `announced`: named publicly, not usable by the public.
+- `preview`: usable by anyone who signs up or pays, labelled preview, beta or
+  experimental by the maker.
+- `ga`: generally available.
+- `gated`: usable only by approved partners or programmes. Mythos 5 and Gemini 4 Argon are
+  the archive's examples.
+- `deprecated`: the maker has announced retirement or removed it.
+
+The source must be dated, because status changes. The page prints the source date beside
+the badge.
+
+### `announced` and `released`
+
+`YYYY-MM-DD`. `announced` is the day the maker first named the model publicly.
+`released` is the day the public could first use it, meaning `preview` or `ga`.
+
+**`released` follows the strictest available definition of a release:** public
+availability, so a closed beta, a waitlist or partner-only access does not count. That is
+the rule the Polymarket release markets use (their Gemini Pro market requires public
+availability), and adopting it means a gated model has `released: none`, not the date of
+its gated launch.
+
+For a model in a `frontier`-tier line, `released` needs a `primary` source, because the
+cycle panel's verdict rests on these dates. Elsewhere a `catalogue` source is accepted.
+models.dev carries a `release_date` for every entry, which makes it the natural prefill
+and the wrong final word.
+
+A date known only to the month is written `unknown`, with the month in the source's note.
+Rounding to the first of the month invents a fact to satisfy a format.
+
+### `open_weights`
+
+`true` or `false`. `true` means weights downloadable by the public under a published
+licence; weights released only to partners are `false`. A promise of weights is not
+`true`: StepFun's Step 5 Preview is `false` until the weights its makers promised for
+October 15 are actually downloadable.
+
+### `context` and `max_output`
+
+Integers, in tokens: `1000000`, not `1M`. The model's own limit as published by the maker,
+not one gateway's: the gateway comparison on 2026-10-03 found Qwen3.8-Max at 1M on
+OpenRouter and 262k on OpenCode Zen.
+
+### `modalities`
+
+`in:` and `out:`, each a list drawn from `text`, `image`, `audio`, `video`, `pdf`.
+
+### `tool_use`
+
+`true` when the maker documents function or tool calling for the model through its API.
+
+### `pricing`
+
+`in`, `out` and `cached`, in US dollars per million tokens, at the **maker's own list
+price** for the standard tier. Each is a number, `unknown` or `none`. Batch discounts,
+long-context surcharges and gateway prices are not recorded here: a gateway price is one
+reseller's offer, and the comparison block will compute those from the snapshots. A
+surcharge above a context threshold goes in the source's note.
+
+### `benchmarks`
+
+A list. Each entry has:
+
+| key | meaning |
+| --- | --- |
+| `name` | an id from the **Benchmarks** table |
+| `score` | the number as published, with its unit (`%`, `minutes`) |
+| `harness` | the setup the score was produced under: scaffold, agent, tool access, attempts |
+| `reported_by` | `vendor` or `independent` |
+| `date` | when the score was published |
+| `url` | where it was published |
+
+**`reported_by` is the reason this list exists.** A vendor score is the maker's claim
+about its own model. An independent score is a third party's measurement. The page labels
+them differently and never sorts the two into one column. `vendor` needs the maker's own
+page. `independent` needs the measuring party's own page (a leaderboard, a paper), not a
+news story repeating it.
+
+**A score without a harness is not recorded.** The archive shows why: "ARC-AGI-3 62.71%
+standard / 99.95% with Provider Adapter" is two different numbers under two harnesses,
+and either one alone misleads.
+
+Each entry carries its own `url` rather than pointing into `sources`, because harness and
+reporter are properties of that one score.
+
+### `strengths`
+
+A list of at most two entries, each `text` (one line, at most 140 characters), `by` (who
+says so) and `url`. The page prints the attribution with the text: "per Artificial
+Analysis", "per Anthropic". An unattributed strength is the registry's own opinion, and
+the registry has none.
+
+### `sources`
+
+A list. Each entry has `title`, `url`, `publisher`, `kind`, `date` and `supports`, plus an
+optional `note`.
+
+- `date` is the source's publication date, or, for a snapshot or a live page read
+  without a date, the day it was read. A source date may be `YYYY-MM-DD`, `YYYY-MM` or
+  `YYYY`, as in the article contract.
+- `supports` lists the fields this source backs: `[released, pricing, context]`.
+- `kind` is one of the kinds below.
+
+**Every sourced field that holds a value or `none` must appear in the `supports` of at
+least one source of a kind that field accepts.** `unknown` needs no source.
+
+## Sources
+
+The kinds follow `docs/source-reliability.md`, which says when an outlet's report is a
+lead rather than a fact. A field accepts some kinds and not others.
+
+| kind | what it is | accepted for |
+| --- | --- | --- |
+| `primary` | the maker's own announcement, model card, documentation or pricing page | every field |
+| `independent` | a third party's own measurement or verification | `benchmarks`, `strengths`, `status`, `open_weights` |
+| `catalogue` | a committed snapshot of models.dev or OpenRouter, cited by its path in `data/snapshots/<date>/` | `context`, `max_output`, `modalities`, `tool_use`, `pricing`, and `released` outside frontier-tier lines |
+| `press` | a news outlet's report | `announced`, `status` (scoop-tier rules apply) |
+
+**A bulletin edition is never a source.** The bulletin is this site's own machine-written
+summary of other people's reporting, and the registry citing it would be the site citing
+itself. An edition is a lead: follow its link to the primary page and cite that.
+
+**A catalogue is cited as a snapshot, never as the live site.** `catalogue` sources point
+at `data/snapshots/<date>/models-dev.json` or `openrouter.json`, so the claim can be
+checked against exactly what was read. models.dev is a community database: a strong lead,
+and the only practical source for some specs, which is why it is accepted for specs and
+not for the dates the cycle verdict rests on.
+
+## Makers
+
+One id and one display spelling per maker. Adding a maker is an edit to this table.
+
+| id | display | archive strings it absorbs |
+| --- | --- | --- |
+| `alibaba` | Alibaba | Alibaba, Alibaba/Qwen, Alibaba (Qwen), Qwen |
+| `anthropic` | Anthropic | Anthropic |
+| `deepseek` | DeepSeek | DeepSeek |
+| `google` | Google | Google, Google DeepMind |
+| `meta` | Meta | Meta, Meta Superintelligence Labs |
+| `minimax` | MiniMax | MiniMax |
+| `mistral` | Mistral | Mistral |
+| `moonshot` | Moonshot AI | Moonshot, Moonshot AI |
+| `openai` | OpenAI | OpenAI |
+| `stepfun` | StepFun | StepFun |
+| `tencent` | Tencent | Tencent |
+| `xai` | xAI | xAI |
+| `xiaomi` | Xiaomi | Xiaomi |
+| `zai` | Z.ai | z.ai, Z.ai, Z.AI, Zhipu, Zhipu / z.ai, Z.ai / Zhipu |
+
+Joint strings such as `OpenAI / Broadcom` or `Z.AI / Moonshot` name a partnership or a
+story, not a maker. The seed reads the row and picks the maker of the model.
+
+## Lines
+
+A line is the sequence of models a reader waits on as "the next X". The cycle panel
+measures release intervals per line and groups lines by maker for its overview.
+
+**A line is defined by the model's tier name, not its version.** GPT-5.6 Sol, GPT-6 Sol
+and GPT-6.1 Sol are one line; GPT-6 Sol and GPT-6 Luna, which the archive first lists on
+the same day, are two lines with one release each. At maker level, models a maker released on the same day are
+one release event, so "GPT-6.1 Sol Pro + GPT-6.1 Sol" counts once.
+
+**Where a Polymarket market defines a line, its rules decide membership.** The markets
+state exact resolution rules ("Next Gemini Flash Model (3.8+)", public availability
+required), and those are better line definitions than any this site would write. Showing
+the markets' odds is a separate question that waits on a legal check; using their
+definitions does not.
+
+These are the lines the extract's last 30 editions call for. Everything is provisional
+until the seed checks it against the makers' own naming, and adding, merging or splitting
+a line is an edit to this table.
+
+| id | maker | members, as named in the archive |
+| --- | --- | --- |
+| `gpt-astra` | openai | GPT-6 Astra |
+| `gpt-sol` | openai | GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol |
+| `gpt-terra` | openai | GPT-5.6 Terra |
+| `gpt-luna` | openai | GPT-5.6 Luna, GPT-6 Luna |
+| `claude-mythos` | anthropic | Claude Mythos 5, Claude Mythos 5.1 |
+| `claude-fable` | anthropic | Claude Fable 5, Claude Fable 5.1 |
+| `claude-opus` | anthropic | Claude Opus 4.7, 4.8, 5, 5.5 |
+| `claude-sonnet` | anthropic | Claude Sonnet 5, 5.5 |
+| `gemini-pro` | google | Gemini 2.5 Pro, Gemini 3.5 Pro |
+| `gemini-flash` | google | Gemini 3 Flash, 3.5 Flash, 3.6 Flash, 3.7 Flash, 3.8 Flash |
+| `gemini-flash-lite` | google | Gemini 3.5, 3.6, 3.7 and 3.8 Flash-Lite |
+| `gemma` | google | Gemma 4 26B |
+| `grok` | xai | Grok 4.5, 4.6, 4.7 |
+| `muse-spark` | meta | Muse Spark 1.1, 1.2, 1.3 |
+| `kimi` | moonshot | Kimi K2.6, Kimi K3 |
+| `glm` | zai | GLM-5.2, GLM-5.3 |
+| `qwen-max` | alibaba | Qwen3.8-Max |
+| `deepseek` | deepseek | DeepSeek V4, V4 Pro |
+| `deepseek-flash` | deepseek | DeepSeek V4 Flash, V4.1 Flash |
+| `minimax` | minimax | MiniMax H3 |
+| `step` | stepfun | Step 5 Preview |
+| `hy` | tencent | Hy3, Hy4 preview |
+| `mimo` | xiaomi | MiMo v2.5, v2.6 |
+
+Left open on purpose: whether Gemini 4 Argon starts a line or continues `gemini-pro`, and
+where Alibaba's sized Qwen releases (`Qwen 3.8 27B`, `Qwen3.8-2.4T`) belong. Both need the
+maker's own description, which the archive does not give. A line with one member has no
+interval yet, and the cycle panel says so instead of drawing one.
+
+## Benchmarks
+
+The set the operator chose on 2026-10-03: coding and agent benchmarks first, from the
+extract's count of editions that name each one anywhere.
+
+| id | name | editions naming it |
+| --- | --- | --- |
+| `terminal-bench` | Terminal-Bench | 15 |
+| `metr-time-horizon` | METR time horizon | 11 |
+| `swe-bench-verified` | SWE-bench Verified | 4 |
+| `swe-bench-pro` | SWE-bench Pro | 1 |
+| `osworld` | OSWorld | 7 |
+
+The two SWE-bench variants are separate ids because they are separate test sets and their
+scores are not comparable; together they appear in 7 editions. ARC-AGI (6 editions) is a
+candidate, not a member, because it is a reasoning benchmark rather than a coding or agent
+one. A version suffix (Terminal-Bench 2.0) goes into `harness`, so that a change of version
+is visible beside the score instead of silently changing what the column means.
+
+OpenRouter's snapshot carries `design_arena` and `artificial_analysis` figures for many
+models. They may be cited as `independent` for a benchmark in this table, attributed and
+dated, and are not copied in wholesale.
+
+## What is computed, not authored
+
+These things would be tempting to write into a model file and must not be, because a
+script derives them from data that already exists and a hand-written copy would drift.
+
+- **Mentions.** The editions that mention a model come from resolving every "Models on the
+  move" row through `aliases`.
+- **Day counts.** "N days since the last release" is computed in the browser from
+  `released`, because the static export rebuilds only when something is committed.
+- **Release events and intervals.** They come from `released`, `line`, `maker` and
+  `variant_of`.
+- **Gateway availability and prices.** The `match` item of plan-008 will add explicit
+  per-variant OpenRouter and OpenCode Zen ids. Prices come from the committed snapshots,
+  never from this file.
+
+## What `doctor:models` checks
+
+Errors are things provably wrong; warnings are editorial. This list is the specification
+for the checker, which does not exist yet.
+
+**Errors:**
+
+- a key not in the field table, or a field from the table missing;
+- an id that is not the lower-cased, hyphenated form described under **The file**;
+- a `maker`, `line`, benchmark `name`, source `kind` or `status` outside its table or list;
+- a sourced field holding a value or `none` with no source of an accepted kind in whose
+  `supports` it appears;
+- a `supports` entry naming a field that is not sourced, or that holds `unknown`;
+- a `released` in a frontier-tier line backed only by a `catalogue` source;
+- `released` set while `status` is `announced` or `gated`, or `none` while `status` is
+  `preview` or `ga`;
+- `tier: open` with `open_weights` not `true`;
+- an alias claimed by two models, or equal to another model's `name`;
+- `variant_of` naming a missing id, or a model that is itself a variant;
+- a benchmark entry without `harness` or `url`;
+- a `catalogue` source whose path is not a committed snapshot file;
+- a bulletin edition URL or path cited as a source.
+
+**Warnings:**
+
+- a model named in the newest edition's table that resolves to no id;
+- a `catalogue` value that disagrees with the first-party entry in the newest snapshot,
+  which is the registry's daily fact-check feed;
+- a `status` source older than 30 days;
+- `name` over 40 characters, a `strengths` entry over 140.
+
+## What is deliberately not here
+
+- **Rumours.** A rumour is "lead only" under `docs/source-reliability.md`. If the rumour
+  ledger is built, it lives in its own directory with its own contract and resolves
+  against this one. A model file only ever records what happened.
+- **Countdowns.** A date appears only when a maker or a scoop-tier outlet named one, and
+  that belongs to the cycle panel's dated promises, not to a field here.
+- **Polymarket odds.** Blocked on the legal question recorded in plan-008. Market rules may
+  define a line; the odds are not data in this registry.
+- **Engagement.** No Hacker News counts, stars or download figures. Sourcing rule 8 of the
+  bulletin task ("engagement is for choosing, never for printing") applies to every
+  surface of this site.
+- **A free-text description.** The bulletin's `description` field shows what a free-text
+  field becomes. `strengths` is one attributed line on purpose.
+- **Whether a source says what the field claims.** The checker can prove a source is
+  listed against a field and of an accepted kind. It cannot read the page at the other
+  end. That gap is the same one `docs/article-contract.md` names for articles, and it is
+  closed the same way: a reader checks the flagship dates by hand at seed time.
