@@ -20,7 +20,9 @@ For documentation-only changes, do not run the full gate by default.
 `bulletins/`: measured budgets, ledger integrity against the editions before it, one claim
 restated across the summary layers, a carryover still printed past its third strike **or
 retired while it still holds a pending date**, em dashes chained past the pair that is a
-parenthesis, "not X, but Y" past its cap, the
+parenthesis, "not X, but Y" past its cap, an HN engagement count anywhere in the edition
+(an error in the frontmatter and the ledger, a warning in the body) or a lone HN link where
+the story has an artifact, the
 output format, and every URL checked against the transcript of the run that wrote it.
 That last check reads the run's **tool results only** — never its own prose or the echo of
 the file it is writing, which is where a fabricated citation lives. It does not demand the

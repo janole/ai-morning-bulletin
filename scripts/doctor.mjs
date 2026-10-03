@@ -192,11 +192,6 @@ export function checkFrontMatter(meta, date)
         out.push(finding("error", "description", `${description} chars — Google truncates at 155`));
     }
 
-    if (typeof meta.description === "string" && /\(\s*\d+\s*(?:pts|points|comments)/i.test(meta.description))
-    {
-        out.push(finding("error", "description", "carries HN scoring metadata, which is tool mechanics and not public copy"));
-    }
-
     const tags = Array.isArray(meta.tags) ? meta.tags : [];
 
     for (const base of BASE_TAGS)
@@ -743,6 +738,96 @@ export function checkEmDashes(body)
     return out;
 }
 
+/* HN engagement as it gets printed. Bare "N points" is not on the list: the archive also
+   says "8.5 points above benchmark" and "the stock drops 20 points", so a points count only
+   counts when a verb or "on HN" makes it a score. */
+const ENGAGEMENT = new RegExp([
+    /\b(?:(?:hit|hitting|reached|reaching|drew|drawing|landed at|topped)\s+\**)?\d[\d,]*\s*(?:pts\b|points?\s+on\s+(?:HN|Hacker News)\b)/,
+    /\b(?:hit|hitting|reached|reaching|drew|drawing|landed at|topped)\s+\**\d[\d,]*\s*points\b/,
+    /\b(?:HN|Hacker News)(?:'s)? front page\b|\bfront page of (?:HN|Hacker News)\b|\b(?:hit|hitting|reached|reaching|made|landed on|landing on)\s+(?:today's\s+|the\s+)front page\b/,
+].map((pattern) => pattern.source).join("|"), "gi");
+
+/** Every engagement count in a text, as printed, one match per count. */
+export function engagementCounts(text)
+{
+    return String(text ?? "").match(ENGAGEMENT) ?? [];
+}
+
+/**
+ * Points, comment counts and "hit the front page" are for choosing stories, not printing.
+ *
+ * A count is a snapshot of the minute the run read it, stale by the afternoon and stated
+ * as fact in the archive forever, and it makes HN read as the bulletin's subject. In the
+ * fields the front page prints and the next run reads it is an error: the ledger is where
+ * "reaching N points on HN" spread from, 1, 2, 1, 5 then 11 times in five editions, because
+ * tomorrow's run reads a `line` as house style. In the body it is a warning, because a
+ * count can sit inside a quotation a script cannot tell apart.
+ */
+export function checkEngagement(meta, body)
+{
+    const out = [];
+    const fields = [
+        ["headline", meta.headline],
+        ["teaser", meta.teaser],
+        ["description", meta.description],
+        ...(Array.isArray(meta.coverage) ? meta.coverage : []).map((entry) => [`coverage \`${entry?.id}\``, entry?.line]),
+    ];
+
+    for (const [field, text] of fields)
+    {
+        const found = engagementCounts(text);
+
+        if (found.length > 0)
+        {
+            out.push(finding("error", "engagement", `${field} prints HN engagement ("${found[0]}") — it ranks stories, it is not a fact about them`));
+        }
+    }
+
+    const printed = engagementCounts(body);
+
+    if (printed.length > 0)
+    {
+        out.push(finding("warn", "engagement", `${printed.length} engagement count${printed.length === 1 ? "" : "s"} in the body, first "${printed[0]}" — say why the story matters instead`));
+    }
+
+    return out;
+}
+
+const HN_ITEM = /^https?:\/\/news\.ycombinator\.com\/item\?id=/;
+
+/**
+ * Where a story gets one link, it is the artifact, not the HN discussion.
+ *
+ * A warning, because an Ask HN or Tell HN has no artifact and the thread is the story;
+ * the tool result that would settle it is not something this check reads.
+ */
+export function checkArtifactLinks(meta, body)
+{
+    const out = [];
+
+    for (const entry of Array.isArray(meta.coverage) ? meta.coverage : [])
+    {
+        if (HN_ITEM.test(String(entry?.url ?? "")))
+        {
+            out.push(finding("warn", "artifact", `coverage \`${entry.id}\` points at its HN item — use the artifact unless the thread is the story`));
+        }
+    }
+
+    const threadOnly = sectionBullets(body, "TL;DR").filter((bullet) =>
+    {
+        const links = [...bullet.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1]);
+
+        return links.length > 0 && links.every((link) => HN_ITEM.test(link));
+    });
+
+    if (threadOnly.length > 0)
+    {
+        out.push(finding("warn", "artifact", `${threadOnly.length} TL;DR bullet${threadOnly.length === 1 ? " links" : "s link"} only the HN thread — link the artifact unless the thread is the story: ${threadOnly[0].replace(/\s+/g, " ").slice(0, 70)}…`));
+    }
+
+    return out;
+}
+
 /* "It's not X, it's Y" and its relatives, which style guides call negative parallelism: deny
    a reading nobody offered, then assert the real one. It sounds like insight and costs
    nothing, which is why a model reaches for it. Each shape needs its second half — the
@@ -1116,6 +1201,8 @@ function checkEdition(date, file, history)
         ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date), printedIds(meta.coverage, body), new Set(pendingCarryovers(meta.coverage, date).keys())),
         ...checkDatedCarryovers(meta.coverage, body, date),
         ...checkBody(body, date, true),
+        ...checkEngagement(meta, body),
+        ...checkArtifactLinks(meta, body),
         ...checkEmDashes(body),
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),

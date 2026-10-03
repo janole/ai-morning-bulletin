@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverStreaks, checkAntitheses, checkBody, checkDatedCarryovers, checkEmDashes, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, headlineSlots, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -68,10 +68,9 @@ describe("checkFrontMatter", () =>
         expect(at(checkFrontMatter(valid({ teaser: `${"x".repeat(200)}\n  ${"y".repeat(150)}` }), "2026-09-20"), "error", "teaser")).toEqual([]);
     });
 
-    it("errors on a description over the meta limit or carrying HN metadata", () =>
+    it("errors on a description over the meta limit", () =>
     {
         expect(at(checkFrontMatter(valid({ description: "x".repeat(156) }), "2026-09-20"), "error", "description")).toHaveLength(1);
-        expect(at(checkFrontMatter(valid({ description: "A thread (488 pts) said so." }), "2026-09-20"), "error", "description")).toHaveLength(1);
     });
 
     it("errors on a headline that repeats what `title` already carries", () =>
@@ -634,5 +633,69 @@ describe("urlTokens", () =>
     it("drops segments too short to be evidence", () =>
     {
         expect(urlTokens("https://x.test/en/v2/id")).toEqual(["x.test"]);
+    });
+});
+
+describe("engagementCounts", () =>
+{
+    it("finds every form the archive printed a score in", () =>
+    {
+        expect(engagementCounts("Qwen landed (567 pts, [HN](x)) and FLUX 3 shipped, reaching 306 points on HN.")).toEqual(["567 pts", "reaching 306 points on HN"]);
+        expect(engagementCounts("The essay hit **583 points** and reached the HN front page.")).toEqual(["hit **583 points", "HN front page"]);
+        expect(engagementCounts("a drive tool hit today's front page")).toHaveLength(1);
+    });
+
+    it("leaves a points figure that is not a score alone", () =>
+    {
+        expect(engagementCounts("loans price ~8.5 points above benchmark; the stock drops 20 points")).toEqual([]);
+    });
+});
+
+describe("checkEngagement", () =>
+{
+    it("errors on a count in a ledger line, which tomorrow reads as house style", () =>
+    {
+        const meta = valid();
+
+        meta.coverage = meta.coverage.map((entry, index) => index === 0 ? { ...entry, line: "FLUX 3 Image launched with 4K output, reaching 306 points on HN." } : entry);
+
+        expect(at(checkEngagement(meta, ""), "error", "engagement")).toEqual([expect.stringContaining("story-a")]);
+    });
+
+    it("errors on a count in a public field", () =>
+    {
+        expect(at(checkEngagement(valid({ description: "A thread (488 pts) said so." }), ""), "error", "engagement")).toHaveLength(1);
+    });
+
+    it("only warns on a count in the body", () =>
+    {
+        const findings = checkEngagement(valid(), "- Rowboat shipped (162 pts, 50 comments).");
+
+        expect(at(findings, "error", "engagement")).toEqual([]);
+        expect(at(findings, "warn", "engagement")).toHaveLength(1);
+    });
+});
+
+describe("checkArtifactLinks", () =>
+{
+    const tldr = (bullet: string) => `## TL;DR\n\n${bullet}\n\n## 🔮 The strategic read\n`;
+
+    it("warns on a TL;DR bullet whose only link is the thread", () =>
+    {
+        expect(at(checkArtifactLinks(valid(), tldr("- **OpenAI launched Dots** ([HN](https://news.ycombinator.com/item?id=49896604)).")), "warn", "artifact")).toHaveLength(1);
+    });
+
+    it("accepts the artifact, with or without the thread beside it", () =>
+    {
+        expect(checkArtifactLinks(valid(), tldr("- **FLUX 3** ([bfl.ai](https://bfl.ai/x) · [HN](https://news.ycombinator.com/item?id=1)).\n- **Sites** ([OpenAI](https://chatgpt.com/x))."))).toEqual([]);
+    });
+
+    it("warns on a ledger url that is an HN item", () =>
+    {
+        const meta = valid();
+
+        meta.coverage = meta.coverage.map((entry, index) => index === 0 ? { ...entry, url: "https://news.ycombinator.com/item?id=49929391" } : entry);
+
+        expect(at(checkArtifactLinks(meta, ""), "warn", "artifact")).toHaveLength(1);
     });
 });

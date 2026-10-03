@@ -159,7 +159,7 @@ drifted from its policy, not an invitation to work around it: say so in the run 
 
 | Source             | Tool                                                                                  | What it yields                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| HN front page      | `hackernews_top({ list: "top", limit: 30 })`                                          | Day's highest-signal stories (points + comments)                                       |
+| HN front page      | `hackernews_top({ list: "top", limit: 30 })`                                          | Day's highest-signal stories (points + comments rank them; never printed)              |
 | HN search — models | `hackernews_search({ query, tags:["story"], sort:"date", numericFilters, limit:25 })` | Model/company news                                                                     |
 | HN search — coding | same, queries around "AI coding agent / Claude Code / Codex / Cursor / MCP"           | Coding-tool news                                                                       |
 | HN search — apps   | same, queries around "AI app / service / launch"                                      | New apps/services                                                                      |
@@ -213,8 +213,10 @@ took. HN discussion is the lead; web search is the catcher.
    on "Palantir blames bad data", which was one anonymous comment paraphrasing both sides.
 4. **No invention.** Don't fabricate launches, prices, or dates. If a rumor can't be
    sourced, drop it.
-5. **Significance over volume.** A 500-pt HN thread or an Axios scoop leads; a low-pt Show
-   HN earns a one-line mention at most. Lead with what's *important*, not what's *newest*.
+5. **Significance over volume.** Lead with what's *important*, not what's *newest* or what
+   is loudest. A story that drew a big HN thread or an Axios scoop usually leads; a small
+   Show HN earns a one-line mention at most. HN traction is evidence that a story matters,
+   never the reason it does: the reason is who shipped what, and what it changes.
 6. **Link every story.** Inline markdown links per the Linking rules below — the reader
    must never have to Google a story the tools already returned a URL for.
 7. **Some outlets are a lead, not a fact.** `docs/source-reliability.md` lists them, each
@@ -231,6 +233,21 @@ took. HN discussion is the lead; web search is the catcher.
    source you cited, its tier, and what you found to back it up (or "none").
    *This is a soft rule on trial from 2026-09-26. The doc says when it will be judged
    and how.*
+8. **Engagement is for choosing, never for printing.** Points, comment counts and "hit the
+   HN front page" are what the tools hand you to rank stories with. They do not go in the
+   edition, anywhere: not "(306 pts)", not "reaching 306 points on HN". Two reasons. A
+   count is a snapshot of the moment the run read it, and a reader opening the page that
+   afternoon, or from the archive a month later, sees a stale number stated as fact. And
+   it makes HN read as the subject of the bulletin when it is only how the run finds
+   stories. If a story's weight needs stating, say why it matters. If the reaction itself
+   is the news, describe it without a number: "drew a long, sceptical thread". Naming
+   what a thread *said* stays fine; see rule 3 for how to attribute it.
+   The habit came from the reference edition, whose headings carry `(162 pts, 50
+   comments)`. That is a period habit of the canon, not part of its voice. It then
+   compounded through the ledger: "reaching N points on HN" first appeared on 2026-09-29
+   and ran 1, 2, 1, 5, then 11 times by 2026-10-03, seven of them in `coverage` lines
+   that the next morning reads as house style. `doctor` fails a count in `headline`,
+   `teaser`, `description` or a ledger `line`, and warns on one in the body.
 
 ### Linking rules
 
@@ -242,6 +259,13 @@ took. HN discussion is the lead; web search is the catcher.
   em dash introducing the parenthesis; see **Output format**. For
   HN-sourced items link both the artifact and the discussion:
   `([article](https://…) · [HN](https://news.ycombinator.com/item?id=<id>))`.
+- **The artifact is the story, the HN item is the discussion.** Wherever a story gets one
+  link (a TL;DR bullet, a ledger `url`, a first mention), it is the artifact: the post,
+  the paper, the repo, the video. `hackernews_*` returns the artifact's URL beside the
+  item id, so it is always in the transcript. An HN item link stands alone only for a
+  story that *is* the thread: an Ask HN or Tell HN with no external URL. 2026-09-30 put
+  three TL;DR bullets on HN links alone, OpenAI's Dots launch among them, and 2026-10-03
+  sent Greg Kroah-Hartman's talk to the thread instead of the video.
 - **Models table:** put the links in the Source column.
 - **TL;DR:** **exactly one link per bullet** — the primary source, on the source mention.
   Zero links in a TL;DR bullet is a violation, not a style choice; one is the cap so the
@@ -609,8 +633,8 @@ the story would read NEW the next time it moves.
 | key | meaning |
 | --- | ------- |
 | `id` | Stable kebab-case slug for the *story*, not the article — `openai-astra-law`, not `openai-launches-astra-for-law-today`. **Reuse the previous edition's id** when continuing a story; that match is the whole mechanism. |
-| `line` | One factual sentence. No opinion, no hedging prose, no links. |
-| `url` | The primary source, copied verbatim from a tool result. |
+| `line` | One factual sentence. No opinion, no hedging prose, no links, no engagement counts (Sourcing rule 8). |
+| `url` | The primary source, copied verbatim from a tool result: the artifact, not its HN item. |
 | `status` | `new`, `escalating`, or `carryover` — as classified for *this* edition. |
 
 Ids are the part to get right. `anthropic-cowork-claude` covered today and continued next
