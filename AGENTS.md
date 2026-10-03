@@ -326,6 +326,12 @@ shell wraps it, not which design they use.
 - `scripts/extract-models.mjs` — one-off: parses every "Models on the move" row into
   `data/model-extract/` (rows plus a proposed canonical model list) for the models
   registry. Nothing the site builds reads it.
+- `scripts/snapshot-models.mjs` — `pnpm run snapshot:models`: fetches OpenRouter (with
+  per-provider endpoints for the makers in the registry contract) and models.dev (those
+  makers' first-party entries plus OpenCode Zen) into `data/snapshots/<date>/`. Run by
+  hand and committed, never from the build — a build that calls the network does not
+  reproduce. Its `MAKERS` table mirrors the contract's **Makers** table; a maker added
+  there is added here.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
 - `newsroom/botbandit.config.yaml` — a second agent, "Newsroom", for articles: a Claude

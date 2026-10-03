@@ -318,7 +318,8 @@ not for the dates the cycle verdict rests on.
 
 ## Makers
 
-One id and one display spelling per maker. Adding a maker is an edit to this table.
+One id and one display spelling per maker. Adding a maker is an edit to this table, and
+to `MAKERS` in `scripts/snapshot-models.mjs`, which fetches that maker's catalogue entries.
 
 | id | display | archive strings it absorbs |
 | --- | --- | --- |
