@@ -331,6 +331,8 @@ shell wraps it, not which design they use.
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
+- `scripts/doctor-models.mjs` — `pnpm run doctor:models`: checks `models/*.yaml` against
+  `docs/model-registry-contract.md`, whose "What `doctor:models` checks" section is its spec.
 - `scripts/extract-models.mjs` — one-off: parses every "Models on the move" row into
   `data/model-extract/` (rows plus a proposed canonical model list) for the models
   registry. Nothing the site builds reads it.

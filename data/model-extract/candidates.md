@@ -6,7 +6,7 @@ Nothing here is published or read by the site. It is the input to `contract` and
 ## Counts
 
 - **724 rows** in 88 of 88 editions.
-- **216 distinct model-cell strings**, which become **155 clusters**: 140 models and 15 entries that are not one model.
+- **216 distinct model-cell strings**, which become **155 clusters**: 139 models and 16 entries that are not one model.
 - **72 distinct maker strings.**
 - **78 rows name more than one model** (split here; counted once per model).
 - **72 rows give a `$in/$out` price**, 37 mention context. Specs cannot be harvested from the archive.
@@ -102,7 +102,6 @@ Sorted by rows. **Maker** is the most frequent maker string; the alternatives ar
 | Grok 4.7 | xAI | 2 | 2 | 2026-09-22 | 2026-09-23 | Grok 4.7 (2) |  |
 | Kimi K2.6 | Moonshot | 2 | 2 | 2026-07-31 | 2026-08-04 | Kimi K2.6 (2) | Moonshot; Moonshot / Z.ai |
 | Laguna S 2.1 | poolside | 2 | 2 | 2026-07-22 | 2026-08-25 | Laguna S 2.1 (2) | poolside; Poolside |
-| M5 Ultra | Apple | 2 | 2 | 2026-08-26 | 2026-08-27 | M5 Ultra (2) |  |
 | MAI-Transcribe-2 | Microsoft | 2 | 2 | 2026-09-08 | 2026-09-09 | MAI-Transcribe-2 (2) |  |
 | Maple-Preview | Deepgrove | 2 | 2 | 2026-08-05 | 2026-08-06 | Maple-Preview (2) |  |
 | Nemotron 3.5 Lightning | Nvidia | 2 | 2 | 2026-08-12 | 2026-08-13 | Nemotron 3.5 Lightning (2) |  |
@@ -180,6 +179,7 @@ Chips, results, families and roundup rows that sat in the table. The registry sh
 | GPT-5.6 | family | 2 | 2026-07-20 | 2026-08-25 |
 | Jacobian counterexample | result | 2 | 2026-07-21 | 2026-07-22 |
 | Jalapeño | chip | 2 | 2026-08-26 | 2026-08-27 |
+| M5 Ultra | chip | 2 | 2026-08-26 | 2026-08-27 |
 | Anthropic chip team | chip | 1 | 2026-08-26 | 2026-08-26 |
 | Apple China model | unnamed | 1 | 2026-08-15 | 2026-08-15 |
 | Claude enzyme discovery | result | 1 | 2026-09-25 | 2026-09-25 |

@@ -5,12 +5,10 @@ article, a model file is **authored in this repository and rendered from where i
 There is no compile step and no second copy. The pages that will read it, `/models/` and
 `/models/<id>/`, do not exist yet. Plan-008 in the operator's vault
 (`projects/ai-bulletin/plans/plan-008-models-page.md`) sequences them. This file is the
-agreement those pages and `pnpm run doctor:models` will be built against, which is why it
-comes first.
+agreement those pages are built against, which is why it came first.
 
-Nothing here is enforced yet. `doctor:models` is a later work item, and the checks it will
-run are listed under **What `doctor:models` checks**. Until it exists, this document is the
-whole contract and a reader enforces it.
+`pnpm run doctor:models` (`scripts/doctor-models.mjs`) enforces it. The checks it runs are
+listed under **What `doctor:models` checks**; what it cannot check is listed at the end.
 
 ## Why it is neither the bulletin nor the article contract
 
@@ -23,7 +21,7 @@ the field, not the document. That is the one structural idea this contract adds:
 
 The registry exists because the bulletin's "🧠 Models on the move" table is prose, not
 data. The extract measured it on 2026-10-03 (`data/model-extract/candidates.md`, written
-by `scripts/extract-models.mjs`): 724 rows in 88 editions, 216 distinct strings for 140
+by `scripts/extract-models.mjs`): 724 rows in 88 editions, 216 distinct strings for 139
 models, 72 spellings for the makers, and a price in only 72 rows. **The specs cannot be
 harvested from the archive.** They need their own sources, and the archive contributes
 only names and mentions.
@@ -437,7 +435,7 @@ script derives them from data that already exists and a hand-written copy would 
 ## What `doctor:models` checks
 
 Errors are things provably wrong; warnings are editorial. This list is the specification
-for the checker, which does not exist yet.
+for the checker, and its tests follow it in order.
 
 **Errors:**
 
@@ -465,6 +463,27 @@ for the checker, which does not exist yet.
   which is the registry's daily fact-check feed;
 - a `status` source older than 30 days;
 - `name` over 40 characters, a `strengths` entry over 140.
+
+**How the checker reads the rules above where they leave room:**
+
+- Beyond the list, it also rejects a value of the wrong shape (`1M` for a context, a month
+  for a date, a modality outside the list), a `line` that belongs to another maker, more
+  than two `strengths`, and a benchmark or strength missing any of its keys. Each is a
+  rule stated elsewhere in this document.
+- A line is **frontier-tier** when any model on it has `tier: frontier`. A model with
+  `line: none` is judged by its own tier.
+- `pricing` holds `unknown` only when all three prices do; one sourced price needs a source.
+- `benchmarks` and `strengths` carry their own `url`, so they need no entry in `supports`,
+  though a source may name them.
+- The **unresolved-name** warning skips the archive entries the extract classed as not a
+  model (chips, results, families), and runs only on a full sweep, not with `--only=`.
+  With `models/` empty the checker reports nothing to check and exits 0.
+- The **snapshot disagreement** warning finds the first-party models.dev entry by the
+  model's id or any of its aliases, within its maker's provider. It compares only fields a
+  `catalogue` source supports. Until the `match` item of plan-008 adds explicit catalogue
+  ids, a model whose id and aliases match no entry is simply not compared.
+- A `catalogue` date is looked up with git's pickaxe on the line `"date": "<date>"`, so the
+  history must be present: a shallow clone reports every catalogue citation as missing.
 
 ## What is deliberately not here
 

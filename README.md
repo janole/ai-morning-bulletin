@@ -18,6 +18,7 @@ pnpm run dev     # http://localhost:3000
 pnpm run ok      # build + typecheck + lint + test
 pnpm run doctor  # check the newest edition (--only= / --since= / --all)
 pnpm run doctor:articles  # check every article (--only=<slug>)
+pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
 pnpm run snapshot:models  # refresh data/snapshots/ from OpenRouter + models.dev
 ```
@@ -32,6 +33,12 @@ the fields and their budgets, a source list covering every link in the body, and
 put through the real MDX compiler. It is separate because the two contracts guard opposite
 things — a bulletin's checks are about continuity between editions, an article's about
 whether one piece stands up alone.
+
+`doctor:models` checks `models/*.yaml` against `docs/model-registry-contract.md`: every
+field written out, every claim backed by a source of a kind that field accepts, aliases
+claimed once, every catalogue citation matched to a committed snapshot, and the newest
+edition's model names resolved to an id. `models/` is empty until the registry is seeded,
+and the check passes on it.
 
 `snapshot:models` is the only script that touches the network, and it is run by hand,
 never by the build. It overwrites `data/snapshots/openrouter.json` and

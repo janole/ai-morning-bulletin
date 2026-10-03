@@ -52,10 +52,10 @@ const ALIASES = {
  * Keys that are in the table but are not one model: chips, results, families, people.
  * They stay in the report so the count is honest, under their own heading.
  */
-const NOT_A_MODEL = {
+export const NOT_A_MODEL = {
     "anthropic chip team": "chip",
     "jalapeño": "chip",
-    "m5 ultra": "chip",
+    "m 5 ultra": "chip",
     "peerium": "chip",
     "taalas hardcore models": "chip",
     "hc 1": "chip",
@@ -80,7 +80,7 @@ function cells(line)
 }
 
 /** Every "Models on the move" body row in one edition, with its line number. */
-function tableRows(text)
+export function tableRows(text)
 {
     const rows = [];
     const lines = text.split("\n");
