@@ -1,8 +1,8 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
   "endpoints_source": "https://openrouter.ai/api/v1/models/<slug>/endpoints",
-  "date": "2026-10-03",
-  "fetched": "2026-10-03T21:16:10.425Z",
+  "date": "2026-10-04",
+  "fetched": "2026-10-03T22:15:34.882Z",
   "models": [
     {
       "id": "~anthropic/claude-fable-latest",
@@ -175,9 +175,9 @@
       "max_completion_tokens": 393216,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000002178",
+        "prompt": "0.000000176",
         "completion": "0.0000042",
-        "input_cache_read": "0.00000022"
+        "input_cache_read": "0.00000016"
       },
       "benchmarks": null
     },
@@ -201,9 +201,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000188",
+        "prompt": "0.0000000152",
         "completion": "0.00000128",
-        "input_cache_read": "0.0000000188"
+        "input_cache_read": "0.0000000137"
       },
       "benchmarks": null
     },
@@ -311,9 +311,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000065",
-        "completion": "0.000010331",
-        "input_cache_read": "0.00000029"
+        "prompt": "0.0000005112",
+        "completion": "0.000013",
+        "input_cache_read": "0.00000045"
       },
       "benchmarks": null
     },
@@ -561,9 +561,9 @@
       "max_completion_tokens": 131072,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000337",
+        "prompt": "0.0000000272",
         "completion": "0.0000005",
-        "input_cache_read": "0.0000000337"
+        "input_cache_read": "0.0000000245"
       },
       "benchmarks": null
     },
@@ -584,12 +584,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 943718,
+      "max_completion_tokens": 131072,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000001",
-        "completion": "0.0000044",
-        "input_cache_read": "0.00000008"
+        "prompt": "0.00000008",
+        "completion": "0.0000024",
+        "input_cache_read": "0.00000006"
       },
       "benchmarks": null
     },
@@ -8347,9 +8347,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000003601",
+            "prompt": "0.00000002912",
             "completion": "0.000001664",
-            "input_cache_read": "0.00000003601",
+            "input_cache_read": "0.00000002626",
             "discount": 0
           }
         },
@@ -8375,9 +8375,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000277",
+            "prompt": "0.0000000224",
             "completion": "0.00000128",
-            "input_cache_read": "0.0000000277",
+            "input_cache_read": "0.0000000202",
             "discount": 0
           }
         },
@@ -8445,9 +8445,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000188",
+        "prompt": "0.0000000152",
         "completion": "0.00000128",
-        "input_cache_read": "0.0000000188"
+        "input_cache_read": "0.0000000137"
       },
       "benchmarks": {
         "design_arena": [
@@ -8762,9 +8762,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000002444",
+            "prompt": "0.00000001976",
             "completion": "0.000001664",
-            "input_cache_read": "0.00000002444",
+            "input_cache_read": "0.00000001781",
             "discount": 0
           }
         },
@@ -8818,9 +8818,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000188",
+            "prompt": "0.0000000152",
             "completion": "0.00000128",
-            "input_cache_read": "0.0000000188",
+            "input_cache_read": "0.0000000137",
             "discount": 0
           }
         },
@@ -9296,9 +9296,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000002067",
+            "prompt": "0.000000167",
             "completion": "0.0000027",
-            "input_cache_read": "0.00000021",
+            "input_cache_read": "0.00000015",
             "discount": 0
           }
         },
@@ -9680,9 +9680,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000002178",
+            "prompt": "0.000000176",
             "completion": "0.0000042",
-            "input_cache_read": "0.00000022",
+            "input_cache_read": "0.00000016",
             "discount": 0
           }
         },
@@ -16399,8 +16399,8 @@
           "provider_name": "SambaNova",
           "tag": "sambanova",
           "quantization": "unknown",
-          "context_length": 262144,
-          "max_completion_tokens": 235929,
+          "context_length": 131072,
+          "max_completion_tokens": 117964,
           "tools": true,
           "pricing": {
             "prompt": "0.00000038",
@@ -22847,6 +22847,20 @@
           }
         },
         {
+          "provider_name": "Tenstorrent",
+          "tag": "tenstorrent/fp8",
+          "quantization": "fp8",
+          "context_length": 256000,
+          "max_completion_tokens": 32000,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000095",
+            "completion": "0.000004",
+            "input_cache_read": "0.00000019",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "Venice",
           "tag": "venice/int4",
           "quantization": "int4",
@@ -22884,9 +22898,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000072",
+        "prompt": "0.000000639",
         "completion": "0.000013",
-        "input_cache_read": "0.0000007"
+        "input_cache_read": "0.00000062"
       },
       "benchmarks": {
         "design_arena": [
@@ -23180,9 +23194,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000072",
+            "prompt": "0.000000639",
             "completion": "0.000013",
-            "input_cache_read": "0.0000007",
+            "input_cache_read": "0.00000062",
             "discount": 0
           }
         },
@@ -23278,7 +23292,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000007128",
+            "prompt": "0.0000005112",
             "completion": "0.000013",
             "input_cache_read": "0.00000045",
             "discount": 0
@@ -36424,20 +36438,6 @@
             "completion": "0.00000057",
             "discount": 0
           }
-        },
-        {
-          "provider_name": "Tenstorrent",
-          "tag": "tenstorrent/fp8",
-          "quantization": "fp8",
-          "context_length": 41000,
-          "max_completion_tokens": 16400,
-          "tools": false,
-          "pricing": {
-            "prompt": "0.00000014",
-            "completion": "0.0000004",
-            "input_cache_read": "0.00000009",
-            "discount": 0
-          }
         }
       ]
     },
@@ -39857,7 +39857,7 @@
           "tools": true,
           "pricing": {
             "prompt": "0.0000000893",
-            "completion": "0.000001875",
+            "completion": "0.0000022",
             "input_cache_read": "0.000000085",
             "discount": 0
           }
@@ -45796,9 +45796,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000041",
-        "completion": "0.00000399",
-        "input_cache_read": "0.00000026"
+        "prompt": "0.00000008",
+        "completion": "0.00000349",
+        "input_cache_read": "0.000000075"
       },
       "benchmarks": {
         "design_arena": [
@@ -46294,9 +46294,9 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000841",
+            "prompt": "0.000000064",
             "completion": "0.0000035",
-            "input_cache_read": "0.0000000841",
+            "input_cache_read": "0.0000000576",
             "discount": 0
           }
         },
@@ -46364,9 +46364,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000041",
-            "completion": "0.00000399",
-            "input_cache_read": "0.00000026",
+            "prompt": "0.00000008",
+            "completion": "0.00000349",
+            "input_cache_read": "0.000000075",
             "discount": 0
           }
         },
@@ -46938,9 +46938,9 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000001683",
-            "completion": "0.000004",
-            "input_cache_read": "0.00000017",
+            "prompt": "0.00000008",
+            "completion": "0.0000024",
+            "input_cache_read": "0.00000006",
             "discount": 0
           }
         },
@@ -47365,7 +47365,7 @@
           "tag": "inference-net/fp4",
           "quantization": "fp4",
           "context_length": 1048576,
-          "max_completion_tokens": 131072,
+          "max_completion_tokens": 262144,
           "tools": true,
           "pricing": {
             "prompt": "0.000000034",
@@ -47466,9 +47466,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000004381",
+            "prompt": "0.00000003536",
             "completion": "0.00000065",
-            "input_cache_read": "0.00000004381",
+            "input_cache_read": "0.00000003185",
             "discount": 0
           }
         },
@@ -47522,9 +47522,9 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000337",
+            "prompt": "0.0000000272",
             "completion": "0.0000005",
-            "input_cache_read": "0.0000000337",
+            "input_cache_read": "0.0000000245",
             "discount": 0
           }
         },
@@ -47603,7 +47603,7 @@
           "tag": "wafer",
           "quantization": "unknown",
           "context_length": 1048576,
-          "max_completion_tokens": 943718,
+          "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
             "prompt": "0.0000001",
