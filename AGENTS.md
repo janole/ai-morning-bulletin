@@ -323,6 +323,9 @@ shell wraps it, not which design they use.
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
+- `scripts/extract-models.mjs` — one-off: parses every "Models on the move" row into
+  `data/model-extract/` (rows plus a proposed canonical model list) for the models
+  registry. Nothing the site builds reads it.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
 - `newsroom/botbandit.config.yaml` — a second agent, "Newsroom", for articles: a Claude
