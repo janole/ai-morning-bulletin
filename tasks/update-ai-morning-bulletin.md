@@ -148,8 +148,10 @@ stalling it. What it grants, and the whole of it:
 | `bash(pnpm run evidence*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
 | `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
 | `bash(git status*)`, `bash(git diff*)`, `bash(ls *)`, `bash(cat *)` | reading back what the import produced |
+| `bash(pnpm run snapshot:models)` | step 14, the models registry's catalogue snapshot — exactly that command, no arguments |
 
-Nothing else — no network beyond the research tools, no `git commit`, no `git push`. A run
+Nothing else — no network beyond the research tools and step 14's fixed fetch, no
+`git commit`, no `git push`. A run
 finishes by leaving a dirty working tree for a human to read. Do not attempt to publish.
 
 If you find yourself needing a command that isn't listed, that is a signal the task has
@@ -737,6 +739,14 @@ one.
     `bulletins/…md`, which you own; it is not in `scripts/`, `content/`, the theme or the
     config, none of which you may edit. Three attempts, then stop and report the error
     verbatim — a run that leaves a broken edition behind is worse than one that leaves none.
+14. **Snapshot the model catalogues.** `pnpm run snapshot:models`, once, after the build —
+    whatever happened above. It has nothing to do with today's edition: it overwrites
+    `data/snapshots/openrouter.json` and `models-dev.json` with today's OpenRouter and
+    models.dev data for the models registry, whose price history only grows on days it
+    runs. It is **best-effort**. If it fails, retry it once; if it fails again, report the
+    error verbatim and stop. Never edit the files by hand, never let a failure here touch
+    the edition, and do not treat it as a failed run — a missing day stays missing, which
+    is honest, and a patched-up one would not be.
 
 ## Post-run
 
@@ -744,11 +754,11 @@ one.
 - A second run, `tasks/proofread-ai-morning-bulletin.md`, reads the edition cold after you
   and logs what it corrects in `reviews/`. That is not a reason to check less: everything
   it finds is a defect that reached it.
-- Do **not** commit, push, or touch anything outside `bulletins/` and the `content/` files
-  the import regenerates. The run ends with a dirty working tree on purpose: a human reads
+- Do **not** commit, push, or touch anything outside `bulletins/`, the `content/` files
+  the import regenerates, and the two `data/snapshots/` files step 14 writes. The run ends with a dirty working tree on purpose: a human reads
   the edition before it becomes a deploy.
 - **Report** in the final summary: the filename written, whether the import and the build
-  passed, and anything you wanted to do and were refused.
+  passed, whether the snapshot was taken, and anything you wanted to do and were refused.
 - If web_search was down, the bottom-of-bulletin note already covers it; no extra action.
 - If a genuinely huge story broke too late to fully source, include it in **👀 What to
   watch** rather than overclaiming in the body.

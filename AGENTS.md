@@ -332,7 +332,9 @@ shell wraps it, not which design they use.
   `data/snapshots/`. Run by hand and committed, never from the build — a build that calls
   the network does not reproduce. **One file per catalogue, not a folder per day:** git
   history is the archive, and each file's `date` field is what a citation names. A
-  folder per day would put every day's 1.6 MB in every checkout. Its `MAKERS` table mirrors the contract's **Makers** table; a maker added
+  folder per day would put every day's 1.6 MB in every checkout. The daily bulletin run
+  takes it as its last, best-effort step (`docs/bulletin-task.md`), so the two files are
+  left uncommitted beside the edition and are committed with it. Its `MAKERS` table mirrors the contract's **Makers** table; a maker added
   there is added here.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.

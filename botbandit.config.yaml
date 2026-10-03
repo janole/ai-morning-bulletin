@@ -171,6 +171,13 @@ extensions:
             - { match: bash(pnpm run build), action: allow }
             - { match: bash(pnpm run ok*), action: allow }
 
+            # The models registry's daily catalogue snapshot (plan-008, `snapshot-daily`):
+            # the run's last step, best-effort. Exact match, no `*`: the script takes no
+            # arguments, and this is the one command here that reaches the network outside
+            # the research tools, so it gets no room to grow. It writes only the two files
+            # in `data/snapshots/`, which a human commits with the edition.
+            - { match: bash(pnpm run snapshot:models), action: allow }
+
             # Read-only shell, for reading back what the import produced.
             - { match: bash(git status*), action: allow }
             - { match: bash(git diff*), action: allow }

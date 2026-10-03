@@ -114,6 +114,24 @@ fresh context is most of the gain. `docs/newsroom-pipeline.md` has evidence that
 *model* catches more. That is a one-line change in the task's frontmatter once there is a
 provider for it in `botbandit.config.yaml`.
 
+## A side job: the catalogue snapshot
+
+Step 14 runs `pnpm run snapshot:models`, which has nothing to do with the edition. It rides
+on this run for one reason: this is the one thing that runs every morning, and the models
+registry (plan-008, `docs/model-registry-contract.md`) wants a daily snapshot of OpenRouter
+and models.dev whose history only grows on days it is taken. Its one consumer is the
+registry; the edition neither reads it nor waits for it.
+
+So it is built to be unable to hurt the edition. It runs **last**, after the build has
+already proven the edition renders. It is **best-effort**: a failure is reported and is not
+a failed run. Its allowlist entry is an **exact** match with no arguments, because it is
+the only command on the list that reaches the network outside the research tools. And the
+script stamps the files with the day it ran, so a missed day cannot be backfilled from a
+later fetch: a gap in the history is a real gap, and is visible as one.
+
+If the registry ever gets its own scheduled task (`maintain` in plan-008), the step moves
+there and this section goes.
+
 ## Deliberately absent
 
 - **Committing and pushing.** Not in the agent's allowlist and not an oversight: pushing
