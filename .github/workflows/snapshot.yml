@@ -1,0 +1,61 @@
+name: Snapshot model catalogues
+
+# The models registry's daily snapshot of OpenRouter and models.dev (plan-008,
+# `snapshot-action`; docs/model-registry-contract.md cites these files). It runs here,
+# on a timer, rather than inside the bulletin agent: it is one fixed command with no
+# judgement in it, and its price history only grows on days it runs.
+#
+# It commits to `main`, which nothing else automated does. That is safe because a push
+# made with the workflow's own GITHUB_TOKEN does not trigger other workflows, so neither
+# deploy.yml nor ci.yml fires. It is acceptable because this is catalogue data, never
+# prose; the next human-made deploy publishes whatever snapshot is newest.
+
+on:
+  schedule:
+    # 04:17 UTC: off the top of the hour, when GitHub's scheduler is busiest and delays or drops runs.
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The script dates the files by the machine's local day; runners are on UTC. The
+      # bulletin is dated in Berlin time, and the snapshot's date must name the same day.
+      TZ: Europe/Berlin
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # No install: the script uses only Node's built-ins.
+      - name: Take the snapshot
+        run: node scripts/snapshot-models.mjs
+
+      # Commit only on change. A failed fetch has already failed the job above and
+      # written nothing, so a missed day stays missing; nothing here backfills it.
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- data/snapshots; then
+            echo "No change in data/snapshots/."
+            exit 0
+          fi
+          date=$(node -p 'require("./data/snapshots/openrouter.json").date')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots
+          git commit -m "snapshot: models catalogue ${date}"
+          # A human may have pushed while this ran: rebase once and retry, then fail.
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }

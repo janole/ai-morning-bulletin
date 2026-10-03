@@ -37,8 +37,8 @@ whether one piece stands up alone.
 never by the build. It overwrites `data/snapshots/openrouter.json` and
 `models-dev.json` — the gateway and catalogue data the models registry
 (`docs/model-registry-contract.md`) cites and compares against — and the result is
-committed, daily, alongside the edition — the bulletin run takes it as its last step and
-leaves it uncommitted with the edition. Git history is the archive: each file carries
+committed daily by `.github/workflows/snapshot.yml`, so pull before committing an
+edition. Git history is the archive: each file carries
 its own `date`, so `git log -p data/snapshots/` is the price history. Values are kept in
 each catalogue's own units, and fields that churn between fetches (uptime, latency) are
 dropped, so a day's diff shows only real changes.

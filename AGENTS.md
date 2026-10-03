@@ -92,6 +92,14 @@ That makes the *bulletin's* working tree the exception to all of this. A run end
 purpose — the edition it wrote is not committed, because a human reads it before it becomes
 a deploy. Committing a bulletin is a separate, deliberate act, never a tidy-up.
 
+**One automated commit lands on `main` every day, and it is data.**
+`.github/workflows/snapshot.yml` takes the models catalogue snapshot each morning and
+commits `data/snapshots/` when it changed. Its push is made with the workflow's own
+token, which by GitHub's rule starts no other workflow, so it neither deploys nor runs CI.
+That makes it the one exception to "a human reads it before it deploys", and it is
+acceptable only because it is catalogue data, never prose. In practice: **pull before
+committing an edition**, or the push is rejected.
+
 ## Content
 
 `content/*.mdx` is **generated, not authored**. The bulletins are written one per morning
@@ -332,9 +340,9 @@ shell wraps it, not which design they use.
   `data/snapshots/`. Run by hand and committed, never from the build — a build that calls
   the network does not reproduce. **One file per catalogue, not a folder per day:** git
   history is the archive, and each file's `date` field is what a citation names. A
-  folder per day would put every day's 1.6 MB in every checkout. The daily bulletin run
-  takes it as its last, best-effort step (`docs/bulletin-task.md`), so the two files are
-  left uncommitted beside the edition and are committed with it. Its `MAKERS` table mirrors the contract's **Makers** table; a maker added
+  folder per day would put every day's 1.6 MB in every checkout. It runs daily in
+  `.github/workflows/snapshot.yml`, not in the bulletin agent, which commits to `main`;
+  see **Committing**. Its `MAKERS` table mirrors the contract's **Makers** table; a maker added
   there is added here.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
