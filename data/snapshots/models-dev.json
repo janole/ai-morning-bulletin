@@ -1,6 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "fetched": "2026-10-03T20:58:00.489Z",
+  "date": "2026-10-03",
+  "fetched": "2026-10-03T21:16:10.425Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",

@@ -19,7 +19,7 @@ pnpm run ok      # build + typecheck + lint + test
 pnpm run doctor  # check the newest edition (--only= / --since= / --all)
 pnpm run doctor:articles  # check every article (--only=<slug>)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
-pnpm run snapshot:models  # fetch OpenRouter + models.dev into data/snapshots/<today>/
+pnpm run snapshot:models  # refresh data/snapshots/ from OpenRouter + models.dev
 ```
 
 `ok` checks the code; `doctor` checks an edition — measured frontmatter budgets, the
@@ -34,12 +34,13 @@ things — a bulletin's checks are about continuity between editions, an article
 whether one piece stands up alone.
 
 `snapshot:models` is the only script that touches the network, and it is run by hand,
-never by the build. It writes `data/snapshots/<date>/openrouter.json` and
+never by the build. It overwrites `data/snapshots/openrouter.json` and
 `models-dev.json` — the gateway and catalogue data the models registry
 (`docs/model-registry-contract.md`) cites and compares against — and the result is
-committed, daily, alongside the edition. Values are kept in each catalogue's own units;
-fields that churn between fetches (uptime, latency) are dropped, so the diff between two
-days is a price history.
+committed, daily, alongside the edition. Git history is the archive: each file carries
+its own `date`, so `git log -p data/snapshots/` is the price history. Values are kept in
+each catalogue's own units, and fields that churn between fetches (uptime, latency) are
+dropped, so a day's diff shows only real changes.
 
 ## Surfaces
 

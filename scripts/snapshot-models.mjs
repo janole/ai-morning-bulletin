@@ -2,25 +2,30 @@
 /**
  * Take a dated snapshot of the two model catalogues the models registry compares against.
  *
- * Run: pnpm run snapshot:models [-- --date=YYYY-MM-DD]
+ * Run: pnpm run snapshot:models
  *
- * Writes `data/snapshots/<date>/openrouter.json` (OpenRouter's model list, plus every
+ * Overwrites `data/snapshots/openrouter.json` (OpenRouter's model list, plus every
  * provider endpoint for the makers the registry tracks) and `models-dev.json` (models.dev,
  * narrowed to those makers' first-party entries and OpenCode Zen). Plan-008, work item
  * `snapshot`; `docs/model-registry-contract.md` cites these files as `catalogue` sources.
  *
+ * Two fixed paths, not a folder per day: git history is the snapshot archive. Each
+ * file carries its own `date`, so a citation names the date and the checker finds the
+ * committed version that carries it — while a checkout holds one day, not every day.
+ *
  * Run deliberately and commit the result, never from the build: a build that calls the
  * network is not reproducible, and the page's "prices as of" is only honest if it names
- * the file it read. Nothing here is transformed beyond selection — prices stay in each
+ * the snapshot it read. Nothing here is transformed beyond selection — prices stay in each
  * catalogue's own units and spelling — so a value can be checked against what was read.
  * Fields that change between two fetches minutes apart (uptime, latency, throughput) are
  * dropped, so the diff between two days is a price and spec history and nothing else.
  */
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const OUT = join(ROOT, "data", "snapshots");
 const OPENROUTER = "https://openrouter.ai/api/v1";
 const MODELS_DEV = "https://models.dev/api.json";
 const CONCURRENCY = 6;
@@ -179,7 +184,7 @@ async function mapLimit(items, limit, task)
     return results;
 }
 
-/** Today's local date, as the snapshot directory's name — the same day the edition carries. */
+/** Today's local date, as the snapshot's `date` — the same day the edition carries. */
 function today()
 {
     const now = new Date();
@@ -193,9 +198,10 @@ function serialize(value)
     return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-/** Fetch both catalogues and write them into `data/snapshots/<date>/`. */
-async function snapshot(date)
+/** Fetch both catalogues and overwrite the two files in `data/snapshots/`. */
+async function snapshot()
 {
+    const date = today();
     const fetched = new Date().toISOString();
 
     const [list, api] = await Promise.all([getJson(`${OPENROUTER}/models`), getJson(MODELS_DEV)]);
@@ -223,6 +229,7 @@ async function snapshot(date)
     const openrouter = {
         source: `${OPENROUTER}/models`,
         endpoints_source: `${OPENROUTER}/models/<slug>/endpoints`,
+        date,
         fetched,
         models: byKey(list.data.map((model) =>
         {
@@ -232,33 +239,21 @@ async function snapshot(date)
         })),
     };
 
-    const modelsDev = { source: MODELS_DEV, fetched, providers: trimModelsDev(api) };
+    const modelsDev = { source: MODELS_DEV, date, fetched, providers: trimModelsDev(api) };
 
-    // Write into a temporary directory and rename, so a failed run leaves no half snapshot.
-    const dir = join(ROOT, "data", "snapshots", date);
-    const tmp = `${dir}.tmp-${process.pid}`;
+    // Write both before replacing either, so a failed run never leaves a mixed pair.
+    const files = [["openrouter.json", openrouter], ["models-dev.json", modelsDev]];
 
-    await mkdir(tmp, { recursive: true });
-    await writeFile(join(tmp, "openrouter.json"), serialize(openrouter));
-    await writeFile(join(tmp, "models-dev.json"), serialize(modelsDev));
-    await rm(dir, { recursive: true, force: true });
-    await rename(tmp, dir);
+    await mkdir(OUT, { recursive: true });
+    for (const [name, value] of files) await writeFile(join(OUT, `${name}.tmp`), serialize(value));
+    for (const [name] of files) await rename(join(OUT, `${name}.tmp`), join(OUT, name));
 
     const zen = modelsDev.providers[ZEN].models.length;
 
-    console.log(`${openrouter.models.length} OpenRouter models (${tracked.length} with endpoints), ${Object.keys(modelsDev.providers).length - 1} first-party providers + Zen (${zen} models) → data/snapshots/${date}/`);
+    console.log(`${openrouter.models.length} OpenRouter models (${tracked.length} with endpoints), ${Object.keys(modelsDev.providers).length - 1} first-party providers + Zen (${zen} models) → data/snapshots/ (${date})`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url))
 {
-    const arg = process.argv.find((a) => a.startsWith("--date="));
-    const date = arg ? arg.slice("--date=".length) : today();
-
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date))
-    {
-        console.error(`--date must be YYYY-MM-DD, got "${date}"`);
-        process.exit(1);
-    }
-
-    await snapshot(date);
+    await snapshot();
 }

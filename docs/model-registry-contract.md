@@ -303,16 +303,19 @@ lead rather than a fact. A field accepts some kinds and not others.
 | --- | --- | --- |
 | `primary` | the maker's own announcement, model card, documentation or pricing page | every field |
 | `independent` | a third party's own measurement or verification | `benchmarks`, `strengths`, `status`, `open_weights` |
-| `catalogue` | a committed snapshot of models.dev or OpenRouter, cited by its path in `data/snapshots/<date>/` | `context`, `max_output`, `modalities`, `tool_use`, `pricing`, and `released` outside frontier-tier lines |
+| `catalogue` | a committed snapshot of models.dev or OpenRouter, cited by its path in `data/snapshots/` and the snapshot's date | `context`, `max_output`, `modalities`, `tool_use`, `pricing`, and `released` outside frontier-tier lines |
 | `press` | a news outlet's report | `announced`, `status` (scoop-tier rules apply) |
 
 **A bulletin edition is never a source.** The bulletin is this site's own machine-written
 summary of other people's reporting, and the registry citing it would be the site citing
 itself. An edition is a lead: follow its link to the primary page and cite that.
 
-**A catalogue is cited as a snapshot, never as the live site.** `catalogue` sources point
-at `data/snapshots/<date>/models-dev.json` or `openrouter.json`, so the claim can be
-checked against exactly what was read. models.dev is a community database: a strong lead,
+**A catalogue is cited as a snapshot, never as the live site.** A `catalogue` source's
+`url` is `data/snapshots/models-dev.json` or `data/snapshots/openrouter.json`, and its
+`date` is the `date` field inside that file on the day it was read. There is one file per
+catalogue, overwritten by each run, and git history is the archive: the version a citation
+means is the committed one whose `date` matches. That keeps a checkout at one day's
+snapshot while every day stays checkable against exactly what was read. models.dev is a community database: a strong lead,
 and the only practical source for some specs, which is why it is accepted for specs and
 not for the dates the cycle verdict rests on.
 
@@ -450,7 +453,8 @@ for the checker, which does not exist yet.
 - an alias claimed by two models, or equal to another model's `name`;
 - `variant_of` naming a missing id, or a model that is itself a variant;
 - a benchmark entry without `harness` or `url`;
-- a `catalogue` source whose path is not a committed snapshot file;
+- a `catalogue` source whose path is not one of the two snapshot files, or whose `date`
+  matches no committed version of that file;
 - a bulletin edition URL or path cited as a source.
 
 **Warnings:**

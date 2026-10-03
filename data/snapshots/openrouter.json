@@ -1,7 +1,8 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
   "endpoints_source": "https://openrouter.ai/api/v1/models/<slug>/endpoints",
-  "fetched": "2026-10-03T20:58:00.489Z",
+  "date": "2026-10-03",
+  "fetched": "2026-10-03T21:16:10.425Z",
   "models": [
     {
       "id": "~anthropic/claude-fable-latest",
@@ -310,9 +311,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000072",
-        "completion": "0.000013",
-        "input_cache_read": "0.0000007"
+        "prompt": "0.00000065",
+        "completion": "0.000010331",
+        "input_cache_read": "0.00000029"
       },
       "benchmarks": null
     },
@@ -560,9 +561,9 @@
       "max_completion_tokens": 131072,
       "tools": true,
       "pricing": {
-        "prompt": "0.000000034",
-        "completion": "0.0000006",
-        "input_cache_read": "0.00000003"
+        "prompt": "0.0000000337",
+        "completion": "0.0000005",
+        "input_cache_read": "0.0000000337"
       },
       "benchmarks": null
     },
@@ -23235,7 +23236,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000073",
+            "prompt": "0.00000065",
             "completion": "0.000010331",
             "input_cache_read": "0.00000029",
             "discount": 0
@@ -23277,7 +23278,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000072",
+            "prompt": "0.0000007128",
             "completion": "0.000013",
             "input_cache_read": "0.00000045",
             "discount": 0
@@ -47465,9 +47466,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000455",
+            "prompt": "0.00000004381",
             "completion": "0.00000065",
-            "input_cache_read": "0.0000000455",
+            "input_cache_read": "0.00000004381",
             "discount": 0
           }
         },
@@ -47521,9 +47522,9 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000035",
+            "prompt": "0.0000000337",
             "completion": "0.0000005",
-            "input_cache_read": "0.000000035",
+            "input_cache_read": "0.0000000337",
             "discount": 0
           }
         },
