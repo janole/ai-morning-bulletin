@@ -314,7 +314,8 @@ itself. An edition is a lead: follow its link to the primary page and cite that.
 `url` is `data/snapshots/models-dev.json` or `data/snapshots/openrouter.json`, and its
 `date` is the `date` field inside that file on the day it was read. There is one file per
 catalogue, overwritten by each run, and git history is the archive: the version a citation
-means is the committed one whose `date` matches. That keeps a checkout at one day's
+means is the committed one whose `date` matches. If a day was snapshotted twice, the last
+commit carrying that date is the one meant. That keeps a checkout at one day's
 snapshot while every day stays checkable against exactly what was read. models.dev is a community database: a strong lead,
 and the only practical source for some specs, which is why it is accepted for specs and
 not for the dates the cycle verdict rests on.

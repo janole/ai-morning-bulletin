@@ -48,8 +48,10 @@ jobs:
       # written nothing, so a missed day stays missing; nothing here backfills it.
       - name: Commit and push
         run: |
-          if git diff --quiet -- data/snapshots; then
-            echo "No change in data/snapshots/."
+          # `fetched` differs on every run, so it alone is not a change worth a commit.
+          if ! git diff -U0 -- data/snapshots | grep '^[-+] ' | grep -qv '"fetched":'; then
+            echo "No change in data/snapshots/ beyond the fetch time."
+            git checkout -- data/snapshots
             exit 0
           fi
           date=$(node -p 'require("./data/snapshots/openrouter.json").date')
