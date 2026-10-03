@@ -1,0 +1,53 @@
+name: Kimi K3
+aliases: [kimi-k3, Kimi K3-256k]
+maker: moonshot
+line: kimi
+variant_of: none
+tier: frontier
+status: ga
+announced: 2026-07-17
+# Moonshot's own pages carry no launch date. Reuters has the unveiling on Friday July 17;
+# models.dev has July 16. A frontier-line release needs the maker's own date.
+released: unknown
+open_weights: true
+context: 1048576
+# models.dev lists 1048576, the same as the context; no Moonshot page states a limit.
+max_output: unknown
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+pricing: { in: 3, out: 15, cached: 0.3 }
+benchmarks:
+  - name: terminal-bench
+    score: "88.3"
+    harness: Terminal-Bench 2.1, Kimi Code harness
+    reported_by: vendor
+    date: 2026-07
+    url: https://huggingface.co/moonshotai/Kimi-K3
+strengths: []
+sources:
+  - title: moonshotai/Kimi-K3
+    url: https://huggingface.co/moonshotai/Kimi-K3
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-07-27
+    supports: [name, open_weights, tool_use]
+    note: "Weights published under the custom Kimi K3 License (commercial conditions apply), not an OSI licence."
+  - title: Kimi K3 pricing
+    url: https://platform.kimi.ai/docs/pricing/chat
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-10-04
+    supports: [status, context, pricing]
+    note: "Cache-miss input $3.00, cache-hit $0.30, output $15.00 per 1M tokens; context 1,048,576."
+  - title: China's Moonshot unveils world's largest open-weight AI model
+    url: https://tech.yahoo.com/ai/gemini/articles/chinas-moonshot-unveils-worlds-largest-020622494.html
+    publisher: Reuters
+    kind: press
+    date: 2026-07-17
+    supports: [announced]
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [modalities]

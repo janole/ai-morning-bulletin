@@ -1,0 +1,25 @@
+name: Gemini 3.5 Flash Cyber
+aliases: []
+maker: google
+line: gemini-flash
+variant_of: gemini-3-5-flash
+tier: other
+status: gated
+announced: 2026-07-21
+released: none
+open_weights: unknown
+context: unknown
+max_output: unknown
+modalities: unknown
+tool_use: unknown
+pricing: unknown
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Gemini 3.5 Flash Cyber
+    url: https://deepmind.google/blog/introducing-gemini-3-5-flash-cyber/
+    publisher: Google DeepMind
+    kind: primary
+    date: 2026-07-21
+    supports: [name, status, announced, released]
+    note: "\"Built on top of 3.5 Flash and fine-tuned to find, validate, and patch vulnerabilities\". Limited-access pilot for governments and trusted partners via CodeMender."

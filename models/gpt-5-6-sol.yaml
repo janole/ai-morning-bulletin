@@ -1,0 +1,39 @@
+name: GPT-5.6 Sol
+aliases: [gpt-5.6-sol, GPT-5.6 Sol Ultrafast]
+maker: openai
+line: gpt-sol
+variant_of: none
+tier: frontier
+status: ga
+announced: 2026-06-26
+released: 2026-07-09
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 4, out: 20, cached: 0.4 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Introducing GPT-5.6 series: Sol, Terra and Luna. Coming July 9 10am PT"
+    url: https://community.openai.com/t/introducing-gpt-5-6-series-sol-terra-and-luna/1384931
+    publisher: OpenAI
+    kind: primary
+    date: 2026-06-26
+    supports: [name, announced]
+    note: "OpenAI's announcement on its own developer forum; preview limited to trusted partners until July 9."
+  - title: API changelog
+    url: https://developers.openai.com/api/docs/changelog
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: [released]
+    note: "Jul 9: \"Released the GPT-5.6 model family\". Aug 13: Ultrafast announced as \"a new API service tier for GPT-5.6 Sol\", which is why it is an alias here and not a variant. Aug 21: price cut to $4/$20."
+  - title: GPT-5.6 Sol model page
+    url: https://developers.openai.com/api/docs/models/gpt-5.6-sol
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: [status, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "Prompts over 272K input tokens are billed at 2x input and 1.5x output for the whole request. API-only; no weights offered."

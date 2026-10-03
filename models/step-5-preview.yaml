@@ -1,0 +1,43 @@
+name: Step 5 Preview
+aliases: [step-5-preview]
+maker: stepfun
+line: step
+variant_of: none
+tier: other
+status: preview
+announced: 2026-09-20
+# models.dev dates it September 16, four days before StepFun announced it.
+released: unknown
+# Weights are promised for October 15. A promise is not `true`, and no source of an
+# accepted kind yet says they are absent, so this is `unknown`, not `false`.
+open_weights: unknown
+context: 1000000
+# models.dev says 65536; press reports of StepFun's docs say 64,000.
+max_output: unknown
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+# models.dev's $0.959 / $2.741 / $0.048 disagrees with the $1.00 / $2.70 / $0.05 the press
+# reads off StepFun's own pricing, which this run could not load.
+pricing: unknown
+benchmarks: []
+strengths: []
+sources:
+  - title: StepFun Open Platform — models overview
+    url: https://platform.stepfun.ai/docs/en/guides/models/overview
+    publisher: StepFun
+    kind: primary
+    date: 2026-10-04
+    supports: [name, status, context, tool_use]
+    note: "API model id step-5-preview; 1M context; \"natively supports text, image, and video input\" and tool use."
+  - title: StepFun Launches Step 5 Preview
+    url: https://www.marktechpost.com/2026/09/20/stepfun-launches-step-5-preview/
+    publisher: MarkTechPost
+    kind: press
+    date: 2026-09-20
+    supports: [announced]
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [modalities]

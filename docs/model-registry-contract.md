@@ -160,9 +160,15 @@ cycle is measured in. See **Lines**.
 
 The id of the model this one is a variant of, or `none`. A variant is a model shipped
 alongside or after a base model as a specialisation of it, rather than as a new
-generation: `GPT-5.6 Sol Ultrafast`, `Gemini 3.5 Flash Cyber`, `GPT-6 Astra for Law`. A
+generation: `Gemini 3.5 Flash Cyber` (fine-tuned from 3.5 Flash), `GPT-6 Astra for Law`. A
 variant gets its own file because it can have its own price and status, but it is not a
 release event in its line.
+
+**A faster or cheaper way to call the same model is not a variant.** The archive lists
+`GPT-5.6 Sol Ultrafast` as if it were a model, but OpenAI's API changelog (2026-08-13)
+calls Ultrafast "a new API service tier for GPT-5.6 Sol": same weights, served faster. It
+is an alias, like a dated snapshot. The test is whether the maker describes different
+weights; a tier, a mode or a hosting partner does not make a model.
 
 ### `tier`
 

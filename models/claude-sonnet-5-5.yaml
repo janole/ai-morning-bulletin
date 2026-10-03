@@ -1,0 +1,33 @@
+name: Claude Sonnet 5.5
+aliases: [Sonnet 5.5, claude-sonnet-5-5]
+maker: anthropic
+line: claude-sonnet
+variant_of: none
+tier: frontier
+status: ga
+announced: 2026-09-28
+released: 2026-09-28
+open_weights: false
+context: 1000000
+max_output: 128000
+modalities: { in: [text, image, pdf], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 10, cached: 0.2 }
+# Anthropic's page reports Terminal-Bench 4.0 (70.6%) and OSWorld 2.1 (80.1%, "partial")
+# with no harness for either, so neither is recorded.
+benchmarks: []
+strengths: []
+sources:
+  - title: Claude Sonnet 5.5
+    url: https://www.anthropic.com/claude-sonnet-5-5
+    publisher: Anthropic
+    kind: primary
+    date: 2026-09-28
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Available on the API, AWS, Google Cloud and Azure; no weights offered. Context and output limits are not stated on the page."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, max_output, modalities, tool_use]

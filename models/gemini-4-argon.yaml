@@ -1,0 +1,27 @@
+name: Gemini 4 Argon
+aliases: [Argon]
+maker: google
+# Left open by the contract: a new line, or the next `gemini-pro`. Google's post does not say.
+line: none
+variant_of: none
+tier: frontier
+status: gated
+announced: 2026-09-30
+released: none
+open_weights: false
+context: unknown
+max_output: 1000000
+modalities: unknown
+tool_use: unknown
+pricing: { in: 2, out: 10, cached: 0.1 }
+# Google reports DeepSWE, AutomationBench, CWE-bench and LVBench; none is in the table.
+benchmarks: []
+strengths: []
+sources:
+  - title: Gemini 4 Argon
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
+    publisher: Google
+    kind: primary
+    date: 2026-09-30
+    supports: [name, status, announced, released, open_weights, max_output, pricing]
+    note: "Gated to the Fairwind Program for trusted cyber defenders; wider rollout planned, starting with paid API customers. Introductory price $2/$10, cached input 95% off; regular price afterwards $4/$20."
