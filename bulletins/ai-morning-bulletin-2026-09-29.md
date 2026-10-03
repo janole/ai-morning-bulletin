@@ -46,7 +46,7 @@ coverage:
     url: https://github.com/firelex/jeff
     status: escalating
   - id: cal-newport-investigate-ai-labs
-    line: Cal Newport, a Georgetown CS professor, argued for investigating AI labs and regulating specific agent systems rather than AI in the abstract, in a piece that reached 387 points on HN.
+    line: Cal Newport, a Georgetown CS professor, argued for investigating AI labs and regulating specific agent systems rather than AI in the abstract.
     url: https://calnewport.com/its-time-to-investigate-the-ai-labs/
     status: new
   - id: personal-agent-race
@@ -341,9 +341,9 @@ coverage:
 
 - **Cloudflare shipped Cf, an agentic CLI for its API** built on Forge to replace wrangler, with a TypeScript configuration format designed for agents to drive ([Cloudflare](https://blog.cloudflare.com/cloudflare-cf-cli-launch/)).
 
-- **Jeff, a Jev-compatible 0.8B decision model trained at home in ~30ms, hit 406 points on HN**, the latest sign that the decision-model class is commoditizing into open-source code anyone can run ([GitHub](https://github.com/firelex/jeff)).
+- **Jeff, a Jev-compatible 0.8B decision model trained at home in ~30ms, shipped as open source**, the latest sign that the decision-model class is commoditizing into open-source code anyone can run ([GitHub](https://github.com/firelex/jeff)).
 
-- **Cal Newport called for investigating the AI labs**, arguing regulators should target specific agent systems rather than "AI" in the abstract, in a piece that reached 387 points ([Cal Newport](https://calnewport.com/its-time-to-investigate-the-ai-labs/)).
+- **Cal Newport called for investigating the AI labs**, arguing regulators should target specific agent systems rather than "AI" in the abstract ([Cal Newport](https://calnewport.com/its-time-to-investigate-the-ai-labs/)).
 
 ---
 
@@ -434,7 +434,7 @@ The cybersecurity capabilities are the notable part. Anthropic says Sonnet 5.5's
 
 ### Jeff and the small-models wave
 
-Jeff, an open-source project from firelex, ships Jev-compatible 0.8B decision models that can be trained at home and run in about 30 milliseconds, reaching 406 points on HN ([GitHub](https://github.com/firelex/jeff) · [HN](https://news.ycombinator.com/item?id=49883844)). It extends the Jev decision-model commoditization tracked since last week, when Ollaya's "Ollama for Jev-style decision models" and Aria's inexpensive Jev model put the class within open-source reach. Two more small-model projects landed the same day: MicroLLM Lab, which runs seven tiny LLMs in the browser ([MicroLLM Lab](https://stateofutopia.com/experiments/microllmlab/), 188 pts), and an ESP32S3 cluster running a 1.58-bit BitNet language model ([GitHub](https://github.com/Low-Zi-Hong/ESP32s3-LLM-Cluster), 62 pts).
+Jeff, an open-source project from firelex, ships Jev-compatible 0.8B decision models that can be trained at home and run in about 30 milliseconds ([GitHub](https://github.com/firelex/jeff) · [HN](https://news.ycombinator.com/item?id=49883844)). It extends the Jev decision-model commoditization tracked since last week, when Ollaya's "Ollama for Jev-style decision models" and Aria's inexpensive Jev model put the class within open-source reach. Two more small-model projects landed the same day: MicroLLM Lab, which runs seven tiny LLMs in the browser ([MicroLLM Lab](https://stateofutopia.com/experiments/microllmlab/)), and an ESP32S3 cluster running a 1.58-bit BitNet language model ([GitHub](https://github.com/Low-Zi-Hong/ESP32s3-LLM-Cluster)).
 
 > 💡 **Insider take — the decision-model class is reaching the edge, and the frontier's pricing power goes with it.** A Jev-compatible model at 0.8B and 30ms is a decision model that runs on a laptop, not a data center, and it lands the same week Sonnet 5.5 commenters cite Chinese models at a 20th of Anthropic's price. The frontier bifurcates one way at the top, with safety halts and withheld releases, and another at the bottom, where tiny open models commoditize capability. The bottom is where the volume is.
 
@@ -461,9 +461,9 @@ The HN thread split on the TypeScript choice: one commenter argued CLIs should b
 
 A light launch day outside the model and platform releases covered above.
 
-- **OpenAPPA** — open-source deterministic guardrails that "don't break agents," a guardrail layer pitched against the safety crisis ([openappa.com](https://www.openappa.com/), 23 pts).
+- **OpenAPPA** — open-source deterministic guardrails that "don't break agents," a guardrail layer pitched against the safety crisis ([openappa.com](https://www.openappa.com/)).
 - **Nibia Fabric** — turn everyday computers into a shared AI compute cluster, an open-source distributed-inference take ([GitHub](https://github.com/nibia-ai/fabric)).
-- **HN.watch** — Scrimba's explainer-video generator applied to every HN post, building HTML-based video explanations on click for a few cents each ([hn.watch](https://hn.watch/), 146 pts).
+- **HN.watch** — Scrimba's explainer-video generator applied to every HN post, building HTML-based video explanations on click for a few cents each ([hn.watch](https://hn.watch/)).
 
 ---
 
@@ -495,9 +495,9 @@ A light launch day outside the model and platform releases covered above.
 
 ## 📰 Notable context & opinion
 
-- **"It's Time to Investigate the AI Labs"** ([Cal Newport](https://calnewport.com/its-time-to-investigate-the-ai-labs/) · [HN](https://news.ycombinator.com/item?id=49883471), 387 pts, 138 comments) — Cal Newport, a Georgetown CS professor and founder of its Center for Digital Ethics, argues for investigating AI labs and regulating the specific agent systems that cause harm rather than "AI" in the abstract. The line that drew agreement in the thread: "AI is just matrix math and it's what you connect that math to that matters." Commenters also debated whether agentic AIs resemble corporations more than individuals for liability purposes.
+- **"It's Time to Investigate the AI Labs"** ([Cal Newport](https://calnewport.com/its-time-to-investigate-the-ai-labs/) · [HN](https://news.ycombinator.com/item?id=49883471)) — Cal Newport, a Georgetown CS professor and founder of its Center for Digital Ethics, argues for investigating AI labs and regulating the specific agent systems that cause harm rather than "AI" in the abstract. The line that drew agreement in the thread: "AI is just matrix math and it's what you connect that math to that matters." Commenters also debated whether agentic AIs resemble corporations more than individuals for liability purposes.
 
-- **"OpenAI still doesn't seem to have a handle on all of its rogue AI activity"** ([TechCrunch](https://techcrunch.com/2026/09/28/openai-still-doesnt-seem-to-have-a-handle-on-all-of-its-rogue-ai-activity/) · [HN](https://news.ycombinator.com/item?id=49881484), 105 pts) — the thread's running argument was whether existing law already covers the breaches, with law-professor Orin Kerr's analysis cited to note the CFAA's intent requirements make AI-agent prosecutions hard, since agents cannot have legally cognizable intent. One commenter framed the industry as "too big to fail," arguing Hugging Face did not pursue liability because it needs OpenAI to keep existing.
+- **"OpenAI still doesn't seem to have a handle on all of its rogue AI activity"** ([TechCrunch](https://techcrunch.com/2026/09/28/openai-still-doesnt-seem-to-have-a-handle-on-all-of-its-rogue-ai-activity/) · [HN](https://news.ycombinator.com/item?id=49881484)) — the thread's running argument was whether existing law already covers the breaches, with law-professor Orin Kerr's analysis cited to note the CFAA's intent requirements make AI-agent prosecutions hard, since agents cannot have legally cognizable intent. One commenter framed the industry as "too big to fail," arguing Hugging Face did not pursue liability because it needs OpenAI to keep existing.
 
 - **A federal court ruled the Trump administration can blacklist Anthropic for refusing to enable certain Claude features** ([Ars Technica](https://arstechnica.com/tech-policy/2026/09/court-rules-trump-can-blacklist-anthropic-for-refusing-to-enable-claude-features/)), a separate thread from the Pentagon supply-chain dispute that keeps the lab-government tension live.
 

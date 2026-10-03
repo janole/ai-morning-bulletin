@@ -139,7 +139,7 @@ coverage:
     url: https://code.claude.com/docs/en/changelog
     status: carryover
   - id: jev-open-source-replication
-    line: Open-source Jev reproductions continued with kev reaching the HN front page; no new primary fact beyond the September 19 coverage.
+    line: Open-source Jev reproductions continued with kev; no new primary fact beyond the September 19 coverage.
     url: https://github.com/jaredpalmer/kev/tree/main
     status: carryover
 ---

@@ -15,31 +15,31 @@ tags: ["ai", "bulletin", "news", "morning-briefing"]
 topics: ["image-generation", "openai", "agent-security", "anthropic"]
 coverage:
   - id: flux-3-image
-    line: Black Forest Labs launched FLUX 3 Image with bounding-box composition control, native 4K output, pixel-level editing that preserves unchanged pixels, and multi-reference generation using up to 10 images, reaching 306 points on HN.
+    line: Black Forest Labs launched FLUX 3 Image with bounding-box composition control, native 4K output, pixel-level editing that preserves unchanged pixels, and multi-reference generation using up to 10 images.
     url: https://bfl.ai/models/flux-3-image
     status: new
   - id: openai-chatgpt-sites
-    line: OpenAI launched Sites in ChatGPT in public beta for Plus, Pro, Business and Enterprise accounts, letting users describe, refine, preview, publish and share websites from a prompt, reaching 247 points on HN.
+    line: OpenAI launched Sites in ChatGPT in public beta for Plus, Pro, Business and Enterprise accounts, letting users describe, refine, preview, publish and share websites from a prompt.
     url: https://chatgpt.com/features/sites/
     status: new
   - id: opus-5-5-paint-canvas
-    line: A Show HN project gave Claude Opus 5.5 a simulated paint canvas where the model calls a look tool to inspect its work and iterate, reaching 244 points on HN.
+    line: A Show HN project gave Claude Opus 5.5 a simulated paint canvas where the model calls a look tool to inspect its work and iterate.
     url: https://stillwet.art/
     status: new
   - id: gkh-mythos-vulnerabilities
-    line: Linux kernel maintainer Greg Kroah-Hartman used his Kernel Recipes 2026 talk to count ten real bugfixes in Mythos's 79 reported Linux vulnerabilities, calling the effort one hour of kernel development, reaching 214 points on HN.
+    line: Linux kernel maintainer Greg Kroah-Hartman used his Kernel Recipes 2026 talk to count ten real bugfixes in Mythos's 79 reported Linux vulnerabilities, calling the effort one hour of kernel development.
     url: https://www.youtube.com/watch?v=NnV_cWeoo5Q
     status: new
   - id: ataraxos-stratego
-    line: Researchers from CMU, MIT, NYU and Stanford published Ataraxos in Nature, the first AI to beat Stratego's most decorated player Pim Niemeijer 15-1-4, trained on 16 GPUs for a few thousand dollars, reaching 204 points on HN.
+    line: Researchers from CMU, MIT, NYU and Stanford published Ataraxos in Nature, the first AI to beat Stratego's most decorated player Pim Niemeijer 15-1-4, trained on 16 GPUs for a few thousand dollars.
     url: https://www.nature.com/articles/s41586-026-11036-y
     status: new
   - id: dwarfstar-ds4
-    line: Salvatore Sanfilippo, the creator of Redis, shipped ds4, a local LLM inference engine optimized for DeepSeek V4 Flash and other models on high-memory Macs and local hardware, reaching 204 points on HN.
+    line: Salvatore Sanfilippo, the creator of Redis, shipped ds4, a local LLM inference engine optimized for DeepSeek V4 Flash and other models on high-memory Macs and local hardware.
     url: https://dwarfstar.sh/
     status: new
   - id: meta-muse-gadgets
-    line: Meta released Muse Gadgets, an SDK and firmware for connecting ESP32 microcontrollers to its Muse AI agent, reaching 174 points on HN.
+    line: Meta released Muse Gadgets, an SDK and firmware for connecting ESP32 microcontrollers to its Muse AI agent.
     url: https://gadgets.muse.ai
     status: new
   - id: ai-researchers-rebellion
@@ -436,21 +436,21 @@ coverage:
 
 ## TL;DR — the 60-second version
 
-- **FLUX 3 Image launched** with bounding-box composition, native 4K, and pixel-level editing that preserves unchanged pixels, reaching 306 points on HN ([bfl.ai](https://bfl.ai/models/flux-3-image)).
+- **FLUX 3 Image launched** with bounding-box composition, native 4K, and pixel-level editing that preserves unchanged pixels ([bfl.ai](https://bfl.ai/models/flux-3-image)).
 
 - **Sites in ChatGPT entered public beta**, letting Plus, Pro, Business and Enterprise users build, preview and publish websites from a prompt ([OpenAI](https://chatgpt.com/features/sites/)).
 
-- **A Linux kernel maintainer punctured the Mythos cyber narrative.** Greg Kroah-Hartman counted ten real bugfixes in Mythos's 79 reported vulnerabilities and called the effort one hour of kernel development ([HN](https://news.ycombinator.com/item?id=49929391)).
+- **A Linux kernel maintainer punctured the Mythos cyber narrative.** Greg Kroah-Hartman counted ten real bugfixes in Mythos's 79 reported vulnerabilities and called the effort one hour of kernel development ([YouTube](https://www.youtube.com/watch?v=NnV_cWeoo5Q)).
 
-- **Opus 5.5 painted on a simulated canvas** in a Show HN that reached 244 points, with the model calling a look tool to inspect and iterate on its own work ([stillwet.art](https://stillwet.art/)).
+- **Opus 5.5 painted on a simulated canvas** in a Show HN, with the model calling a look tool to inspect and iterate on its own work ([stillwet.art](https://stillwet.art/)).
 
 - **Ataraxos became the first AI to beat Stratego's top player**, winning 15-1-4 in a Nature study trained on 16 GPUs for a few thousand dollars ([Nature](https://www.nature.com/articles/s41586-026-11036-y)).
 
-- **ds4 from Redis creator antirez** brought frontier-scale local LLM inference to high-memory Macs, reaching 204 points on HN ([dwarfstar.sh](https://dwarfstar.sh/)).
+- **ds4 from Redis creator antirez** brought frontier-scale local LLM inference to high-memory Macs ([dwarfstar.sh](https://dwarfstar.sh/)).
 
 - **Axios reported a researchers' rebellion** at OpenAI, Anthropic and Google, with 1,000-plus employees backing a Pacing the Frontier petition and an Anthropic researcher resigning over safety ([Axios](https://www.axios.com/2026/10/02/openai-anthropic-ai-researchers-rebellion)).
 
-- **Meta released Muse Gadgets**, an SDK for connecting ESP32 microcontrollers to its Muse AI agent, reaching 174 points on HN ([Muse](https://gadgets.muse.ai)).
+- **Meta released Muse Gadgets**, an SDK for connecting ESP32 microcontrollers to its Muse AI agent ([Muse](https://gadgets.muse.ai)).
 
 - **Anthropic's leaked IPO prospectus** targets a valuation above $2 trillion despite a $42 billion net loss, with $518 billion in multi-year infrastructure commitments ([InvestmentNews](https://www.investmentnews.com/equities/anthropics-landmark-ipo-filing-shows-12-fold-revenue-jump-518b-compute-bill/268391)).
 
@@ -475,7 +475,7 @@ The safety regime that built across late September (the White House Accord, the 
 | Sep 29 | Trump and executives from OpenAI, Anthropic, Google, Meta, xAI and Nvidia signed the voluntary White House Accord on Super Intelligence. |
 | Sep 30 | The FTC opened a formal safety investigation into OpenAI, Anthropic and other AI companies. |
 | Sep 30 | Google gated Gemini 4 Argon to vetted cyber defenders through the Fairwind program. |
-| Oct 2 | Linux kernel maintainer Greg Kroah-Hartman counted ten real bugfixes in Mythos's 79 reported vulnerabilities at Kernel Recipes 2026 (214 pts on HN). |
+| Oct 2 | Linux kernel maintainer Greg Kroah-Hartman counted ten real bugfixes in Mythos's 79 reported vulnerabilities at Kernel Recipes 2026. |
 | Oct 2 | Axios reported that 1,000-plus employees across OpenAI, Anthropic and Google backed a Pacing the Frontier petition, and an Anthropic researcher resigned over safety. |
 
 Greg Kroah-Hartman, who maintains the Linux kernel's stable branches, used his Kernel Recipes 2026 talk to walk through the 79 vulnerabilities Anthropic credited to Mythos ([YouTube](https://www.youtube.com/watch?v=NnV_cWeoo5Q) · [HN](https://news.ycombinator.com/item?id=49929391)). The breakdown he presented: 24 had no detail at all, 14 were not bugs, 3 used made-up data, 15 were already fixed (11 by others, 4 by Anthropic), and 20 needed fixes, of which he called 10 "real" bugfixes. He characterized the whole effort as "one hour of kernel development."
@@ -505,7 +505,7 @@ The carryover models held with no new specifications. GPT-6.1 Sol and Gemini 4 A
 
 ## 🎨 Big-lab launch — FLUX 3 Image (October 1)
 
-Black Forest Labs launched FLUX 3 Image, the image-generation and editing component of its broader FLUX 3 multimodal model, reaching 306 points on HN ([bfl.ai](https://bfl.ai/models/flux-3-image) · [HN](https://news.ycombinator.com/item?id=49925974)). The release focuses on precise composition control: users assign objects or text to bounding boxes, make targeted edits that leave untouched pixels unchanged, combine up to 10 reference images, and generate natively at 2K and 4K resolution. The model is available through Black Forest Labs' API and Playground, with API pricing discounted 50% through October 8. An open-weight version is planned for a later release, following the pattern of earlier FLUX releases ([ai-primer.com](https://www.ai-primer.com/engineer/stories/flux-3-image-release)).
+Black Forest Labs launched FLUX 3 Image, the image-generation and editing component of its broader FLUX 3 multimodal model ([bfl.ai](https://bfl.ai/models/flux-3-image) · [HN](https://news.ycombinator.com/item?id=49925974)). The release focuses on precise composition control: users assign objects or text to bounding boxes, make targeted edits that leave untouched pixels unchanged, combine up to 10 reference images, and generate natively at 2K and 4K resolution. The model is available through Black Forest Labs' API and Playground, with API pricing discounted 50% through October 8. An open-weight version is planned for a later release, following the pattern of earlier FLUX releases ([ai-primer.com](https://www.ai-primer.com/engineer/stories/flux-3-image-release)).
 
 The HN thread's most engaged discussion was about the UX. The bounding-box composition control drew comparisons to Ideogram V4, which released in June with a similar feature using a more cumbersome JSON structure, and a commenter noted that Ideogram V4.5 released with more features along these lines. One commenter called the UX "amazing and very steerable," praising the team for focusing on the interface rather than a chat canvas. Another tested it for quick UI element replacements in a screenshot and reported it nailed three of four highlighted elements on the first attempt.
 
@@ -517,7 +517,7 @@ The HN thread's most engaged discussion was about the UX. The bounding-box compo
 
 ### ds4 — Redis creator antirez ships a local LLM inference engine
 
-Salvatore Sanfilippo, known as antirez and the creator of Redis, shipped ds4, a local LLM inference engine that reached 204 points on HN ([dwarfstar.sh](https://dwarfstar.sh/) · [HN](https://news.ycombinator.com/item?id=49936575)). ds4 is a deliberately specialized C/Metal/CUDA/ROCm engine rather than a general-purpose runner: it initially targeted DeepSeek V4 Flash (including the experimental vision model) and now supports DeepSeek V4.1 Flash, GLM 5.2 and 5.3, GLM 5.3 Flash, DeepSeek V4 Pro, and Qwen 3.8 Flash Next. It offers a terminal chat interface, file-context commands, disk-backed KV-cache persistence, a native coding agent, and OpenAI- and Anthropic-compatible server APIs.
+Salvatore Sanfilippo, known as antirez and the creator of Redis, shipped ds4, a local LLM inference engine ([dwarfstar.sh](https://dwarfstar.sh/) · [HN](https://news.ycombinator.com/item?id=49936575)). ds4 is a deliberately specialized C/Metal/CUDA/ROCm engine rather than a general-purpose runner: it initially targeted DeepSeek V4 Flash (including the experimental vision model) and now supports DeepSeek V4.1 Flash, GLM 5.2 and 5.3, GLM 5.3 Flash, DeepSeek V4 Pro, and Qwen 3.8 Flash Next. It offers a terminal chat interface, file-context commands, disk-backed KV-cache persistence, a native coding agent, and OpenAI- and Anthropic-compatible server APIs.
 
 The thread confirmed that users are running ds4 as the best local coding option on high-memory Macs. One commenter reported running Qwen 3.8 Flash Next on an M5 Max 128GB for more than a week with great speed and long context windows. Another pointed to the GitHub page as a better introduction for the HN crowd, and a third forked ds4 into shared libraries with Go bindings. The hardware requirement remains substantial: high-memory machines are needed for the largest models, with DGX Spark and AMD Ryzen AI Halo cited as target hardware.
 
@@ -525,7 +525,7 @@ The thread confirmed that users are running ds4 as the best local coding option 
 
 ### Open-source Lego AI generator
 
-A first-time HN poster shipped an open-source tool that uses GPT-6 Astra and Opus 5.5 to generate LDraw source files, which tools like LDView and LeoCAD turn into LEGO CAD models ([GitHub](https://github.com/anteloc/ldraw-nova) · [HN](https://news.ycombinator.com/item?id=49937916), 94 pts). The project packs a dockerized web app with provider options for OpenAI, Claude and OpenRouter. A small but telling data point: the author notes that GPT-6 Astra and Opus 5.5 both generate usable LDraw models, which is another application-level confirmation that both frontier models handle structured output well.
+A first-time HN poster shipped an open-source tool that uses GPT-6 Astra and Opus 5.5 to generate LDraw source files, which tools like LDView and LeoCAD turn into LEGO CAD models ([GitHub](https://github.com/anteloc/ldraw-nova) · [HN](https://news.ycombinator.com/item?id=49937916)). The project packs a dockerized web app with provider options for OpenAI, Claude and OpenRouter. A small but telling data point: the author notes that GPT-6 Astra and Opus 5.5 both generate usable LDraw models, which is another application-level confirmation that both frontier models handle structured output well.
 
 ---
 
@@ -533,7 +533,7 @@ A first-time HN poster shipped an open-source tool that uses GPT-6 Astra and Opu
 
 ### Sites in ChatGPT — OpenAI's website builder enters public beta
 
-OpenAI launched Sites in ChatGPT, a feature that lets users describe a website or lightweight app in natural language, refine it conversationally, preview it inside ChatGPT, then publish and share it ([OpenAI](https://chatgpt.com/features/sites/) · [HN](https://news.ycombinator.com/item?id=49927747), 247 pts, 234 comments). The feature is in public beta for eligible ChatGPT Plus, Pro, Business and Enterprise accounts, with workspace-admin controls for publishing and access ([OpenAI Help Center](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)).
+OpenAI launched Sites in ChatGPT, a feature that lets users describe a website or lightweight app in natural language, refine it conversationally, preview it inside ChatGPT, then publish and share it ([OpenAI](https://chatgpt.com/features/sites/) · [HN](https://news.ycombinator.com/item?id=49927747)). The feature is in public beta for eligible ChatGPT Plus, Pro, Business and Enterprise accounts, with workspace-admin controls for publishing and access ([OpenAI Help Center](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)).
 
 The thread's most-liked structural read came from a commenter who framed the strategy: "use our product to build websites until we can get our product to entirely replace websites." Another noted that Sites closes a gap both Claude and ChatGPT had: asking for a website and getting a deployed URL instead of instructions to sign up for Netlify or buy a domain. One commenter speculated that Sites combined with Sign in with ChatGPT, currently in closed beta, could let published sites make inference calls charged to the viewer's subscription rather than the site owner's API billing, which is something Claude Artifacts already does. A skeptic pushed back on the demos, calling a rotating JPEG in one showcase a "Potemkin village."
 
@@ -541,7 +541,7 @@ The thread's most-liked structural read came from a commenter who framed the str
 
 ### Opus 5.5 gets a simulated paint canvas
 
-A Show HN project called stillwet.art gives Claude Opus 5.5 a simulated paint canvas where the model paints by writing code and calls a "look" tool to inspect its work at the provider's best image resolution, then iterates ([stillwet.art](https://stillwet.art/) · [HN](https://news.ycombinator.com/item?id=49928566), 244 pts). The project's code reveals the look tool: "Every painter sees its looks at its provider's best image resolution."
+A Show HN project called stillwet.art gives Claude Opus 5.5 a simulated paint canvas where the model paints by writing code and calls a "look" tool to inspect its work at the provider's best image resolution, then iterates ([stillwet.art](https://stillwet.art/) · [HN](https://news.ycombinator.com/item?id=49928566)). The project's code reveals the look tool: "Every painter sees its looks at its provider's best image resolution."
 
 The thread engaged with the bitter-lesson debate: one commenter suspected Anthropic has tens of thousands of RL environments recreating famous paintings with code, because Anthropic employees were the first to post about these capabilities. Another called it "simultaneously incredibly impressive and annoyingly uncanny valley," noting clusters of churches in landscapes that are nonsensical. A commenter who has been painting for 20 years called it "absolutely fantastic" for derisking new techniques without burning a canvas. The discussion connected to a March 2026 project called "Training AI to Paint with Code" that took the same approach with Qwen, suggesting the space is growing.
 
@@ -549,7 +549,7 @@ The thread engaged with the bitter-lesson debate: one commenter suspected Anthro
 
 ### Meta Muse Gadgets — an SDK for connecting hardware to AI agents
 
-Meta released Muse Gadgets, an SDK and firmware package for connecting ESP32 microcontrollers and custom hardware to its Muse AI agent ([Muse](https://gadgets.muse.ai) · [HN](https://news.ycombinator.com/item?id=49937504), 174 pts). The release lets tinkerers build DIY IoT projects that connect to Muse's agent infrastructure, with Meta recommending a vibe-building approach that skips SDK configuration.
+Meta released Muse Gadgets, an SDK and firmware package for connecting ESP32 microcontrollers and custom hardware to its Muse AI agent ([Muse](https://gadgets.muse.ai) · [HN](https://news.ycombinator.com/item?id=49937504)). The release lets tinkerers build DIY IoT projects that connect to Muse's agent infrastructure, with Meta recommending a vibe-building approach that skips SDK configuration.
 
 The thread was divided on trust. One commenter liked it as "some internal team being excited about their product," while another framed Meta's broader strategy as "taking risks others aren't willing to" by giving agents control over physical-world devices. A recurring theme was that the tech is "objectively cool" but the Meta ecosystem is a non-starter for many: "you're handcuffed." A commenter who ordered an ESP32-C5 board the day before to build a home network proxy for cloud agents called the announcement "confirmation I'm on the right track."
 
@@ -587,8 +587,8 @@ The thread was divided on trust. One commenter liked it as "some internal team b
 
 ## 📰 Notable context & opinion
 
-- **Ataraxos became the first AI to beat Stratego's most decorated player** ([Nature](https://www.nature.com/articles/s41586-026-11036-y) · [Ars Technica](https://arstechnica.com/science/2026/10/ai-finally-beat-the-best-stratego-player-in-history-and-did-it-on-a-budget/) · [HN](https://news.ycombinator.com/item?id=49933740), 204 pts, 97 comments) — researchers from CMU, MIT, NYU and Stanford published the result in Nature on September 30. Ataraxos beat Pim Niemeijer 15-1-4 in a 20-game match, combining self-play reinforcement learning with test-time search that estimates hidden piece identities. The system trained on 16 GPUs for a few thousand dollars, roughly 34 times fewer games than DeepMind's DeepNash. The same techniques produced strong results in Hanabi, Barrage Stratego and the Chinese card game dou dizhu. At a 2025 Stratego World Championship demonstration, Ataraxos recorded 38 wins and two losses against attendees. The thread's sharpest technical read: hidden-information games are hard because the best move depends on information you do not have, and Ataraxos's contribution is learning to predict opponent moves quickly enough to make informed decisions.
+- **Ataraxos became the first AI to beat Stratego's most decorated player** ([Nature](https://www.nature.com/articles/s41586-026-11036-y) · [Ars Technica](https://arstechnica.com/science/2026/10/ai-finally-beat-the-best-stratego-player-in-history-and-did-it-on-a-budget/) · [HN](https://news.ycombinator.com/item?id=49933740)) — researchers from CMU, MIT, NYU and Stanford published the result in Nature on September 30. Ataraxos beat Pim Niemeijer 15-1-4 in a 20-game match, combining self-play reinforcement learning with test-time search that estimates hidden piece identities. The system trained on 16 GPUs for a few thousand dollars, roughly 34 times fewer games than DeepMind's DeepNash. The same techniques produced strong results in Hanabi, Barrage Stratego and the Chinese card game dou dizhu. At a 2025 Stratego World Championship demonstration, Ataraxos recorded 38 wins and two losses against attendees. The thread's sharpest technical read: hidden-information games are hard because the best move depends on information you do not have, and Ataraxos's contribution is learning to predict opponent moves quickly enough to make informed decisions.
 
-- **Greg Kroah-Hartman on LLMs and the Linux kernel** ([YouTube](https://www.youtube.com/watch?v=NnV_cWeoo5Q) · [HN](https://news.ycombinator.com/item?id=49929391), 214 pts) — beyond the Mythos count covered above, GKH advised kernel developers to "ignore the comments, look at the code" when reviewing LLM-generated patches, warned that uploading non-public information to consumer LLMs means it will train on it and give the same info to someone else, and cited LG Research's finding that common training corpora contain only 20 percent legally allowed-to-be-used data.
+- **Greg Kroah-Hartman on LLMs and the Linux kernel** ([YouTube](https://www.youtube.com/watch?v=NnV_cWeoo5Q) · [HN](https://news.ycombinator.com/item?id=49929391)) — beyond the Mythos count covered above, GKH advised kernel developers to "ignore the comments, look at the code" when reviewing LLM-generated patches, warned that uploading non-public information to consumer LLMs means it will train on it and give the same info to someone else, and cited LG Research's finding that common training corpora contain only 20 percent legally allowed-to-be-used data.
 
-- **"Extra Big Ass Intelligence"** ([extrabigassintelligence.com](https://www.extrabigassintelligence.com/) · [HN](https://news.ycombinator.com/item?id=49941114), 80 pts) — a satirical site that landed on the HN front page the same morning as the Axios researchers' rebellion story, capturing the mood of an industry whose capability claims and safety framing are both being questioned from inside and out.
+- **"Extra Big Ass Intelligence"** ([extrabigassintelligence.com](https://www.extrabigassintelligence.com/) · [HN](https://news.ycombinator.com/item?id=49941114)) — a satirical site that appeared the same morning as the Axios researchers' rebellion story, capturing the mood of an industry whose capability claims and safety framing are both being questioned from inside and out.

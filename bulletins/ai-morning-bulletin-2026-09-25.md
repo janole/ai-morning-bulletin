@@ -59,7 +59,7 @@ coverage:
     url: https://openai.com/index/introducing-gpt-6-sol-and-luna/
     status: carryover
   - id: claude-opus-5-5
-    line: Anthropic's Claude Opus 5.5 launched September 23 at $4/$20 per million tokens; a Show HN demonstrated Opus 5.5 generating explainer videos (189 pts).
+    line: Anthropic's Claude Opus 5.5 launched September 23 at $4/$20 per million tokens; a Show HN demonstrated Opus 5.5 generating explainer videos.
     url: https://www.anthropic.com/claude-opus-5-5
     status: carryover
   - id: anthropic-claude-enzyme-discovery

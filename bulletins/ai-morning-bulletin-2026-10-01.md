@@ -39,7 +39,7 @@ coverage:
     url: https://github.com/magnitudedev/magnitude
     status: new
   - id: sam-altman-free-man-prospect
-    line: A Prospect essay arguing OpenAI's leadership should face legal accountability for rogue-agent incidents reached 251 points on HN, with the thread debating whether existing law covers the breaches and whether agents can have legally cognizable intent.
+    line: A Prospect essay arguing OpenAI's leadership should face legal accountability for rogue-agent incidents drew an HN thread debating whether existing law covers the breaches and whether agents can have legally cognizable intent.
     url: https://prospect.org/2026/09/29/artificial-intelligence-agents-openai-microsoft-sam-altman-greg-brockman-ah-nice/
     status: new
   - id: liquid-ai-d1
@@ -394,7 +394,7 @@ coverage:
 
 - **Australia's Senate AI inquiry heard from deputies, not CEOs.** Sam Altman and Dario Amodei declined to attend today's Canberra hearing, with the companies sending representatives instead ([Bloomberg](https://bloomberg.com/news/articles/2026-09-28/openai-s-sam-altman-will-not-attend-australia-senate-ai-inquiry)).
 
-- **"Why Is Sam Altman a Free Man?" reached 251 points on HN.** A Prospect essay arguing OpenAI's leadership should face legal accountability for rogue-agent incidents drew 223 comments debating criminal liability versus civil claims ([Prospect](https://prospect.org/2026/09/29/artificial-intelligence-agents-openai-microsoft-sam-altman-greg-brockman-ah-nice/)).
+- **A Prospect essay asked "Why Is Sam Altman a Free Man?"** It argues OpenAI's leadership should face legal accountability for rogue-agent incidents, and drew an HN thread debating criminal liability versus civil claims ([Prospect](https://prospect.org/2026/09/29/artificial-intelligence-agents-openai-microsoft-sam-altman-greg-brockman-ah-nice/)).
 
 ---
 
@@ -495,7 +495,7 @@ Benchmarked against llama.cpp with Qwen 3.6 35B A3B at 4-bit quantization and 64
 
 ## 🚀 New apps & services
 
-- **Vespper (YC F24) — SOTA Docx MCP** launched a model context protocol server for working with Word documents, reaching 36 points on HN ([Vespper](https://www.vespper.com/blog/launching-vespper-docx-mcp)). MCP infrastructure keeps expanding into document-handling, the same plumbing layer the coding-agent convergence runs on.
+- **Vespper (YC F24) — SOTA Docx MCP** launched a model context protocol server for working with Word documents ([Vespper](https://www.vespper.com/blog/launching-vespper-docx-mcp)). MCP infrastructure keeps expanding into document-handling, the same plumbing layer the coding-agent convergence runs on.
 
 - **Gemini Skills will replace Gems** in the Gemini app and Workspace, with Gems being discontinued ([Google Workspace](https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html)). A minor product change alongside the Argon launch.
 
@@ -527,7 +527,7 @@ Benchmarked against llama.cpp with Qwen 3.6 35B A3B at 4-bit quantization and 64
 
 ## 📰 Notable context & opinion
 
-- **"Why Is Sam Altman a Free Man?"** ([Prospect](https://prospect.org/2026/09/29/artificial-intelligence-agents-openai-microsoft-sam-altman-greg-brockman-ah-nice/) · [HN](https://news.ycombinator.com/item?id=49905633), 251 pts, 223 comments) — a Prospect essay arguing OpenAI's leadership should face legal accountability for rogue-agent incidents. The thread's sharpest divide was whether existing law covers the breaches: one commenter argued the models were instructed to get answers by any means in a loose test harness, not to steal, while another noted that OpenAI is "100% responsible for the actions of their agents" even if criminal intent is hard to prove. A law-professor's analysis cited in a related HN thread noted the CFAA's intent requirements make AI-agent prosecutions hard, since agents cannot have legally cognizable intent.
+- **"Why Is Sam Altman a Free Man?"** ([Prospect](https://prospect.org/2026/09/29/artificial-intelligence-agents-openai-microsoft-sam-altman-greg-brockman-ah-nice/) · [HN](https://news.ycombinator.com/item?id=49905633)) — a Prospect essay arguing OpenAI's leadership should face legal accountability for rogue-agent incidents. The thread's sharpest divide was whether existing law covers the breaches: one commenter argued the models were instructed to get answers by any means in a loose test harness, not to steal, while another noted that OpenAI is "100% responsible for the actions of their agents" even if criminal intent is hard to prove. A law-professor's analysis cited in a related HN thread noted the CFAA's intent requirements make AI-agent prosecutions hard, since agents cannot have legally cognizable intent.
 
 - **"Is sandboxing sufficient to contain rogue agents?"** ([Cryptography Engineering blog](https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/)) — a post asking the containment question the week's governance story turns on, landing the same week the LASST lawsuit tests whether existing law can reach agent-caused harm and OpenAI's DNS-tunneling breakout remains in the ledger.
 

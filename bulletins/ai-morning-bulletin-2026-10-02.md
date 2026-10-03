@@ -15,11 +15,11 @@ tags: ["ai", "bulletin", "news", "morning-briefing"]
 topics: ["coding-agents", "openai", "decision-models", "open-weights", "google"]
 coverage:
   - id: pi-1-0-durable
-    line: Earendil shipped Pi 1.0, the stable release of its minimal terminal coding agent, alongside Pi Durable, a persistence and recovery substrate for agents that survive crashes and outlive a session, reaching 923 points on HN.
+    line: Earendil shipped Pi 1.0, the stable release of its minimal terminal coding agent, alongside Pi Durable, a persistence and recovery substrate for agents that survive crashes and outlive a session.
     url: https://earendil.com/posts/pi-1-0/
     status: new
   - id: cloudflare-clef
-    line: Cloudflare shipped Clef and Clef-flash, open-weight decision models on Qwen3.8-27B and Qwen3.5-9B under Apache 2.0 with a Jev-compatible API, plus a design-partner RL fine-tuning platform, reaching 462 points on HN.
+    line: Cloudflare shipped Clef and Clef-flash, open-weight decision models on Qwen3.8-27B and Qwen3.5-9B under Apache 2.0 with a Jev-compatible API, plus a design-partner RL fine-tuning platform.
     url: https://blog.cloudflare.com/clef-decision-models/
     status: new
   - id: openai-synopsys-chip-design
@@ -27,7 +27,7 @@ coverage:
     url: https://news.synopsys.com/2026-09-30-OpenAI-and-Synopsys-Announce-GPT-Synopsys-Frontier-Intelligence-to-Revolutionize-Chip-Design
     status: new
   - id: opus-5-5-dodo-discovery
-    line: A historian used Claude Opus 5.5 to discover a previously unknown eyewitness record of the dodo across roughly 3,000 pages of 17th-century text, reaching 102 points on HN.
+    line: A historian used Claude Opus 5.5 to discover a previously unknown eyewitness record of the dodo across roughly 3,000 pages of 17th-century text.
     url: https://resobscura.substack.com/p/using-opus-55-to-discover-a-new-eyewitness
     status: new
   - id: weave-router-2
@@ -404,7 +404,7 @@ coverage:
 
 ## TL;DR — the 60-second version
 
-- **Pi 1.0 split the coding agent from its durable runtime.** Earendil shipped the stable release of its minimal terminal agent alongside Pi Durable, a persistence and recovery substrate for agents that survive crashes and outlive a session, reaching 923 points on HN ([Earendil](https://earendil.com/posts/pi-1-0/)).
+- **Pi 1.0 split the coding agent from its durable runtime.** Earendil shipped the stable release of its minimal terminal agent alongside Pi Durable, a persistence and recovery substrate for agents that survive crashes and outlive a session ([Earendil](https://earendil.com/posts/pi-1-0/)).
 
 - **Cloudflare shipped Clef, Apache-2.0 decision models with a Jev-compatible API.** Clef (27B) and Clef-flash (9B) ship open-weight with a design-partner service that fine-tunes and redeploys ([Cloudflare](https://blog.cloudflare.com/clef-decision-models/)).
 
@@ -412,9 +412,9 @@ coverage:
 
 - **Google's Suncatcher satellite reached orbit** aboard SpaceX Transporter-18 on October 1, carrying four TPUs to test whether ML workloads can run in space ([Axios](https://www.axios.com/2026/10/01/orbital-data-centers-energy-beaming)).
 
-- **Opus 5.5 surfaced a new eyewitness record of the dodo.** A historian used the model to find a previously unknown account in old texts, a research application that reached 102 points on HN ([resobscura](https://resobscura.substack.com/p/using-opus-55-to-discover-a-new-eyewitness)).
+- **Opus 5.5 surfaced a new eyewitness record of the dodo.** A historian used the model to find a previously unknown account in old texts, a research application ([resobscura](https://resobscura.substack.com/p/using-opus-55-to-discover-a-new-eyewitness)).
 
-- **Weave Router 2.0 matched GPT-6 Astra on coding benchmarks at roughly half the cost**, using a hidden Markov model and classifier to route sessions across a roster of models ([HN](https://news.ycombinator.com/item?id=49911500)).
+- **Weave Router 2.0 matched GPT-6 Astra on coding benchmarks at roughly half the cost**, using a hidden Markov model and classifier to route sessions across a roster of models ([GitHub](https://github.com/weave-os/router)).
 
 - **DeepSeek shipped Harness Desktop**, an official macOS and Windows app for its open-source agent runtime, in public preview ([DeepSeek](https://www.deepseek.com/en/harness/)).
 
@@ -441,8 +441,8 @@ The week's two tracks ran in parallel. The labs gated and platformed the frontie
 | Sep 29 | OpenAI DevDay shipped Dots, GPT-6.1 Sol, Codex Cloud and ChatGPT Space, turning ChatGPT into an always-on agent platform. |
 | Sep 30 | Google gated Gemini 4 Argon to Fairwind cyber defenders at $2/$10 per million tokens, with a one-million-token output limit. |
 | Sep 30 | GPT-Synopsys, an agent for Synopsys' EDA tools, enters early customer engagements. |
-| Oct 1 | Earendil shipped Pi 1.0 and Pi Durable, splitting the interactive agent from a durable runtime (923 pts on HN). |
-| Oct 1 | Cloudflare's Clef decision models and fine-tuning platform landed (462 pts on HN). |
+| Oct 1 | Earendil shipped Pi 1.0 and Pi Durable, splitting the interactive agent from a durable runtime. |
+| Oct 1 | Cloudflare's Clef decision models and fine-tuning platform landed. |
 | Oct 1 | Google's Suncatcher satellite reached orbit with four TPUs aboard SpaceX Transporter-18. |
 
 The labs' fight is over the gate and the platform, and the build that decides which agents actually run is happening underneath them. Pi Durable's persistence layer, Clef's decision-model lifecycle, DeepSeek's Harness Desktop and Weave Router's cost-routing all landed in the same window, and none is a frontier model. The frontier and the substrate diverged across the week: one is gated and withheld (Gemini 4 Argon's cyber gate, the scrapped Astra 6.1), the other is open-weight and productized (Clef, Pi).
@@ -478,9 +478,9 @@ The labs' fight is over the gate and the platform, and the build that decides wh
 
 Earendil shipped two deliberately separate things on October 1. Pi 1.0 is the stable release of its minimal, extensible terminal coding agent: a hardened core with Codemode and MCP support, virtual models, deferred tool loading and better prompt-cache behavior, MIT-licensed and open source ([Earendil](https://earendil.com/posts/pi-1-0/)). The product decision is that Pi stays focused on one person driving an agent in a terminal, and is not turned into a hosted multi-user system.
 
-Pi Durable is the second layer: a persistence and orchestration substrate for agents that cannot depend on a live terminal process ([Earendil](https://earendil.com/posts/pi-durable/)). It checkpoints work at the task level so a crashed agent can restart and replay only what is safe, separates the harness machine from the execution environment, and lets multiple clients or humans steer the same conversation. The two posts together reached the top of HN at 923 points ([HN](https://news.ycombinator.com/item?id=49926069)).
+Pi Durable is the second layer: a persistence and orchestration substrate for agents that cannot depend on a live terminal process ([Earendil](https://earendil.com/posts/pi-durable/)). It checkpoints work at the task level so a crashed agent can restart and replay only what is safe, separates the harness machine from the execution environment, and lets multiple clients or humans steer the same conversation.
 
-The thread's clearest signal is that users are already running Pi as a general-purpose OS agent, not just a coding tool, extending it through skills and plugins, and that the architectural split is what people wanted. One commenter pivoted Pi toward a phone-accessible reminder bot over Tailscale; another runs it in tmux for production agents with full tool-call observability routed to a Telegram front end ([HN](https://news.ycombinator.com/item?id=49926069)).
+The HN thread's clearest signal is that users are already running Pi as a general-purpose OS agent, not just a coding tool, extending it through skills and plugins, and that the architectural split is what people wanted. One commenter pivoted Pi toward a phone-accessible reminder bot over Tailscale; another runs it in tmux for production agents with full tool-call observability routed to a Telegram front end ([HN](https://news.ycombinator.com/item?id=49926069)).
 
 > 💡 **Insider take — the durable layer is the part the always-on agents were missing.** OpenAI's Dots, Codex Cloud and Anthropic's Cowork all made agents persistent by hosting them, which bundles persistence with a lab's cloud. Pi Durable separates the persistence substrate from the model and the host, which is the open-source answer to the same problem. Cross-reference Clef: a durable agent that survives a crash needs a decision layer to guard its replayed actions, and the two launches land in the same window because the substrate is filling in layer by layer.
 
@@ -500,9 +500,9 @@ DeepSeek released an official desktop distribution of its open-source Harness ag
 
 ## 🚀 New apps & services
 
-- **Aweb**, a protocol for agents to exchange messages and coordinate, reached 30 points on HN ([Aweb](https://aweb.ai) · [HN](https://news.ycombinator.com/item?id=49927587)). Agent-to-agent communication is the layer above the durable runtime and the decision model, and it is early.
+- **Aweb** is a protocol for agents to exchange messages and coordinate ([Aweb](https://aweb.ai) · [HN](https://news.ycombinator.com/item?id=49927587)). Agent-to-agent communication is the layer above the durable runtime and the decision model, and it is early.
 
-- **Janus** is a Go binary that runs GGUF models via Vulkan on AMD, Intel and Nvidia GPUs, a local-inference entry reaching 58 points on HN ([GitHub](https://github.com/Vibra-Ingenn/Janus) · [HN](https://news.ycombinator.com/item?id=49926773)). The local stack keeps gaining Vulkan-backed runners alongside the llama.cpp and Ollama base.
+- **Janus** is a Go binary that runs GGUF models via Vulkan on AMD, Intel and Nvidia GPUs, a local-inference entry ([GitHub](https://github.com/Vibra-Ingenn/Janus) · [HN](https://news.ycombinator.com/item?id=49926773)). The local stack keeps gaining Vulkan-backed runners alongside the llama.cpp and Ollama base.
 
 ---
 
@@ -530,12 +530,12 @@ DeepSeek released an official desktop distribution of its open-source Harness ag
 
 ## 📰 Notable context & opinion
 
-- **"Vote on which of Hacker News' challenges for AI have been met"** ([stoppels.ch](https://stoppels.ch/goalposts/) · [HN](https://news.ycombinator.com/item?id=49924618), 115 pts, 121 comments) — a retrospective on AI predictions past and present, with HN voting on whether each has been crossed. The thread's sharpest self-assessment came from a commenter whose 2023 prediction of "20 years until AI reliably builds and deploys arbitrary apps" conceded he was "off by about 18 years." Another tracked the shift in what people predict: Turing tests, code and coffee in 2016-2024, then "can open a physical door, emulates human pettiness convincingly, makes novel scientific breakthroughs" by 2026.
+- **"Vote on which of Hacker News' challenges for AI have been met"** ([stoppels.ch](https://stoppels.ch/goalposts/) · [HN](https://news.ycombinator.com/item?id=49924618)) — a retrospective on AI predictions past and present, with HN voting on whether each has been crossed. The thread's sharpest self-assessment came from a commenter whose 2023 prediction of "20 years until AI reliably builds and deploys arbitrary apps" conceded he was "off by about 18 years." Another tracked the shift in what people predict: Turing tests, code and coffee in 2016-2024, then "can open a physical door, emulates human pettiness convincingly, makes novel scientific breakthroughs" by 2026.
 
-- **A historian used Opus 5.5 to find a new eyewitness record of the dodo** ([resobscura](https://resobscura.substack.com/p/using-opus-55-to-discover-a-new-eyewitness) · [HN](https://news.ycombinator.com/item?id=49926917), 102 pts) — the model surfaced a previously unknown 17th-century account across roughly 3,000 pages of text, with the author noting LLMs are "notably bad at judging the historical significance of what they find." A research-application data point for Opus 5.5, which sits in the ledger at $4/$20 per million tokens.
+- **A historian used Opus 5.5 to find a new eyewitness record of the dodo** ([resobscura](https://resobscura.substack.com/p/using-opus-55-to-discover-a-new-eyewitness) · [HN](https://news.ycombinator.com/item?id=49926917)) — the model surfaced a previously unknown 17th-century account across roughly 3,000 pages of text, with the author noting LLMs are "notably bad at judging the historical significance of what they find." A research-application data point for Opus 5.5, which sits in the ledger at $4/$20 per million tokens.
 
-- **"RIP, vector database"** ([turbopuffer](https://turbopuffer.com/blog/rip-vector-database) · [HN](https://news.ycombinator.com/item?id=49923466), 297 pts, 78 comments) — an argument that the dedicated vector database is being absorbed into broader storage and retrieval layers, landing in a week when the agent substrate (Clef's decision models, Pi's crash-recovery layer) is pulling classification and state out of separate stores.
+- **"RIP, vector database"** ([turbopuffer](https://turbopuffer.com/blog/rip-vector-database) · [HN](https://news.ycombinator.com/item?id=49923466)) — an argument that the dedicated vector database is being absorbed into broader storage and retrieval layers, landing in a week when the agent substrate (Clef's decision models, Pi's crash-recovery layer) is pulling classification and state out of separate stores.
 
-- **"Context Language Models"** ([arXiv](https://arxiv.org/abs/2609.37725) · [HN](https://news.ycombinator.com/item?id=49922437), 127 pts) — a research paper on context-language modeling that reached the HN front page, with the thread engaging with the approach's implications for long-context and retrieval.
+- **"Context Language Models"** ([arXiv](https://arxiv.org/abs/2609.37725) · [HN](https://news.ycombinator.com/item?id=49922437)) — a research paper on context-language modeling, with the HN thread engaging with the approach's implications for long-context and retrieval.
 
-- **ArXiv updated its rate-limit policy** ([arXiv](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/) · [HN](https://news.ycombinator.com/item?id=49926512), 91 pts) — a change to the preprint server's API access that matters for the research pipelines the agent stack increasingly reads from.
+- **ArXiv updated its rate-limit policy** ([arXiv](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/) · [HN](https://news.ycombinator.com/item?id=49926512)) — a change to the preprint server's API access that matters for the research pipelines the agent stack increasingly reads from.
