@@ -172,6 +172,22 @@ weights; a tier, a mode or a hosting partner does not make a model.
 
 ### `tier`
 
+**Approved direction, 2026-10-04; migration pending.** The operator replaced the
+capability-based grouping below with two reader-facing categories: **Frontier labs**
+and **The rest**. Frontier labs includes general-purpose models from an explicit list
+of included makers, including their smaller models such as GPT Luna and Gemini Flash.
+Membership does not assert benchmark leadership. Open weights remains a separate
+property and filter; closed weights do not exclude a model from Frontier labs.
+
+The included-maker list still needs to be recorded. The existing YAML, checker and
+TypeScript types use the three values below until that migration is made together.
+The migration must also explicitly preserve or revise the primary-source requirement
+for release dates: the checker currently derives that requirement from `tier`, so
+changing a browsing category would otherwise change sourcing requirements implicitly.
+The current flat index has no scope filter yet.
+
+**Current implementation:**
+
 `frontier`, `open` or `other`. The index's scope toggle reads it: `frontier` alone,
 `frontier` plus `open`, or everything. It is an editorial grouping, not a fact, and the
 definitions are deliberately narrow:
