@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, readModel, requiresPrimaryRelease, unresolvedNames } from "./doctor-models.mjs";
+import { checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, readModel, requiresPrimaryRelease, unresolvedFindings, unresolvedNames } from "./doctor-models.mjs";
 import { resolver } from "./model-names.mjs";
 
 type Finding = { check: string; level: string; message: string };
@@ -293,6 +293,14 @@ describe("unresolvedNames", () =>
     it("resolves through aliases, skips non-models, and names the rest", () =>
     {
         expect(unresolvedNames(edition, resolver(new Map([["claude-sonnet-5-5", valid()]])))).toEqual(["Gemini 3.8 Flash"]);
+    });
+
+    it("folds a name seen in several editions into one warning with its date range", () =>
+    {
+        const findings = unresolvedFindings([["2026-07-29", edition], ["2026-07-30", edition]], resolver(new Map([["claude-sonnet-5-5", valid()]])));
+
+        expect(findings).toHaveLength(1);
+        expect(findings[0]!.message).toContain("in 2 editions' tables (2026-07-29 to 2026-07-30)");
     });
 });
 

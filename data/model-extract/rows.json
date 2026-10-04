@@ -3530,7 +3530,7 @@
   {
     "date": "2026-07-29",
     "keys": [
-      "mythos 5"
+      "mythos"
     ],
     "line": 103,
     "maker": "Anthropic",
@@ -3728,7 +3728,7 @@
   {
     "date": "2026-07-30",
     "keys": [
-      "mythos 5"
+      "mythos"
     ],
     "line": 91,
     "maker": "Anthropic",
@@ -14493,6 +14493,27 @@
     "status": "(carryover) gated to Fairwind cyber defenders; $2/$10 per M tokens",
     "urls": [
       "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+    ]
+  },
+  {
+    "date": "2026-10-04",
+    "keys": [
+      "kolibri"
+    ],
+    "line": 515,
+    "maker": "Aleph Alpha",
+    "model": "**Kolibri** (78.1B MoE, ~3.46B active/token)",
+    "names": [
+      "Kolibri"
+    ],
+    "specs": {
+      "context": false,
+      "price": false
+    },
+    "status": "Launched Oct 3, Apache 2.0, weights on Hugging Face",
+    "urls": [
+      "https://aleph-alpha.com/en/blog/kolibri-has-landed-a-sovereign-open-weight-model/",
+      "https://aleph-alpha.com/downloads/tech-report.pdf"
     ]
   }
 ]

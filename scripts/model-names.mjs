@@ -20,7 +20,6 @@ const KEY_PREFIXES = ["claude", "meta", "xiaomi", "huawei", "nari", "poolside"];
 const ALIASES = {
     "astra": "gpt 6 astra",                     // OpenAI's own rows use both from Sep on
     "luna": "gpt 5.6 luna",                     // 2026-08-22: "replacing Sol medium", a 5.6 tier
-    "mythos": "mythos 5",                       // "Mythos (Preview)", Jul 29–30, gated to Glasswing
     "deepseek flash": "deepseek 4 flash",       // 2026-07-08, before the 0731 snapshot
     "neon 4b": "castform",                      // "Castform / Neon 4B" is one model, two names
     "qwen 3.8 2.4t": "qwen 3.8",                // "Qwen 3.8 (2.4T)" and "Qwen3.8-2.4T"

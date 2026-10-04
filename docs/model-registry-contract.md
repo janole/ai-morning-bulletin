@@ -20,9 +20,9 @@ the field, not the document. That is the one structural idea this contract adds:
 **every factual field names the source that supports it.**
 
 The registry exists because the bulletin's "🧠 Models on the move" table is prose, not
-data. The extract measured it on 2026-10-03 (`data/model-extract/candidates.md`, written
-by `scripts/extract-models.mjs`): 724 rows in 88 editions, 216 distinct strings for 139
-models, 72 spellings for the makers, and a price in only 72 rows. **The specs cannot be
+data. The extract measured it on 2026-10-04 (`data/model-extract/candidates.md`, written
+by `scripts/extract-models.mjs`): 725 rows in 89 editions, 217 distinct strings for 141
+models, 73 spellings for the makers, and a price in only 72 rows. **The specs cannot be
 harvested from the archive.** They need their own sources, and the archive contributes
 only names and mentions.
 
@@ -505,7 +505,8 @@ for the checker, and its tests follow it in order.
 
 **Warnings:**
 
-- a model named in the newest edition's table that resolves to no id;
+- a model named in the newest edition's table that resolves to no id (every edition's with
+  `--all`);
 - a `catalogue` value that disagrees with the first-party entry in the newest snapshot,
   which is the registry's daily fact-check feed;
 - a `status` source older than 30 days;

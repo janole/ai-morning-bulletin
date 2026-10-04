@@ -4,6 +4,7 @@
  *
  * Run: pnpm run doctor:models                     # every model, plus the registry-wide checks
  *      pnpm run doctor:models -- --only=<id>      # one model
+ *      pnpm run doctor:models -- --all            # unresolved names across every edition, not just the newest
  *
  * The contract's own section "What `doctor:models` checks" is the specification, and the
  * rules below follow it in its order. Separate from the bulletin and article doctors
@@ -624,12 +625,31 @@ function today()
 }
 
 /** The newest dated edition in `bulletins/`, as `[date, text]`, or null. */
-function newestEdition()
+function editions()
 {
     const files = fs.existsSync(BULLETINS) ? fs.readdirSync(BULLETINS).filter((file) => /\d{4}-\d{2}-\d{2}\.md$/.test(file)).sort() : [];
-    const file = files.at(-1);
 
-    return file ? [file.match(/(\d{4}-\d{2}-\d{2})/)[1], fs.readFileSync(path.join(BULLETINS, file), "utf8")] : null;
+    return files.map((file) => [file.match(/(\d{4}-\d{2}-\d{2})/)[1], fs.readFileSync(path.join(BULLETINS, file), "utf8")]);
+}
+
+/**
+ * Unresolved names across the given editions, one finding per name with the dates it
+ * appears on. The newest edition alone is the default because the archive also names
+ * dozens of models the registry leaves out on purpose; `--all` is the sweep for finding
+ * the ones that were meant to resolve and do not.
+ */
+export function unresolvedFindings(dated, resolve)
+{
+    const dates = new Map();
+
+    for (const [date, text] of dated)
+    {
+        for (const name of unresolvedNames(text, resolve)) dates.set(name, [...(dates.get(name) ?? []), date]);
+    }
+
+    return [...dates].map(([name, seen]) => finding("warn", "unresolved", seen.length === 1
+        ? `"${name}" in the ${seen[0]} edition's table resolves to no id — add a model or an alias`
+        : `"${name}" in ${seen.length} editions' tables (${seen[0]} to ${seen.at(-1)}) resolves to no id — add a model or an alias`));
 }
 
 /** Print one group of findings the way `doctor:articles` does. */
@@ -707,9 +727,8 @@ async function main(argv)
     // The registry-wide check reads the archive, not one file, so it runs only on a full sweep.
     if (!args.only)
     {
-        const edition = newestEdition();
-        const missing = edition ? unresolvedNames(edition[1], resolver(models)) : [];
-        const registry = missing.map((name) => finding("warn", "unresolved", `"${name}" in the ${edition[0]} edition's table resolves to no id — add a model or an alias`));
+        const dated = editions();
+        const registry = unresolvedFindings(args.all ? dated : dated.slice(-1), resolver(models));
 
         report("registry", registry);
         all.push(...registry);
