@@ -426,6 +426,22 @@ interval yet, and the cycle panel says so instead of drawing one.
 
 ## Benchmarks
 
+**Research scope agreed 2026-10-04:** collect results already published by benchmark
+maintainers, independent evaluators and model makers. Prefer independent measurements;
+label maker-reported results as such, including competitors' scores in a maker's table.
+We do not run model evaluations, call model APIs to score models, or launch paid
+benchmark jobs. Build, lint and unit tests verify the site, not model performance.
+
+Ranking is per benchmark and comparable evaluation setup. Record the exact model or
+snapshot, benchmark version, score and unit, source, date, agent software, resource
+budget and aggregation method where disclosed. Missing setup details stay explicit.
+Different versions, corrected task sets and resource budgets are not silently pooled.
+An attributed score can be displayed without a shared rank when comparability is
+uncertain. Missing scores remain unranked; there is no combined overall score.
+The current index sorts by release date. Before adding sortable benchmark views,
+research must establish comparison cohorts and any needed structured fields must
+land with their checker and rendering consumers.
+
 The set the operator chose on 2026-10-03: coding and agent benchmarks first, from the
 extract's count of editions that name each one anywhere.
 
