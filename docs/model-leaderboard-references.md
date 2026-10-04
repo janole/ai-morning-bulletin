@@ -1,0 +1,132 @@
+# Model leaderboard sources and presentation references
+
+Checked 2026-10-04 for the 54-model registry. This is a source assessment and a proposed
+presentation direction, not imported benchmark data or an approved redesign. The current
+index remains a flat table sorted by release date. The contract is
+[model-registry-contract.md](model-registry-contract.md); the visual system is
+[theme-contract.md](theme-contract.md).
+
+The operator wants published results collected from the web. No evaluations, model API
+scoring calls or paid benchmark jobs are part of this work.
+
+## Which sites can contribute
+
+### Artificial Analysis: original independent measurements, access conditions matter
+
+The [leaderboard](https://artificialanalysis.ai/leaderboards/models) exposes model
+configurations such as reasoning effort and fallback, alongside capability, cost and
+runtime measures. Preserve those configurations when matching a result to our model id;
+they are evaluation settings, not automatically separate model files.
+
+Its [API documentation](https://artificialanalysis.ai/api-reference) describes a free,
+key-authenticated data API with evaluation fields and an attribution requirement. The
+documentation's example includes a coding index, LiveCodeBench and SciCode. That example
+does not establish current coverage for our models or availability of every test.
+
+The linked [Data Platform Terms](https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf),
+version 1.1 dated August 19, 2026, apply to the free API too. Sections 2.3–2.4 distinguish
+charts and brief attributed citations from structured data reproduction and customer-facing
+data products. Do not assume a free key authorizes populating our public comparison table.
+The [website terms](https://artificialanalysis.ai/terms-of-use) also restrict automated
+scraping. Preferred next step: settle the intended display rights before integrating its
+feed, or use independently licensed original benchmark results instead.
+
+An actionable research lead is its
+[Terminal-Bench 4.0 page](https://artificialanalysis.ai/evaluations/terminalbench-4-0): it
+describes independent mini-swe-agent runs, pass@1 averaged over three repeats, and links
+the benchmark and methodology. It is a separate comparison cohort from our recorded 2.0,
+2.1 and 3.0 results. Full result export and reuse have not been verified.
+
+### WhatLLM: useful interface reference, not another independent evaluator
+
+[WhatLLM](https://whatllm.org/) offers task-oriented exploration and priorities such as
+value, speed and capability. Its
+[methodology](https://whatllm.org/methodology) identifies Artificial Analysis as its
+benchmark source and distinguishes provider fetch time, fallback snapshot time and
+benchmark measurement time. Its
+[terms](https://whatllm.org/terms) permit attributed citation but limit substantial reuse,
+derivative works and commercial scraping.
+
+Use it for discovery and interaction ideas. Follow its evaluation provenance upstream;
+do not count the same measurement appearing on WhatLLM and Artificial Analysis as two
+independent confirmations.
+
+### BenchLM: structured discovery and provenance, with estimates kept separate
+
+[BenchLM's data page](https://benchlm.ai/data) links website JSON downloads for models,
+benchmarks, rankings, pricing and runtime data. It describes a separate key-based API/MCP
+service. The website exports are CC BY-NC 4.0; commercial dataset use/display requires
+additional arrangements. Individual attributed quotations are treated separately. The
+page links publisher provenance, whose own permissions still apply.
+
+Its [methodology](https://benchlm.ai/methodology) distinguishes raw benchmark results from
+composite ranks. Estimated positions can use lineage and peer priors; these are not
+measured benchmark scores. Follow raw rows to the evaluator or maker and preserve that
+reporter identity. BenchLM hosting a maker's number does not make it independently measured.
+
+Use its catalogue as a research map and its evidence labels as an interface reference.
+Do not import its composite ranking as our own score. Export schemas and row-level
+coverage remain unverified: a direct request to the data page returned HTTP 403 in this
+session, although the research browser could read its documentation.
+
+### Vellum: compact task views and comparison, individual sourcing needs follow-up
+
+[Vellum's leaderboard](https://www.vellum.ai/llm-leaderboard) groups results by task,
+offers two-model comparison, and includes a benchmark glossary. It says its results mix
+provider reports with independent evaluations. The inspected tables do not expose enough
+per-result provenance and setup detail to classify every score. The broad SWE Bench label
+also needs its exact test variant established before mapping to our contract.
+
+Use it to locate missing model/benchmark pairs, then find their original reports. Its
+task sections and comparison flow are good structural references; its broad Best Overall
+label is not a reason to treat one benchmark as universal capability. Bulk access and reuse
+were not established.
+
+## Proposed presentation for this site
+
+Keep the Swiss masthead, typography, grid, rules and scheme tokens. Borrow interaction
+patterns rather than a site's visual skin. Browser screenshot capture was unavailable in
+this session; these recommendations come from inspected page content and controls, not
+pixel-level visual inspection.
+
+The index's main job is to let a reader choose what to compare without losing the model
+identity, provenance or price units. Keep one model row by default, with evaluation
+configurations expanded deliberately rather than duplicating every effort setting in
+the initial table.
+
+Suggested sequence:
+
+1. Keep the existing release/specification view. Add a benchmark view once research
+   identifies comparable cohorts. A benchmark selector names the test version and
+   evaluator, for example Terminal-Bench 4.0 — Artificial Analysis, if access permits.
+2. Put search, maker, Frontier labs / The rest, open weights and status filters in one
+   compact control band. Keep category and open weights independent.
+3. Add an explicitly named score column only for the selected cohort. Show the evaluation
+   setting beside the score and a source link. Display absent results as Not measured in
+   this cohort, without assigning them a rank. State how many visible models have results.
+4. Allow selecting two models for a comparison of the same benchmark, settings and units,
+   followed by sourced specs and separate input/output prices. Incompatible evaluations
+   remain visible with an explanation, without declaring a winner.
+5. On a model detail page, retain the existing maker/independent separation and add
+   configuration, methodology/version and evaluation date where sourced. Keep retrieval
+   date separate. Do not imply that a freshly fetched number was freshly measured.
+
+Later, if comparable benchmark costs are available, a score-versus-cost-per-task plot
+can expose tradeoffs. API list price per million tokens is a different quantity and must
+not be substituted for measured task cost. Runtime speed belongs to a named serving
+endpoint and measurement setup, rather than an immutable model specification.
+
+No composite score, estimated missing values or global best-model badge is proposed.
+Sorting should mean ordering within the selected comparable evidence, with the cohort
+and data source stated. Visible changes still require local review before pushing main.
+
+## Research next
+
+Record upstream source identity, exact model snapshot, reasoning setting, agent software,
+benchmark version/task set, budget and aggregation alongside each result. Preserve native
+units. Determine actual coverage before choosing the first sortable benchmark; Terminal-
+Bench and SWE-bench remain the initial research priorities. An aggregator is a lead until
+the underlying evaluation is identified, and access permission is separate from accuracy.
+
+This assessment does not close benchmark collection for all 54 models. No accounts were
+created, no subscriptions purchased, and no benchmark scores were added to model files.
