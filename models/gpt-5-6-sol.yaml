@@ -3,7 +3,7 @@ aliases: [gpt-5.6-sol, GPT-5.6 Sol Ultrafast]
 maker: openai
 line: gpt-sol
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-06-26
 released: 2026-07-09

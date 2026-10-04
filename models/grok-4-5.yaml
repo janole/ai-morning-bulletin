@@ -5,9 +5,7 @@ aliases: [grok-4.5]
 maker: xai
 line: grok
 variant_of: none
-# xAI: "SpaceXAI's smartest model"; its post sets Terminal-Bench 2.1 at 83.3%, level with the
-# GPT-5.5 and Fable 5 scores of the time as press reported them.
-tier: frontier
+tier: frontier-lab
 status: ga
 # Musk named it before launch (a June 28 private beta and a July 9 date, per press read via
 # search only); no first-party page for that day was read.

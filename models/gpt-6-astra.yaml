@@ -7,7 +7,7 @@ aliases: [Astra, gpt-6-astra, GPT-6 Astra Pro, GPT-6 Astra Ultrafast]
 maker: openai
 line: gpt-astra
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: ga
 # OpenAI used the name "Astra" in its own posts before the September 3 launch (path-to-astra,
 # per the archive), but openai.com returns 403 to fetchers, so the first-naming day is unread.

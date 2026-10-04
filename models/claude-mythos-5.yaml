@@ -9,7 +9,7 @@ maker: anthropic
 # Claude Mythos Preview, a separate API model (claude-mythos-preview, deprecated June 9, 2026).
 line: claude-mythos
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: gated
 announced: 2026-06-09
 released: none

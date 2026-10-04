@@ -7,9 +7,7 @@ aliases: [deepseek-v4-pro, DeepSeek V4 Pro, DeepSeek V4 Pro 0813, DeepSeek-V4-Pr
 maker: deepseek
 line: deepseek
 variant_of: none
-# At its April release DeepSeek claimed "open-source SOTA" in agentic coding, not parity
-# with the closed frontier. The 0813 build scores near it, but a model keeps its release tier.
-tier: open
+tier: frontier-lab
 # The Sept 10 V4.1-Flash notice said deepseek-v4-pro would route to V4.1-Flash from Sept 14.
 # Today's pricing page still lists it as its own model at its own price, so it is live.
 status: ga

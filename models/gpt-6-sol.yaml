@@ -4,11 +4,7 @@ aliases: [gpt-6-sol, GPT-6 Sol Pro]
 maker: openai
 line: gpt-sol
 variant_of: none
-# The weakest frontier call in the OpenAI set: OpenAI positions Sol below Astra ("the middle
-# option"), and Artificial Analysis in the OpenRouter snapshot puts it at 47.6 against Astra's
-# 52.7. It is kept frontier as the next model on the Sol line, whose GPT-5.6 Sol is frontier,
-# and because it is not a cheaper tier of the kind the seed holds back (that is Luna).
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-09-22
 released: 2026-09-22

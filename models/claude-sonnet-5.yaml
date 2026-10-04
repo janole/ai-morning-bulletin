@@ -3,8 +3,7 @@ aliases: [Sonnet 5, claude-sonnet-5]
 maker: anthropic
 line: claude-sonnet
 variant_of: none
-# Frontier, consistent with claude-sonnet-5-5.yaml on the same line.
-tier: frontier
+tier: frontier-lab
 # Anthropic labels it "Legacy" but "Active" with no deprecation date, which is still ga here.
 status: ga
 announced: 2026-06-30

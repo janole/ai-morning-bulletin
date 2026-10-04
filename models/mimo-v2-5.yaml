@@ -3,7 +3,7 @@ aliases: [mimo-v2.5, MiMo v2.5]
 maker: xiaomi
 line: mimo
 variant_of: none
-tier: open
+tier: frontier-lab
 # Xiaomi has announced its removal from the API at 10:00 Beijing time on October 21, 2026.
 status: deprecated
 announced: unknown

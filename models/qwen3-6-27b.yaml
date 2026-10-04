@@ -4,7 +4,7 @@ maker: alibaba
 # The contract leaves sized Qwen releases unplaced.
 line: none
 variant_of: none
-tier: open
+tier: frontier-lab
 status: ga
 announced: 2026-04-22
 released: 2026-04-22

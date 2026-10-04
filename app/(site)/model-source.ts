@@ -40,7 +40,7 @@ export type Model = {
     maker: string;
     line: string;
     variant_of: string;
-    tier: "frontier" | "open" | "other";
+    tier: "frontier-lab" | "other";
     status: "announced" | "preview" | "ga" | "gated" | "deprecated" | "unknown";
     announced: string;
     released: string;

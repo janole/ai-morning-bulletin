@@ -3,9 +3,7 @@ aliases: [hy4-preview]
 maker: tencent
 line: hy
 variant_of: none
-# Tencent places it "among the top tier of open-source models" on an internal blind test
-# against GLM-5.3 and Kimi K3; it publishes no score from the benchmark table.
-tier: open
+tier: frontier-lab
 status: preview
 announced: 2026-08-28
 released: 2026-08-28

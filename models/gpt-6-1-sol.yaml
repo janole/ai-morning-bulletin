@@ -6,8 +6,7 @@ aliases: [gpt-6.1-sol, GPT-6.1 Sol Pro, GPT-6.1 Sol Ultrafast]
 maker: openai
 line: gpt-sol
 variant_of: none
-# OpenAI's model page: "Near-Astra performance for complex work at a lower cost".
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-09-29
 released: 2026-09-29

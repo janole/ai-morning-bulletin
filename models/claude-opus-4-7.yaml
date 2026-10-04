@@ -3,7 +3,7 @@ aliases: [Opus 4.7, claude-opus-4-7]
 maker: anthropic
 line: claude-opus
 variant_of: none
-tier: frontier
+tier: frontier-lab
 # Anthropic labels it "Legacy" but "Active" with no deprecation date, which is still ga here.
 status: ga
 announced: 2026-04-16

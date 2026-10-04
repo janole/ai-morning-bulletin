@@ -3,11 +3,7 @@ aliases: [grok-4.7]
 maker: xai
 line: grok
 variant_of: none
-# The weakest frontier call in this set. xAI calls it a "Frontier model" and "the most capable
-# model we've built", and it is xAI's flagship, not a cheaper tier. But its own Terminal-Bench
-# 4.0 figure (37.6%) is far below the leaders of the same weeks, and the archive's reception
-# was "not even close to Astra". Kept frontier pending an operator decision.
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-09-21
 released: 2026-09-21

@@ -6,10 +6,7 @@ aliases: [qwen3.8-max, Qwen 3.8 Max, Qwen3.8-Max-Preview, Qwen 3.8, Qwen3.8-Max-
 maker: alibaba
 line: qwen-max
 variant_of: none
-# Closed, so in scope only as frontier. Alibaba's own table, with harnesses stated, puts it
-# at 86.6 on Terminal Bench 2.1 against 88.8 for GPT-5.6 Sol (max) and 84.6 for Fable 5,
-# the models leading at its release. That is a vendor claim, and the call rests on it.
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-07-19
 # The Max Preview was purchasable through Alibaba's Token Plan from July 19 (MarkTechPost),

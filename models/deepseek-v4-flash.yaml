@@ -7,7 +7,7 @@ aliases: [deepseek-v4-flash, DeepSeek V4 Flash, DeepSeek V4 Flash 0731, DeepSeek
 maker: deepseek
 line: deepseek-flash
 variant_of: none
-tier: open
+tier: frontier-lab
 status: deprecated
 announced: 2026-04-24
 released: 2026-04-24

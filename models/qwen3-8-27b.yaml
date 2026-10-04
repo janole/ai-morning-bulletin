@@ -4,7 +4,7 @@ maker: alibaba
 # The contract leaves sized Qwen releases unplaced.
 line: none
 variant_of: none
-tier: open
+tier: frontier-lab
 status: ga
 announced: unknown
 # Weights were downloadable in mid-August, before the QwenCloud API listing of August 19,

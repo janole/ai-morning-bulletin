@@ -5,9 +5,7 @@ aliases: [mimo-v2.6-pro, MiMo v2.6 Pro, Xiaomi Mimo 2.6 Pro, MiMo v2.6, Xiaomi M
 maker: xiaomi
 line: mimo
 variant_of: none
-# Xiaomi's table puts it level with GPT-5.6 Sol and Claude Opus 5 on Terminal Bench 2.1,
-# but states no harness for any row, so nothing backs a frontier call.
-tier: open
+tier: frontier-lab
 status: ga
 # Xiaomi's live RL dashboard named the 2.6 Pro run in mid-September; that page did not load.
 announced: unknown

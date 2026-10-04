@@ -5,7 +5,7 @@ maker: anthropic
 # Kept as a model, not an alias or variant, for the reasons given in claude-mythos-5.yaml.
 line: claude-mythos
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: gated
 announced: 2026-09-01
 released: none

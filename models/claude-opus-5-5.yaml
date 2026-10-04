@@ -3,7 +3,7 @@ aliases: [Opus 5.5, claude-opus-5-5]
 maker: anthropic
 line: claude-opus
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-09-22
 released: 2026-09-22

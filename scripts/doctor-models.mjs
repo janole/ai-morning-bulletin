@@ -84,7 +84,19 @@ export const LINES = {
 /** The contract's **Benchmarks** table. */
 export const BENCHMARKS = ["terminal-bench", "metr-time-horizon", "swe-bench-verified", "swe-bench-pro", "osworld"];
 
-const TIERS = ["frontier", "open", "other"];
+const TIERS = ["frontier-lab", "other"];
+
+/** Included makers are an editorial list, independent of model scores and open weights. */
+export const FRONTIER_MAKERS = new Set([
+    "alibaba", "anthropic", "deepseek", "google", "meta", "minimax", "mistral",
+    "moonshot", "openai", "stepfun", "tencent", "xai", "xiaomi", "zai",
+]);
+
+/** Primary release dates remain required on the lines covered before the category migration. */
+export const PRIMARY_RELEASE_LINES = new Set([
+    "claude-fable", "claude-mythos", "claude-opus", "claude-sonnet", "gemini-pro",
+    "glm", "gpt-astra", "gpt-sol", "grok", "kimi", "muse-spark", "qwen-max",
+]);
 const STATUSES = ["announced", "preview", "ga", "gated", "deprecated"];
 const MODALITIES = ["text", "image", "audio", "video", "pdf"];
 const REPORTERS = ["vendor", "independent"];
@@ -224,9 +236,9 @@ export function checkFields(model, id)
         }
     }
 
-    if (model.tier === "open" && model.open_weights !== true)
+    if (model.tier === "frontier-lab" && !FRONTIER_MAKERS.has(model.maker))
     {
-        out.push(finding("error", "tier", `\`tier: open\` needs \`open_weights: true\`, not ${JSON.stringify(model.open_weights)}`));
+        out.push(finding("error", "tier", `\`tier: frontier-lab\` needs a maker in the included-lab list, not ${JSON.stringify(model.maker)}`));
     }
 
     if (typeof model.name === "string" && model.name.length > NAME_BUDGET)
@@ -322,10 +334,10 @@ export function checkStrengths(strengths)
 
 /**
  * The sources list against the fields: shape, kinds, `supports`, and the catalogue and
- * bulletin rules. `frontierLine` decides whether `released` may rest on a catalogue;
+ * bulletin rules. `primaryRelease` decides whether `released` may rest on a catalogue;
  * `isCommitted(path, date)` answers whether a snapshot with that date was ever committed.
  */
-export function checkSources(model, { frontierLine, isCommitted, today })
+export function checkSources(model, { primaryRelease, isCommitted, today })
 {
     const out = [];
     const sources = Array.isArray(model.sources) ? model.sources : [];
@@ -411,16 +423,16 @@ export function checkSources(model, { frontierLine, isCommitted, today })
         }
 
         const citing = valid.filter((source) => source.supports.includes(field));
-        const accepted = citing.filter((source) => KINDS[source.kind]?.has(field) && !(field === "released" && frontierLine && source.kind === "catalogue"));
+        const accepted = citing.filter((source) => KINDS[source.kind]?.has(field) && !(field === "released" && primaryRelease && source.kind === "catalogue"));
 
         if (accepted.length > 0)
         {
             continue;
         }
 
-        if (field === "released" && frontierLine && citing.some((source) => source.kind === "catalogue"))
+        if (field === "released" && primaryRelease && citing.some((source) => source.kind === "catalogue"))
         {
-            out.push(finding("error", "sources", "`released` in a frontier-tier line rests on a catalogue alone — the cycle verdict needs a `primary` source"));
+            out.push(finding("error", "sources", "`released` in a primary-source release line rests on a catalogue alone — the cycle verdict needs a `primary` source"));
         }
         else
         {
@@ -509,13 +521,10 @@ export function checkRegistry(models)
     return out;
 }
 
-/**
- * The lines that count as frontier-tier: any line with a `frontier` model in it. A model
- * with no line is judged by its own tier.
- */
-export function frontierLines(models)
+/** Release-date sourcing is independent of the browsing category and the seed's contents. */
+export function requiresPrimaryRelease(model, id)
 {
-    return new Set([...models.values()].filter((model) => model.tier === "frontier" && model.line !== "none").map((model) => model.line));
+    return PRIMARY_RELEASE_LINES.has(model.line) || id === "gemini-4-argon";
 }
 
 /** Names in an edition's "Models on the move" table that resolve to no id. Non-models are skipped. */
@@ -666,19 +675,18 @@ async function main(argv)
     };
     const snapshotFile = path.join(ROOT, SNAPSHOTS[0]);
     const snapshot = fs.existsSync(snapshotFile) ? JSON.parse(fs.readFileSync(snapshotFile, "utf8")) : null;
-    const frontier = frontierLines(models);
     const shared = checkRegistry(models);
     const context = { isCommitted, today: today() };
 
     for (const [id, model] of models)
     {
-        const frontierLine = model.line === "none" ? model.tier === "frontier" : frontier.has(model.line);
+        const primaryRelease = requiresPrimaryRelease(model, id);
 
         findings.get(id).push(
             ...checkFields(model, id),
             ...checkBenchmarks(model.benchmarks),
             ...checkStrengths(model.strengths),
-            ...checkSources(model, { ...context, frontierLine }),
+            ...checkSources(model, { ...context, primaryRelease }),
             ...shared.get(id),
             ...checkDrift(id, model, snapshot),
         );

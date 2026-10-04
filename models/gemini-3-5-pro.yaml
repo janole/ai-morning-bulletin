@@ -3,9 +3,7 @@ aliases: []
 maker: google
 line: gemini-pro
 variant_of: none
-# Never released. Seeded as frontier because it is the Pro tier above Gemini 3.5 Flash in the
-# gemini-pro line, and it carries the archive's longest-running "still not released" thread.
-tier: frontier
+tier: frontier-lab
 # Named publicly and tested with partners (9to5Google, 2026-07-16), never usable by the public.
 # Bloomberg reported on 2026-09-30 that Google abandoned it; Google has said nothing, so this is
 # not `deprecated`, which needs the maker's own retirement.

@@ -5,7 +5,7 @@ line: deepseek-flash
 # "Builds on the DeepSeek-V4-Flash architecture by incorporating visual modules and
 # undergoing continued training": different weights, a specialisation of V4-Flash.
 variant_of: deepseek-v4-flash
-tier: open
+tier: frontier-lab
 # DeepSeek labelled it experimental at launch; it was retired on 2026-09-10.
 status: deprecated
 announced: 2026-08-21

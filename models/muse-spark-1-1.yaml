@@ -3,9 +3,7 @@ aliases: [muse-spark-1.1]
 maker: meta
 line: muse-spark
 variant_of: none
-# Meta's flagship API line, which Meta benchmarks against GPT-5.6 Sol and Claude Opus 5;
-# judged frontier as a line. 1.1's own Terminal-Bench run was disputed (resource override).
-tier: frontier
+tier: frontier-lab
 # Launched as a "public preview" of the Meta Model API; Meta's docs now list and price it
 # with no preview label.
 status: ga

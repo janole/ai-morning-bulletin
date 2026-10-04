@@ -3,7 +3,7 @@ aliases: [Sonnet 5.5, claude-sonnet-5-5]
 maker: anthropic
 line: claude-sonnet
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-09-28
 released: 2026-09-28

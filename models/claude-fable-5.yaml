@@ -3,7 +3,7 @@ aliases: [Fable 5, claude-fable-5]
 maker: anthropic
 line: claude-fable
 variant_of: none
-tier: frontier
+tier: frontier-lab
 # Anthropic labels it "Legacy" but "Active" with no deprecation date, which is still ga here.
 status: ga
 announced: 2026-06-09

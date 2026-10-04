@@ -5,7 +5,7 @@ maker: alibaba
 # Qwen3.8-Flash that QwenCloud serves is built on it and is not in this registry.
 line: none
 variant_of: none
-tier: open
+tier: frontier-lab
 # Qwen calls it an "experimental preview of the architecture that will underpin Qwen4".
 status: preview
 announced: 2026-08-26

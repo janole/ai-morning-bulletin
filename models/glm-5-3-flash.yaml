@@ -5,7 +5,7 @@ maker: zai
 # the `glm` line, and the Lines table has no GLM Flash line yet.
 line: none
 variant_of: none
-tier: open
+tier: frontier-lab
 status: ga
 announced: 2026-08-26
 released: 2026-08-26

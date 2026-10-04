@@ -4,7 +4,7 @@ maker: google
 # Left open by the contract: a new line, or the next `gemini-pro`. Google's post does not say.
 line: none
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: gated
 announced: 2026-09-30
 released: none

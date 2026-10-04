@@ -31,9 +31,10 @@ only names and mentions.
 These were answered on the `decide` item of plan-008 on 2026-10-03. They are copied here
 because a reader of this repository cannot see the vault.
 
-- **Scope:** frontier and major open-weight LLMs first, roughly 30 to 50 models. Later
-  the index should offer a toggle: frontier, frontier plus major open, and everything.
-  That toggle is what `tier` is for.
+- **Scope (revised 2026-10-04):** general-purpose models from the included frontier
+  labs, including smaller models such as GPT Luna and Gemini Flash. The future scope
+  filter offers Frontier labs and The rest; open weights is an independent filter.
+  That scope filter is what `tier` is for. The current index remains one flat table.
 - **Benchmarks:** coding and agent benchmarks, from the set the extract proposed. See
   **Benchmarks**.
 - **Maintenance:** a separate registry task after each bulletin, but run by hand for now,
@@ -172,37 +173,29 @@ weights; a tier, a mode or a hosting partner does not make a model.
 
 ### `tier`
 
-**Approved direction, 2026-10-04; migration pending.** The operator replaced the
-capability-based grouping below with two reader-facing categories: **Frontier labs**
-and **The rest**. Frontier labs includes general-purpose models from an explicit list
-of included makers, including their smaller models such as GPT Luna and Gemini Flash.
-Membership does not assert benchmark leadership. Open weights remains a separate
-property and filter; closed weights do not exclude a model from Frontier labs.
+`frontier-lab` or `other`, displayed as **Frontier labs** and **The rest** in the
+future scope filter. This is an editorial browsing category, not a benchmark claim.
 
-The included-maker list still needs to be recorded. The existing YAML, checker and
-TypeScript types use the three values below until that migration is made together.
-The migration must also explicitly preserve or revise the primary-source requirement
-for release dates: the checker currently derives that requirement from `tier`, so
-changing a browsing category would otherwise change sourcing requirements implicitly.
-The current flat index has no scope filter yet.
+- **`frontier-lab`**: a general-purpose model from an included maker, covering both
+  flagship and smaller models. GPT Luna and Gemini Flash qualify. Neither price nor
+  benchmark leadership determines membership.
+- **`other`**: everything outside that group, including specialised and non-text models
+  from included makers. Gemini Flash Cyber, a purpose-trained security variant, belongs
+  here even though Google is an included maker.
 
-**Current implementation:**
+The initial included makers are all fourteen in **Makers**: Alibaba, Anthropic,
+DeepSeek, Google, Meta, MiniMax, Mistral, Moonshot AI, OpenAI, StepFun, Tencent, xAI,
+Xiaomi and Z.ai. This list is editorial and can be revised explicitly; membership is
+not a claim that every maker or model leads the same benchmarks. The checker records
+the explicit list in `FRONTIER_MAKERS`. Adding a catalogue maker does not automatically
+include that maker here; revise this list and the checker representation together.
 
-`frontier`, `open` or `other`. The index's scope toggle reads it: `frontier` alone,
-`frontier` plus `open`, or everything. It is an editorial grouping, not a fact, and the
-definitions are deliberately narrow:
+`open_weights` remains an independent factual field and filter. Closed or unknown
+weights do not exclude a general-purpose model from Frontier labs. Status and release
+date tell the reader whether a model is old. The current flat index has no scope filter.
 
-- **`frontier`**: a general-purpose model that, at its release, was among the strongest
-  available on the coding and agent benchmarks below. Open-weight models qualify; Kimi K3
-  is described in the archive as an open-weights frontier model.
-- **`open`**: an open-weight general-purpose LLM from a maker in the **Makers** table that
-  is not `frontier`. It requires `open_weights: true`.
-- **`other`**: everything else, including specialised and non-text models (speech, image,
-  weather, robotics). The first seed writes none of these. The value exists so that
-  widening the scope later is a seeding job, not a schema change.
-
-A model keeps the tier it had at release. Being overtaken does not demote it; `status`
-and the release date tell the reader it is old.
+Browsing categories do not determine release-date sourcing. See **Release-date source
+policy** below.
 
 ### `status`
 
@@ -230,13 +223,28 @@ the rule the Polymarket release markets use (their Gemini Pro market requires pu
 availability), and adopting it means a gated model has `released: none`, not the date of
 its gated launch.
 
-For a model in a `frontier`-tier line, `released` needs a `primary` source, because the
-cycle panel's verdict rests on these dates. Elsewhere a `catalogue` source is accepted.
+For a model covered by **Release-date source policy**, `released` needs a `primary`
+source, because the cycle panel's verdict rests on these dates. Elsewhere a `catalogue`
+source is accepted.
 models.dev carries a `release_date` for every entry, which makes it the natural prefill
 and the wrong final word.
 
 A date known only to the month is written `unknown`, with the month in the source's note.
 Rounding to the first of the month invents a fact to satisfy a format.
+
+### Release-date source policy
+
+The following lines require a maker's primary source for `released`: `claude-fable`,
+`claude-mythos`, `claude-opus`, `claude-sonnet`, `gemini-pro`, `glm`, `gpt-astra`,
+`gpt-sol`, `grok`, `kimi`, `muse-spark` and `qwen-max`. The same requirement applies to
+`gemini-4-argon`, whose `line` is `none`.
+
+This explicit list preserves the requirements in force before the 2026-10-04 category
+migration. It is maintained as `PRIMARY_RELEASE_LINES` and `requiresPrimaryRelease`
+in `scripts/doctor-models.mjs`. A category edit or a partial seed cannot weaken it.
+New lines used for release-cycle verdicts must be added deliberately when the cycle
+panel is built. Outside this policy catalogue dates remain accepted; a primary release
+note is preferred when available, as for the new Flash, Terra and Luna files.
 
 ### `open_weights`
 
@@ -323,7 +331,7 @@ lead rather than a fact. A field accepts some kinds and not others.
 | --- | --- | --- |
 | `primary` | the maker's own announcement, model card, documentation or pricing page | every field |
 | `independent` | a third party's own measurement or verification | `benchmarks`, `strengths`, `status`, `open_weights` |
-| `catalogue` | a committed snapshot of models.dev or OpenRouter, cited by its path in `data/snapshots/` and the snapshot's date | `context`, `max_output`, `modalities`, `tool_use`, `pricing`, and `released` outside frontier-tier lines |
+| `catalogue` | a committed snapshot of models.dev or OpenRouter, cited by its path in `data/snapshots/` and the snapshot's date | `context`, `max_output`, `modalities`, `tool_use`, `pricing`, and `released` outside the primary-source release policy |
 | `press` | a news outlet's report | `announced`, `status` (scoop-tier rules apply) |
 
 **A bulletin edition is never a source.** The bulletin is this site's own machine-written
@@ -370,7 +378,7 @@ story, not a maker. The seed reads the row and picks the maker of the model.
 A line is the sequence of models a reader waits on as "the next X". The cycle panel
 measures release intervals per line and groups lines by maker for its overview.
 
-**A line is defined by the model's tier name, not its version.** GPT-5.6 Sol, GPT-6 Sol
+**A line follows the model family name, not its version or browsing category.** GPT-5.6 Sol, GPT-6 Sol
 and GPT-6.1 Sol are one line; GPT-6 Sol and GPT-6 Luna, which the archive first lists on
 the same day, are two lines with one release each. At maker level, models a maker released on the same day are
 one release event, so "GPT-6.1 Sol Pro + GPT-6.1 Sol" counts once.
@@ -467,10 +475,11 @@ for the checker, and its tests follow it in order.
 - a sourced field holding a value or `none` with no source of an accepted kind in whose
   `supports` it appears;
 - a `supports` entry naming a field that is not sourced, or that holds `unknown`;
-- a `released` in a frontier-tier line backed only by a `catalogue` source;
+- a `released` covered by the primary-source release policy backed only by a
+  `catalogue` source;
 - `released` set while `status` is `announced` or `gated`, or `none` while `status` is
   `preview` or `ga`;
-- `tier: open` with `open_weights` not `true`;
+- `tier: frontier-lab` whose maker is outside the included-lab list;
 - an alias claimed by two models, or equal to another model's `name`;
 - `variant_of` naming a missing id, or a model that is itself a variant;
 - a benchmark entry without `harness` or `url`;
@@ -492,8 +501,8 @@ for the checker, and its tests follow it in order.
   for a date, a modality outside the list), a `line` that belongs to another maker, more
   than two `strengths`, and a benchmark or strength missing any of its keys. Each is a
   rule stated elsewhere in this document.
-- A line is **frontier-tier** when any model on it has `tier: frontier`. A model with
-  `line: none` is judged by its own tier.
+- Primary release-date sourcing uses **Release-date source policy**, independently of
+  category or which other models happen to be seeded.
 - `pricing` holds `unknown` only when all three prices do; one sourced price needs a source.
 - `benchmarks` and `strengths` carry their own `url`, so they need no entry in `supports`,
   though a source may name them.

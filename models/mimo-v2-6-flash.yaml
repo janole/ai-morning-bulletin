@@ -3,7 +3,7 @@ aliases: [mimo-v2.6-flash, MiMo v2.6 Flash]
 maker: xiaomi
 line: mimo
 variant_of: none
-tier: open
+tier: frontier-lab
 status: ga
 announced: unknown
 released: 2026-09-22

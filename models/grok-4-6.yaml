@@ -3,9 +3,7 @@ aliases: [grok-4.6]
 maker: xai
 line: grok
 variant_of: none
-# xAI's release notes call it a "Frontier model"; the archive reports it beating GPT-5.6 Sol on
-# most benchmarks at release.
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-08-12
 released: 2026-08-12

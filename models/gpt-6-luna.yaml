@@ -1,0 +1,32 @@
+name: "GPT-6 Luna"
+aliases: ["gpt-6-luna"]
+maker: "openai"
+line: "gpt-luna"
+variant_of: "none"
+tier: "frontier-lab"
+status: "ga"
+announced: "2026-09-22"
+released: "2026-09-22"
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: {"in": ["text", "image"], "out": ["text"]}
+tool_use: true
+pricing: {"in": 0.1, "out": 0.5, "cached": 0.01}
+benchmarks: []
+strengths: []
+sources:
+  - title: "API changelog"
+    url: "https://developers.openai.com/api/docs/changelog"
+    publisher: "OpenAI"
+    kind: "primary"
+    date: "2026-10-04"
+    supports: ["announced", "released"]
+    note: "Dated entry announces public API availability on 2026-09-22."
+  - title: "GPT-6 Luna model page"
+    url: "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    publisher: "OpenAI"
+    kind: "primary"
+    date: "2026-10-04"
+    supports: ["name", "status", "open_weights", "context", "max_output", "modalities", "tool_use", "pricing"]
+    note: "Public API model; no downloadable weights offered. Standard prices; prompts over 272K input tokens cost 2x input and 1.5x output."

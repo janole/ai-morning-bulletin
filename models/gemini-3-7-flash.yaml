@@ -1,0 +1,39 @@
+name: "Gemini 3.7 Flash"
+aliases: ["gemini-3.7-flash"]
+maker: "google"
+line: "gemini-flash"
+variant_of: "none"
+tier: "frontier-lab"
+status: "ga"
+announced: "2026-08-13"
+released: "2026-08-13"
+open_weights: false
+context: 1048576
+max_output: 65536
+modalities: {"in": ["text", "image", "video", "audio", "pdf"], "out": ["text"]}
+tool_use: true
+pricing: {"in": 0.75, "out": 3.75, "cached": 0.075}
+benchmarks: []
+strengths: []
+sources:
+  - title: "Gemini API release notes"
+    url: "https://ai.google.dev/gemini-api/docs/changelog"
+    publisher: "Google"
+    kind: "primary"
+    date: "2026-10-04"
+    supports: ["announced", "released"]
+    note: "Dated entry announces public API availability on 2026-08-13."
+  - title: "Gemini 3.7 Flash model page"
+    url: "https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash"
+    publisher: "Google"
+    kind: "primary"
+    date: "2026-10-04"
+    supports: ["name", "status", "open_weights", "context", "max_output", "modalities", "tool_use"]
+    note: "Stable API model; no downloadable weights offered."
+  - title: "Gemini API pricing"
+    url: "https://ai.google.dev/gemini-api/docs/pricing"
+    publisher: "Google"
+    kind: "primary"
+    date: "2026-10-04"
+    supports: ["pricing"]
+    note: "Standard paid-tier introductory prices through December 31, 2026; input/output/cache-read become $1.50/$7.50/$0.15 on January 1, 2027. Cache storage is billed separately."

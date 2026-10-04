@@ -3,9 +3,7 @@ aliases: [glm-5.2, GLM 5.2]
 maker: zai
 line: glm
 variant_of: none
-# Z.ai's own launch table puts it "within a few points" of Claude Opus 4.8 and claims
-# open-source SOTA, not frontier parity.
-tier: open
+tier: frontier-lab
 status: ga
 announced: 2026-06-16
 # The launch post says Z.ai "already rolled out GLM-5.2 to all Coding Plan users".

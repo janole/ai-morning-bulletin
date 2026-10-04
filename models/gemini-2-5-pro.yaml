@@ -3,8 +3,7 @@ aliases: [gemini-2.5-pro, Gemini 2.5 Pro Experimental]
 maker: google
 line: gemini-pro
 variant_of: none
-# Debuted "#1 on LMArena by a significant margin" and state of the art on Google's benchmarks.
-tier: frontier
+tier: frontier-lab
 # Stable with no shutdown date, but Google now limits 2.5 access to past users and points new
 # projects at newer models. Not a retirement, so not `deprecated`.
 status: ga

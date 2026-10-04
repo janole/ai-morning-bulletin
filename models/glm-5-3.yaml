@@ -3,9 +3,7 @@ aliases: [glm-5.3]
 maker: zai
 line: glm
 variant_of: none
-# Z.ai's launch table has it at 88.2 on Terminal-Bench 2.1 beside Kimi K3 (88.3), Fable 5
-# (88) and GPT-5.6 Sol (88.8), and the post is titled "Frontier Coding".
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-08-14
 # Rolled out "to all GLM Coding Plan users" on launch day, a paid public plan. Z.ai's docs

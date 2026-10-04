@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, frontierLines, readModel, unresolvedNames } from "./doctor-models.mjs";
+import { checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, readModel, requiresPrimaryRelease, unresolvedNames } from "./doctor-models.mjs";
 import { resolver } from "./model-names.mjs";
 
 type Finding = { check: string; level: string; message: string };
@@ -15,7 +15,7 @@ function valid(overrides: Model = {}): Model
         maker: "anthropic",
         line: "claude-sonnet",
         variant_of: "none",
-        tier: "frontier",
+        tier: "frontier-lab",
         status: "ga",
         announced: "2026-09-28",
         released: "2026-09-28",
@@ -35,7 +35,7 @@ function valid(overrides: Model = {}): Model
     };
 }
 
-const SOURCES = { frontierLine: true, isCommitted: () => true, today: "2026-10-04" };
+const SOURCES = { primaryRelease: true, isCommitted: () => true, today: "2026-10-04" };
 
 /** The messages of every finding at a level, for asserting on one rule at a time. */
 function at(findings: Finding[], level: string, check: string)
@@ -123,10 +123,12 @@ describe("checkFields", () =>
         expect(at(checkFields(valid({ released: "unknown", status: "preview" }), "x"), "error", "released")).toEqual([]);
     });
 
-    it("requires open weights for `tier: open`", () =>
+    it("accepts closed or unsourced weights in Frontier labs, but rejects retired tier values", () =>
     {
-        expect(at(checkFields(valid({ tier: "open" }), "x"), "error", "tier")).toHaveLength(1);
-        expect(at(checkFields(valid({ tier: "open", open_weights: true }), "x"), "error", "tier")).toEqual([]);
+        expect(checkFields(valid({ open_weights: false }), "x")).toEqual([]);
+        expect(checkFields(valid({ open_weights: "unknown" }), "x")).toEqual([]);
+        expect(at(checkFields(valid({ tier: "open" }), "x"), "error", "value")).toHaveLength(1);
+        expect(checkFields(valid({ tier: "other", open_weights: true }), "x")).toEqual([]);
     });
 
     it("warns on a name over 40 characters", () =>
@@ -196,13 +198,13 @@ describe("checkSources", () =>
         expect(findings.map((message) => message.split(" ")[0])).toEqual(["`name`", "`released`", "`open_weights`"]);
     });
 
-    it("rejects a frontier-tier `released` that rests on a catalogue alone", () =>
+    it("rejects a primary-source release `released` that rests on a catalogue alone", () =>
     {
         const model = withSource(1, { supports: ["context", "max_output", "modalities", "tool_use", "pricing", "released"] });
 
         (model.sources as Model[])[0]!.supports = ["name", "status", "announced", "open_weights"];
-        expect(at(checkSources(model, SOURCES), "error", "sources")).toEqual(["`released` in a frontier-tier line rests on a catalogue alone — the cycle verdict needs a `primary` source"]);
-        expect(checkSources(model, { ...SOURCES, frontierLine: false })).toEqual([]);
+        expect(at(checkSources(model, SOURCES), "error", "sources")).toEqual(["`released` in a primary-source release line rests on a catalogue alone — the cycle verdict needs a `primary` source"]);
+        expect(checkSources(model, { ...SOURCES, primaryRelease: false })).toEqual([]);
     });
 
     it("rejects `supports` naming taxonomy, a non-field, or an `unknown` field", () =>
@@ -265,11 +267,12 @@ describe("checkRegistry", () =>
         expect(findings.get("orphan")![0]!.message).toMatch(/names no model/);
     });
 
-    it("counts a line as frontier-tier when any of its models is", () =>
+    it("preserves release-date requirements independently of category and other seeded models", () =>
     {
-        const lines = frontierLines(new Map([["a", valid()], ["b", valid({ line: "gemma", tier: "open" })]]));
-
-        expect([...lines]).toEqual(["claude-sonnet"]);
+        expect(requiresPrimaryRelease(valid({ tier: "other" }), "sonnet")).toBe(true);
+        expect(requiresPrimaryRelease(valid({ line: "gemma" }), "gemma")).toBe(false);
+        expect(requiresPrimaryRelease(valid({ line: "none", tier: "other" }), "gemini-4-argon")).toBe(true);
+        expect(requiresPrimaryRelease(valid({ line: "none" }), "glm-5-3-flash")).toBe(false);
     });
 });
 

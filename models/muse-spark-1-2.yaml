@@ -3,8 +3,7 @@ aliases: [muse-spark-1.2, muse-spark-1.2-contributor, Muse Spark 1.2 Contributor
 maker: meta
 line: muse-spark
 variant_of: none
-# Same judgement as Muse Spark 1.1: Meta's flagship line, positioned against the frontier.
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-08-05
 released: 2026-08-05

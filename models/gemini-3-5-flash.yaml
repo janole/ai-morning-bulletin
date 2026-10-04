@@ -3,7 +3,7 @@ aliases: [gemini-3.5-flash]
 maker: google
 line: gemini-flash
 variant_of: none
-tier: other
+tier: frontier-lab
 status: ga
 announced: 2026-05-19
 released: 2026-05-19

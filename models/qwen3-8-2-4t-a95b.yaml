@@ -7,9 +7,7 @@ line: none
 # Qwen describes Qwen3.8-Max as built on these weights, not this as derived from Max, so
 # neither is recorded as the other's variant.
 variant_of: none
-# Qwen's benchmark table on this card is labelled Qwen3.8-Max, a model with vision input and
-# features this one lacks. With no scores published for these weights, the narrower tier.
-tier: open
+tier: frontier-lab
 status: ga
 # Qwen's Aug 3 post promised Max-class open weights "next week" without this name.
 announced: unknown

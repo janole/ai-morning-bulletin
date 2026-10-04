@@ -3,7 +3,7 @@ aliases: [Gemma 4 26B, gemma-4-26B-A4B-it, gemma-4-26b-a4b-it, Gemma 4 26B MoE]
 maker: google
 line: gemma
 variant_of: none
-tier: open
+tier: frontier-lab
 status: ga
 announced: 2026-04-02
 released: 2026-04-02

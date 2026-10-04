@@ -5,9 +5,7 @@ aliases: [DeepSeek V4.1 Flash]
 maker: deepseek
 line: deepseek-flash
 variant_of: none
-# DeepSeek reports it ahead of V4-Pro; its vendor Terminal-Bench 2.1 score is level with the
-# frontier, but on DeepSeek's own scaffold. Left `open` pending an independent comparison.
-tier: open
+tier: frontier-lab
 status: ga
 announced: 2026-09-10
 released: 2026-09-10

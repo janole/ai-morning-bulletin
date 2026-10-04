@@ -1,0 +1,38 @@
+name: "GPT-5.6 Terra"
+aliases: ["gpt-5.6-terra"]
+maker: "openai"
+line: "gpt-terra"
+variant_of: "none"
+tier: "frontier-lab"
+status: "ga"
+announced: "2026-06-26"
+released: "2026-07-09"
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: {"in": ["text", "image"], "out": ["text"]}
+tool_use: true
+pricing: {"in": 2, "out": 12, "cached": 0.2}
+benchmarks: []
+strengths: []
+sources:
+  - title: "Introducing GPT-5.6 series: Sol, Terra and Luna"
+    url: "https://community.openai.com/t/introducing-gpt-5-6-series-sol-terra-and-luna-coming-july-9-10am-pt/1384931"
+    publisher: "OpenAI"
+    kind: "primary"
+    date: "2026-06-26"
+    supports: ["announced"]
+  - title: "API changelog"
+    url: "https://developers.openai.com/api/docs/changelog"
+    publisher: "OpenAI"
+    kind: "primary"
+    date: "2026-10-04"
+    supports: ["released"]
+    note: "Dated entry announces public API availability on 2026-07-09."
+  - title: "GPT-5.6 Terra model page"
+    url: "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+    publisher: "OpenAI"
+    kind: "primary"
+    date: "2026-10-04"
+    supports: ["name", "status", "open_weights", "context", "max_output", "modalities", "tool_use", "pricing"]
+    note: "Public API model; no downloadable weights offered. Standard prices; prompts over 272K input tokens cost 2x input and 1.5x output."

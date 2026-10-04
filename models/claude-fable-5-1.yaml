@@ -3,7 +3,7 @@ aliases: [Fable 5.1, claude-fable-5-1]
 maker: anthropic
 line: claude-fable
 variant_of: none
-tier: frontier
+tier: frontier-lab
 status: ga
 announced: 2026-09-01
 released: 2026-09-01
