@@ -5,13 +5,21 @@ import bands from "../../../theme/swiss/bands.module.css";
 import primitives from "../../../theme/swiss/primitives.module.css";
 import styles from "../../furniture.module.css";
 import { formatDay, formatFlag, formatPrice, formatTokensShort, NOT_SOURCED, price, statusLabel } from "../model-format";
-import { MAKER_NAMES, readModels } from "../model-source";
+import { MAKER_NAMES, type Model, readModels } from "../model-source";
 
 /* Bare, for the same reason as the archive's: the layout's template adds the site name. */
 export const metadata: Metadata = {
     title: "Models",
     description: "The models the bulletin tracks, with every specification sourced field by field.",
 };
+
+/** The In / out cell: two prices, or one `none` for a model nobody sells by the token. */
+function inOut(model: Model): string
+{
+    const [input, output] = [price(model, "in"), price(model, "out")];
+
+    return input === "none" && output === "none" ? "none" : `${formatPrice(input)} / ${formatPrice(output)}`;
+}
 
 /**
  * The model registry as one flat table, newest release first.
@@ -73,7 +81,7 @@ export default function ModelsPage()
                                     <td><span className={styles.modelStatus} data-status={model.status}>{statusLabel(model.status)}</span></td>
                                     <td className={styles.tabular}>{formatDay(model.released)}</td>
                                     <td className={styles.numeric}>{formatTokensShort(model.context)}</td>
-                                    <td className={styles.numeric}>{formatPrice(price(model, "in"))} / {formatPrice(price(model, "out"))}</td>
+                                    <td className={styles.numeric}>{inOut(model)}</td>
                                     <td>{formatFlag(model.open_weights)}</td>
                                 </tr>
                             ))}

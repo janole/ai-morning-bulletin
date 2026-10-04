@@ -40,10 +40,29 @@ export function formatTokens(value: number | string): string
     return typeof value === "number" ? value.toLocaleString("en-GB") : value === "none" ? "none" : NOT_SOURCED;
 }
 
-/** Tokens in short, for the index column: `1M`, `1.05M`. */
+/**
+ * Tokens in short, for the index column: `1M`, `128K`, `1.05M`.
+ *
+ * Makers publish limits in two systems. 1,048,576 is 2^20, which every maker that ships it
+ * calls "1M"; shortened in decimal it would print "1.05M" beside a decimal 1,000,000 and
+ * suggest a difference that is not there. So a limit that is a binary figure is shortened in
+ * binary units. A round decimal figure stays decimal even when it happens to divide by 1,024
+ * (256,000 is 250 × 1,024, and is "256K"), and GPT-5.6 Sol's 1,050,000 keeps its digits.
+ * The spec sheet prints every limit in full.
+ */
 export function formatTokensShort(value: number | string): string
 {
-    return typeof value === "number" ? new Intl.NumberFormat("en", { maximumFractionDigits: 2, notation: "compact" }).format(value) : formatTokens(value);
+    if (typeof value !== "number")
+    {
+        return formatTokens(value);
+    }
+
+    if (value % 1000 !== 0 && value % 1024 === 0)
+    {
+        return value % 1048576 === 0 ? `${value / 1048576}M` : `${value / 1024}K`;
+    }
+
+    return new Intl.NumberFormat("en", { maximumFractionDigits: 2, notation: "compact" }).format(value);
 }
 
 /** A list price in US dollars per million tokens, as published: `$2`, `$0.15`, `$0.959`. */
