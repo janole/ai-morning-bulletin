@@ -7,13 +7,14 @@ line: grok
 variant_of: none
 tier: frontier-lab
 status: ga
-# Musk named it before launch (a June 28 private beta and a July 9 date, per press read via
-# search only); no first-party page for that day was read.
-announced: unknown
-# xAI's "Introducing Grok 4.5" is dated Jul 16 and says it "is available today", but OpenRouter
-# lists it from Jul 8 and models.dev has Jul 8, so the public could use it before the post.
-# xAI's release notes give only the month (July). No primary source gives the day.
-released: unknown
+# Named first by xAI's CEO on his own X account, in an April 18 reply giving its size and a
+# hoped-for late-May date; a CEO's post counts as the maker naming it. He announced the
+# private beta on June 28 and public availability "tomorrow" on July 8 (06:21 UTC, still
+# July 7 in California).
+announced: 2026-04-18
+# xAI's release notes date the API launch July 8, which OpenRouter and models.dev agree with.
+# The "Introducing Grok 4.5" post of July 16 came later, with the EU rollout on July 17.
+released: 2026-07-08
 open_weights: false
 context: 500000
 # models.dev lists 500000, the same as the context; no xAI page states an output limit.
@@ -25,6 +26,13 @@ pricing: { in: 2, out: 6, cached: 0.3 }
 benchmarks: []
 strengths: []
 sources:
+  - title: Elon Musk on Grok 4.4 and 4.5
+    url: https://x.com/elonmusk/status/2045590599206875216
+    publisher: Elon Musk (xAI CEO), on X
+    kind: primary
+    date: 2026-04-18
+    supports: [announced]
+    note: "\"Grok 4.4 will be twice the size (1T) with training data through early April. Probably ready for release in early May. Grok 4.5 will be 1.5T and hopefully out by late May.\" The earliest mention found searching his posts for \"Grok 4.5\"."
   - title: Introducing Grok 4.5
     url: https://x.ai/news/grok-4-5
     publisher: xAI
@@ -44,5 +52,5 @@ sources:
     publisher: xAI
     kind: primary
     date: 2026-10-04
-    supports: []
-    note: "Grok 4.5 Launch listed under July 2026 with no day; EU availability followed later in July."
+    supports: [released]
+    note: "July 8: \"Grok 4.5, SpaceXAI's model for coding, agentic tasks, and knowledge work, is now available on the xAI API.\" July 17: \"Grok 4.5 available in the EU\". Now served at docs.x.ai/developers/release-notes; the day is visible in a browser render."

@@ -6,10 +6,11 @@ line: none
 variant_of: none
 tier: frontier-lab
 status: ga
-announced: unknown
-# Weights were downloadable in mid-August, before the QwenCloud API listing of August 19,
-# but no Qwen page this run could read dates the weights.
-released: unknown
+# First named in Qwen's Qwen3.8-Max launch post of August 3 ("Qwen3.8-27B is also going
+# open-weights"); the weights followed on August 14, before the QwenCloud API listing of
+# August 19.
+announced: 2026-08-03
+released: 2026-08-14
 open_weights: true
 # 262,144 natively, extensible to 1,000,000 per the card; QwenCloud serves it at "1M".
 context: 262144
@@ -33,6 +34,20 @@ benchmarks:
     url: https://huggingface.co/Qwen/Qwen3.8-27B
 strengths: []
 sources:
+  - title: "Meet Qwen3.8-Max"
+    url: https://x.com/Alibaba_Qwen/status/2084100707423289643
+    publisher: Qwen (Alibaba), on X
+    kind: primary
+    date: 2026-08-03
+    supports: [announced]
+    note: "\"Next week, the open weights of Qwen3.8-Max will be released, and Qwen3.8-27B is also going open-weights to meet you all!\" The earliest Qwen post naming it found by searching the account from July 15."
+  - title: "We promised open weights for Qwen3.8. Now, time to meet them!"
+    url: https://x.com/Alibaba_Qwen/status/2088280182356611304
+    publisher: Qwen (Alibaba), on X
+    kind: primary
+    date: 2026-08-14
+    supports: [released]
+    note: "Posted 15:02 UTC: Qwen3.8-27B weights on Hugging Face and ModelScope, Apache 2.0, \"262K native context, easily extendable to 1M tokens via YaRN\"."
   - title: Qwen3.8-27B model card
     url: https://huggingface.co/Qwen/Qwen3.8-27B
     publisher: Qwen

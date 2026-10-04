@@ -12,13 +12,13 @@ released: unknown
 # accepted kind yet says they are absent, so this is `unknown`, not `false`.
 open_weights: unknown
 context: 1000000
-# models.dev says 65536; press reports of StepFun's docs say 64,000.
+# StepFun's model page says "64k tokens", which does not say whether that is 64,000 or
+# 65,536; models.dev says 65536. Left unknown until StepFun prints the figure.
 max_output: unknown
 modalities: { in: [text, image, video], out: [text] }
 tool_use: true
-# models.dev's $0.959 / $2.741 / $0.048 disagrees with the $1.00 / $2.70 / $0.05 the press
-# reads off StepFun's own pricing, which this run could not load.
-pricing: unknown
+# StepFun's own price list; models.dev lists $0.959 / $2.741 / $0.048 instead.
+pricing: { in: 1, out: 2.7, cached: 0.05 }
 benchmarks: []
 strengths: []
 sources:
@@ -29,15 +29,24 @@ sources:
     date: 2026-10-04
     supports: [name, status, context, tool_use]
     note: "API model id step-5-preview; 1M context; \"natively supports text, image, and video input\" and tool use."
+  - title: Step 5 Preview
+    url: https://platform.stepfun.ai/docs/en/guides/models/step-5-preview
+    publisher: StepFun
+    kind: primary
+    date: 2026-10-04
+    supports: [modalities]
+    note: "Input types \"Text, images, and video\"; output type \"Text\"; context 1M; maximum output \"64k tokens\"."
+  - title: Pricing and Rate Limits
+    url: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    publisher: StepFun
+    kind: primary
+    date: 2026-10-04
+    supports: [pricing]
+    note: "step-5-preview per 1M tokens: input (cache miss) $1.00, input (cache hit) $0.05, output $2.70."
   - title: StepFun Launches Step 5 Preview
     url: https://www.marktechpost.com/2026/09/20/stepfun-launches-step-5-preview/
     publisher: MarkTechPost
     kind: press
     date: 2026-09-20
     supports: [announced]
-  - title: models.dev snapshot
-    url: data/snapshots/models-dev.json
-    publisher: models.dev
-    kind: catalogue
-    date: 2026-10-04
-    supports: [modalities]
+    note: "\"StepFun says open weights land on October 15, 2026.\""

@@ -9,11 +9,10 @@ variant_of: none
 tier: frontier-lab
 status: ga
 announced: 2026-07-19
-# The Max Preview was purchasable through Alibaba's Token Plan from July 19 (MarkTechPost),
-# which is public availability, but the only first-party record of that is an X post this
-# run could not read. Qwen's blog and the QwenCloud changelog date the official release
-# August 3. A frontier-line release needs the maker's own date for the earlier one.
-released: unknown
+# The Max Preview went on sale through Alibaba's Token Plan on July 19, which is public
+# availability; Qwen's own X post says so. Qwen's blog and the QwenCloud changelog date the
+# official, non-preview release August 3.
+released: 2026-07-19
 # The downloadable weights are a separate, text-only model, Qwen3.8-2.4T-A95B. Qwen calls
 # Max "the official version based on" it, with vision input and features the release lacks.
 open_weights: false
@@ -59,6 +58,13 @@ sources:
     date: 2026-10-04
     supports: [open_weights]
     note: "\"Qwen3.8-Max is the official version based on Qwen3.8-2.4T-A95B with more features, such as vision input & non-thinking support, 1M context length by default, official built-in tools\"; the released weights are text-only."
+  - title: "Qwen3.8 is launching and going open-weight soon!"
+    url: https://x.com/Alibaba_Qwen/status/2078759124914098291
+    publisher: Qwen (Alibaba), on X
+    kind: primary
+    date: 2026-07-19
+    supports: [released]
+    note: "\"Just now, the Qwen3.8-Max-Preview made its debut on Alibaba's Token Plan, Qoder, and QoderWork. Be among the very first to try it out.\" Posted 08:29 UTC."
   - title: Alibaba Previews Qwen3.8-Max, a 2.4 Trillion-Parameter Multimodal Model
     url: https://www.marktechpost.com/2026/07/19/alibaba-previews-qwen3-8-max-a-2-4-trillion-parameter-multimodal-model-days-after-moonshots-kimi-k3-open-weight-launch/
     publisher: MarkTechPost

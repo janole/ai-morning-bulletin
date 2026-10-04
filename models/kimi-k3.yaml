@@ -5,10 +5,10 @@ line: kimi
 variant_of: none
 tier: frontier-lab
 status: ga
-announced: 2026-07-17
-# Moonshot's own pages carry no launch date. Reuters has the unveiling on Friday July 17;
-# models.dev has July 16. A frontier-line release needs the maker's own date.
-released: unknown
+# Moonshot's research index dates the K3 post July 16, and the post says it "is available
+# today" on the Kimi API. Reuters reported the unveiling a day later, on July 17.
+announced: 2026-07-16
+released: 2026-07-16
 open_weights: true
 context: 1048576
 # models.dev lists 1048576, the same as the context; no Moonshot page states a limit.
@@ -39,12 +39,19 @@ sources:
     date: 2026-10-04
     supports: [status, context, pricing]
     note: "Cache-miss input $3.00, cache-hit $0.30, output $15.00 per 1M tokens; context 1,048,576."
+  - title: "Kimi K3: Open Frontier Intelligence"
+    url: https://www.kimi.ai/blog/kimi-k3
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-07-16
+    supports: [announced, released]
+    note: "\"Today, we are introducing Kimi K3\" and \"Kimi K3 is available today on Kimi.ai, Kimi Work, Kimi Code, and the Kimi API.\" Weights promised \"by July 27, 2026\". The post carries no date of its own; Moonshot's research index (kimi.ai/blog) lists it under 2026-07-16."
   - title: China's Moonshot unveils world's largest open-weight AI model
     url: https://tech.yahoo.com/ai/gemini/articles/chinas-moonshot-unveils-worlds-largest-020622494.html
     publisher: Reuters
     kind: press
     date: 2026-07-17
-    supports: [announced]
+    supports: []
   - title: models.dev snapshot
     url: data/snapshots/models-dev.json
     publisher: models.dev

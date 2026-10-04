@@ -9,9 +9,9 @@ line: gpt-astra
 variant_of: none
 tier: frontier-lab
 status: ga
-# OpenAI used the name "Astra" in its own posts before the September 3 launch (path-to-astra,
-# per the archive), but openai.com returns 403 to fetchers, so the first-naming day is unread.
-announced: unknown
+# The earliest OpenAI post found naming it: "one of our upcoming models, Astra" (Aug 18).
+# The Aug 3 math posts the archive tied to "Astra" do not use the name.
+announced: 2026-08-18
 # OpenAI's two first-party accounts disagree. The API changelog says "Released" on Sep 3; the
 # launch post says it was "rolling out today for enterprises in our Trusted Access Program,
 # with access through API ... in the coming days", and OpenRouter first lists it Sep 4.
@@ -41,6 +41,13 @@ sources:
     date: 2026-09-03
     supports: [name]
     note: "OpenAI's launch post on its developer forum. Says both \"It's also live in the API\" and that API access comes \"in the coming days\" after the Trusted Access Program; see the comment on released."
+  - title: Pacing model development in the era of critical cyber capabilities
+    url: https://openai.com/index/pacing-model-development-cyber-capabilities/
+    publisher: OpenAI
+    kind: primary
+    date: 2026-08-18
+    supports: [announced]
+    note: "Read in the German edition openai.com serves to a browser: \"eines unserer kommenden Modelle, Astra\" may reach the Critical cyber threshold."
   - title: API changelog
     url: https://developers.openai.com/api/docs/changelog
     publisher: OpenAI
