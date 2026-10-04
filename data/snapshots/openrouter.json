@@ -2,7 +2,7 @@
   "source": "https://openrouter.ai/api/v1/models",
   "endpoints_source": "https://openrouter.ai/api/v1/models/<slug>/endpoints",
   "date": "2026-10-04",
-  "fetched": "2026-10-03T22:16:22.354Z",
+  "fetched": "2026-10-04T10:33:13.061Z",
   "models": [
     {
       "id": "~anthropic/claude-fable-latest",
@@ -146,11 +146,11 @@
           "text"
         ]
       },
-      "max_completion_tokens": 393216,
+      "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000002",
-        "completion": "0.0000004",
+        "prompt": "0.000000003",
+        "completion": "0.0000024",
         "input_cache_read": "0.000000003"
       },
       "benchmarks": null
@@ -175,9 +175,9 @@
       "max_completion_tokens": 393216,
       "tools": true,
       "pricing": {
-        "prompt": "0.000000176",
+        "prompt": "0.0000001901",
         "completion": "0.0000042",
-        "input_cache_read": "0.00000016"
+        "input_cache_read": "0.00000019"
       },
       "benchmarks": null
     },
@@ -203,7 +203,7 @@
       "pricing": {
         "prompt": "0.0000000152",
         "completion": "0.00000128",
-        "input_cache_read": "0.0000000137"
+        "input_cache_read": "0.0000000152"
       },
       "benchmarks": null
     },
@@ -311,7 +311,7 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000005112",
+        "prompt": "0.0000006756",
         "completion": "0.000013",
         "input_cache_read": "0.00000045"
       },
@@ -561,9 +561,9 @@
       "max_completion_tokens": 131072,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000272",
+        "prompt": "0.0000000352",
         "completion": "0.0000005",
-        "input_cache_read": "0.0000000245"
+        "input_cache_read": "0.0000000352"
       },
       "benchmarks": null
     },
@@ -584,12 +584,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 131072,
+      "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000008",
-        "completion": "0.0000024",
-        "input_cache_read": "0.00000006"
+        "prompt": "0.00000005",
+        "completion": "0.000005",
+        "input_cache_read": "0.00000004"
       },
       "benchmarks": null
     },
@@ -1085,7 +1085,7 @@
           {
             "arena": "models",
             "category": "website",
-            "elo": 1303,
+            "elo": 1302,
             "win_rate": 56,
             "rank": 12
           }
@@ -1354,7 +1354,7 @@
           {
             "arena": "models",
             "category": "website",
-            "elo": 1303,
+            "elo": 1302,
             "win_rate": 56,
             "rank": 12
           }
@@ -2138,7 +2138,7 @@
             "category": "dataviz",
             "elo": 1174,
             "win_rate": 56.4,
-            "rank": 66
+            "rank": 67
           },
           {
             "arena": "models",
@@ -2247,7 +2247,7 @@
             "category": "dataviz",
             "elo": 1174,
             "win_rate": 56.4,
-            "rank": 66
+            "rank": 67
           },
           {
             "arena": "models",
@@ -2335,7 +2335,7 @@
             "category": "3d",
             "elo": 1229,
             "win_rate": 58.5,
-            "rank": 35
+            "rank": 36
           },
           {
             "arena": "models",
@@ -2557,7 +2557,7 @@
             "category": "3d",
             "elo": 1229,
             "win_rate": 58.5,
-            "rank": 35
+            "rank": 36
           },
           {
             "arena": "models",
@@ -3389,16 +3389,16 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1238,
-            "win_rate": 52.1,
+            "elo": 1239,
+            "win_rate": 52.2,
             "rank": 34
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1288,
-            "win_rate": 62.2,
-            "rank": 7
+            "elo": 1290,
+            "win_rate": 62.4,
+            "rank": 5
           },
           {
             "arena": "models",
@@ -3418,7 +3418,7 @@
             "arena": "models",
             "category": "gamedev",
             "elo": 1276,
-            "win_rate": 53.3,
+            "win_rate": 53.2,
             "rank": 22
           },
           {
@@ -3764,16 +3764,16 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1238,
-            "win_rate": 52.1,
+            "elo": 1239,
+            "win_rate": 52.2,
             "rank": 34
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1288,
-            "win_rate": 62.2,
-            "rank": 7
+            "elo": 1290,
+            "win_rate": 62.4,
+            "rank": 5
           },
           {
             "arena": "models",
@@ -3793,7 +3793,7 @@
             "arena": "models",
             "category": "gamedev",
             "elo": 1276,
-            "win_rate": 53.3,
+            "win_rate": 53.2,
             "rank": 22
           },
           {
@@ -3927,15 +3927,15 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1348,
+            "elo": 1349,
             "win_rate": 61.1,
             "rank": 7
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1364,
-            "win_rate": 68.4,
+            "elo": 1363,
+            "win_rate": 68.2,
             "rank": 1
           },
           {
@@ -3962,21 +3962,21 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1315,
+            "elo": 1314,
             "win_rate": 58.8,
             "rank": 3
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1348,
-            "win_rate": 60.3,
+            "elo": 1349,
+            "win_rate": 60.4,
             "rank": 5
           },
           {
             "arena": "models",
             "category": "website",
-            "elo": 1316,
+            "elo": 1315,
             "win_rate": 56.1,
             "rank": 7
           }
@@ -4260,15 +4260,15 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1348,
+            "elo": 1349,
             "win_rate": 61.1,
             "rank": 7
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1364,
-            "win_rate": 68.4,
+            "elo": 1363,
+            "win_rate": 68.2,
             "rank": 1
           },
           {
@@ -4295,21 +4295,21 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1315,
+            "elo": 1314,
             "win_rate": 58.8,
             "rank": 3
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1348,
-            "win_rate": 60.3,
+            "elo": 1349,
+            "win_rate": 60.4,
             "rank": 5
           },
           {
             "arena": "models",
             "category": "website",
-            "elo": 1316,
+            "elo": 1315,
             "win_rate": 56.1,
             "rank": 7
           }
@@ -4381,22 +4381,22 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1468,
-            "win_rate": 74.1,
+            "elo": 1476,
+            "win_rate": 75,
             "rank": 1
           },
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1395,
-            "win_rate": 64.8,
+            "elo": 1396,
+            "win_rate": 64.9,
             "rank": 1
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1394,
-            "win_rate": 66.7,
+            "elo": 1398,
+            "win_rate": 67.1,
             "rank": 1
           },
           {
@@ -4410,14 +4410,14 @@
             "arena": "models",
             "category": "svg",
             "elo": 1335,
-            "win_rate": 48.9,
+            "win_rate": 49,
             "rank": 1
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1388,
-            "win_rate": 64,
+            "elo": 1381,
+            "win_rate": 63,
             "rank": 2
           },
           {
@@ -4665,22 +4665,22 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1468,
-            "win_rate": 74.1,
+            "elo": 1476,
+            "win_rate": 75,
             "rank": 1
           },
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1395,
-            "win_rate": 64.8,
+            "elo": 1396,
+            "win_rate": 64.9,
             "rank": 1
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1394,
-            "win_rate": 66.7,
+            "elo": 1398,
+            "win_rate": 67.1,
             "rank": 1
           },
           {
@@ -4694,14 +4694,14 @@
             "arena": "models",
             "category": "svg",
             "elo": 1335,
-            "win_rate": 48.9,
+            "win_rate": 49,
             "rank": 1
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1388,
-            "win_rate": 64,
+            "elo": 1381,
+            "win_rate": 63,
             "rank": 2
           },
           {
@@ -5892,7 +5892,7 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1276,
+            "elo": 1277,
             "win_rate": 54.4,
             "rank": 21
           },
@@ -5900,7 +5900,7 @@
             "arena": "models",
             "category": "asciiart",
             "elo": 1221,
-            "win_rate": 51.9,
+            "win_rate": 52.1,
             "rank": 19
           },
           {
@@ -5913,9 +5913,9 @@
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1257,
-            "win_rate": 52.8,
-            "rank": 29
+            "elo": 1258,
+            "win_rate": 52.9,
+            "rank": 27
           },
           {
             "arena": "models",
@@ -5934,7 +5934,7 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1285,
+            "elo": 1286,
             "win_rate": 54.1,
             "rank": 22
           },
@@ -6215,7 +6215,7 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1276,
+            "elo": 1277,
             "win_rate": 54.4,
             "rank": 21
           },
@@ -6223,7 +6223,7 @@
             "arena": "models",
             "category": "asciiart",
             "elo": 1221,
-            "win_rate": 51.9,
+            "win_rate": 52.1,
             "rank": 19
           },
           {
@@ -6236,9 +6236,9 @@
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1257,
-            "win_rate": 52.8,
-            "rank": 29
+            "elo": 1258,
+            "win_rate": 52.9,
+            "rank": 27
           },
           {
             "arena": "models",
@@ -6257,7 +6257,7 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1285,
+            "elo": 1286,
             "win_rate": 54.1,
             "rank": 22
           },
@@ -6329,8 +6329,8 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1418,
-            "win_rate": 68.6,
+            "elo": 1415,
+            "win_rate": 68.4,
             "rank": 1
           }
         ],
@@ -6513,8 +6513,8 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1418,
-            "win_rate": 68.6,
+            "elo": 1415,
+            "win_rate": 68.4,
             "rank": 1
           }
         ],
@@ -7222,12 +7222,11 @@
           "text"
         ]
       },
-      "max_completion_tokens": 115200,
+      "max_completion_tokens": 147456,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000029",
-        "completion": "0.00000114",
-        "input_cache_read": "0.00000011"
+        "prompt": "0.00000025",
+        "completion": "0.000001"
       },
       "benchmarks": {
         "design_arena": [],
@@ -8127,12 +8126,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 384000,
+      "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.000000028",
-        "completion": "0.000000056",
-        "input_cache_read": "0.0000000056"
+        "prompt": "0.0000000224",
+        "completion": "0.00000128",
+        "input_cache_read": "0.0000000224"
       },
       "benchmarks": {
         "design_arena": [
@@ -8349,7 +8348,7 @@
           "pricing": {
             "prompt": "0.00000002912",
             "completion": "0.000001664",
-            "input_cache_read": "0.00000002626",
+            "input_cache_read": "0.00000002912",
             "discount": 0
           }
         },
@@ -8377,7 +8376,7 @@
           "pricing": {
             "prompt": "0.0000000224",
             "completion": "0.00000128",
-            "input_cache_read": "0.0000000202",
+            "input_cache_read": "0.0000000224",
             "discount": 0
           }
         },
@@ -8447,7 +8446,7 @@
       "pricing": {
         "prompt": "0.0000000152",
         "completion": "0.00000128",
-        "input_cache_read": "0.0000000137"
+        "input_cache_read": "0.0000000152"
       },
       "benchmarks": {
         "design_arena": [
@@ -8469,7 +8468,7 @@
             "arena": "models",
             "category": "codecategories",
             "elo": 1236,
-            "win_rate": 46.5,
+            "win_rate": 46.4,
             "rank": 42
           },
           {
@@ -8523,9 +8522,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000176",
-            "completion": "0.000000528",
-            "input_cache_read": "0.0000000176",
+            "prompt": "0.000000352",
+            "completion": "0.000001056",
+            "input_cache_read": "0.0000000352",
             "discount": 0,
             "overrides": [
               {
@@ -8764,7 +8763,7 @@
           "pricing": {
             "prompt": "0.00000001976",
             "completion": "0.000001664",
-            "input_cache_read": "0.00000001781",
+            "input_cache_read": "0.00000001976",
             "discount": 0
           }
         },
@@ -8820,7 +8819,7 @@
           "pricing": {
             "prompt": "0.0000000152",
             "completion": "0.00000128",
-            "input_cache_read": "0.0000000137",
+            "input_cache_read": "0.0000000152",
             "discount": 0
           }
         },
@@ -9296,9 +9295,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000167",
-            "completion": "0.0000027",
-            "input_cache_read": "0.00000015",
+            "prompt": "0.0000002067",
+            "completion": "0.0000042",
+            "input_cache_read": "0.00000021",
             "discount": 0
           }
         },
@@ -9366,9 +9365,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000022",
-        "completion": "0.0000042",
-        "input_cache_read": "0.00000014"
+        "prompt": "0.00000085",
+        "completion": "0.000005",
+        "input_cache_read": "0.0000007"
       },
       "benchmarks": {
         "design_arena": [],
@@ -9387,9 +9386,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000005808",
-            "completion": "0.0000017424",
-            "input_cache_read": "0.00000005808",
+            "prompt": "0.000001122",
+            "completion": "0.000003366",
+            "input_cache_read": "0.0000001122",
             "discount": 0,
             "overrides": [
               {
@@ -9611,7 +9610,7 @@
           "tools": true,
           "pricing": {
             "prompt": "0.000000237696",
-            "completion": "0.000001703168",
+            "completion": "0.000001980032",
             "input_cache_read": "0.000000075072",
             "discount": 0.36
           }
@@ -9680,9 +9679,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000176",
+            "prompt": "0.0000001901",
             "completion": "0.0000042",
-            "input_cache_read": "0.00000016",
+            "input_cache_read": "0.00000019",
             "discount": 0
           }
         },
@@ -9708,10 +9707,10 @@
           "max_completion_tokens": 384000,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000066",
-            "completion": "0.00000198",
-            "input_cache_read": "0.000000022",
-            "discount": 0.5
+            "prompt": "0.000000848628",
+            "completion": "0.000002545884",
+            "input_cache_read": "0.0000000282876",
+            "discount": 0.3571
           }
         },
         {
@@ -9750,9 +9749,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000022",
-            "completion": "0.0000042",
-            "input_cache_read": "0.00000014",
+            "prompt": "0.00000085",
+            "completion": "0.000005",
+            "input_cache_read": "0.0000007",
             "discount": 0
           }
         }
@@ -9779,9 +9778,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000003",
-        "completion": "0.0000012",
-        "input_cache_read": "0.000000006"
+        "prompt": "0.000000003",
+        "completion": "0.0000024",
+        "input_cache_read": "0.000000003"
       },
       "benchmarks": {
         "design_arena": [],
@@ -9800,9 +9799,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.0000006",
-            "input_cache_read": "0.000000015",
+            "prompt": "0.0000003",
+            "completion": "0.0000012",
+            "input_cache_read": "0.00000003",
             "discount": 0,
             "overrides": [
               {
@@ -10024,7 +10023,7 @@
           "tools": true,
           "pricing": {
             "prompt": "0.00000012",
-            "completion": "0.0000004",
+            "completion": "0.0000024",
             "input_cache_read": "0.000000005",
             "discount": 0
           }
@@ -10090,12 +10089,12 @@
           "tag": "inference-net",
           "quantization": "unknown",
           "context_length": 1040000,
-          "max_completion_tokens": 393216,
+          "max_completion_tokens": 384000,
           "tools": true,
           "pricing": {
             "prompt": "0.00000002",
             "completion": "0.0000004",
-            "input_cache_read": "0.000000003",
+            "input_cache_read": "0.00000001",
             "discount": 0
           }
         },
@@ -10149,8 +10148,8 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000026",
-            "completion": "0.000000377",
+            "prompt": "0.00000006",
+            "completion": "0.00000051",
             "input_cache_read": "0.000000008",
             "discount": 0
           }
@@ -10181,20 +10180,6 @@
             "completion": "0.00000096",
             "input_cache_read": "0.0000000048",
             "discount": 0.2
-          }
-        },
-        {
-          "provider_name": "OpenInference",
-          "tag": "open-inference/fp4",
-          "quantization": "fp4",
-          "context_length": 1048576,
-          "max_completion_tokens": 943718,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.000000026",
-            "completion": "0.00000078",
-            "input_cache_read": "0.000000013",
-            "discount": 0
           }
         },
         {
@@ -10233,9 +10218,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000002",
-            "completion": "0.0000006",
-            "input_cache_read": "0.00000001",
+            "prompt": "0.000000003",
+            "completion": "0.0000024",
+            "input_cache_read": "0.000000003",
             "discount": 0
           }
         },
@@ -11140,7 +11125,7 @@
             "category": "uicomponent",
             "elo": 1146,
             "win_rate": 57.5,
-            "rank": 74
+            "rank": 75
           },
           {
             "arena": "models",
@@ -11704,7 +11689,7 @@
             "category": "uicomponent",
             "elo": 1146,
             "win_rate": 57.5,
-            "rank": 74
+            "rank": 75
           },
           {
             "arena": "models",
@@ -13082,7 +13067,7 @@
             "category": "asciiart",
             "elo": 1281,
             "win_rate": 63.5,
-            "rank": 10
+            "rank": 11
           },
           {
             "arena": "models",
@@ -13538,7 +13523,7 @@
             "category": "asciiart",
             "elo": 1281,
             "win_rate": 63.5,
-            "rank": 10
+            "rank": 11
           },
           {
             "arena": "models",
@@ -13747,21 +13732,21 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1259,
+            "elo": 1260,
             "win_rate": 56.4,
-            "rank": 28
+            "rank": 27
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1266,
+            "elo": 1265,
             "win_rate": 59,
-            "rank": 15
+            "rank": 16
           },
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1270,
+            "elo": 1271,
             "win_rate": 54.3,
             "rank": 27
           },
@@ -13789,8 +13774,8 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1280,
-            "win_rate": 55,
+            "elo": 1281,
+            "win_rate": 55.1,
             "rank": 24
           },
           {
@@ -14347,21 +14332,21 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1259,
+            "elo": 1260,
             "win_rate": 56.4,
-            "rank": 28
+            "rank": 27
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1266,
+            "elo": 1265,
             "win_rate": 59,
-            "rank": 15
+            "rank": 16
           },
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1270,
+            "elo": 1271,
             "win_rate": 54.3,
             "rank": 27
           },
@@ -14389,8 +14374,8 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1280,
-            "win_rate": 55,
+            "elo": 1281,
+            "win_rate": 55.1,
             "rank": 24
           },
           {
@@ -14524,9 +14509,9 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1291,
-            "win_rate": 57,
-            "rank": 6
+            "elo": 1289,
+            "win_rate": 56.9,
+            "rank": 7
           },
           {
             "arena": "models",
@@ -14553,7 +14538,7 @@
             "arena": "models",
             "category": "uicomponent",
             "elo": 1306,
-            "win_rate": 54.5,
+            "win_rate": 54.4,
             "rank": 14
           },
           {
@@ -14808,9 +14793,9 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1291,
-            "win_rate": 57,
-            "rank": 6
+            "elo": 1289,
+            "win_rate": 56.9,
+            "rank": 7
           },
           {
             "arena": "models",
@@ -14837,7 +14822,7 @@
             "arena": "models",
             "category": "uicomponent",
             "elo": 1306,
-            "win_rate": 54.5,
+            "win_rate": 54.4,
             "rank": 14
           },
           {
@@ -14972,8 +14957,8 @@
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1315,
-            "win_rate": 54.8,
+            "elo": 1316,
+            "win_rate": 54.7,
             "rank": 10
           },
           {
@@ -14986,29 +14971,29 @@
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1336,
-            "win_rate": 54.7,
+            "elo": 1337,
+            "win_rate": 54.6,
             "rank": 8
           },
           {
             "arena": "models",
             "category": "svg",
             "elo": 1289,
-            "win_rate": 54,
-            "rank": 10
+            "win_rate": 54.3,
+            "rank": 9
           },
           {
             "arena": "models",
             "category": "uicomponent",
             "elo": 1302,
-            "win_rate": 51.6,
+            "win_rate": 51.7,
             "rank": 15
           },
           {
             "arena": "models",
             "category": "website",
             "elo": 1311,
-            "win_rate": 54.9,
+            "win_rate": 54.8,
             "rank": 8
           }
         ],
@@ -15236,8 +15221,8 @@
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1315,
-            "win_rate": 54.8,
+            "elo": 1316,
+            "win_rate": 54.7,
             "rank": 10
           },
           {
@@ -15250,29 +15235,29 @@
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1336,
-            "win_rate": 54.7,
+            "elo": 1337,
+            "win_rate": 54.6,
             "rank": 8
           },
           {
             "arena": "models",
             "category": "svg",
             "elo": 1289,
-            "win_rate": 54,
-            "rank": 10
+            "win_rate": 54.3,
+            "rank": 9
           },
           {
             "arena": "models",
             "category": "uicomponent",
             "elo": 1302,
-            "win_rate": 51.6,
+            "win_rate": 51.7,
             "rank": 15
           },
           {
             "arena": "models",
             "category": "website",
             "elo": 1311,
-            "win_rate": 54.9,
+            "win_rate": 54.8,
             "rank": 8
           }
         ],
@@ -15386,57 +15371,57 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1309,
-            "win_rate": 50.3,
+            "elo": 1310,
+            "win_rate": 50.4,
             "rank": 14
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1281,
-            "win_rate": 53.5,
-            "rank": 11
+            "elo": 1285,
+            "win_rate": 53.8,
+            "rank": 9
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1310,
-            "win_rate": 50.9,
+            "win_rate": 50.8,
             "rank": 11
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1269,
-            "win_rate": 50.2,
+            "elo": 1267,
+            "win_rate": 49.9,
             "rank": 25
           },
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1320,
-            "win_rate": 51.7,
+            "elo": 1321,
+            "win_rate": 51.6,
             "rank": 10
           },
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1291,
-            "win_rate": 53.8,
-            "rank": 8
+            "elo": 1287,
+            "win_rate": 53.4,
+            "rank": 11
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1322,
-            "win_rate": 53.5,
+            "elo": 1321,
+            "win_rate": 53.4,
             "rank": 12
           },
           {
             "arena": "models",
             "category": "website",
             "elo": 1308,
-            "win_rate": 50.6,
+            "win_rate": 50.5,
             "rank": 10
           }
         ],
@@ -15650,57 +15635,57 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1309,
-            "win_rate": 50.3,
+            "elo": 1310,
+            "win_rate": 50.4,
             "rank": 14
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1281,
-            "win_rate": 53.5,
-            "rank": 11
+            "elo": 1285,
+            "win_rate": 53.8,
+            "rank": 9
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1310,
-            "win_rate": 50.9,
+            "win_rate": 50.8,
             "rank": 11
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1269,
-            "win_rate": 50.2,
+            "elo": 1267,
+            "win_rate": 49.9,
             "rank": 25
           },
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1320,
-            "win_rate": 51.7,
+            "elo": 1321,
+            "win_rate": 51.6,
             "rank": 10
           },
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1291,
-            "win_rate": 53.8,
-            "rank": 8
+            "elo": 1287,
+            "win_rate": 53.4,
+            "rank": 11
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1322,
-            "win_rate": 53.5,
+            "elo": 1321,
+            "win_rate": 53.4,
             "rank": 12
           },
           {
             "arena": "models",
             "category": "website",
             "elo": 1308,
-            "win_rate": 50.6,
+            "win_rate": 50.5,
             "rank": 10
           }
         ],
@@ -16704,7 +16689,7 @@
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1014,
+            "elo": 1013,
             "win_rate": 22,
             "rank": 107
           },
@@ -16725,7 +16710,7 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 997,
+            "elo": 998,
             "win_rate": 19.4,
             "rank": 108
           },
@@ -17357,8 +17342,9 @@
       "max_completion_tokens": 16384,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000001",
-        "completion": "0.00000032"
+        "prompt": "0.00000022",
+        "completion": "0.0000005",
+        "input_cache_read": "0.00000011"
       },
       "benchmarks": {
         "design_arena": [],
@@ -17487,6 +17473,19 @@
             "prompt": "0.00000022",
             "completion": "0.0000005",
             "input_cache_read": "0.00000011",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 131072,
+          "max_completion_tokens": 16384,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000104",
+            "completion": "0.000002253",
             "discount": 0
           }
         },
@@ -17961,15 +17960,15 @@
             "arena": "models",
             "category": "3d",
             "elo": 1274,
-            "win_rate": 49.4,
+            "win_rate": 49.3,
             "rank": 22
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1291,
-            "win_rate": 56.9,
-            "rank": 5
+            "elo": 1289,
+            "win_rate": 56.7,
+            "rank": 6
           },
           {
             "arena": "models",
@@ -17981,7 +17980,7 @@
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1281,
+            "elo": 1280,
             "win_rate": 50.9,
             "rank": 19
           },
@@ -18120,8 +18119,8 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1322,
-            "win_rate": 53.1,
+            "elo": 1321,
+            "win_rate": 52.9,
             "rank": 13
           },
           {
@@ -18135,7 +18134,7 @@
             "arena": "models",
             "category": "codecategories",
             "elo": 1319,
-            "win_rate": 52.6,
+            "win_rate": 52.4,
             "rank": 8
           },
           {
@@ -18148,7 +18147,7 @@
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1312,
+            "elo": 1313,
             "win_rate": 50.5,
             "rank": 12
           },
@@ -18157,21 +18156,21 @@
             "category": "svg",
             "elo": 1289,
             "win_rate": 55.7,
-            "rank": 11
+            "rank": 10
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1309,
-            "win_rate": 52.4,
+            "elo": 1308,
+            "win_rate": 52.3,
             "rank": 13
           },
           {
             "arena": "models",
             "category": "website",
-            "elo": 1320,
-            "win_rate": 52.6,
-            "rank": 5
+            "elo": 1319,
+            "win_rate": 52.4,
+            "rank": 6
           }
         ],
         "artificial_analysis": {
@@ -18306,36 +18305,36 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1411,
+            "elo": 1412,
             "win_rate": 64.2,
             "rank": 2
           },
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1359,
-            "win_rate": 57.9,
+            "elo": 1360,
+            "win_rate": 57.8,
             "rank": 3
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1334,
-            "win_rate": 56.8,
+            "elo": 1333,
+            "win_rate": 56.7,
             "rank": 8
           },
           {
             "arena": "models",
             "category": "gamedev",
             "elo": 1354,
-            "win_rate": 56.1,
+            "win_rate": 56,
             "rank": 4
           },
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1319,
-            "win_rate": 51.8,
+            "elo": 1316,
+            "win_rate": 51.5,
             "rank": 2
           },
           {
@@ -18349,7 +18348,7 @@
             "arena": "models",
             "category": "website",
             "elo": 1365,
-            "win_rate": 58.8,
+            "win_rate": 58.7,
             "rank": 1
           },
           {
@@ -18614,7 +18613,7 @@
             "category": "dataviz",
             "elo": 1149,
             "win_rate": 50,
-            "rank": 77
+            "rank": 76
           },
           {
             "arena": "models",
@@ -19016,6 +19015,19 @@
           }
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 204800,
+          "max_completion_tokens": 128000,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000006",
+            "completion": "0.0000024",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "StreamLake",
           "tag": "streamlake",
           "quantization": "unknown",
@@ -19219,6 +19231,19 @@
           }
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 204800,
+          "max_completion_tokens": 176947,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000006",
+            "completion": "0.0000024",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "SambaNova",
           "tag": "sambanova",
           "quantization": "unknown",
@@ -19329,7 +19354,7 @@
             "arena": "models",
             "category": "codecategories",
             "elo": 1254,
-            "win_rate": 51,
+            "win_rate": 50.9,
             "rank": 33
           },
           {
@@ -20445,6 +20470,19 @@
             "input_cache_read": "0.00000005",
             "discount": 0
           }
+        },
+        {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 209715,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000005",
+            "completion": "0.0000015",
+            "discount": 0
+          }
         }
       ]
     },
@@ -21100,10 +21138,10 @@
           "max_completion_tokens": 102400,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000003564",
-            "completion": "0.0000001296",
-            "input_cache_read": "0.00000002349",
-            "discount": 0.19
+            "prompt": "0.00000003212",
+            "completion": "0.0000001168",
+            "input_cache_read": "0.00000002117",
+            "discount": 0.27
           }
         },
         {
@@ -22254,7 +22292,7 @@
             "category": "dataviz",
             "elo": 1258,
             "win_rate": 52,
-            "rank": 27
+            "rank": 28
           },
           {
             "arena": "models",
@@ -22632,7 +22670,7 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1255,
+            "elo": 1256,
             "win_rate": 50.5,
             "rank": 29
           },
@@ -22641,7 +22679,7 @@
             "category": "asciiart",
             "elo": 1209,
             "win_rate": 48.3,
-            "rank": 24
+            "rank": 23
           },
           {
             "arena": "models",
@@ -22654,7 +22692,7 @@
             "arena": "models",
             "category": "dataviz",
             "elo": 1233,
-            "win_rate": 48.8,
+            "win_rate": 48.7,
             "rank": 42
           },
           {
@@ -22851,12 +22889,12 @@
           "tag": "tenstorrent/fp8",
           "quantization": "fp8",
           "context_length": 256000,
-          "max_completion_tokens": 32000,
+          "max_completion_tokens": 128000,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000095",
-            "completion": "0.000004",
-            "input_cache_read": "0.00000019",
+            "prompt": "0.00000085",
+            "completion": "0.000003",
+            "input_cache_read": "0.00000014",
             "discount": 0
           }
         },
@@ -22898,9 +22936,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.000000639",
+        "prompt": "0.00000072",
         "completion": "0.000013",
-        "input_cache_read": "0.00000062"
+        "input_cache_read": "0.0000007"
       },
       "benchmarks": {
         "design_arena": [
@@ -23096,18 +23134,18 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000003",
-            "completion": "0.000015",
-            "input_cache_read": "0.0000003",
-            "discount": 0
+            "prompt": "0.00000225",
+            "completion": "0.00001125",
+            "input_cache_read": "0.000000225",
+            "discount": 0.25
           }
         },
         {
           "provider_name": "DeepInfra",
-          "tag": "deepinfra/bf16",
-          "quantization": "bf16",
+          "tag": "deepinfra/mxfp4",
+          "quantization": "mxfp4",
           "context_length": 1048576,
-          "max_completion_tokens": 16384,
+          "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
             "prompt": "0.00000285",
@@ -23180,9 +23218,9 @@
           "max_completion_tokens": 225000,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000385",
-            "completion": "0.000019",
-            "input_cache_read": "0.0000009",
+            "prompt": "0.0000035",
+            "completion": "0.000018",
+            "input_cache_read": "0.00000045",
             "discount": 0
           }
         },
@@ -23194,9 +23232,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000639",
+            "prompt": "0.00000072",
             "completion": "0.000013",
-            "input_cache_read": "0.00000062",
+            "input_cache_read": "0.0000007",
             "discount": 0
           }
         },
@@ -23250,8 +23288,8 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000065",
-            "completion": "0.000010331",
+            "prompt": "0.0000025",
+            "completion": "0.000011822",
             "input_cache_read": "0.00000029",
             "discount": 0
           }
@@ -23292,7 +23330,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000005112",
+            "prompt": "0.0000006756",
             "completion": "0.000013",
             "input_cache_read": "0.00000045",
             "discount": 0
@@ -23334,7 +23372,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000095",
+            "prompt": "0.00000073",
             "completion": "0.000013",
             "input_cache_read": "0.0000003",
             "discount": 0
@@ -23860,9 +23898,9 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1104,
-            "win_rate": 37.9,
-            "rank": 60
+            "elo": 1103,
+            "win_rate": 37.5,
+            "rank": 59
           },
           {
             "arena": "models",
@@ -23874,9 +23912,9 @@
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1150,
-            "win_rate": 37.7,
-            "rank": 76
+            "elo": 1149,
+            "win_rate": 37.5,
+            "rank": 77
           },
           {
             "arena": "models",
@@ -23889,15 +23927,15 @@
             "arena": "models",
             "category": "svg",
             "elo": 1070,
-            "win_rate": 33,
+            "win_rate": 32.9,
             "rank": 68
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1146,
+            "elo": 1147,
             "win_rate": 36.6,
-            "rank": 75
+            "rank": 74
           },
           {
             "arena": "models",
@@ -23949,9 +23987,9 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1104,
-            "win_rate": 37.9,
-            "rank": 60
+            "elo": 1103,
+            "win_rate": 37.5,
+            "rank": 59
           },
           {
             "arena": "models",
@@ -23963,9 +24001,9 @@
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1150,
-            "win_rate": 37.7,
-            "rank": 76
+            "elo": 1149,
+            "win_rate": 37.5,
+            "rank": 77
           },
           {
             "arena": "models",
@@ -23978,15 +24016,15 @@
             "arena": "models",
             "category": "svg",
             "elo": 1070,
-            "win_rate": 33,
+            "win_rate": 32.9,
             "rank": 68
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1146,
+            "elo": 1147,
             "win_rate": 36.6,
-            "rank": 75
+            "rank": 74
           },
           {
             "arena": "models",
@@ -28026,7 +28064,7 @@
             "category": "uicomponent",
             "elo": 1247,
             "win_rate": 57.4,
-            "rank": 36
+            "rank": 37
           },
           {
             "arena": "models",
@@ -28849,7 +28887,7 @@
             "category": "uicomponent",
             "elo": 1247,
             "win_rate": 57.4,
-            "rank": 36
+            "rank": 37
           },
           {
             "arena": "models",
@@ -29100,7 +29138,7 @@
             "arena": "models",
             "category": "uicomponent",
             "elo": 1265,
-            "win_rate": 53.9,
+            "win_rate": 53.8,
             "rank": 30
           },
           {
@@ -29592,7 +29630,7 @@
             "arena": "models",
             "category": "uicomponent",
             "elo": 1265,
-            "win_rate": 53.9,
+            "win_rate": 53.8,
             "rank": 30
           },
           {
@@ -34088,6 +34126,19 @@
           }
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 131072,
+          "max_completion_tokens": 32768,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000007",
+            "completion": "0.0000003",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "SiliconFlow",
           "tag": "siliconflow/fp8",
           "quantization": "fp8",
@@ -35993,6 +36044,19 @@
           }
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 235929,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000025",
+            "completion": "0.000001",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "StreamLake",
           "tag": "streamlake",
           "quantization": "unknown",
@@ -36292,6 +36356,19 @@
           }
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 32000,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000013",
+            "completion": "0.00000052",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "SiliconFlow",
           "tag": "siliconflow/fp8",
           "quantization": "fp8",
@@ -36436,6 +36513,20 @@
           "pricing": {
             "prompt": "0.00000014",
             "completion": "0.00000057",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "Tenstorrent",
+          "tag": "tenstorrent/fp8",
+          "quantization": "fp8",
+          "context_length": 41000,
+          "max_completion_tokens": 16400,
+          "tools": false,
+          "pricing": {
+            "prompt": "0.00000014",
+            "completion": "0.0000004",
+            "input_cache_read": "0.00000009",
             "discount": 0
           }
         }
@@ -36906,6 +36997,19 @@
             "prompt": "0.00000012",
             "completion": "0.0000008",
             "input_cache_read": "0.00000007",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 235929,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.0000015",
             "discount": 0
           }
         },
@@ -37436,6 +37540,19 @@
           }
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 32768,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.0000015",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "Venice",
           "tag": "venice/fp8",
           "quantization": "fp8",
@@ -37563,6 +37680,19 @@
           "quantization": "bf16",
           "context_length": 131072,
           "max_completion_tokens": 32768,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000002",
+            "completion": "0.0000007",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 16384,
           "tools": true,
           "pricing": {
             "prompt": "0.0000002",
@@ -37730,6 +37860,19 @@
             "prompt": "0.00000025",
             "completion": "0.00000075",
             "input_cache_read": "0.00000012",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 32768,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.000000117",
+            "completion": "0.000000455",
             "discount": 0
           }
         }
@@ -38534,7 +38677,7 @@
             "category": "asciiart",
             "elo": 1105,
             "win_rate": 43.2,
-            "rank": 59
+            "rank": 58
           },
           {
             "arena": "models",
@@ -38569,7 +38712,7 @@
             "category": "uicomponent",
             "elo": 1184,
             "win_rate": 52.2,
-            "rank": 59
+            "rank": 60
           },
           {
             "arena": "models",
@@ -39105,8 +39248,8 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1127,
-            "win_rate": 41.8,
+            "elo": 1128,
+            "win_rate": 42.1,
             "rank": 54
           },
           {
@@ -39141,7 +39284,7 @@
             "arena": "models",
             "category": "uicomponent",
             "elo": 1240,
-            "win_rate": 51.1,
+            "win_rate": 51,
             "rank": 42
           },
           {
@@ -39347,7 +39490,7 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1281,
+            "elo": 1282,
             "win_rate": 54.8,
             "rank": 20
           },
@@ -39398,7 +39541,7 @@
             "category": "website",
             "elo": 1280,
             "win_rate": 54.8,
-            "rank": 21
+            "rank": 22
           }
         ],
         "artificial_analysis": {
@@ -39465,7 +39608,7 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1252,
+            "elo": 1253,
             "win_rate": 48.5,
             "rank": 30
           },
@@ -39481,13 +39624,13 @@
             "category": "codecategories",
             "elo": 1274,
             "win_rate": 50.5,
-            "rank": 24
+            "rank": 25
           },
           {
             "arena": "models",
             "category": "dataviz",
             "elo": 1284,
-            "win_rate": 51.1,
+            "win_rate": 51.2,
             "rank": 18
           },
           {
@@ -39501,14 +39644,14 @@
             "arena": "models",
             "category": "svg",
             "elo": 1213,
-            "win_rate": 47.8,
+            "win_rate": 47.9,
             "rank": 22
           },
           {
             "arena": "models",
             "category": "uicomponent",
             "elo": 1264,
-            "win_rate": 48.9,
+            "win_rate": 48.8,
             "rank": 32
           },
           {
@@ -39708,9 +39851,10 @@
       "max_completion_tokens": 131072,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000042",
-        "completion": "0.000003",
-        "input_cache_read": "0.000000085"
+        "prompt": "0.000000425",
+        "completion": "0.00000255",
+        "input_cache_read": "0.000000085",
+        "input_cache_write": "0.00000053125"
       },
       "benchmarks": {
         "design_arena": [],
@@ -39857,7 +40001,7 @@
           "tools": true,
           "pricing": {
             "prompt": "0.0000000893",
-            "completion": "0.0000022",
+            "completion": "0.00000235",
             "input_cache_read": "0.000000085",
             "discount": 0
           }
@@ -39952,7 +40096,7 @@
           "max_completion_tokens": 235929,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000248",
+            "prompt": "0.000000024",
             "completion": "0.00000435",
             "input_cache_read": "0.0000000198",
             "discount": 0
@@ -40638,16 +40782,16 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1079,
-            "win_rate": 37.1,
+            "elo": 1080,
+            "win_rate": 37.2,
             "rank": 64
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1184,
-            "win_rate": 42.2,
-            "rank": 60
+            "elo": 1185,
+            "win_rate": 42.3,
+            "rank": 59
           },
           {
             "arena": "models",
@@ -40874,9 +41018,9 @@
       "max_completion_tokens": 128000,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000825",
-        "completion": "0.00000033",
-        "input_cache_read": "0.000000020625",
+        "prompt": "0.000000132",
+        "completion": "0.000000528",
+        "input_cache_read": "0.000000033",
         "overrides": [
           {
             "utc_start": 0,
@@ -41019,9 +41163,9 @@
           "max_completion_tokens": 128000,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000825",
-            "completion": "0.00000033",
-            "input_cache_read": "0.000000020625",
+            "prompt": "0.000000132",
+            "completion": "0.000000528",
+            "input_cache_read": "0.000000033",
             "discount": 0,
             "overrides": [
               {
@@ -41112,9 +41256,9 @@
       "max_completion_tokens": 64000,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000007506",
-        "completion": "0.0000022509",
-        "input_cache_read": "0.0000000378",
+        "prompt": "0.000000834",
+        "completion": "0.000002501",
+        "input_cache_read": "0.000000042",
         "overrides": [
           {
             "utc_start": 0,
@@ -41184,9 +41328,9 @@
           "max_completion_tokens": 64000,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000007506",
-            "completion": "0.0000022509",
-            "input_cache_read": "0.0000000378",
+            "prompt": "0.000000834",
+            "completion": "0.000002501",
+            "input_cache_read": "0.000000042",
             "discount": 0,
             "overrides": [
               {
@@ -41323,23 +41467,23 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1106,
-            "win_rate": 34.2,
-            "rank": 58
+            "elo": 1102,
+            "win_rate": 33.7,
+            "rank": 60
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1210,
-            "win_rate": 42.2,
+            "win_rate": 42.1,
             "rank": 50
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1173,
-            "win_rate": 38.1,
-            "rank": 67
+            "elo": 1175,
+            "win_rate": 38.2,
+            "rank": 66
           },
           {
             "arena": "models",
@@ -41351,22 +41495,22 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1112,
-            "win_rate": 34,
+            "elo": 1113,
+            "win_rate": 34.1,
             "rank": 56
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1206,
-            "win_rate": 41.3,
+            "elo": 1204,
+            "win_rate": 41,
             "rank": 53
           },
           {
             "arena": "models",
             "category": "website",
-            "elo": 1228,
-            "win_rate": 44.2,
+            "elo": 1229,
+            "win_rate": 44.3,
             "rank": 48
           }
         ],
@@ -41483,23 +41627,23 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1106,
-            "win_rate": 34.2,
-            "rank": 58
+            "elo": 1102,
+            "win_rate": 33.7,
+            "rank": 60
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1210,
-            "win_rate": 42.2,
+            "win_rate": 42.1,
             "rank": 50
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1173,
-            "win_rate": 38.1,
-            "rank": 67
+            "elo": 1175,
+            "win_rate": 38.2,
+            "rank": 66
           },
           {
             "arena": "models",
@@ -41511,22 +41655,22 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1112,
-            "win_rate": 34,
+            "elo": 1113,
+            "win_rate": 34.1,
             "rank": 56
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1206,
-            "win_rate": 41.3,
+            "elo": 1204,
+            "win_rate": 41,
             "rank": 53
           },
           {
             "arena": "models",
             "category": "website",
-            "elo": 1228,
-            "win_rate": 44.2,
+            "elo": 1229,
+            "win_rate": 44.3,
             "rank": 48
           }
         ],
@@ -42348,8 +42492,8 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1081,
-            "win_rate": 37.8,
+            "elo": 1082,
+            "win_rate": 37.9,
             "rank": 63
           },
           {
@@ -42634,8 +42778,8 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1081,
-            "win_rate": 37.8,
+            "elo": 1082,
+            "win_rate": 37.9,
             "rank": 63
           },
           {
@@ -42781,16 +42925,16 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1273,
+            "elo": 1274,
             "win_rate": 50.4,
             "rank": 23
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1265,
-            "win_rate": 54.6,
-            "rank": 16
+            "elo": 1266,
+            "win_rate": 54.8,
+            "rank": 15
           },
           {
             "arena": "models",
@@ -42816,8 +42960,8 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1221,
-            "win_rate": 49.1,
+            "elo": 1222,
+            "win_rate": 49.2,
             "rank": 18
           },
           {
@@ -43041,7 +43185,7 @@
             "category": "asciiart",
             "elo": 1285,
             "win_rate": 57.7,
-            "rank": 9
+            "rank": 10
           },
           {
             "arena": "models",
@@ -43067,15 +43211,15 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1245,
-            "win_rate": 49.7,
+            "elo": 1244,
+            "win_rate": 49.6,
             "rank": 14
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1300,
-            "win_rate": 53.6,
+            "elo": 1297,
+            "win_rate": 53.1,
             "rank": 17
           },
           {
@@ -43289,9 +43433,9 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1247,
-            "win_rate": 44.4,
-            "rank": 37
+            "elo": 1250,
+            "win_rate": 44.8,
+            "rank": 36
           },
           {
             "arena": "models",
@@ -43595,9 +43739,9 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1229,
+            "elo": 1230,
             "win_rate": 50.8,
-            "rank": 36
+            "rank": 35
           },
           {
             "arena": "models",
@@ -43617,8 +43761,8 @@
             "arena": "models",
             "category": "dataviz",
             "elo": 1258,
-            "win_rate": 53.6,
-            "rank": 28
+            "win_rate": 53.7,
+            "rank": 29
           },
           {
             "arena": "models",
@@ -43630,14 +43774,14 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1176,
+            "elo": 1177,
             "win_rate": 50.5,
             "rank": 34
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1262,
+            "elo": 1263,
             "win_rate": 53.8,
             "rank": 33
           },
@@ -43758,8 +43902,8 @@
             "arena": "models",
             "category": "3d",
             "elo": 1260,
-            "win_rate": 54.3,
-            "rank": 27
+            "win_rate": 54.2,
+            "rank": 28
           },
           {
             "arena": "models",
@@ -43771,14 +43915,14 @@
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1273,
+            "elo": 1272,
             "win_rate": 52,
             "rank": 26
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1267,
+            "elo": 1266,
             "win_rate": 50.5,
             "rank": 26
           },
@@ -43792,15 +43936,15 @@
           {
             "arena": "models",
             "category": "svg",
-            "elo": 1179,
-            "win_rate": 48.3,
+            "elo": 1178,
+            "win_rate": 48.1,
             "rank": 33
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1259,
-            "win_rate": 51.8,
+            "elo": 1258,
+            "win_rate": 51.6,
             "rank": 34
           },
           {
@@ -43990,9 +44134,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000011",
+            "prompt": "0.000000115",
             "completion": "0.00000028",
-            "input_cache_read": "0.00000009",
+            "input_cache_read": "0.00000011",
             "discount": 0
           }
         },
@@ -44004,10 +44148,10 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000133",
-            "completion": "0.000000266",
-            "input_cache_read": "0.00000000266",
-            "discount": 0.05
+            "prompt": "0.000000118",
+            "completion": "0.000000252",
+            "input_cache_read": "0.0000000025",
+            "discount": 0
           }
         },
         {
@@ -44093,44 +44237,44 @@
           {
             "arena": "models",
             "category": "3d",
-            "elo": 1342,
-            "win_rate": 57.8,
+            "elo": 1343,
+            "win_rate": 57.9,
             "rank": 8
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1324,
-            "win_rate": 53.7,
+            "win_rate": 53.5,
             "rank": 6
           },
           {
             "arena": "models",
             "category": "dataviz",
-            "elo": 1334,
-            "win_rate": 59.2,
+            "elo": 1333,
+            "win_rate": 59.1,
             "rank": 7
           },
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1319,
+            "elo": 1321,
             "win_rate": 53.2,
             "rank": 11
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1347,
-            "win_rate": 59.5,
+            "elo": 1346,
+            "win_rate": 59.4,
             "rank": 6
           },
           {
             "arena": "models",
             "category": "website",
             "elo": 1319,
-            "win_rate": 52.2,
-            "rank": 6
+            "win_rate": 52,
+            "rank": 5
           }
         ],
         "artificial_analysis": {
@@ -45341,7 +45485,7 @@
             "arena": "models",
             "category": "3d",
             "elo": 1264,
-            "win_rate": 56,
+            "win_rate": 55.9,
             "rank": 25
           },
           {
@@ -45455,9 +45599,9 @@
           {
             "arena": "models",
             "category": "codecategories",
-            "elo": 1273,
+            "elo": 1274,
             "win_rate": 53.4,
-            "rank": 25
+            "rank": 24
           },
           {
             "arena": "models",
@@ -45796,9 +45940,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000008",
+        "prompt": "0.00000038",
         "completion": "0.00000349",
-        "input_cache_read": "0.000000075"
+        "input_cache_read": "0.00000026"
       },
       "benchmarks": {
         "design_arena": [
@@ -45868,15 +46012,15 @@
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1210,
-            "win_rate": 46.9,
-            "rank": 23
+            "elo": 1208,
+            "win_rate": 46.6,
+            "rank": 24
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1296,
-            "win_rate": 51.5,
+            "win_rate": 51.3,
             "rank": 14
           },
           {
@@ -45897,21 +46041,21 @@
             "arena": "models",
             "category": "svg",
             "elo": 1219,
-            "win_rate": 49.4,
+            "win_rate": 49.3,
             "rank": 19
           },
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1300,
+            "elo": 1301,
             "win_rate": 55.3,
             "rank": 16
           },
           {
             "arena": "models",
             "category": "website",
-            "elo": 1296,
-            "win_rate": 50.9,
+            "elo": 1295,
+            "win_rate": 50.6,
             "rank": 15
           }
         ],
@@ -46238,9 +46382,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000232",
-            "completion": "0.000003067",
-            "input_cache_read": "0.000000196",
+            "prompt": "0.000000248",
+            "completion": "0.000003179",
+            "input_cache_read": "0.000000166",
             "discount": 0
           }
         },
@@ -46295,8 +46439,8 @@
           "tools": true,
           "pricing": {
             "prompt": "0.000000064",
-            "completion": "0.0000035",
-            "input_cache_read": "0.0000000576",
+            "completion": "0.000008",
+            "input_cache_read": "0.000000064",
             "discount": 0
           }
         },
@@ -46364,9 +46508,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000008",
+            "prompt": "0.00000038",
             "completion": "0.00000349",
-            "input_cache_read": "0.000000075",
+            "input_cache_read": "0.00000026",
             "discount": 0
           }
         },
@@ -46403,12 +46547,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 943718,
+      "max_completion_tokens": 131072,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000022",
-        "completion": "0.00000339",
-        "input_cache_read": "0.000000176"
+        "prompt": "0.0000014",
+        "completion": "0.0000044",
+        "input_cache_read": "0.00000014"
       },
       "benchmarks": {
         "design_arena": [
@@ -46416,21 +46560,21 @@
             "arena": "models",
             "category": "3d",
             "elo": 1373,
-            "win_rate": 66,
+            "win_rate": 65.9,
             "rank": 5
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1217,
-            "win_rate": 46.2,
+            "elo": 1220,
+            "win_rate": 46.9,
             "rank": 20
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1319,
-            "win_rate": 56.3,
+            "win_rate": 56.1,
             "rank": 7
           },
           {
@@ -46443,8 +46587,8 @@
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1342,
-            "win_rate": 56.6,
+            "elo": 1340,
+            "win_rate": 55.9,
             "rank": 7
           },
           {
@@ -46457,8 +46601,8 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1331,
-            "win_rate": 58.5,
+            "elo": 1329,
+            "win_rate": 58.4,
             "rank": 9
           },
           {
@@ -46757,9 +46901,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000001",
-            "completion": "0.0000044",
-            "input_cache_read": "0.00000008",
+            "prompt": "0.00000005",
+            "completion": "0.000005",
+            "input_cache_read": "0.00000004",
             "discount": 0
           }
         },
@@ -46841,8 +46985,8 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000179",
-            "completion": "0.000003067",
+            "prompt": "0.00000019",
+            "completion": "0.000003179",
             "input_cache_read": "0.000000166",
             "discount": 0
           }
@@ -46931,6 +47075,20 @@
           }
         },
         {
+          "provider_name": "Reka",
+          "tag": "reka/fast",
+          "quantization": "unknown",
+          "context_length": 1000000,
+          "max_completion_tokens": 131072,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000133",
+            "completion": "0.0000044",
+            "input_cache_read": "0.000000196",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "Relace",
           "tag": "relace",
           "quantization": "unknown",
@@ -46938,9 +47096,9 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000008",
-            "completion": "0.0000024",
-            "input_cache_read": "0.00000006",
+            "prompt": "0.000000136",
+            "completion": "0.0000044",
+            "input_cache_read": "0.0000000898",
             "discount": 0
           }
         },
@@ -47024,7 +47182,7 @@
           "pricing": {
             "prompt": "0.00000022",
             "completion": "0.00000339",
-            "input_cache_read": "0.000000176",
+            "input_cache_read": "0.0000002",
             "discount": 0
           }
         },
@@ -47038,7 +47196,7 @@
           "pricing": {
             "prompt": "0.00000022",
             "completion": "0.00000339",
-            "input_cache_read": "0.000000176",
+            "input_cache_read": "0.0000002",
             "discount": 0
           }
         },
@@ -47126,7 +47284,7 @@
             "category": "svg",
             "elo": 1290,
             "win_rate": 57.1,
-            "rank": 9
+            "rank": 8
           },
           {
             "arena": "models",
@@ -47138,9 +47296,9 @@
           {
             "arena": "models",
             "category": "website",
-            "elo": 1279,
+            "elo": 1280,
             "win_rate": 48.5,
-            "rank": 22
+            "rank": 21
           }
         ],
         "artificial_analysis": {
@@ -47242,10 +47400,10 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000001275",
-            "completion": "0.000000425",
-            "input_cache_read": "0.0000000255",
-            "discount": 0.15
+            "prompt": "0.0000001125",
+            "completion": "0.000000375",
+            "input_cache_read": "0.0000000225",
+            "discount": 0.25
           }
         },
         {
@@ -47271,7 +47429,7 @@
           "tools": true,
           "pricing": {
             "prompt": "0.0000001",
-            "completion": "0.0000004",
+            "completion": "0.000001",
             "input_cache_read": "0.00000004",
             "discount": 0
           }
@@ -47368,9 +47526,9 @@
           "max_completion_tokens": 262144,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000034",
+            "prompt": "0.000000044",
             "completion": "0.0000006",
-            "input_cache_read": "0.00000003",
+            "input_cache_read": "0.000000043",
             "discount": 0
           }
         },
@@ -47466,9 +47624,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000003536",
+            "prompt": "0.00000004576",
             "completion": "0.00000065",
-            "input_cache_read": "0.00000003185",
+            "input_cache_read": "0.00000004576",
             "discount": 0
           }
         },
@@ -47501,6 +47659,19 @@
           }
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 943717,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000015",
+            "completion": "0.0000005",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "Reka",
           "tag": "reka",
           "quantization": "unknown",
@@ -47522,9 +47693,9 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000272",
+            "prompt": "0.0000000352",
             "completion": "0.0000005",
-            "input_cache_read": "0.0000000245",
+            "input_cache_read": "0.0000000352",
             "discount": 0
           }
         },
@@ -47696,7 +47867,7 @@
             "category": "svg",
             "elo": 1290,
             "win_rate": 57.1,
-            "rank": 9
+            "rank": 8
           },
           {
             "arena": "models",
@@ -47708,9 +47879,9 @@
           {
             "arena": "models",
             "category": "website",
-            "elo": 1279,
+            "elo": 1280,
             "win_rate": 48.5,
-            "rank": 22
+            "rank": 21
           }
         ],
         "artificial_analysis": {
@@ -47852,21 +48023,21 @@
             "arena": "models",
             "category": "3d",
             "elo": 1373,
-            "win_rate": 66,
+            "win_rate": 65.9,
             "rank": 5
           },
           {
             "arena": "models",
             "category": "asciiart",
-            "elo": 1217,
-            "win_rate": 46.2,
+            "elo": 1220,
+            "win_rate": 46.9,
             "rank": 20
           },
           {
             "arena": "models",
             "category": "codecategories",
             "elo": 1319,
-            "win_rate": 56.3,
+            "win_rate": 56.1,
             "rank": 7
           },
           {
@@ -47879,8 +48050,8 @@
           {
             "arena": "models",
             "category": "gamedev",
-            "elo": 1342,
-            "win_rate": 56.6,
+            "elo": 1340,
+            "win_rate": 55.9,
             "rank": 7
           },
           {
@@ -47893,8 +48064,8 @@
           {
             "arena": "models",
             "category": "uicomponent",
-            "elo": 1331,
-            "win_rate": 58.5,
+            "elo": 1329,
+            "win_rate": 58.4,
             "rank": 9
           },
           {
@@ -48114,7 +48285,7 @@
             "arena": "models",
             "category": "uicomponent",
             "elo": 1220,
-            "win_rate": 48.7,
+            "win_rate": 48.6,
             "rank": 47
           },
           {
