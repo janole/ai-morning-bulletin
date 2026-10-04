@@ -2,8 +2,11 @@ name: GPT-6 Astra
 # "Astra" is the archive's short name from August on, before OpenAI added "GPT-6"; it stays
 # here, so Astra 6.1 (2026-09-29) gets only its full name if it is ever seeded.
 # "Pro" is a reasoning mode and "Ultrafast" a service tier of this model, not other weights:
-# OpenAI's reasoning guide says pro mode "is not a separate model".
-aliases: [Astra, gpt-6-astra, GPT-6 Astra Pro, GPT-6 Astra Ultrafast]
+# OpenAI's reasoning guide says pro mode "is not a separate model". "Astra for Law" is the
+# same model "configured" for legal work: OpenAI's Sep 17 post says it combines GPT-6 Astra
+# with settings, tools and context, and its model index lists no such model. An alias, not
+# a variant.
+aliases: [Astra, gpt-6-astra, GPT-6 Astra Pro, GPT-6 Astra Ultrafast, GPT-6 Astra for Law, Astra for Law]
 maker: openai
 line: gpt-astra
 variant_of: none

@@ -195,7 +195,7 @@ function report({ benchmarks, editions, editionsWithTable, rows }, clusters)
         "",
         "## Not one model",
         "",
-        "Chips, results, families and roundup rows that sat in the table. The registry should not get an id for these; a `family` entry is a hint for `line`, not a model.",
+        "Chips, results, families, roundup rows and misreadings that sat in the table. The registry should not get an id for these; a `family` entry is a hint for `line`, not a model.",
         "",
         "| Entry | Kind | Rows | First | Last |",
         "|---|---|--:|---|---|",

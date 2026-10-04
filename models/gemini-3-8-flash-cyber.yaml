@@ -1,0 +1,42 @@
+name: Gemini 3.8 Flash Cyber
+aliases: []
+maker: google
+# Follows gemini-3-5-flash-cyber: in its base model's line, but `variant_of` keeps it from
+# counting as a release in that line.
+line: gemini-flash
+# Google says the two releases are "powered by the same foundational intelligence" as
+# Gemini 3.8 Flash; it does not use the word fine-tuned, as it did for 3.5 Flash Cyber.
+variant_of: gemini-3-8-flash
+tier: other
+# Access only through the Fairwind Program (650+ partners who agree to operating standards);
+# no public API. Google's models page, read 2026-10-04, still lists no Cyber model.
+status: gated
+announced: 2026-09-02
+released: none
+# Neither post says how the model is delivered beyond "an organization's secure cloud
+# environment".
+open_weights: unknown
+context: unknown
+max_output: unknown
+modalities: unknown
+tool_use: unknown
+# No price published; partner-only access, so this is left `unknown` rather than `none`.
+pricing: unknown
+# Google reports CyberGym, CWE-Bench and Gray Swan; none is in the benchmark table.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Gemini 3.8 Flash and 3.8 Flash Cyber
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
+    publisher: Google
+    kind: primary
+    date: 2026-09-02
+    supports: [name, announced, status, released]
+    note: "\"Gemini 3.8 Flash Cyber: our most capable cybersecurity model ... available to trusted defenders through our new Fairwind Program.\" Both releases \"are powered by the same foundational intelligence\"."
+  - title: Fairwind Program
+    url: https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/
+    publisher: Google
+    kind: primary
+    date: 2026-09-02
+    supports: [status, released]
+    note: "Staged access for governments, critical infrastructure operators and core technology platforms; participants limit access to internal security teams; \"more than 650 participating partners globally\". No public availability, no pricing."

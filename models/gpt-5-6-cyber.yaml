@@ -1,0 +1,51 @@
+name: GPT-5.6-Cyber
+# OpenAI writes it both ways: "GPT-5.6-Cyber" in the launch post, "GPT-5.6 Cyber" in the API
+# model index and changelog. The archive uses the hyphenated form, which is the name here.
+aliases: [gpt-5.6-cyber, GPT-5.6 Cyber]
+maker: openai
+# A variant sits in its base model's line and is not counted as a release there.
+line: gpt-sol
+# OpenAI: "basiert auf GPT-5.6 Sol" ("built on GPT-5.6 Sol") and trained further for
+# specialised cybersecurity tasks, so different weights, not a tier or mode of Sol.
+variant_of: gpt-5-6-sol
+tier: other
+# Only through Daybreak Red, which needs separate approval on top of Daybreak access.
+status: gated
+# OpenAI's two first-party dates disagree. The API changelog lists gpt-5.6-cyber under an
+# Aug 7 entry, while the launch post that introduces the model is dated Aug 10, the day
+# the press reported it. Nothing read here settles which one was public first.
+announced: unknown
+released: none
+open_weights: false
+# 400,000 total, of which at most 272,000 input. Amazon Bedrock serves it at 272K.
+context: 400000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 12.5, out: 75, cached: 1.25 }
+# The launch post's figures (95.0% of advanced cyber requests completed, ExploitGym) are
+# not in the contract's benchmark set.
+benchmarks: []
+strengths: []
+sources:
+  - title: GPT-5.6 Cyber model page
+    url: https://developers.openai.com/api/docs/models/gpt-5.6-cyber
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: [status, released, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "\"This model requires separate approval and provisioning, you can apply to join the Daybreak program\". Context 400,000, max input 272,000, max output 128,000; text and image in, text out; function calling; $12.50 in / $1.25 cached / $75 out. Responses API only; no weights offered."
+  - title: Daybreak ausbauen, während das Zeitfenster zur Cyberabwehr schrumpft
+    url: https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/
+    publisher: OpenAI
+    kind: primary
+    date: 2026-08-10
+    supports: [name, status, released]
+    note: "Read in the German edition openai.com serves to a browser (English title: Expanding Daybreak as the Cyber Defense Window Narrows). \"Außerdem führen wir GPT-5.6-Cyber ein, das über Daybreak Red verfügbar ist. Es basiert auf GPT-5.6 Sol\"; Daybreak Red is access for approved defenders."
+  - title: API changelog
+    url: https://developers.openai.com/api/docs/changelog
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: []
+    note: "Aug 7 entry tagged gpt-5.6-cyber: \"Daybreak Red provides separately approved access to purpose-trained models such as GPT-5.6 Cyber\". See the comment on announced."

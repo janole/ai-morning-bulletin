@@ -1,0 +1,63 @@
+name: Gemini 3 Flash
+aliases: [gemini-3-flash-preview, Gemini 3 Flash Preview]
+maker: google
+line: gemini-flash
+variant_of: none
+tier: frontier-lab
+# The archive (2026-08-01, 2026-08-03) calls it deprecated on Jul 31, but that was GitHub
+# retiring it from Copilot, not Google. Google's own docs still serve it as a preview with
+# "No shutdown date announced", so it is `preview`, not `deprecated`.
+status: preview
+announced: 2025-12-17
+released: 2025-12-17
+open_weights: false
+context: 1048576
+max_output: 65536
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+pricing: { in: 0.5, out: 3, cached: 0.05 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Gemini API release notes
+    url: https://ai.google.dev/gemini-api/docs/changelog
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [announced, released]
+    note: "December 17, 2025: \"Launched Gemini 3 Flash Preview, gemini-3-flash-preview\". A public preview in the Gemini API from that day."
+  - title: Gemini 3 Flash model page
+    url: https://ai.google.dev/gemini-api/docs/models/gemini-3-flash-preview
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [status, open_weights, context, max_output, modalities, tool_use]
+    note: "Versions: \"Preview: gemini-3-flash-preview\"; input limit 1,048,576, output 65,536; function calling supported. API-only, no downloadable weights. Page last updated 2026-08-18."
+  - title: Gemini models
+    url: https://ai.google.dev/gemini-api/docs/models
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [name]
+    note: "Listed as \"Gemini 3 Flash\" (model code gemini-3-flash-preview)."
+  - title: Gemini deprecations
+    url: https://ai.google.dev/gemini-api/docs/deprecations
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [status]
+    note: "Preview models table: gemini-3-flash-preview, released December 17, 2025, \"No shutdown date announced\", recommended replacement gemini-3.6-flash."
+  - title: Gemini API pricing
+    url: https://ai.google.dev/gemini-api/docs/pricing
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [pricing]
+    note: "Standard paid tier: $0.50 in (text/image/video; audio $1.00), $3.00 out incl. thinking, $0.05 cached (audio $0.10) plus $1.00 per 1M tokens per hour storage. Described as \"Our legacy Flash model\"."
+  - title: Gemini 2.5 Pro and Gemini 3 Flash deprecated
+    url: https://github.blog/changelog/2026-07-31-gemini-2-5-pro-and-gemini-3-flash-deprecated/
+    publisher: GitHub
+    kind: press
+    date: 2026-07-31
+    supports: []
+    note: "Deprecation in GitHub Copilot only, with Gemini 3.6 Flash as the suggested alternative; not a retirement by Google. Cited because the archive's \"deprecated\" row rests on it."

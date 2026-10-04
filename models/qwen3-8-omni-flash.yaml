@@ -1,0 +1,62 @@
+name: Qwen3.8-Omni-Flash
+# The archive also writes "Qwen 3.8 Omni Flash" (Sep 18-19). The Realtime model launched in
+# the same post is served under its own id (qwen3.8-omni-flash-realtime), so it is not an alias.
+aliases: [qwen3.8-omni-flash, Qwen 3.8 Omni Flash]
+maker: alibaba
+# Qwen's omni models are not a tracked line.
+line: none
+variant_of: none
+# A general-purpose "native omnimodal" model: Qwen reports coding, agent and text results
+# alongside the audio-visual ones.
+tier: frontier-lab
+status: ga
+announced: 2026-09-18
+released: 2026-09-18
+# The launch post lists what it open-sources (Qwen-Live Harness, Qwen-MM-Plugins parts) and the
+# model is not among them; Alibaba serves it by API only.
+open_weights: false
+# Alibaba's own page says "1M tokens" (max input 991,808 non-thinking, 983,616 thinking);
+# the integer comes from the Alibaba endpoint in the OpenRouter snapshot.
+context: 1000000
+max_output: 131072
+modalities: { in: [text, image, audio, video], out: [text] }
+tool_use: true
+# The International (Singapore) deployment; Alibaba's other regions list it lower.
+pricing: { in: 0.15, out: 0.47, cached: 0.016 }
+benchmarks:
+  - name: swe-bench-pro
+    score: "63.3"
+    harness: Claude Code harness, temp 1.0, top_p 0.95, 256K context; on Qwen's corrected task set
+    reported_by: vendor
+    date: 2026-09-18
+    url: https://qwen.ai/blog?id=qwen3.8-omni-flash
+strengths: []
+sources:
+  - title: "Qwen3.8-Omni-Flash: Omni Senses. Agentic Delivery."
+    url: https://qwen.ai/blog?id=qwen3.8-omni-flash
+    publisher: Qwen
+    kind: primary
+    date: 2026-09-18
+    supports: [name, announced, released, open_weights]
+    note: "\"Today, we are launching Qwen3.8-Omni-Flash, our next-generation native omnimodal model\"; \"now available on the Qianwen AI Platform: Text, image, audio, and video inputs with a 1M-token context window.\""
+  - title: Qwen3.8-Omni-Flash
+    url: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash
+    publisher: Alibaba Cloud
+    kind: primary
+    date: 2026-10-04
+    supports: [max_output, modalities, tool_use]
+    note: "Input text, images, audio and video; output text. \"Supports custom tool calling\". Context window \"1M tokens\"; maximum output 131072 tokens."
+  - title: Model Studio model pricing
+    url: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    publisher: Alibaba Cloud
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "qwen3.8-omni-flash, International (Singapore): USD 0.15 input, 0.016 cache-hit input, 0.47 output per 1M tokens. Chinese mainland and Global deployments: 0.113 / 0.014 / 0.382."
+  - title: OpenRouter snapshot
+    url: data/snapshots/openrouter.json
+    publisher: OpenRouter
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context]
+    note: "qwen/qwen3.8-omni-flash, Alibaba endpoint: context_length 1000000."

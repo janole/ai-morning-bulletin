@@ -54,6 +54,11 @@ export const NOT_A_MODEL = {
     "nemotron": "family",
     "gpt 5.6": "family",
     "apple china model": "unnamed",
+    // Models the archive invented by misreading a list. Google's 2026-09-01 changelog says
+    // "Gemini 3.7 Flash, 3.6 Flash and 3.5 Flash-Lite"; its only 3.8 Flash-Lite is the TTS model.
+    "gemini 3.6 flash lite": "misreading",
+    "gemini 3.7 flash lite": "misreading",
+    "gemini 3.8 flash lite": "misreading",
 };
 
 /** A row's cells, trimmed, or null when the line is not a table body row. */

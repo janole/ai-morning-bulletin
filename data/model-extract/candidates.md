@@ -6,11 +6,11 @@ Nothing here is published or read by the site. It is the input to `contract` and
 ## Counts
 
 - **725 rows** in 89 of 89 editions.
-- **217 distinct model-cell strings**, which become **157 clusters**: 141 models and 16 entries that are not one model.
+- **217 distinct model-cell strings**, which become **157 clusters**: 138 models and 19 entries that are not one model.
 - **73 distinct maker strings.**
 - **78 rows name more than one model** (split here; counted once per model).
 - **72 rows give a `$in/$out` price**, 37 mention context. Specs cannot be harvested from the archive.
-- **60 models appear in the last 30 editions** — the `seed` scope before the frontier filter.
+- **59 models appear in the last 30 editions** — the `seed` scope before the frontier filter.
 
 The plan measured 719 rows in 87 editions. The difference is 2026-09-26, whose table is the only one with no bold in the Model cell: its 5 rows are real and counted here.
 
@@ -128,10 +128,7 @@ Sorted by rows. **Maker** is the most frequent maker string; the alternatives ar
 | Flux 3 X Mimic | Black Forest Labs | 1 | 1 | 2026-07-27 | 2026-07-27 | Flux 3 X Mimic (1) |  |
 | Fugu Ultra | Sakana AI | 1 | 1 | 2026-07-08 | 2026-07-08 | Fugu Ultra (1) |  |
 | Gemini 3.5 Flash | Google | 1 | 1 | 2026-07-08 | 2026-07-08 | Gemini 3.5 Flash (1) |  |
-| Gemini 3.6 Flash-Lite | Google | 1 | 1 | 2026-09-02 | 2026-09-02 | Gemini 3.6 Flash-Lite (1) |  |
-| Gemini 3.7 Flash-Lite | Google | 1 | 1 | 2026-09-02 | 2026-09-02 | Gemini 3.7 Flash-Lite (1) |  |
 | Gemini 3.8 Flash Cyber | Google | 1 | 1 | 2026-09-03 | 2026-09-03 | Gemini 3.8 Flash Cyber (1) |  |
-| Gemini 3.8 Flash-Lite | Google | 1 | 1 | 2026-09-24 | 2026-09-24 | Gemini 3.8 Flash-Lite (1) |  |
 | Gemini 3.8 Live Extended Thinking | Google | 1 | 1 | 2026-09-16 | 2026-09-16 | Gemini 3.8 Live Extended Thinking (1) |  |
 | Gemini Robotics ER 2 | Google DeepMind | 1 | 1 | 2026-07-31 | 2026-07-31 | Gemini Robotics ER 2 (1) |  |
 | GPT-5.6-Cyber | OpenAI | 1 | 1 | 2026-09-27 | 2026-09-27 | GPT-5.6-Cyber (1) |  |
@@ -172,7 +169,7 @@ Sorted by rows. **Maker** is the most frequent maker string; the alternatives ar
 
 ## Not one model
 
-Chips, results, families and roundup rows that sat in the table. The registry should not get an id for these; a `family` entry is a hint for `line`, not a model.
+Chips, results, families, roundup rows and misreadings that sat in the table. The registry should not get an id for these; a `family` entry is a hint for `line`, not a model.
 
 | Entry | Kind | Rows | First | Last |
 |---|---|--:|---|---|
@@ -186,6 +183,9 @@ Chips, results, families and roundup rows that sat in the table. The registry sh
 | Apple China model | unnamed | 1 | 2026-08-15 | 2026-08-15 |
 | Claude enzyme discovery | result | 1 | 2026-09-25 | 2026-09-25 |
 | DeepSeek | family | 1 | 2026-07-23 | 2026-07-23 |
+| Gemini 3.6 Flash-Lite | misreading | 1 | 2026-09-02 | 2026-09-02 |
+| Gemini 3.7 Flash-Lite | misreading | 1 | 2026-09-02 | 2026-09-02 |
+| Gemini 3.8 Flash-Lite | misreading | 1 | 2026-09-24 | 2026-09-24 |
 | HC1 | chip | 1 | 2026-08-07 | 2026-08-07 |
 | Huawei Peerium | chip | 1 | 2026-09-19 | 2026-09-19 |
 | Nemotron | family | 1 | 2026-08-23 | 2026-08-23 |

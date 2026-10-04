@@ -1,0 +1,51 @@
+name: Qwen3.5-122B-A10B
+# The archive's one mention (2026-07-12) is the row "Qwen 3.6 / Qwen3.5-122B".
+aliases: [qwen3.5-122b-a10b, Qwen3.5-122B]
+maker: alibaba
+# The contract leaves sized Qwen releases unplaced.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+# Qwen's repository news log; Hugging Face also created the repo that day. The Qwen3.5 blog
+# post (Feb 15) covers only the 397B-A17B model.
+announced: 2026-02-24
+released: 2026-02-24
+open_weights: true
+# 262,144 natively, extensible to 1,010,000 per the card.
+context: 262144
+# models.dev and OpenRouter say 65,536, but the card recommends output lengths up to 81,920
+# for hard problems, so that figure is a serving limit, not the model's.
+max_output: unknown
+# The card describes a language model with a vision encoder, with image and video results.
+# models.dev also lists audio input, which no Qwen page read here supports.
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+# Alibaba Cloud lists no cached-input price for it.
+pricing: { in: 0.4, out: 3.2, cached: unknown }
+# The card publishes SWE-bench Verified 72.0, Terminal Bench 2 49.4 and OSWorld-Verified 58.0
+# with no harness notes for any of them, so none is recorded.
+benchmarks: []
+strengths: []
+sources:
+  - title: Qwen3.5-122B-A10B model card
+    url: https://huggingface.co/Qwen/Qwen3.5-122B-A10B
+    publisher: Qwen
+    kind: primary
+    date: 2026-10-04
+    supports: [name, status, open_weights, context, modalities, tool_use]
+    note: "Apache-2.0. \"Causal Language Model with Vision Encoder\"; \"Context Length: 262,144 natively and extensible up to 1,010,000 tokens.\" Tool calling documented through Qwen-Agent and the qwen3_coder tool-call parser."
+  - title: QwenLM/Qwen3.8 repository news
+    url: https://github.com/QwenLM/Qwen3.8
+    publisher: Qwen
+    kind: primary
+    date: 2026-10-04
+    supports: [announced, released]
+    note: "\"2026-02-24: Qwen3.5-122B-A10B, Qwen3.5-35B-A3B, and Qwen3.5-27B are released.\" github.com/QwenLM/Qwen3.5 redirects here."
+  - title: Model Studio model pricing
+    url: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    publisher: Alibaba Cloud
+    kind: primary
+    date: 2026-10-04
+    supports: [pricing]
+    note: "qwen3.5-122b-a10b, International: $0.4 input, $3.2 output per 1M tokens (0 to 256K input, thinking and non-thinking alike). Chinese mainland and Global deployments are tiered from $0.115 / $0.917."

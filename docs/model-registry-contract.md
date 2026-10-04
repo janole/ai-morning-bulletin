@@ -161,7 +161,8 @@ cycle is measured in. See **Lines**.
 
 The id of the model this one is a variant of, or `none`. A variant is a model shipped
 alongside or after a base model as a specialisation of it, rather than as a new
-generation: `Gemini 3.5 Flash Cyber` (fine-tuned from 3.5 Flash), `GPT-6 Astra for Law`. A
+generation: `Gemini 3.5 Flash Cyber` (fine-tuned from 3.5 Flash), `GPT-5.6-Cyber` (trained
+further from GPT-5.6 Sol). A
 variant gets its own file because it can have its own price and status, but it is not a
 release event in its line.
 
@@ -405,7 +406,7 @@ a line is an edit to this table.
 | `claude-sonnet` | anthropic | Claude Sonnet 5, 5.5 |
 | `gemini-pro` | google | Gemini 2.5 Pro, Gemini 3.5 Pro |
 | `gemini-flash` | google | Gemini 3 Flash, 3.5 Flash, 3.6 Flash, 3.7 Flash, 3.8 Flash |
-| `gemini-flash-lite` | google | Gemini 3.5, 3.6, 3.7 and 3.8 Flash-Lite |
+| `gemini-flash-lite` | google | Gemini 3.1 and 3.5 Flash-Lite (the archive's 3.6, 3.7 and 3.8 Flash-Lite do not exist) |
 | `gemma` | google | Gemma 4 26B |
 | `grok` | xai | Grok 4.5, 4.6, 4.7 |
 | `muse-spark` | meta | Muse Spark 1.1, 1.2, 1.3 |
