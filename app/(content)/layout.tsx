@@ -47,7 +47,9 @@ export const metadata: Metadata = {
  */
 export default async function ContentLayout({ children }: { children: ReactNode })
 {
-    const pageMap = await getPageMap();
+    // `/models/` stays out of the bulletin's navigation until it is announced: every route
+    // in `app/` lands in this page map, and from there in every bulletin page.
+    const pageMap = (await getPageMap()).filter((item) => !("route" in item && item.route.startsWith("/models")));
 
     // The theme validates these as URLs: an empty `site.repository` fails the build
     // with a digest-only "error in the Server Components render".

@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 
 import { finding, parseArgv } from "./doctor.mjs";
-import { keyOf, modelNames, NOT_A_MODEL, tableRows } from "./extract-models.mjs";
+import { keyOf, modelNames, normalize, NOT_A_MODEL, resolver, tableRows } from "./model-names.mjs";
 import { MAKERS } from "./snapshot-models.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -104,13 +104,6 @@ const STRENGTH_BUDGET = 140;
 const STRENGTHS_MAX = 2;
 const STATUS_MAX_AGE_DAYS = 30;
 
-/** Fold a name, id or alias into one comparable form: lower-case, punctuation runs to `-`. */
-export function normalize(name)
-{
-    return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-/** Parse one model file; YAML that does not parse, or is not a mapping, is an error. */
 export function readModel(source)
 {
     try
@@ -523,22 +516,6 @@ export function checkRegistry(models)
 export function frontierLines(models)
 {
     return new Set([...models.values()].filter((model) => model.tier === "frontier" && model.line !== "none").map((model) => model.line));
-}
-
-/** The name resolver: every normalized id, name and alias, mapped to its id. */
-export function resolver(models)
-{
-    const map = new Map();
-
-    for (const [id, model] of models)
-    {
-        for (const name of [id, model.name, ...(Array.isArray(model.aliases) ? model.aliases : [])])
-        {
-            if (typeof name === "string" && !map.has(normalize(name))) map.set(normalize(name), id);
-        }
-    }
-
-    return map;
 }
 
 /** Names in an edition's "Models on the move" table that resolve to no id. Non-models are skipped. */

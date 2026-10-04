@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, frontierLines, readModel, resolver, unresolvedNames } from "./doctor-models.mjs";
+import { checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, frontierLines, readModel, unresolvedNames } from "./doctor-models.mjs";
+import { resolver } from "./model-names.mjs";
 
 type Finding = { check: string; level: string; message: string };
 type Model = Record<string, unknown>;

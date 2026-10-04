@@ -297,7 +297,9 @@ These cost real time to rediscover. Do not "clean them up".
 Every surface renders the Swiss theme. What separates the three route groups is which
 shell wraps it, not which design they use.
 
-- `app/(site)/` — the front page at `/` and the archive at `/archive/`. Its layout owns the
+- `app/(site)/` — the front page at `/`, the archive at `/archive/`, and the model registry at
+  `/models/` and `/models/<id>/`, which is unlinked for now: `app/(content)/layout.tsx` filters it
+  out of the bulletin page map, and nothing else points at it. Its layout owns the
   colophon and renders the shared masthead; both pages wanted the same ones.
 - `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs` dressed in Swiss.
   **These carry Nextra's own navbar, not `app/masthead.tsx`** — a change to the site's
@@ -333,6 +335,9 @@ shell wraps it, not which design they use.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
 - `scripts/doctor-models.mjs` — `pnpm run doctor:models`: checks `models/*.yaml` against
   `docs/model-registry-contract.md`, whose "What `doctor:models` checks" section is its spec.
+- `scripts/model-names.mjs` — the pure half of reading model names out of a bulletin table
+  (rows, keys, the name resolver), shared by both model scripts and the site's `/models/` pages,
+  which cannot bundle a script that shells out to git.
 - `scripts/extract-models.mjs` — one-off: parses every "Models on the move" row into
   `data/model-extract/` (rows plus a proposed canonical model list) for the models
   registry. Nothing the site builds reads it.

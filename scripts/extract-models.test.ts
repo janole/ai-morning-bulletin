@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { keyOf, modelNames } from "./extract-models.mjs";
+import { keyOf, modelNames } from "./model-names.mjs";
 
 describe("modelNames", () =>
 {

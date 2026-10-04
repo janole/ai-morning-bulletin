@@ -61,11 +61,13 @@ dropped, so a day's diff shows only real changes.
 | `/articles/<slug>` | One article |
 | `/articles/<slug>/article.md` | That article's markdown, verbatim from `articles/` |
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
+| `/models/` | The model registry as one table — **unlinked for now**: no masthead entry, kept out of the bulletin navigation and the search index |
+| `/models/<id>/` | One model's spec sheet, every value footnoted to its source in `models/<id>.yaml` |
 
-The five HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
+The seven HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.
 
-Four of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
+Six of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
 into a disclosure menu. The bulletin pages are the exception: they carry Nextra's own
 navbar, so a change to the site header does not reach them.
 
