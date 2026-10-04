@@ -85,9 +85,8 @@ were not established.
 ## Proposed presentation for this site
 
 Keep the Swiss masthead, typography, grid, rules and scheme tokens. Borrow interaction
-patterns rather than a site's visual skin. Browser screenshot capture was unavailable in
-this session; these recommendations come from inspected page content and controls, not
-pixel-level visual inspection.
+patterns rather than a site's visual skin. These recommendations come from inspected
+page content and controls; a full visual review of all four references is still pending.
 
 The index's main job is to let a reader choose what to compare without losing the model
 identity, provenance or price units. Keep one model row by default, with evaluation
