@@ -1369,6 +1369,60 @@
     border-color: var(--rule-strong);
 }
 
+/* A deprecated model stays listed, so a mention in an old edition still lands somewhere, but
+   it recedes: the whole row takes the muted ink, the name included. */
+.modelTable tbody tr[data-status="deprecated"]
+{
+    color: var(--ink-muted);
+}
+
+/* Open weights, as a switch drawn in the theme's own terms: a square track and a square
+   knob, no rounding and no colour. On is solid ink with the knob at the right; off is a
+   hairline in the muted ink with the knob at the left, so a column of them reads at a glance. */
+.modelSwitch
+{
+    position: relative;
+    display: inline-block;
+    width: 2rem;
+    height: 1rem;
+    border: var(--hairline) solid var(--ink-muted);
+    vertical-align: middle;
+}
+
+.modelSwitch::after
+{
+    content: "";
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    background: var(--ink-muted);
+}
+
+.modelSwitch[data-on="true"]
+{
+    border-color: currentColor;
+    background: currentColor;
+}
+
+.modelSwitch[data-on="true"]::after
+{
+    left: auto;
+    right: 2px;
+    background: var(--paper);
+}
+
+.visuallyHidden
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* ---- model page ---------------------------------------------------------- */
 
 .specSection

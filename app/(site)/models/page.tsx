@@ -13,12 +13,23 @@ export const metadata: Metadata = {
     description: "The models the bulletin tracks, with every specification sourced field by field.",
 };
 
-/** The In / out cell: two prices, or one `none` for a model nobody sells by the token. */
-function inOut(model: Model): string
+/**
+ * Open weights as a switch rather than a word: a column of Yes and No reads as text to be
+ * read, a column of switches as a state to be scanned. It is not a control, so it is a
+ * plain span whose words are kept for screen readers; an unsourced value stays the dash.
+ */
+function WeightsSwitch({ value }: { value: Model["open_weights"] })
 {
-    const [input, output] = [price(model, "in"), price(model, "out")];
+    if (typeof value !== "boolean")
+    {
+        return <span className={styles.notSourced}>{NOT_SOURCED}</span>;
+    }
 
-    return input === "none" && output === "none" ? "none" : `${formatPrice(input)} / ${formatPrice(output)}`;
+    return (
+        <span className={styles.modelSwitch} data-on={value}>
+            <span className={styles.visuallyHidden}>{formatFlag(value)}</span>
+        </span>
+    );
 }
 
 /**
@@ -64,13 +75,14 @@ export default function ModelsPage()
                                 <th scope="col">Status</th>
                                 <th scope="col">Released</th>
                                 <th className={styles.numeric} scope="col">Context</th>
-                                <th className={styles.numeric} scope="col">In / out</th>
+                                <th className={styles.numeric} scope="col">In</th>
+                                <th className={styles.numeric} scope="col">Out</th>
                                 <th scope="col">Open weights</th>
                             </tr>
                         </thead>
                         <tbody>
                             {models.map((model) => (
-                                <tr key={model.id}>
+                                <tr data-status={model.status} key={model.id}>
                                     <th scope="row">
                                         <Link className={styles.modelName} href={`/models/${model.id}/`}>{model.name}</Link>
                                         {model.variant_of !== "none" && (
@@ -81,8 +93,9 @@ export default function ModelsPage()
                                     <td><span className={styles.modelStatus} data-status={model.status}>{statusLabel(model.status)}</span></td>
                                     <td className={styles.tabular}>{formatDay(model.released)}</td>
                                     <td className={styles.numeric}>{formatTokensShort(model.context)}</td>
-                                    <td className={styles.numeric}>{inOut(model)}</td>
-                                    <td>{formatFlag(model.open_weights)}</td>
+                                    <td className={styles.numeric}>{formatPrice(price(model, "in"))}</td>
+                                    <td className={styles.numeric}>{formatPrice(price(model, "out"))}</td>
+                                    <td><WeightsSwitch value={model.open_weights} /></td>
                                 </tr>
                             ))}
                         </tbody>
