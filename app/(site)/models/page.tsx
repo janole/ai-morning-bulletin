@@ -73,12 +73,12 @@ export default function ModelsPage()
                             <tr>
                                 <th scope="col">Model</th>
                                 <th scope="col">Maker</th>
-                                <th scope="col">Status</th>
+                                <th className={styles.center} scope="col">Status</th>
                                 <th scope="col">Released</th>
                                 <th className={styles.numeric} scope="col">Context</th>
                                 <th className={styles.numeric} scope="col">In</th>
                                 <th className={styles.numeric} scope="col">Out</th>
-                                <th scope="col">Open weights</th>
+                                <th className={styles.end} scope="col">Open weights</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -91,12 +91,12 @@ export default function ModelsPage()
                                         )}
                                     </th>
                                     <td>{MAKER_NAMES[model.maker] ?? model.maker}</td>
-                                    <td><span className={styles.modelStatus} data-status={model.status}>{statusLabel(model.status)}</span></td>
+                                    <td className={styles.center}><span className={styles.modelStatus} data-status={model.status}>{statusLabel(model.status)}</span></td>
                                     <td className={styles.tabular}>{formatDay(model.released)}</td>
                                     <td className={styles.numeric}>{formatTokensShort(model.context)}</td>
                                     <td className={styles.numeric}>{formatPrice(price(model, "in"))}</td>
                                     <td className={styles.numeric}>{formatPrice(price(model, "out"))}</td>
-                                    <td><WeightsMark value={model.open_weights} /></td>
+                                    <td className={styles.end}><WeightsMark value={model.open_weights} /></td>
                                 </tr>
                             ))}
                         </tbody>
