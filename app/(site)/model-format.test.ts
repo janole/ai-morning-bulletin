@@ -15,8 +15,15 @@ describe("formatTokensShort", () =>
     {
         expect(formatTokensShort(1000000)).toBe("1M");
         expect(formatTokensShort(256000)).toBe("256K");
-        expect(formatTokensShort(1050000)).toBe("1.05M");
-        expect(formatTokensShort(1024000)).toBe("1.02M");
+    });
+
+    it("truncates to one decimal, so a limit its maker calls 1M never reads larger or finer", () =>
+    {
+        expect(formatTokensShort(1050000)).toBe("1M");
+        expect(formatTokensShort(1024000)).toBe("1M");
+        expect(formatTokensShort(1500000)).toBe("1.5M");
+        expect(formatTokensShort(2097152)).toBe("2M");
+        expect(formatTokensShort(400000)).toBe("400K");
     });
 
     it("prints the dash for an unsourced limit and the word for a missing one", () =>

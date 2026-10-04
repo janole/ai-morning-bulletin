@@ -1376,41 +1376,11 @@
     color: var(--ink-muted);
 }
 
-/* Open weights, as a switch drawn in the theme's own terms: a square track and a square
-   knob, no rounding and no colour. On is solid ink with the knob at the right; off is a
-   hairline in the muted ink with the knob at the left, so a column of them reads at a glance. */
-.modelSwitch
+/* Open weights: a check mark for yes and an empty cell for no, so the column reads as a list
+   of what can be downloaded rather than a column of words. */
+.modelCheck
 {
-    position: relative;
-    display: inline-block;
-    width: 2rem;
-    height: 1rem;
-    border: var(--hairline) solid var(--ink-muted);
-    vertical-align: middle;
-}
-
-.modelSwitch::after
-{
-    content: "";
-    position: absolute;
-    top: 2px;
-    bottom: 2px;
-    left: 2px;
-    width: calc(50% - 2px);
-    background: var(--ink-muted);
-}
-
-.modelSwitch[data-on="true"]
-{
-    border-color: currentColor;
-    background: currentColor;
-}
-
-.modelSwitch[data-on="true"]::after
-{
-    left: auto;
-    right: 2px;
-    background: var(--paper);
+    font-weight: 600;
 }
 
 .visuallyHidden

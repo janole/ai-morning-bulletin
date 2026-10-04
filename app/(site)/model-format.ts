@@ -41,13 +41,13 @@ export function formatTokens(value: number | string): string
 }
 
 /**
- * Tokens in short, for the index column: `1M`, `128K`, `1.05M`.
+ * Tokens in short, for the index column: `1M`, `128K`, `1.5M`.
  *
- * Makers publish limits in two systems. 1,048,576 is 2^20, which every maker that ships it
- * calls "1M"; shortened in decimal it would print "1.05M" beside a decimal 1,000,000 and
- * suggest a difference that is not there. So a limit that is a binary figure is shortened in
- * binary units. A round decimal figure stays decimal even when it happens to divide by 1,024
- * (256,000 is 250 × 1,024, and is "256K"), and GPT-5.6 Sol's 1,050,000 keeps its digits.
+ * Makers publish limits in two systems: 1,048,576 is 2^20 and OpenAI's 1,050,000 is a round
+ * decimal, and both are what their makers call "1M". So the short form truncates to one
+ * decimal rather than rounding, which keeps the column honest about what a reader would
+ * compare ("1M" beside "1M", not "1.05M" beside "1M") without ever overstating a limit.
+ * A binary figure below a million is shortened in binary units, so 262,144 is "256K".
  * The spec sheet prints every limit in full.
  */
 export function formatTokensShort(value: number | string): string
@@ -57,12 +57,19 @@ export function formatTokensShort(value: number | string): string
         return formatTokens(value);
     }
 
-    if (value % 1000 !== 0 && value % 1024 === 0)
+    if (value < 1048576 && value % 1000 !== 0 && value % 1024 === 0)
     {
-        return value % 1048576 === 0 ? `${value / 1048576}M` : `${value / 1024}K`;
+        return `${value / 1024}K`;
     }
 
-    return new Intl.NumberFormat("en", { maximumFractionDigits: 2, notation: "compact" }).format(value);
+    if (value % 1048576 === 0)
+    {
+        return `${value / 1048576}M`;
+    }
+
+    const [unit, suffix] = value >= 1e6 ? [1e6, "M"] : value >= 1e3 ? [1e3, "K"] : [1, ""];
+
+    return `${Math.trunc(value / unit * 10) / 10}${suffix}`;
 }
 
 /** A list price in US dollars per million tokens, as published: `$2`, `$0.15`, `$0.959`. */

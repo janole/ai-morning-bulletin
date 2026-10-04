@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * Open weights as a switch rather than a word: a column of Yes and No reads as text to be
- * read, a column of switches as a state to be scanned. It is not a control, so it is a
- * plain span whose words are kept for screen readers; an unsourced value stays the dash.
+ * Open weights as a check mark: the column is scanned for the models you can download, so
+ * only those carry a mark and a closed model leaves the cell empty. The word is kept for
+ * screen readers; an unsourced value stays the dash.
  */
-function WeightsSwitch({ value }: { value: Model["open_weights"] })
+function WeightsMark({ value }: { value: Model["open_weights"] })
 {
     if (typeof value !== "boolean")
     {
@@ -26,9 +26,10 @@ function WeightsSwitch({ value }: { value: Model["open_weights"] })
     }
 
     return (
-        <span className={styles.modelSwitch} data-on={value}>
+        <>
+            {value && <span aria-hidden="true" className={styles.modelCheck}>✓</span>}
             <span className={styles.visuallyHidden}>{formatFlag(value)}</span>
-        </span>
+        </>
     );
 }
 
@@ -95,7 +96,7 @@ export default function ModelsPage()
                                     <td className={styles.numeric}>{formatTokensShort(model.context)}</td>
                                     <td className={styles.numeric}>{formatPrice(price(model, "in"))}</td>
                                     <td className={styles.numeric}>{formatPrice(price(model, "out"))}</td>
-                                    <td><WeightsSwitch value={model.open_weights} /></td>
+                                    <td><WeightsMark value={model.open_weights} /></td>
                                 </tr>
                             ))}
                         </tbody>
