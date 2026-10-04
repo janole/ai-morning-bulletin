@@ -1,0 +1,42 @@
+name: Claude Opus 5.5
+aliases: [Opus 5.5, claude-opus-5-5]
+maker: anthropic
+line: claude-opus
+variant_of: none
+tier: frontier
+status: ga
+announced: 2026-09-22
+released: 2026-09-22
+open_weights: false
+context: 1000000
+max_output: 128000
+# models.dev also lists pdf input; Anthropic's model page says "Text and images → text".
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 4, out: 20, cached: 0.2 }
+# Anthropic reports Terminal-Bench 4.0 at 66.4% (xhigh effort) and says its setup reproduces
+# the public leaderboard's Claude Code harness score for Opus 5, without saying its own run
+# used that harness. OSWorld 2.1 (81.8% partial) has no harness. Neither is recorded.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Opus 5.5
+    url: https://www.anthropic.com/claude-opus-5-5
+    publisher: Anthropic
+    kind: primary
+    date: 2026-09-22
+    supports: [name, announced]
+  - title: Claude Opus 5.5
+    url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "\"Latest. Released September 22, 2026.\" Status \"Active (latest)\". Input $4, output $20, cache read $0.20 per MTok. Fast mode is a separately priced research preview. Claude API, Bedrock, Google Cloud, Foundry; no weights offered."
+  - title: Models overview
+    url: https://platform.claude.com/docs/en/models/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [tool_use]
+    note: "\"All current models support text and image input, text output, multilingual capabilities, vision, and tool use\"; Opus 5.5 is in the current lineup."

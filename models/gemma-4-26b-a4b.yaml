@@ -1,0 +1,49 @@
+name: Gemma 4 26B A4B
+aliases: [Gemma 4 26B, gemma-4-26B-A4B-it, gemma-4-26b-a4b-it, Gemma 4 26B MoE]
+maker: google
+line: gemma
+variant_of: none
+tier: open
+status: ga
+announced: 2026-04-02
+released: 2026-04-02
+open_weights: true
+# Google's blog says "up to 256K"; the exact integer is from models.dev.
+context: 262144
+max_output: 32768
+# The model card lists text and image input; Google's blog says all Gemma 4 models "natively
+# process video and images". Left open until one page settles it.
+modalities: unknown
+tool_use: true
+# Google's pricing page shows "Not available" for every paid-tier price; free tier only.
+pricing: { in: none, out: none, cached: none }
+# The card reports LiveCodeBench, Codeforces and others; none is in the table.
+benchmarks: []
+strengths: []
+sources:
+  - title: "Gemma 4: Byte for byte, the most capable open models"
+    url: https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
+    publisher: Google
+    kind: primary
+    date: 2026-04-02
+    supports: [announced, released, tool_use]
+    note: "Weights on Hugging Face, Kaggle and Ollama under Apache 2.0; 26B MoE in AI Studio from day one."
+  - title: google/gemma-4-26B-A4B-it
+    url: https://huggingface.co/google/gemma-4-26B-A4B-it
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [name, status, open_weights]
+    note: "25.2B total, 3.8B active parameters; context 256K."
+  - title: Gemini API pricing
+    url: https://ai.google.dev/gemini-api/docs/pricing
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [pricing]
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, max_output]

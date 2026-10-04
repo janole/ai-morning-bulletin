@@ -1,0 +1,45 @@
+name: Muse Glimmer
+aliases: [Muse Glimmer 30B, Meta Muse Glimmer, Muse-Glimmer-30B, muse-glimmer-30b]
+maker: meta
+# No Lines-table line fits; it is Meta's open local model, distilled from Muse Spark.
+line: none
+variant_of: none
+tier: open
+status: ga
+announced: 2026-08-10
+released: 2026-08-10
+open_weights: true
+# The model card says "131,072+" and Meta's docs "128K tokens by default; longer contexts
+# supported", so the model's own limit is not stated.
+context: unknown
+max_output: unknown
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+# Self-hosted only; Meta does not serve it on the Meta Model API.
+pricing: { in: none, out: none, cached: none }
+# The card reports SWE-bench Verified 76.0, SWE-bench Pro 51.2, Terminal-Bench 2.1 51.7 and
+# OSWorld-Verified 65.9 with no harness stated, so none is recorded.
+benchmarks: []
+strengths: []
+sources:
+  - title: "Muse Glimmer: An Open Agentic Model That Runs on Your Device"
+    url: https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model
+    publisher: Meta
+    kind: primary
+    date: 2026-08-10
+    supports: [name, announced, released, tool_use]
+    note: "\"Muse Glimmer is available now, and you can download the weights on Hugging Face.\" 30B dense."
+  - title: meta-models/Muse-Glimmer-30B
+    url: https://huggingface.co/meta-models/Muse-Glimmer-30B
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [status, open_weights, modalities]
+    note: "Apache 2.0. Text and image in, text out."
+  - title: Meta Model API models
+    url: https://dev.meta.ai/docs/models
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [pricing]
+    note: "Self-hosted, not served on Meta Model API endpoints."

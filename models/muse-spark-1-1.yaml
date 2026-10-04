@@ -1,0 +1,57 @@
+name: Muse Spark 1.1
+aliases: [muse-spark-1.1]
+maker: meta
+line: muse-spark
+variant_of: none
+# Meta's flagship API line, which Meta benchmarks against GPT-5.6 Sol and Claude Opus 5;
+# judged frontier as a line. 1.1's own Terminal-Bench run was disputed (resource override).
+tier: frontier
+# Launched as a "public preview" of the Meta Model API; Meta's docs now list and price it
+# with no preview label.
+status: ga
+announced: 2026-07-09
+released: 2026-07-09
+# Meta's Muse Spark 1.3 post still calls "the Muse Spark open weights release" a future step.
+open_weights: false
+context: 1048576
+# Meta's docs state no output limit; models.dev lists 131072.
+max_output: 131072
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+pricing: { in: 1.25, out: 4.25, cached: 0.15 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Muse Spark 1.1 and the Meta Model API
+    url: https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/
+    publisher: Meta
+    kind: primary
+    date: 2026-07-09
+    supports: [name, announced, released]
+    note: "Available in a public preview of the Meta Model API and in Thinking mode in the Meta AI app."
+  - title: Meta Model API models
+    url: https://dev.meta.ai/docs/models
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [context, modalities, tool_use]
+  - title: Meta Model API overview
+    url: https://dev.meta.ai/docs/overview
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights]
+    note: "Muse Glimmer is the open-weight model; Muse Spark is accessed through the API."
+  - title: Meta Model API pricing and rate limits
+    url: https://dev.meta.ai/docs/pricing-rate-limits
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "Standard tier, same rate for 1.1, 1.2 and 1.3; no long-context surcharge. Launch output price was $4.50."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]

@@ -1,0 +1,63 @@
+name: GLM-5.3-Flash
+aliases: [glm-5.3-flash, GLM-5.3 Flash]
+maker: zai
+# A cheaper tier with its own architecture (320B / 18B active, hybrid attention), so not
+# the `glm` line, and the Lines table has no GLM Flash line yet.
+line: none
+variant_of: none
+tier: open
+status: ga
+announced: 2026-08-26
+released: 2026-08-26
+open_weights: true
+# The model card's 300K / 163,840 are evaluation settings (the launch footnotes say so);
+# the API docs give 1M context and 128K output.
+context: 1000000
+max_output: 131072
+# The docs list "Video / Image / Text / File" input; models.dev reads File as pdf.
+modalities: { in: [text, image, video, pdf], out: [text] }
+tool_use: true
+pricing: { in: 0.15, out: 0.5, cached: 0.03 }
+benchmarks:
+  - name: terminal-bench
+    score: "84.3"
+    harness: Terminal-Bench 2.1, Claude Code 2.1.207, temperature 1.0, top_p 1, max_new_tokens 65536, 6h timeout
+    reported_by: vendor
+    date: 2026-08-26
+    url: https://z.ai/blog/glm-5.3-flash
+strengths: []
+sources:
+  - title: "GLM-5.3-Flash: Frontier Intelligence, Flash Cost"
+    url: https://z.ai/blog/glm-5.3-flash
+    publisher: Z.ai
+    kind: primary
+    date: 2026-08-26
+    supports: [name, announced, released, open_weights]
+    note: "Client-rendered; read from the page's script bundle. Rolled out to all GLM Coding Plan users; \"weights ... publicly available on Hugging Face\"."
+  - title: zai-org/GLM-5.3-Flash
+    url: https://huggingface.co/zai-org/GLM-5.3-Flash
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights]
+    note: "MIT licence; 320B total / 18B active."
+  - title: GLM-5.3-Flash overview
+    url: https://docs.z.ai/guides/vlm/glm-5.3-flash
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [context, modalities, tool_use]
+    note: "Input Video / Image / Text / File, output Text; context 1M; max output 128K; function calling."
+  - title: Pricing
+    url: https://docs.z.ai/guides/overview/pricing
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "GLM-5.3-Flash: input $0.15, cached input $0.03, output $0.50 per 1M tokens. GLM-5.3-FlashX listed separately at $0.37 / $0.075 / $1.25."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output, modalities]

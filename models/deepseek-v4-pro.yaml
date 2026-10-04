@@ -1,0 +1,70 @@
+name: DeepSeek-V4-Pro
+# 0813 is DeepSeek's "GA release of DeepSeek-V4-Pro" under the same API id, and the pricing
+# page lists deepseek-v4-pro with model version DeepSeek-V4-Pro-0813: a dated build of one
+# model, so an alias. "DeepSeek V4" is the archive's name for the April release, which
+# DeepSeek shipped as V4-Pro plus V4-Flash; it stays with the flagship.
+aliases: [deepseek-v4-pro, DeepSeek V4 Pro, DeepSeek V4 Pro 0813, DeepSeek-V4-Pro-0813, DeepSeek V4, DeepSeek-V4]
+maker: deepseek
+line: deepseek
+variant_of: none
+# At its April release DeepSeek claimed "open-source SOTA" in agentic coding, not parity
+# with the closed frontier. The 0813 build scores near it, but a model keeps its release tier.
+tier: open
+# The Sept 10 V4.1-Flash notice said deepseek-v4-pro would route to V4.1-Flash from Sept 14.
+# Today's pricing page still lists it as its own model at its own price, so it is live.
+status: ga
+announced: 2026-04-24
+# The April 24 release was labelled Preview but was live on the public API that day.
+released: 2026-04-24
+open_weights: true
+context: 1000000
+# DeepSeek's pricing page says "384K"; models.dev gives the exact figure.
+max_output: 393216
+modalities: { in: [text], out: [text] }
+tool_use: true
+# Off-peak list price. Peak hours (01:00-04:00 and 06:00-10:00 UTC, weekdays) cost double;
+# that is treated as a time-of-day surcharge and recorded in the source note.
+pricing: { in: 0.66, out: 1.98, cached: 0.022 }
+benchmarks:
+  - name: terminal-bench
+    score: "87.9"
+    harness: Terminal-Bench 2.1, V4-Pro-0813, DeepSeek Harness minimal mode, max reasoning effort, temperature 1.0, top_p 0.95
+    reported_by: vendor
+    date: 2026-08-13
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+strengths: []
+sources:
+  - title: DeepSeek V4 Preview release
+    url: https://api-docs.deepseek.com/news/news260424
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-04-24
+    supports: [name, announced, released, open_weights]
+    note: "\"DeepSeek-V4 Preview is officially live & open-sourced!\" V4-Pro 1.6T total / 49B active, 1M context, weights on Hugging Face."
+  - title: DeepSeek API change log
+    url: https://api-docs.deepseek.com/updates/
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [released]
+    note: "2026-04-24: API supports V4-Pro and V4-Flash. 2026-08-13: \"The GA release of DeepSeek-V4-Pro has been rolled out on the APP, Web, and API.\""
+  - title: DeepSeek-V4-Pro-0813
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights]
+    note: "MIT licence. Described as the official release superseding the V4-Pro preview, same structure plus a DSpark speculative-decoding module."
+  - title: Models & Pricing
+    url: https://api-docs.deepseek.com/quick_start/pricing/
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [status, context, modalities, tool_use, pricing]
+    note: "deepseek-v4-pro = DeepSeek-V4-Pro-0813; 1M context, 384K max output; tool calls; vision not supported. Off-peak $0.66 miss / $0.022 hit / $1.98 out per 1M; peak $1.32 / $0.044 / $3.96."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]

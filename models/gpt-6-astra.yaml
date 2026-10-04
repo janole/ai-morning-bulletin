@@ -1,0 +1,57 @@
+name: GPT-6 Astra
+# "Astra" is the archive's short name from August on, before OpenAI added "GPT-6"; it stays
+# here, so Astra 6.1 (2026-09-29) gets only its full name if it is ever seeded.
+# "Pro" is a reasoning mode and "Ultrafast" a service tier of this model, not other weights:
+# OpenAI's reasoning guide says pro mode "is not a separate model".
+aliases: [Astra, gpt-6-astra, GPT-6 Astra Pro, GPT-6 Astra Ultrafast]
+maker: openai
+line: gpt-astra
+variant_of: none
+tier: frontier
+status: ga
+# OpenAI used the name "Astra" in its own posts before the September 3 launch (path-to-astra,
+# per the archive), but openai.com returns 403 to fetchers, so the first-naming day is unread.
+announced: unknown
+# OpenAI's two first-party accounts disagree. The API changelog says "Released" on Sep 3; the
+# launch post says it was "rolling out today for enterprises in our Trusted Access Program,
+# with access through API ... in the coming days", and OpenRouter first lists it Sep 4.
+# Public availability is the rule, and its day is not settled by a primary source.
+released: unknown
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 10, out: 50, cached: 1 }
+# The launch post claims state of the art on TerminalBench-4.0 with no score and no harness.
+benchmarks: []
+strengths: []
+sources:
+  - title: GPT-6 Astra model page
+    url: https://developers.openai.com/api/docs/models/gpt-6-astra
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: [name, status, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "Max input 922,000 tokens. Requests over 272K input tokens bill 2x input and 1.5x output. Cache writes $12.50. API-only; no weights offered."
+  - title: "Introducing GPT-6-Astra: The most intelligent and aligned model in the world"
+    url: https://community.openai.com/t/introducing-gpt-6-astra-the-most-intelligent-and-aligned-model-in-the-world/1394703
+    publisher: OpenAI
+    kind: primary
+    date: 2026-09-03
+    supports: [name]
+    note: "OpenAI's launch post on its developer forum. Says both \"It's also live in the API\" and that API access comes \"in the coming days\" after the Trusted Access Program; see the comment on released."
+  - title: API changelog
+    url: https://developers.openai.com/api/docs/changelog
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: [name]
+    note: "Sep 3: \"Released GPT-6 Astra, our most capable model\". Sep 29: Ultrafast mode for GPT-6 Astra via service_tier \"ultrafast\", which is why it is an alias here."
+  - title: Reasoning models guide
+    url: https://developers.openai.com/api/docs/guides/reasoning
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: []
+    note: "\"GPT-5.6 and GPT-6 models support standard and pro reasoning modes\"; pro mode bills at the selected model's rates. Backs the Pro alias, which needs no source."

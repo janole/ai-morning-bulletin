@@ -1,0 +1,48 @@
+name: Claude Fable 5.1
+aliases: [Fable 5.1, claude-fable-5-1]
+maker: anthropic
+line: claude-fable
+variant_of: none
+tier: frontier
+status: ga
+announced: 2026-09-01
+released: 2026-09-01
+open_weights: false
+context: 1000000
+max_output: 128000
+# models.dev also lists pdf input; Anthropic's model page says "Text and images → text".
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 10, out: 50, cached: 0.25 }
+# Anthropic reports Terminal-Bench 4.0 (55.8%) and OSWorld 2.0 (41.7% strict, 77.9% partial)
+# with no harness named for either, so neither is recorded.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Fable 5.1 and Claude Mythos 5.1
+    url: https://www.anthropic.com/claude-fable-and-mythos-5-1
+    publisher: Anthropic
+    kind: primary
+    date: 2026-09-01
+    supports: [name]
+  - title: Newsroom
+    url: https://www.anthropic.com/news
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [announced]
+    note: "Lists \"Introducing Claude Fable 5.1 and Claude Mythos 5.1\" on Sep 1, 2026; the announcement page itself prints only the month."
+  - title: Claude Fable 5.1
+    url: https://platform.claude.com/docs/en/models/fable-5-1/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "\"Latest. Released September 1, 2026.\" Status \"Active (latest)\". Input $10, output $50, cache read $0.25 per MTok. Claude API, Bedrock, Google Cloud, Foundry; no weights offered."
+  - title: Models overview
+    url: https://platform.claude.com/docs/en/models/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [tool_use]
+    note: "\"All current models support text and image input, text output, multilingual capabilities, vision, and tool use\"; Fable 5.1 is in the current lineup."

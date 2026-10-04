@@ -1,0 +1,49 @@
+name: Muse Spark 1.3
+aliases: [muse-spark-1.3, muse-spark-1.3-contributor, Muse Spark 1.3 Contributor]
+maker: meta
+line: muse-spark
+variant_of: none
+# Meta's scorecard compares it with GPT 5.6 Sol (max) and Opus 5 (max).
+tier: frontier
+status: ga
+announced: 2026-09-02
+released: 2026-09-02
+# The launch post lists "the Muse Spark open weights release" among things still to come.
+open_weights: false
+context: 1048576
+max_output: 131072
+# Meta's docs mark audio input as "currently not fully supported" for 1.3.
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+pricing: { in: 1.25, out: 4.25, cached: 0.15 }
+# Meta's scorecard is an image with no numbers or harness in the text; the archive's
+# DeepSWE 75.4 is not a benchmark in the table.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Muse Spark 1.3
+    url: https://research.meta.ai/blog/introducing-muse-spark-1-3
+    publisher: Meta
+    kind: primary
+    date: 2026-09-02
+    supports: [name, announced, released, open_weights]
+    note: "\"Muse Spark 1.3 is available today in Muse Code and in Meta Model API.\""
+  - title: Meta Model API models
+    url: https://dev.meta.ai/docs/models
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [context, modalities, tool_use]
+  - title: Meta Model API pricing and rate limits
+    url: https://dev.meta.ai/docs/pricing-rate-limits
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "Contributor tier $0.10 in, $0.20 out, $0.002 cached."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]

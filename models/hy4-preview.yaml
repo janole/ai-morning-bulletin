@@ -1,0 +1,41 @@
+name: Hy4 preview
+aliases: [hy4-preview]
+maker: tencent
+line: hy
+variant_of: none
+# Tencent places it "among the top tier of open-source models" on an internal blind test
+# against GLM-5.3 and Kimi K3; it publishes no score from the benchmark table.
+tier: open
+status: preview
+announced: 2026-08-28
+released: 2026-08-28
+open_weights: true
+# Tencent says "exceeding 1M tokens"; its TokenHub entry in models.dev reads 1024000.
+context: 1024000
+max_output: 64000
+modalities: { in: [text], out: [text] }
+tool_use: true
+pricing: { in: 0.834, out: 2.501, cached: 0.042 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Tencent Releases and Open-Sources Tencent Hy4 preview
+    url: https://www.tencent.com/tencent-releases-and-open-sources-tencent-hy4-preview/
+    publisher: Tencent
+    kind: primary
+    date: 2026-08-28
+    supports: [name, status, announced, released, pricing]
+    note: "770B total, 49B active. Available via Tencent Cloud TokenHub and OpenRouter. \"USD 0.834 per million input tokens, USD 2.501 per million output tokens and USD 0.042 per million tokens for cache hits.\""
+  - title: tencent/Hy4-preview model card
+    url: https://huggingface.co/tencent/Hy4-preview
+    publisher: Tencent
+    kind: primary
+    date: 2026-10-04
+    supports: [status, open_weights, tool_use]
+    note: "Apache-2.0. Serving recipe ships the hy_v4 tool-call parser."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, max_output, modalities]

@@ -1,0 +1,67 @@
+name: Qwen3.6-27B
+aliases: [qwen3.6-27b]
+maker: alibaba
+# The contract leaves sized Qwen releases unplaced.
+line: none
+variant_of: none
+tier: open
+status: ga
+announced: 2026-04-22
+released: 2026-04-22
+open_weights: true
+# 262,144 natively, extensible to 1,010,000 per the card; QwenCloud also serves "262K".
+context: 262144
+# QwenCloud says "65K"; models.dev's Alibaba entry has 65536.
+max_output: 65536
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+# QwenCloud lists no cached-input price for this model.
+pricing: { in: 0.6, out: 3.6, cached: unknown }
+benchmarks:
+  - name: swe-bench-verified
+    score: "77.2"
+    harness: Internal agent scaffold (bash + file-edit tools), temp 1.0, top_p 0.95, 200K context
+    reported_by: vendor
+    date: 2026-04-22
+    url: https://qwen.ai/blog?id=qwen3.6-27b
+  - name: swe-bench-pro
+    score: "53.5"
+    harness: Internal agent scaffold (bash + file-edit tools), temp 1.0, top_p 0.95, 200K context; on Qwen's corrected task set
+    reported_by: vendor
+    date: 2026-04-22
+    url: https://qwen.ai/blog?id=qwen3.6-27b
+  - name: terminal-bench
+    score: "59.3"
+    harness: Terminal-Bench 2.0, Harbor/Terminus-2 harness, 3h timeout, 256K context, avg of 5 runs
+    reported_by: vendor
+    date: 2026-04-22
+    url: https://qwen.ai/blog?id=qwen3.6-27b
+strengths: []
+sources:
+  - title: "Qwen3.6-27B: Flagship-Level Coding in a 27B Dense Model"
+    url: https://qwen.ai/blog?id=qwen3.6-27b
+    publisher: Qwen
+    kind: primary
+    date: 2026-04-22
+    supports: [name, announced, released]
+    note: "\"now live on Qwen Studio, available through our API, and released as open weights\"."
+  - title: Qwen3.6-27B model card
+    url: https://huggingface.co/Qwen/Qwen3.6-27B
+    publisher: Qwen
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights, context]
+    note: "Apache-2.0."
+  - title: Qwen3.6-27B model page
+    url: https://www.qwencloud.com/models/qwen3.6-27b
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-10-04
+    supports: [status, modalities, tool_use, pricing]
+    note: "Input image, text, video; output text. Function calling listed. $0.6 in / $3.6 out."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]

@@ -1,0 +1,54 @@
+name: MiMo-V2.5
+aliases: [mimo-v2.5, MiMo v2.5]
+maker: xiaomi
+line: mimo
+variant_of: none
+tier: open
+# Xiaomi has announced its removal from the API at 10:00 Beijing time on October 21, 2026.
+status: deprecated
+announced: unknown
+# models.dev dates it April 22; Xiaomi's own log says April 23.
+released: 2026-04-23
+open_weights: true
+context: 1048576
+max_output: 131072
+modalities: { in: [text, image, video, audio], out: [text] }
+tool_use: true
+pricing: { in: 0.14, out: 0.28, cached: 0.0028 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Update Log
+    url: https://mimo.mi.com/docs/en-US/updates/model
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [released]
+    note: "2026-04-23 mimo-v2.5 Released."
+  - title: API Pricing
+    url: https://mimo.mi.com/docs/en-US/price/pay-as-you-go
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "\"mimo-v2.5-pro and mimo-v2.5 will be officially deprecated at 10:00 (Beijing time) on October 21, 2026.\" Billed at the mimo-v2.6-flash rate."
+  - title: Models
+    url: https://mimo.mi.com/docs/en-US/quick-start/summary/model
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [tool_use]
+    note: "Function Call listed; context window \"1M\", maximum output \"128K\"."
+  - title: XiaomiMiMo/MiMo-V2.5 model card
+    url: https://huggingface.co/XiaomiMiMo/MiMo-V2.5
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [name, open_weights, modalities]
+    note: "MIT. 310B total, 15B active; text, image, video and audio."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, max_output]

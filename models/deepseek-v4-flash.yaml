@@ -1,0 +1,51 @@
+name: DeepSeek-V4-Flash
+# DeepSeek calls 0731 "the official release of the DeepSeek-V4-Flash API", same architecture
+# and size as the preview, re-post-trained: a dated build of one model, so an alias.
+# "DeepSeek Flash" (2026-07-08) meant this model. It now collides with V4.1-Flash's API id
+# `deepseek-flash`; the archive's meaning wins, so V4.1-Flash does not carry that string.
+aliases: [deepseek-v4-flash, DeepSeek V4 Flash, DeepSeek V4 Flash 0731, DeepSeek-V4-Flash-0731, DeepSeek Flash]
+maker: deepseek
+line: deepseek-flash
+variant_of: none
+tier: open
+status: deprecated
+announced: 2026-04-24
+released: 2026-04-24
+open_weights: true
+context: 1000000
+# Retired; today's pricing page and models.dev both describe V4.1-Flash behind this id.
+max_output: unknown
+modalities: unknown
+tool_use: unknown
+pricing: unknown
+benchmarks: []
+strengths: []
+sources:
+  - title: DeepSeek V4 Preview release
+    url: https://api-docs.deepseek.com/news/news260424
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-04-24
+    supports: [name, announced, released, open_weights, context]
+    note: "\"DeepSeek-V4 Preview is officially live & open-sourced!\" V4-Flash 284B total / 13B active, 1M context."
+  - title: DeepSeek-V4-Flash-0731
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights]
+    note: "MIT licence; the official release version of DeepSeek-V4-Flash."
+  - title: DeepSeek API change log
+    url: https://api-docs.deepseek.com/updates/
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [released, status]
+    note: "2026-07-31: V4-Flash API public beta (0731 \"was only re-post-trained\"). 2026-09-10: V4 Flash retired; deepseek-v4-flash temporarily routed to V4.1 Flash."
+  - title: Models & Pricing
+    url: https://api-docs.deepseek.com/quick_start/pricing/
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [status]
+    note: "Footnote: deepseek-v4-flash is still accepted but the model has been retired; requests are served by DeepSeek-V4.1-Flash at the Flash price."

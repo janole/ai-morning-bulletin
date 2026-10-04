@@ -1,0 +1,42 @@
+name: Claude Opus 4.7
+aliases: [Opus 4.7, claude-opus-4-7]
+maker: anthropic
+line: claude-opus
+variant_of: none
+tier: frontier
+# Anthropic labels it "Legacy" but "Active" with no deprecation date, which is still ga here.
+status: ga
+announced: 2026-04-16
+# models.dev has 2026-04-14; Anthropic's own pages say April 16.
+released: 2026-04-16
+open_weights: false
+context: 1000000
+max_output: 128000
+# models.dev also lists pdf input; Anthropic's model page says "Text and images → text".
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 5, out: 25, cached: 0.5 }
+# The announcement names harnesses (Terminus-2 for Terminal-Bench 2.0) but its scores are in
+# chart images the fetch could not read, so no number was taken from it.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Opus 4.7
+    url: https://www.anthropic.com/news/claude-opus-4-7
+    publisher: Anthropic
+    kind: primary
+    date: 2026-04-16
+    supports: [name, announced]
+  - title: Claude Opus 4.7
+    url: https://platform.claude.com/docs/en/models/opus-4-7/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "\"Legacy. Released April 16, 2026.\" Status \"Active (legacy)\", retirement not sooner than April 16, 2027. Input $5, output $25, cache read $0.50 per MTok. Claude API, Bedrock, Google Cloud, Foundry; no weights offered."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [tool_use]

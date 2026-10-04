@@ -1,0 +1,53 @@
+name: MiMo-V2.6-Flash
+aliases: [mimo-v2.6-flash, MiMo v2.6 Flash]
+maker: xiaomi
+line: mimo
+variant_of: none
+tier: open
+status: ga
+announced: unknown
+released: 2026-09-22
+open_weights: true
+context: 1048576
+max_output: 131072
+modalities: { in: [text, image, video, audio], out: [text] }
+tool_use: true
+pricing: { in: 0.14, out: 0.28, cached: 0.0028 }
+# Xiaomi's table states no harness for any row.
+benchmarks: []
+strengths: []
+sources:
+  - title: Update Log
+    url: https://mimo.mi.com/docs/en-US/updates/model
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [name, released]
+    note: "2026-09-22 MiMo-V2.6 Series Release."
+  - title: API Pricing
+    url: https://mimo.mi.com/docs/en-US/price/pay-as-you-go
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "Overseas real-time API: $0.14 cache-miss input, $0.0028 cache-hit input, $0.28 output per 1M tokens."
+  - title: Models
+    url: https://mimo.mi.com/docs/en-US/quick-start/summary/model
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [tool_use]
+    note: "Function Call listed; context window \"1M\", maximum output \"128K\"."
+  - title: XiaomiMiMo/MiMo-V2.6-Flash-RL model card
+    url: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights, modalities]
+    note: "MIT. 309B total, 15B active. A later -MOPD checkpoint (Sep 27) is also published."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, max_output]

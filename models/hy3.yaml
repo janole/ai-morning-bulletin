@@ -1,0 +1,45 @@
+name: Hy3
+aliases: [hy3, Tencent Hy3]
+maker: tencent
+line: hy
+variant_of: none
+tier: open
+status: ga
+# Hy3 preview (April) is a separate checkpoint with its own repository and licence; this is
+# the July 6 official release.
+announced: 2026-07-06
+released: 2026-07-06
+open_weights: true
+# Tencent's card says "256K"; Tencent TokenHub's entry in models.dev reads it as 256000.
+context: 256000
+# models.dev's TokenHub entry says 128000, its OpenCode Zen entry 64000; Tencent states none.
+max_output: unknown
+modalities: { in: [text], out: [text] }
+tool_use: true
+# Tencent publishes the API price only in yuan: ¥1 in, ¥4 out, ¥0.25 cached per 1M tokens.
+pricing: unknown
+# The appendix of scores on Tencent's pages is an image; the SWE-bench Verified mention
+# gives a spread across scaffolds, not a score.
+benchmarks: []
+strengths: []
+sources:
+  - title: Hy3 正式发布
+    url: https://hy.tencent.com/research/hy3
+    publisher: Tencent
+    kind: primary
+    date: 2026-07-06
+    supports: [name, status, announced, released]
+    note: "Official release on July 6, open-sourced under Apache 2.0, with a Tencent Cloud API price of ¥1 / ¥4 / ¥0.25 per million tokens."
+  - title: tencent/Hy3 model card
+    url: https://huggingface.co/tencent/Hy3
+    publisher: Tencent
+    kind: primary
+    date: 2026-10-04
+    supports: [status, open_weights, tool_use]
+    note: "Apache-2.0. 295B total, 21B active. Serving recipe ships a tool-call parser; Tencent describes tool-call stability work."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, modalities]

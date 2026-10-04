@@ -1,0 +1,49 @@
+name: Qwen3.8-27B
+aliases: [qwen3.8-27b, Qwen 3.8 27B]
+maker: alibaba
+# The contract leaves sized Qwen releases unplaced.
+line: none
+variant_of: none
+tier: open
+status: ga
+announced: unknown
+# Weights were downloadable in mid-August, before the QwenCloud API listing of August 19,
+# but no Qwen page this run could read dates the weights.
+released: unknown
+open_weights: true
+# 262,144 natively, extensible to 1,000,000 per the card; QwenCloud serves it at "1M".
+context: 262144
+# QwenCloud says "131K".
+max_output: unknown
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+pricing: { in: 0.5, out: 3, cached: 0.1 }
+benchmarks:
+  - name: terminal-bench
+    score: "73.0"
+    harness: Terminal Bench 2.1, Terminus harness
+    reported_by: vendor
+    date: 2026-08
+    url: https://huggingface.co/Qwen/Qwen3.8-27B
+  - name: swe-bench-pro
+    score: "61.7"
+    harness: Claude Code harness, temp 1.0, top_p 0.95, 256K context; on Qwen's corrected task set
+    reported_by: vendor
+    date: 2026-08
+    url: https://huggingface.co/Qwen/Qwen3.8-27B
+strengths: []
+sources:
+  - title: Qwen3.8-27B model card
+    url: https://huggingface.co/Qwen/Qwen3.8-27B
+    publisher: Qwen
+    kind: primary
+    date: 2026-10-04
+    supports: [name, open_weights, context, modalities]
+    note: "Apache-2.0. Dense 27B, native vision-language (images and video)."
+  - title: Qwen3.8-27B model page
+    url: https://www.qwencloud.com/models/qwen3.8-27b
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-10-04
+    supports: [status, tool_use, pricing]
+    note: "Function calling listed. $0.5 in / $3 out; implicit-cache input $0.1, explicit cache read $0.05. API listed in the changelog on August 19, 2026."

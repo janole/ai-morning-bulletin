@@ -1,0 +1,36 @@
+name: DeepSeek-V4-Flash-Vision-Exp
+aliases: [deepseek-v4-flash-vision-exp, DeepSeek V4 Flash Vision]
+maker: deepseek
+line: deepseek-flash
+# "Builds on the DeepSeek-V4-Flash architecture by incorporating visual modules and
+# undergoing continued training": different weights, a specialisation of V4-Flash.
+variant_of: deepseek-v4-flash
+tier: open
+# DeepSeek labelled it experimental at launch; it was retired on 2026-09-10.
+status: deprecated
+announced: 2026-08-21
+released: 2026-08-21
+open_weights: true
+context: unknown
+max_output: unknown
+modalities: { in: [text, image], out: [text] }
+# The model card documents a vLLM tool-call parser, not tool calling through DeepSeek's API.
+tool_use: unknown
+pricing: unknown
+benchmarks: []
+strengths: []
+sources:
+  - title: DeepSeek API change log
+    url: https://api-docs.deepseek.com/updates/
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [name, announced, released, status]
+    note: "2026-08-21: \"an experimental model\" available on the API as deepseek-v4-flash-vision-exp. 2026-09-10: retired, id routed to V4.1 Flash."
+  - title: DeepSeek-V4-Flash-Vision-Exp
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights, modalities]
+    note: "MIT licence; 305B; image-text-to-text."

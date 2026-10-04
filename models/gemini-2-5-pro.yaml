@@ -1,0 +1,49 @@
+name: Gemini 2.5 Pro
+aliases: [gemini-2.5-pro, Gemini 2.5 Pro Experimental]
+maker: google
+line: gemini-pro
+variant_of: none
+# Debuted "#1 on LMArena by a significant margin" and state of the art on Google's benchmarks.
+tier: frontier
+# Stable with no shutdown date, but Google now limits 2.5 access to past users and points new
+# projects at newer models. Not a retirement, so not `deprecated`.
+status: ga
+announced: 2025-03-25
+# The Experimental release was open to anyone in Google AI Studio that day; GA followed 2025-06-17.
+released: 2025-03-25
+open_weights: false
+context: 1048576
+max_output: 65536
+modalities: { in: [text, image, audio, video, pdf], out: [text] }
+tool_use: true
+pricing: { in: 1.25, out: 10, cached: 0.125 }
+benchmarks:
+  - name: swe-bench-verified
+    score: "63.8%"
+    harness: custom agent setup (Google's own, details not published), Gemini 2.5 Pro Experimental
+    reported_by: vendor
+    date: 2025-03-25
+    url: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/
+strengths: []
+sources:
+  - title: "Gemini 2.5: Our most intelligent AI model"
+    url: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/
+    publisher: Google
+    kind: primary
+    date: 2025-03-25
+    supports: [name, announced, released]
+    note: "Gemini 2.5 Pro Experimental \"available now in Google AI Studio and in the Gemini app for Gemini Advanced users\"."
+  - title: Gemini 2.5 Pro model page
+    url: https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [status, open_weights, context, max_output, modalities, tool_use]
+    note: "Stable; \"we are limiting access to the 2.5 models to users who have actively used them in the past.\" API-only."
+  - title: Gemini API pricing
+    url: https://ai.google.dev/gemini-api/docs/pricing
+    publisher: Google
+    kind: primary
+    date: 2026-10-04
+    supports: [pricing]
+    note: "Prompts up to 200k tokens; above that $2.50 in, $15 out, $0.25 cached."

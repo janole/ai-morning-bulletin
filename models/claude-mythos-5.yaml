@@ -1,0 +1,40 @@
+name: Claude Mythos 5
+aliases: [Mythos 5, claude-mythos-5]
+maker: anthropic
+# Anthropic calls Mythos 5 "the same model as Claude Fable 5" without its safety classifiers.
+# The contract's Lines table gives Mythos its own line, and it has its own id, status and
+# access, so it is a model here rather than an alias. Not a variant either: the variant test
+# is different weights, and Anthropic says the weights are the same.
+# "Mythos (Preview)" in the Jul 29-30 tables is NOT this model: Anthropic's AES/HAWK post names
+# Claude Mythos Preview, a separate API model (claude-mythos-preview, deprecated June 9, 2026).
+line: claude-mythos
+variant_of: none
+tier: frontier
+status: gated
+announced: 2026-06-09
+released: none
+open_weights: false
+context: 1000000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+# The Mythos 5 page says it "shares Claude Fable 5's specifications" but never states tool use.
+tool_use: unknown
+pricing: { in: 10, out: 50, cached: 1 }
+# The announcement reports no score from the contract's five benchmarks.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Fable 5 and Claude Mythos 5
+    url: https://www.anthropic.com/news/claude-fable-5-mythos-5
+    publisher: Anthropic
+    kind: primary
+    date: 2026-06-09
+    supports: [name, announced]
+    note: "Mythos 5 restricted to Project Glasswing partners (cyber safeguards lifted) and selected biology researchers."
+  - title: Claude Mythos 5
+    url: https://platform.claude.com/docs/en/models/mythos-5/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "\"Invite only\", status \"Active (invite only)\", offered through Project Glasswing; access via an Anthropic, AWS or Google Cloud account team. The page's \"Released June 9, 2026\" is the gated launch, so released is none. Input $10, output $50, cache read $1 per MTok. No weights offered."

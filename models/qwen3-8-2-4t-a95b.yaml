@@ -1,0 +1,48 @@
+name: Qwen3.8-2.4T-A95B
+aliases: [qwen3.8-2.4t-a95b, Qwen3.8-2.4T]
+maker: alibaba
+# The contract leaves sized Qwen releases unplaced. Qwen calls this "the open-source version
+# of the latest Qwen flagship series", so it is not a new step on `qwen-max`.
+line: none
+# Qwen describes Qwen3.8-Max as built on these weights, not this as derived from Max, so
+# neither is recorded as the other's variant.
+variant_of: none
+# Qwen's benchmark table on this card is labelled Qwen3.8-Max, a model with vision input and
+# features this one lacks. With no scores published for these weights, the narrower tier.
+tier: open
+status: ga
+# Qwen's Aug 3 post promised Max-class open weights "next week" without this name.
+announced: unknown
+released: 2026-08-13
+open_weights: true
+# 262,144 natively, extensible to 1,010,000 per the card; QwenCloud serves it at "1M".
+context: 262144
+# QwenCloud says "131K".
+max_output: unknown
+modalities: { in: [text], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 6, cached: 0.25 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Qwen3.8-2.4T-A95B model card
+    url: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+    publisher: Qwen
+    kind: primary
+    date: 2026-10-04
+    supports: [name, open_weights, context, modalities]
+    note: "Weights public under the custom Qwen3.8-Max License: free use, but a separate licence is required for Model-as-a-Service or AI Work Assistant businesses above US$50M revenue in 12 months. \"Text-only model\"; 2.4T total, 95B active."
+  - title: Model changelog
+    url: https://docs.qwencloud.com/changelog/models
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-10-04
+    supports: [released]
+    note: "August 13, 2026: qwen3.8-2.4t-a95b, \"the open-source version of the latest Qwen flagship series\"."
+  - title: Qwen3.8-2.4T-A95B model page
+    url: https://www.qwencloud.com/models/qwen3.8-2.4t-a95b
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-10-04
+    supports: [status, tool_use, pricing]
+    note: "Function calling listed. $2 in / $6 out; implicit-cache input $0.25, explicit cache read $0.17."

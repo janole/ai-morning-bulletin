@@ -1,0 +1,43 @@
+name: Qwen3.8-Flash-Next
+aliases: [qwen3.8-flash-next, Qwen 3.8 Flash Next]
+maker: alibaba
+# An open preview of the architecture for Qwen4, not a step on any tracked line. The closed
+# Qwen3.8-Flash that QwenCloud serves is built on it and is not in this registry.
+line: none
+variant_of: none
+tier: open
+# Qwen calls it an "experimental preview of the architecture that will underpin Qwen4".
+status: preview
+announced: 2026-08-26
+released: 2026-08-26
+open_weights: true
+# 262,144 natively, extensible to 1,000,000 with YaRN.
+context: 262144
+max_output: unknown
+modalities: { in: [text, image, video], out: [text] }
+tool_use: unknown
+# Not offered on Qwen's API under this name; the production version is Qwen3.8-Flash.
+pricing: { in: none, out: none, cached: none }
+benchmarks:
+  - name: swe-bench-pro
+    score: "62.5"
+    harness: Claude Code harness, temp 1.0, top_p 0.95, 256K context; on Qwen's corrected task set
+    reported_by: vendor
+    date: 2026-08-26
+    url: https://qwen.ai/blog?id=qwen3.8-flash-next
+strengths: []
+sources:
+  - title: "Qwen3.8-Flash-Next: A New Architecture, Towards Ultimate Cost-Efficiency"
+    url: https://qwen.ai/blog?id=qwen3.8-flash-next
+    publisher: Qwen
+    kind: primary
+    date: 2026-08-26
+    supports: [name, status, announced, released, open_weights, context, pricing]
+    note: "\"In this release we are opening the weights\". 125B main model plus 51B n-gram embeddings, 6B active. \"The production version ... is served as Qwen3.8-Flash on QwenCloud, priced at 0.15 USD per million input tokens and 0.47 USD per million output tokens.\""
+  - title: Qwen3.8-Flash-Next model card
+    url: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+    publisher: Qwen
+    kind: primary
+    date: 2026-10-04
+    supports: [status, modalities]
+    note: "Weights under the custom qwen-community-1.0 licence. Causal language model with vision encoder; image and video input examples."

@@ -1,0 +1,57 @@
+name: MiMo-V2.6-Pro
+# "MiMo v2.6" (2026-09-23) and "Xiaomi Mimo 2.6" (2026-09-17) name the series; the rows
+# cite the Pro's index score and its training run, so they credit the Pro.
+aliases: [mimo-v2.6-pro, MiMo v2.6 Pro, Xiaomi Mimo 2.6 Pro, MiMo v2.6, Xiaomi Mimo 2.6]
+maker: xiaomi
+line: mimo
+variant_of: none
+# Xiaomi's table puts it level with GPT-5.6 Sol and Claude Opus 5 on Terminal Bench 2.1,
+# but states no harness for any row, so nothing backs a frontier call.
+tier: open
+status: ga
+# Xiaomi's live RL dashboard named the 2.6 Pro run in mid-September; that page did not load.
+announced: unknown
+released: 2026-09-22
+open_weights: true
+context: 1048576
+max_output: 131072
+modalities: { in: [text, image, video, audio], out: [text] }
+tool_use: true
+pricing: { in: 0.435, out: 0.87, cached: 0.0036 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Update Log
+    url: https://mimo.mi.com/docs/en-US/updates/model
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [name, released]
+    note: "2026-09-22 MiMo-V2.6 Series Release: mimo-v2.6-pro, mimo-v2.6-flash, mimo-v2.6-pro-ultraspeed."
+  - title: API Pricing
+    url: https://mimo.mi.com/docs/en-US/price/pay-as-you-go
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "Overseas real-time API: $0.435 cache-miss input, $0.0036 cache-hit input, $0.87 output per 1M tokens. Pro-UltraSpeed, \"up to 20x faster\", is priced separately at ten times that; whether it is the same weights is not stated."
+  - title: Models
+    url: https://mimo.mi.com/docs/en-US/quick-start/summary/model
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [tool_use]
+    note: "Function Call listed; context window \"1M\", maximum output \"128K\"."
+  - title: XiaomiMiMo/MiMo-V2.6-Pro-RL model card
+    url: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL
+    publisher: Xiaomi
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights, modalities]
+    note: "MIT. 1.02T total, 42B active; text, image, video and audio in. A later -MOPD checkpoint (Sep 27) is also published; which one the API serves is not stated."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, max_output]

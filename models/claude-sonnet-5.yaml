@@ -1,0 +1,42 @@
+name: Claude Sonnet 5
+aliases: [Sonnet 5, claude-sonnet-5]
+maker: anthropic
+line: claude-sonnet
+variant_of: none
+# Frontier, consistent with claude-sonnet-5-5.yaml on the same line.
+tier: frontier
+# Anthropic labels it "Legacy" but "Active" with no deprecation date, which is still ga here.
+status: ga
+announced: 2026-06-30
+# models.dev has 2026-06-29; Anthropic's own pages say June 30.
+released: 2026-06-30
+open_weights: false
+context: 1000000
+max_output: 128000
+# models.dev also lists pdf input; Anthropic's model page says "Text and images → text".
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 10, cached: 0.2 }
+# The announcement gives OSWorld-Verified only in a chart, with no legible score.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Sonnet 5
+    url: https://www.anthropic.com/news/claude-sonnet-5
+    publisher: Anthropic
+    kind: primary
+    date: 2026-06-30
+    supports: [name, announced]
+  - title: Claude Sonnet 5
+    url: https://platform.claude.com/docs/en/models/sonnet-5/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "\"Legacy. Released June 30, 2026.\" Status \"Active (legacy)\", retirement not sooner than June 30, 2027. Input $2, output $10, cache read $0.20 per MTok. Claude API, Bedrock, Google Cloud, Foundry; no weights offered."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [tool_use]

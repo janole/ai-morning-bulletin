@@ -1,0 +1,45 @@
+name: GPT-6.1 Sol
+# "Pro" is a reasoning mode of this model, not other weights: OpenAI's reasoning guide shows
+# gpt-6.1-sol called with reasoning.mode "pro" and says pro mode "is not a separate model".
+# Ultrafast is announced as a speed tier ("coming soon" for Sol), so it is an alias too.
+aliases: [gpt-6.1-sol, GPT-6.1 Sol Pro, GPT-6.1 Sol Ultrafast]
+maker: openai
+line: gpt-sol
+variant_of: none
+# OpenAI's model page: "Near-Astra performance for complex work at a lower cost".
+tier: frontier
+status: ga
+announced: 2026-09-29
+released: 2026-09-29
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+# The archive's "$1/$5 (all-models tier)" is the Batch/Flex rate, half of standard. The
+# standard list price on OpenAI's model page and changelog is $2/$10.
+pricing: { in: 2, out: 10, cached: 0.1 }
+benchmarks: []
+strengths: []
+sources:
+  - title: GPT-6.1 Sol model page
+    url: https://developers.openai.com/api/docs/models/gpt-6.1-sol
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: [name, status, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "Tool calling through the Responses API only; Chat Completions without tools. Requests over 272K input tokens bill 2x input and 1.5x output; Fast mode 2x; Batch/Flex 50% off. Cache writes $2.50. API-only; no weights offered."
+  - title: API changelog
+    url: https://developers.openai.com/api/docs/changelog
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: [announced, released, pricing]
+    note: "Sep 29: released GPT-6.1 Sol (gpt-6.1-sol), standard $2 input, $0.10 cached input, $2.50 cache write, $10 output per 1M tokens."
+  - title: Reasoning models guide
+    url: https://developers.openai.com/api/docs/guides/reasoning
+    publisher: OpenAI
+    kind: primary
+    date: 2026-10-04
+    supports: []
+    note: "\"GPT-5.6 and GPT-6 models support standard and pro reasoning modes\"; pro mode \"bills those tokens at the selected model's standard token rates\". Backs the Pro alias, which needs no source."

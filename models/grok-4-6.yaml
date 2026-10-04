@@ -1,0 +1,36 @@
+name: Grok 4.6
+aliases: [grok-4.6]
+maker: xai
+line: grok
+variant_of: none
+# xAI's release notes call it a "Frontier model"; the archive reports it beating GPT-5.6 Sol on
+# most benchmarks at release.
+tier: frontier
+status: ga
+announced: 2026-08-12
+released: 2026-08-12
+open_weights: false
+context: 500000
+# models.dev lists 500000, the same as the context; no xAI page states an output limit.
+max_output: unknown
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 6, cached: 0.5 }
+# xAI reports Terminal-Bench v3.0 26% with no harness stated.
+benchmarks: []
+strengths: []
+sources:
+  - title: Grok 4.6
+    url: https://x.ai/news/grok-4-6
+    publisher: xAI
+    kind: primary
+    date: 2026-08-12
+    supports: [name, announced, released]
+    note: "Released Aug 12 in Cursor and Grok Build and on the API via console.x.ai. Fast variant at 2x the standard price."
+  - title: Grok 4.6 model page
+    url: https://docs.x.ai/docs/models/grok-4.6
+    publisher: xAI
+    kind: primary
+    date: 2026-10-04
+    supports: [status, open_weights, context, modalities, tool_use, pricing]
+    note: "Under 200k prompt tokens $2 input, $0.50 cached, $6 output; at or above 200k $4 / $1 / $12. API-only; no weights offered."

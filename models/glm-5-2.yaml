@@ -1,0 +1,56 @@
+name: GLM-5.2
+aliases: [glm-5.2, GLM 5.2]
+maker: zai
+line: glm
+variant_of: none
+# Z.ai's own launch table puts it "within a few points" of Claude Opus 4.8 and claims
+# open-source SOTA, not frontier parity.
+tier: open
+status: ga
+announced: 2026-06-16
+# The launch post says Z.ai "already rolled out GLM-5.2 to all Coding Plan users".
+# models.dev dates it June 13.
+released: 2026-06-16
+open_weights: true
+context: 1000000
+# Z.ai's docs say "128K"; models.dev gives the exact figure.
+max_output: 131072
+modalities: { in: [text], out: [text] }
+tool_use: true
+pricing: { in: 1.4, out: 4.4, cached: 0.26 }
+benchmarks:
+  - name: terminal-bench
+    score: "81.0"
+    harness: Terminal-Bench 2.1, Terminus-2, parser=json, timeout 4h, temperature 1.0, top_p 1.0, max_new_tokens 48k, max_episodes 500, 256K context, 4 CPUs / 8 GB
+    reported_by: vendor
+    date: 2026-06-16
+    url: https://z.ai/blog/glm-5.2
+strengths: []
+sources:
+  - title: "GLM-5.2: Built for Long-Horizon Tasks"
+    url: https://z.ai/blog/glm-5.2
+    publisher: Z.ai
+    kind: primary
+    date: 2026-06-16
+    supports: [name, announced, released, open_weights]
+    note: "Client-rendered; read from the page's script bundle. \"An MIT open-source license\"; weights on Hugging Face and ModelScope."
+  - title: GLM-5.2 overview
+    url: https://docs.z.ai/guides/llm/glm-5.2
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [context, modalities, tool_use]
+    note: "Text in, text out; context 1M; max output 128K; function calling."
+  - title: Pricing
+    url: https://docs.z.ai/guides/overview/pricing
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "GLM-5.2: input $1.4, cached input $0.26, output $4.4 per 1M tokens; cached-input storage limited-time free."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]

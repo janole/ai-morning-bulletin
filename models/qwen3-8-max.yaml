@@ -1,0 +1,78 @@
+name: Qwen3.8-Max
+# "Qwen 3.8" and "Qwen 3.8 (2.4T)" are the archive's Jul 19-22 rows, which report the Max
+# Preview going live with open weights still to come, so they belong here and not to the
+# open release. The 0902 snapshot is the same model under a date-stamped name.
+aliases: [qwen3.8-max, Qwen 3.8 Max, Qwen3.8-Max-Preview, Qwen 3.8, Qwen3.8-Max-0902, qwen3.8-max-2026-09-02]
+maker: alibaba
+line: qwen-max
+variant_of: none
+# Closed, so in scope only as frontier. Alibaba's own table, with harnesses stated, puts it
+# at 86.6 on Terminal Bench 2.1 against 88.8 for GPT-5.6 Sol (max) and 84.6 for Fable 5,
+# the models leading at its release. That is a vendor claim, and the call rests on it.
+tier: frontier
+status: ga
+announced: 2026-07-19
+# The Max Preview was purchasable through Alibaba's Token Plan from July 19 (MarkTechPost),
+# which is public availability, but the only first-party record of that is an X post this
+# run could not read. Qwen's blog and the QwenCloud changelog date the official release
+# August 3. A frontier-line release needs the maker's own date for the earlier one.
+released: unknown
+# The downloadable weights are a separate, text-only model, Qwen3.8-2.4T-A95B. Qwen calls
+# Max "the official version based on" it, with vision input and features the release lacks.
+open_weights: false
+context: 1000000
+max_output: 131072
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 6, cached: 0.25 }
+# Qwen's OSWorld-Verified 86.1 has no harness footnote, so it is not recorded.
+benchmarks:
+  - name: terminal-bench
+    score: "86.6"
+    harness: Terminal Bench 2.1, Claude Code harness, avg@10, 5-hour timeout, max_tokens 131,072
+    reported_by: vendor
+    date: 2026-08-03
+    url: https://qwen.ai/blog?id=qwen3.8
+  - name: swe-bench-pro
+    score: "67.7"
+    harness: Claude Code harness, temp 1.0, top_p 0.95, 256K context; on Qwen's corrected task set, not the public one as published
+    reported_by: vendor
+    date: 2026-08-03
+    url: https://qwen.ai/blog?id=qwen3.8
+strengths: []
+sources:
+  - title: "Qwen3.8-Max: A New Bar for Coding and Cowork"
+    url: https://qwen.ai/blog?id=qwen3.8
+    publisher: Qwen
+    kind: primary
+    date: 2026-08-03
+    supports: [name]
+    note: "\"Today, we are officially releasing Qwen 3.8-Max\"; 2.4T parameters, 95B active; open weights \"next week\"."
+  - title: Qwen3.8-Max model page
+    url: https://www.qwencloud.com/models/qwen3.8-max
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-10-04
+    supports: [status, modalities, tool_use, pricing]
+    note: "Input image, text, video; output text. Function calling listed. $2 in / $6 out; implicit-cache input $0.25, explicit cache read $0.17, explicit cache creation $2.5. Context \"1M\", max output \"131K\"."
+  - title: Qwen3.8-2.4T-A95B model card
+    url: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+    publisher: Qwen
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights]
+    note: "\"Qwen3.8-Max is the official version based on Qwen3.8-2.4T-A95B with more features, such as vision input & non-thinking support, 1M context length by default, official built-in tools\"; the released weights are text-only."
+  - title: Alibaba Previews Qwen3.8-Max, a 2.4 Trillion-Parameter Multimodal Model
+    url: https://www.marktechpost.com/2026/07/19/alibaba-previews-qwen3-8-max-a-2-4-trillion-parameter-multimodal-model-days-after-moonshots-kimi-k3-open-weight-launch/
+    publisher: MarkTechPost
+    kind: press
+    date: 2026-07-19
+    supports: [announced]
+    note: "Qwen3.8-Max-Preview announced at WAIC on July 19; \"real and purchasable\" through Token Plan at 10% of standard pricing."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [context, max_output]
+    note: "Alibaba's first-party entry: context 1000000, output 131072. OpenCode Zen lists 262144 context."

@@ -1,0 +1,71 @@
+name: GLM-5.3
+aliases: [glm-5.3]
+maker: zai
+line: glm
+variant_of: none
+# Z.ai's launch table has it at 88.2 on Terminal-Bench 2.1 beside Kimi K3 (88.3), Fable 5
+# (88) and GPT-5.6 Sol (88.8), and the post is titled "Frontier Coding".
+tier: frontier
+status: ga
+announced: 2026-08-14
+# Rolled out "to all GLM Coding Plan users" on launch day, a paid public plan. Z.ai's docs
+# change log lists the API on 2026-08-18.
+released: 2026-08-14
+# Weights were held back two weeks for a safety review; the Hugging Face repo now carries
+# 141 safetensors shards.
+open_weights: true
+context: 1000000
+# Z.ai's docs say "128K"; models.dev gives the exact figure.
+max_output: 131072
+modalities: { in: [text], out: [text] }
+tool_use: true
+pricing: { in: 1.4, out: 4.4, cached: 0.26 }
+benchmarks:
+  - name: terminal-bench
+    score: "88.2"
+    harness: Terminal-Bench 2.1, Claude Code 2.1.207, temperature 1.0, top_p 1, max_new_tokens 65536, 6h timeout
+    reported_by: vendor
+    date: 2026-08-14
+    url: https://z.ai/blog/glm-5.3
+  - name: terminal-bench
+    score: "28.3"
+    harness: Terminal-Bench 3.0, Claude Code 2.1.207, max effort, 400K context, 128K max output, avg@3, 600 turns, 10h timeout
+    reported_by: vendor
+    date: 2026-08-14
+    url: https://z.ai/blog/glm-5.3
+strengths: []
+sources:
+  - title: "GLM-5.3: Frontier Coding with Emergent Cyber Capabilities"
+    url: https://z.ai/blog/glm-5.3
+    publisher: Z.ai
+    kind: primary
+    date: 2026-08-14
+    supports: [name, announced, released]
+    note: "Client-rendered; read from the page's script bundle. \"We will release the weights in two weeks after launch, once safety evaluation and hardening are complete.\""
+  - title: zai-org/GLM-5.3
+    url: https://huggingface.co/zai-org/GLM-5.3/tree/main
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights]
+    note: "141 safetensors shards under the GLM-5.3 License: permissive, but a MaaS business above $10B revenue in 12 months must pass Z.ai's security review."
+  - title: GLM-5.3 overview
+    url: https://docs.z.ai/guides/llm/glm-5.3
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [context, modalities, tool_use]
+    note: "\"Text-only inputs, with a 1M-token context window and a maximum output length of 128K tokens\"; function calling."
+  - title: Pricing
+    url: https://docs.z.ai/guides/overview/pricing
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+    note: "GLM-5.3: input $1.4, cached input $0.26, output $4.4 per 1M tokens."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]

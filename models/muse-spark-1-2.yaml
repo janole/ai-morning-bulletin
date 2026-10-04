@@ -1,0 +1,55 @@
+name: Muse Spark 1.2
+aliases: [muse-spark-1.2, muse-spark-1.2-contributor, Muse Spark 1.2 Contributor]
+maker: meta
+line: muse-spark
+variant_of: none
+# Same judgement as Muse Spark 1.1: Meta's flagship line, positioned against the frontier.
+tier: frontier
+status: ga
+announced: 2026-08-05
+released: 2026-08-05
+# Open weights for Muse Spark were promised on 2026-08-10 and are still future in Meta's
+# 2026-09-02 post. A promise is not `true`.
+open_weights: false
+context: 1048576
+max_output: 131072
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+# Standard tier. The Contributor tier (data-for-discount) is the same model at $0.10/$0.20,
+# $0.002 cached, and is an alias, not a variant.
+pricing: { in: 1.25, out: 4.25, cached: 0.15 }
+# Meta charts Terminal-Bench 2.1 but prints no number or harness in the text.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Muse Code and Muse Spark 1.2
+    url: https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2
+    publisher: Meta
+    kind: primary
+    date: 2026-08-05
+    supports: [name, announced, released]
+    note: "\"Muse Spark 1.2 is available today in Muse Code and in Meta Model API with expanded global access.\""
+  - title: Meta Model API models
+    url: https://dev.meta.ai/docs/models
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [context, modalities, tool_use]
+  - title: Meta Model API overview
+    url: https://dev.meta.ai/docs/overview
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights]
+  - title: Meta Model API pricing and rate limits
+    url: https://dev.meta.ai/docs/pricing-rate-limits
+    publisher: Meta
+    kind: primary
+    date: 2026-10-04
+    supports: [status, pricing]
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]

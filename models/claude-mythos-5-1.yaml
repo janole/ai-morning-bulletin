@@ -1,0 +1,44 @@
+name: Claude Mythos 5.1
+aliases: [Mythos 5.1, claude-mythos-5-1]
+maker: anthropic
+# Anthropic calls Mythos 5.1 "the same model as Claude Fable 5.1", offered by invitation only.
+# Kept as a model, not an alias or variant, for the reasons given in claude-mythos-5.yaml.
+line: claude-mythos
+variant_of: none
+tier: frontier
+status: gated
+announced: 2026-09-01
+released: none
+open_weights: false
+context: 1000000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+# The page says it "shares Claude Fable 5.1's specifications" but never states tool use.
+tool_use: unknown
+pricing: { in: 10, out: 50, cached: 0.25 }
+# Anthropic reports Terminal-Bench 4.0 at 60.9% for Mythos 5.1 with no harness named for it,
+# so it is not recorded.
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Fable 5.1 and Claude Mythos 5.1
+    url: https://www.anthropic.com/claude-fable-and-mythos-5-1
+    publisher: Anthropic
+    kind: primary
+    date: 2026-09-01
+    supports: [name]
+    note: "Mythos 5.1 is offered through the Cyber Verification and Life Sciences Verification programs, US organizations only for now."
+  - title: Newsroom
+    url: https://www.anthropic.com/news
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [announced]
+    note: "Lists \"Introducing Claude Fable 5.1 and Claude Mythos 5.1\" on Sep 1, 2026; the announcement page itself prints only the month."
+  - title: Claude Mythos 5.1
+    url: https://platform.claude.com/docs/en/models/mythos-5-1/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-10-04
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "\"Invite only\", status \"Active (invite only)\", offered through Project Glasswing. The page's \"Released September 1, 2026\" is the gated launch, so released is none. Input $10, output $50, cache read $0.25 per MTok. No weights offered."

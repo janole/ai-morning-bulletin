@@ -1,0 +1,57 @@
+name: DeepSeek-V4.1-Flash
+# The API id is `deepseek-flash`, which normalises to the same key as the archive's
+# "DeepSeek Flash" (2026-07-08, meaning V4-Flash). That alias stays with V4-Flash.
+aliases: [DeepSeek V4.1 Flash]
+maker: deepseek
+line: deepseek-flash
+variant_of: none
+# DeepSeek reports it ahead of V4-Pro; its vendor Terminal-Bench 2.1 score is level with the
+# frontier, but on DeepSeek's own scaffold. Left `open` pending an independent comparison.
+tier: open
+status: ga
+announced: 2026-09-10
+released: 2026-09-10
+open_weights: true
+context: 1000000
+# DeepSeek's pricing page says "384K"; models.dev gives the exact figure.
+max_output: 393216
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+# Off-peak list price; peak hours cost double (see note).
+pricing: { in: 0.15, out: 0.6, cached: 0.003 }
+benchmarks:
+  - name: terminal-bench
+    score: "90.6"
+    harness: Terminal-Bench 2.1, Pass@1 over N=3 samples, Linux containers, 1M-token context, max_steps 500, temperature 1.0, top_p 0.95
+    reported_by: vendor
+    date: 2026-09
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+strengths: []
+sources:
+  - title: "DeepSeek-V4.1-Flash: Smarter, Faster, More Efficient"
+    url: https://api-docs.deepseek.com/news/news260910
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-09-10
+    supports: [name, announced, released]
+    note: "552B MoE, 8B active for input / 16B for output; API id deepseek-flash. Also announced V4-Pro rerouting from Sept 14, which today's pricing page no longer reflects."
+  - title: DeepSeek-V4.1-Flash
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [open_weights, modalities]
+    note: "MIT licence; image + text in, text out."
+  - title: Models & Pricing
+    url: https://api-docs.deepseek.com/quick_start/pricing/
+    publisher: DeepSeek
+    kind: primary
+    date: 2026-10-04
+    supports: [status, context, tool_use, pricing]
+    note: "deepseek-flash = DeepSeek-V4.1-Flash; 1M context, 384K max output; tool calls, vision. Off-peak $0.15 miss / $0.003 hit / $0.6 out per 1M; peak $0.3 / $0.006 / $1.2."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-10-04
+    supports: [max_output]
