@@ -106,7 +106,10 @@ boba run-task tasks/proofread-ai-morning-bulletin.md
 The second task reads the edition cold, corrects what a writer cannot see in its own prose
 (a claim about a named party that no tool returned, a summary the body contradicts, a
 point made three times) and logs every change in `reviews/<date>.md`. Committing the
-edition in between is what turns the proofreader's work into a readable diff.
+edition in between is what turns the proofreader's work into a readable diff, and it is
+required: the proofread is safe to run again after an interruption because
+`pnpm run proofread:state` compares the committed edition, the edited one and the
+journal, and tells the run to start, resume or stop.
 
 Articles have the same two-step shape, run by hand rather than every morning:
 

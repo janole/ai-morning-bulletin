@@ -145,8 +145,8 @@ stalling it. What it grants, and the whole of it:
 | `fs_read`, `fs_ls`, `grep` | reading the repo — past editions, the reference, this contract |
 | `fs_write(bulletins/*)`, `fs_patch(bulletins/*)` | writing today's edition, and only that |
 | `bash(pnpm run doctor*)`, `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
-| `bash(pnpm run evidence*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
-| `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
+| `bash(pnpm run evidence*)`, `bash(pnpm run proofread*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
+| `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks and the proofread journal, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
 | `bash(git status*)`, `bash(git diff*)`, `bash(ls *)`, `bash(cat *)` | reading back what the import produced |
 
 Nothing else — no network beyond the research tools, no `git commit`, no `git push`. A run

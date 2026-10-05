@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFrontMatter, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFrontMatter, checkJournal, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -697,5 +697,23 @@ describe("checkArtifactLinks", () =>
         meta.coverage = meta.coverage.map((entry, index) => index === 0 ? { ...entry, url: "https://news.ycombinator.com/item?id=49929391" } : entry);
 
         expect(at(checkArtifactLinks(meta, ""), "warn", "artifact")).toHaveLength(1);
+    });
+});
+
+describe("checkJournal", () =>
+{
+    it("warns while a proofread journal is still in progress", () =>
+    {
+        const findings = checkJournal("---\nedition: 2026-10-05\nstatus: in_progress\n---\n\n# Proofread\n", "2026-10-05");
+
+        expect(findings).toHaveLength(1);
+        expect(findings[0]).toMatchObject({ check: "proofread", level: "warn" });
+    });
+
+    it("is silent for a finished journal, a journal from before statuses, and no journal", () =>
+    {
+        expect(checkJournal("---\nedition: 2026-10-05\nstatus: done\n---\n", "2026-10-05")).toEqual([]);
+        expect(checkJournal("---\nedition: 2026-09-23\nchanges: 8\n---\n", "2026-09-23")).toEqual([]);
+        expect(checkJournal(undefined, "2026-10-05")).toEqual([]);
     });
 });

@@ -333,6 +333,10 @@ shell wraps it, not which design they use.
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
+- `scripts/proofread-state.mjs` — `pnpm run proofread:state -- --only=<date>`: the proofread
+  task's first step. Compares the committed edition, the edited one and the journal in
+  `reviews/<date>.md`, and says whether a run starts, resumes or stops — which is what
+  makes an interrupted proofread safe to run again.
 - `scripts/doctor-models.mjs` — `pnpm run doctor:models`: checks `models/*.yaml` against
   `docs/model-registry-contract.md`, whose "What `doctor:models` checks" section is its spec.
 - `scripts/model-names.mjs` — the pure half of reading model names out of a bulletin table

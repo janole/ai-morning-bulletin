@@ -102,7 +102,11 @@ argument.
 So `tasks/proofread-ai-morning-bulletin.md` runs after the writer as a separate session,
 under the same profile, with `pnpm run evidence` to see what the writer's tools actually
 returned about a phrase and which tool returned it. It edits by patch, never removes a
-qualifier, and logs every change in `reviews/<date>.md`.
+qualifier, and logs every change in `reviews/<date>.md` as it makes it. The log is a
+journal rather than a report because a run can die between two edits: on 2026-10-05 one
+timed out after two unlogged edits, and a rerun would have taken them for the writer's
+prose. `pnpm run proofread:state` reads git and the journal and says whether a run
+starts, resumes or stops, so that call is not left to a model reading the file.
 
 The reviews feed step 1 of **How a rule earns its place**. A defect that shows up in a
 month of reviews is chronic and earns a rule for the writer. One that shows up once was a

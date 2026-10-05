@@ -167,6 +167,8 @@ extensions:
             # its own homework in the context that wrote it passes itself.
             - { match: bash(pnpm run doctor*), action: allow }
             - { match: bash(pnpm run evidence*), action: allow }
+            # The proofread task's first step: whether to start, resume or stop. Read-only.
+            - { match: bash(pnpm run proofread*), action: allow }
             - { match: bash(pnpm run import*), action: allow }
             - { match: bash(pnpm run build), action: allow }
             - { match: bash(pnpm run ok*), action: allow }

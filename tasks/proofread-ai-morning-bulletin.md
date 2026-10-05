@@ -43,19 +43,30 @@ The flow the operator uses:
 3. This task runs and corrects it.
 4. The operator reads `reviews/<date>.md` and the diff, then commits both.
 
-Step 2 is what makes your changes a readable diff. Your review file is the record that
-survives even if step 2 is skipped.
+Step 2 is required, not a courtesy. The committed edition is the writer's original, and
+it is the only way to tell an original sentence from a correction once the file has been
+edited. Without it this task stops at step 2.
+
+**This task may be run again at any point, and it must be safe to.** A run can die
+between any two tool calls. On 2026-10-05 one timed out waiting for the model after its
+second edit and before it had logged either, and a second run would have read the
+half-corrected file as the writer's: both edits invisible, neither open to question again.
+So the review file is a **journal** kept as you go, not a report written at the end, and
+`pnpm run proofread:state` decides from git and the journal whether you start, resume or
+stop. Its verdict outranks your reading of the file.
 
 ## What you may touch
 
 - `bulletins/ai-morning-bulletin-<date>.md` for today's date only, and only with `fs_patch`.
   Never `fs_write` the whole edition: a rewrite cannot be reviewed.
-- `reviews/<date>.md`, which you create.
+- `reviews/<date>.md`, which you create with `fs_write` before your first edit and extend
+  with `fs_patch` after each one. Never `fs_write` it again once it exists: that erases
+  the log of an earlier run.
 - The `content/` files that `pnpm run import` regenerates.
 
 The approval policy is the writer's: see **Approval / unattended execution** in
-`tasks/update-ai-morning-bulletin.md`. It adds `bash(pnpm run evidence*)` and
-`fs_write(reviews/*)` for this task.
+`tasks/update-ai-morning-bulletin.md`. It adds `bash(pnpm run evidence*)`,
+`bash(pnpm run proofread*)`, `fs_write(reviews/*)` and `fs_patch(reviews/*)` for this task.
 
 **Never touch in `coverage`:** `id`, `status`, `url`. Those are what tomorrow's run
 classifies against, and changing one breaks a serial. You may correct a `line`, but only
@@ -150,13 +161,15 @@ failure a second reader is most likely to introduce.
 
 ## The review file
 
-Write `reviews/<date>.md`. It is the log of what a writer run could not catch. Read across
+`reviews/<date>.md` is the log of what a writer run could not catch, and while you work it
+is also your journal. Read across
 a month of them, it is how the next rule for the writer earns its place (see
 `docs/bulletin-task.md`). `reviews/2026-09-23.md` is the reference. Match its shape:
 
 ```markdown
 ---
 edition: YYYY-MM-DD
+status: in_progress
 changes: <number>
 questions: <number>
 ---
@@ -186,24 +199,55 @@ and from which tool.>
 `changes: 0` is a real answer, and the file is written anyway. A clean edition on the
 record is how anyone can tell this task ran.
 
+**How the journal is kept:**
+
+- **Create it before the first edit**, with `status: in_progress`, `changes: 0`, the three
+  headings and nothing under them.
+- **Log each change immediately after its `fs_patch`**, before you check the next claim:
+  one `fs_patch` on the journal that appends the `### N.` entry and bumps `changes:`. Copy
+  **Before** and **After** verbatim from the edition. `proofread:state` matches them
+  against the diff, so a paraphrase reads as an unlogged edit.
+- **Questions and the checked-and-left-alone line** can be added as you go or at the end.
+- **Set `status: done` when the proofreading is over**, in step 8, before the checks.
+  `doctor` warns about a journal still in progress, because it means a run stopped
+  before finishing, and a run that dies after this point resumes at the checks alone.
+
 ## Procedure
 
 1. **Get the date** from the session's current-date context.
-2. **Read the edition**, `bulletins/ai-morning-bulletin-<date>.md`, in full. Do not read
+2. **Find out where this proofread stands:** `pnpm run proofread:state -- --only=<date>`.
+   The first word is the verdict, and it decides your path:
+   - **`FRESH`**: start at step 3.
+   - **`RESUME`**: an earlier run was interrupted. Read the journal, then deal with what the
+     check lists, in this order. An edit marked **not in the journal** was made by the
+     run that died, before it could log it: log it now from the was/now lines the check
+     prints, and re-check its evidence as you write the **Why**. An edit you cannot justify
+     is undone with `fs_patch` and not logged. A change marked **not in the edition** is
+     removed from the journal. Then run the check again and continue at step 3. Logged
+     changes are re-read like every other sentence and may be reversed, logging the
+     reversal as a change of its own.
+   - **`DONE`**: the proofread finished in an earlier run. Change nothing; skip to step 9.
+   - **`STOP`**: do nothing else. Report the check's output verbatim and end the run.
+3. **Read the edition**, `bulletins/ai-morning-bulletin-<date>.md`, in full. Do not read
    `content/<date>.mdx` or the writer's transcript.
-3. **Read `reviews/2026-09-23.md`** for the shape of the output.
-4. **Check** in the order of **What you are looking for**, running `pnpm run evidence` for
+4. **Read `reviews/2026-09-23.md`** for the shape of the output, and, unless you are
+   resuming, **create the journal** as described in **The review file**.
+5. **Check** in the order of **What you are looking for**, running `pnpm run evidence` for
    every named-party claim in the summary layers and every one you doubt below them.
-5. **Edit** with `fs_patch`, one hunk per change.
-6. **Re-read your changes for lost qualifiers.**
-7. **Write** `reviews/<date>.md`.
-8. **Check it:** `pnpm run doctor -- --only=<date>`. Errors fail the run. You should not
-   have introduced a new warning; if you did, undo the edit that caused it.
-9. **Compile and build:** `pnpm run import -- --only=<date>`, then `pnpm run build`. Three
-   attempts, then stop and report the error verbatim.
+6. **Edit** with `fs_patch`, one hunk per change, and **log each change in the journal
+   before moving on**.
+7. **Re-read your changes for lost qualifiers.** Then
+   `pnpm run proofread:state -- --only=<date>` once more: it must list no unlogged edit
+   and no change missing from the edition.
+8. **Finish the journal:** questions, the checked-and-left-alone line, final counts, and
+   `status: done`.
+9. **Check it:** `pnpm run doctor -- --only=<date>`. Errors fail the run. You should not
+   have introduced a new warning; if you did, undo the edit that caused it and log that.
+10. **Compile and build:** `pnpm run import -- --only=<date>`, then `pnpm run build`. Three
+    attempts, then stop and report the error verbatim.
 
 ## Post-run
 
 - Do **not** commit or push. The operator commits the edition and the review together.
-- **Report** the number of changes and questions, and whether doctor, import and build
-  passed.
+- **Report** the verdict `proofread:state` gave at the start, the number of changes and
+  questions, and whether doctor, import and build passed.

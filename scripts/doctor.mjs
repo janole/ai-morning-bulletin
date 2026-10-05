@@ -32,6 +32,7 @@ import YAML from "yaml";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "bulletins");
 const SESSIONS = path.join(ROOT, ".sessions");
+const REVIEWS = path.join(ROOT, "reviews");
 const FILENAME = /^ai-morning-bulletin-(\d{4}-\d{2}-\d{2})\.md$/;
 
 const BASE_TAGS = ["ai", "bulletin", "news", "morning-briefing"];
@@ -1172,6 +1173,22 @@ function ledgerCovers(history, date)
     return window.length > 0 && window.every((entry) => entry.ids.length > 0);
 }
 
+/**
+ * A proofread journal still marked in progress means the run that kept it stopped before
+ * it finished: the edition may carry edits nobody has re-checked, and the content page may
+ * predate them. A warning, because nothing in the edition is provably wrong — but it is the
+ * one state in which committing the edition as it stands is premature.
+ */
+export function checkJournal(review, date)
+{
+    if (review === undefined || readEdition(review).meta?.status !== "in_progress")
+    {
+        return [];
+    }
+
+    return [finding("warn", "proofread", `reviews/${date}.md is still in progress — a proofread was interrupted; run the proofread task again and it resumes`)];
+}
+
 /** Every check for one edition, in the order a reader would hit them. */
 function checkEdition(date, file, history)
 {
@@ -1207,7 +1224,14 @@ function checkEdition(date, file, history)
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),
         ...checkProvenance(collectUrls(source), date),
+        ...checkJournal(readIfPresent(path.join(REVIEWS, `${date}.md`)), date),
     ];
+}
+
+/** A file's text, or undefined when it does not exist. */
+function readIfPresent(file)
+{
+    return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : undefined;
 }
 
 /** The editions to check, as `[date, absolute path]`, oldest first. */
