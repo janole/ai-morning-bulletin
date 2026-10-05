@@ -19,7 +19,14 @@ import { fileURLToPath } from "node:url";
 
 import { parseArgv, toolResults, transcriptsFor } from "./doctor.mjs";
 
-const SNIPPETS = 4;
+/* What a run read out of this repository (earlier editions, mostly) is worth knowing but
+   rarely decisive, and there is a lot of it; what a research tool returned is the evidence.
+   On 2026-10-05 a flat cap of four showed only repository reads for "bloomberg.com", and the
+   web_search result that sourced the sentence was hit 6 of 13 — so the proofreader cut a
+   true claim as unsourced. Research hits come first, under a cap high enough to show them. */
+const RESEARCH_SNIPPETS = 12;
+const REPOSITORY_SNIPPETS = 4;
+const REPOSITORY_TOOLS = /^(fs_|grep|bash)/;
 const RADIUS = 220;
 
 /** The handful of entities HN and search results carry, undone so a phrase can match. */
@@ -81,6 +88,14 @@ export function findEvidence(parts, phrase)
     return hits;
 }
 
+/** Hits split into what research tools returned and what was read out of this repository. */
+export function rankHits(hits)
+{
+    const repository = (hit) => REPOSITORY_TOOLS.test(hit.tool);
+
+    return { repository: hits.filter(repository), research: hits.filter((hit) => !repository(hit)) };
+}
+
 function main(argv)
 {
     const args = parseArgv(argv);
@@ -109,14 +124,19 @@ function main(argv)
 
         console.log(`\n"${phrase}" — ${hits.length === 0 ? "NO tool result mentions it" : tally.join(", ")}`);
 
-        for (const { snippet, tool } of hits.slice(0, SNIPPETS))
-        {
-            console.log(`  [${tool}] …${snippet}…`);
-        }
+        const { repository, research } = rankHits(hits);
 
-        if (hits.length > SNIPPETS)
+        for (const [list, cap, label] of [[research, RESEARCH_SNIPPETS, "from research tools"], [repository, REPOSITORY_SNIPPETS, "read from this repository"]])
         {
-            console.log(`  (${hits.length - SNIPPETS} more)`);
+            for (const { snippet, tool } of list.slice(0, cap))
+            {
+                console.log(`  [${tool}] …${snippet}…`);
+            }
+
+            if (list.length > cap)
+            {
+                console.log(`  (${list.length - cap} more ${label} not shown)`);
+            }
         }
     }
 }

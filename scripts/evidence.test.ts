@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { findEvidence, resultParts } from "./evidence.mjs";
+import { findEvidence, rankHits, resultParts } from "./evidence.mjs";
 
 describe("findEvidence", () =>
 {
@@ -32,5 +32,22 @@ describe("findEvidence", () =>
         const escaped = JSON.stringify([{ output: "it&#x27;s Palantir&#x27;s fault", toolName: "hackernews_thread" }]);
 
         expect(findEvidence(resultParts(escaped), "palantir's fault")).toHaveLength(1);
+    });
+});
+
+describe("rankHits", () =>
+{
+    it("puts what research tools returned ahead of what was read from the repository", () =>
+    {
+        const hits = [
+            ...Array.from({ length: 5 }, () => ({ snippet: "bloomberg.com/gemini", tool: "fs_read" })),
+            { snippet: "bloomberg.com/news/openai-blames-moonshot", tool: "web_search" },
+            { snippet: "bloomberg.com", tool: "grep" },
+            { snippet: "bloomberg.com", tool: "hackernews_thread, by someone" },
+        ];
+        const { repository, research } = rankHits(hits);
+
+        expect(research.map((hit: { tool: string }) => hit.tool)).toEqual(["web_search", "hackernews_thread, by someone"]);
+        expect(repository).toHaveLength(6);
     });
 });

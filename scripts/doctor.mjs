@@ -944,8 +944,11 @@ export function collectUrls(source)
  * quoting itself, which is exactly the text a fabricated URL lives in.
  *
  * Some tool results are the run quoting itself too, one step removed: reading back the
- * edition under check, and this script's own output, which names every URL it could not
- * find. With a `date`, those results are dropped. Without it, one `fs_read` of the finished
+ * edition under check, this script's own output, which names every URL it could not
+ * find, and anything touching the proofread journal `reviews/<date>.md` — which quotes the
+ * edition, and whose reasons a later `evidence` search would otherwise return as a source
+ * (2026-10-05: six of thirteen hits for one phrase were the proofreader's own notes). With a
+ * `date`, those results are dropped. Without it, one `fs_read` of the finished
  * file would evidence every link in it — and a proofreading session, which reads the whole
  * edition by design, would launder the lot.
  *
@@ -961,6 +964,7 @@ export function toolResults(transcript, date)
     if (date)
     {
         const self = `ai-morning-bulletin-${date}`;
+        const journal = `reviews/${date}.md`;
 
         for (const line of lines)
         {
@@ -973,7 +977,7 @@ export function toolResults(transcript, date)
             {
                 const input = JSON.stringify(part?.input ?? "");
 
-                if (part?.type === "tool-call" && (input.includes(self) || /pnpm run (doctor|evidence)/.test(input)))
+                if (part?.type === "tool-call" && (input.includes(self) || input.includes(journal) || /pnpm run (doctor|evidence|proofread)/.test(input)))
                 {
                     echoes.add(part.toolCallId);
                 }

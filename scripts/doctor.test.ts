@@ -592,7 +592,7 @@ describe("toolResults", () =>
         expect(toolResults(transcript)).toBe("");
     });
 
-    it("drops a read-back of the edition under check, and doctor's own report", () =>
+    it("drops a read-back of the edition under check, its proofread journal, and the checks' own reports", () =>
     {
         const call = (toolCallId: string, input: unknown) => line({ type: "message", message: { role: "assistant", content: [{ type: "tool-call", toolCallId, input }] } });
         const result = (toolCallId: string, output: string) => line({ type: "message", message: { role: "tool", content: [{ type: "tool-result", toolCallId, output }] } });
@@ -603,6 +603,10 @@ describe("toolResults", () =>
             result("b", "https://invented.example/echoed — no tool result of this run mentions"),
             call("c", { path: "bulletins/ai-morning-bulletin-2026-09-22.md" }),
             result("c", "https://blog.ferstar.org/yesterday"),
+            call("d", { path: "reviews/2026-09-23.md" }),
+            result("d", "https://invented.example/the-proofreader-s-own-notes"),
+            call("e", { command: "pnpm run proofread:state -- --only=2026-09-23" }),
+            result("e", "now: https://invented.example/a-diff-line"),
         ].join("\n");
 
         const kept = toolResults(transcript, "2026-09-23");
