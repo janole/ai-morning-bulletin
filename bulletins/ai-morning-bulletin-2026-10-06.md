@@ -182,7 +182,7 @@ coverage:
 
 2. **The first major US open-weight contender has arrived, and it is trailing the Chinese models it chases.** Beam's HN thread compared it unfavorably to DeepSeek V4.1 Flash on every measured metric: larger, more expensive to run, and worse on benchmarks. The US joined the open-weight party that Chinese labs have been hosting, and the host is still ahead. StepFun's 600B arrives in nine days, and the American entry is not leading the race it just entered.
 
-3. **AI infrastructure is becoming a financial story in its own right.** Wall Street is syndicating record debt to finance Broadcom's AI chips for Anthropic. Cloudflare priced agent search as infrastructure with a provider marketplace attached. Qualcomm crossed the sanctions line to license Huawei's LogicFolding architecture. The compute and tooling layer under AI is now large enough to attract debt syndication, API marketplaces, and cross-border patent deals, and the model layer sits on top of it.
+3. **AI infrastructure is becoming a financial story in its own right.** Wall Street is syndicating record debt to finance Broadcom's AI chips for Anthropic. Cloudflare priced agent search as infrastructure with a provider marketplace attached. Qualcomm crossed the sanctions line in a patent deal with Huawei reportedly covering its LogicFolding architecture. The compute and tooling layer under AI is now large enough to attract debt syndication, API marketplaces, and cross-border patent deals, and the model layer sits on top of it.
 
 ---
 
