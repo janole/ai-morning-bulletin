@@ -426,6 +426,10 @@ coverage:
     line: Claude Code's AGENTS.md support and settings.json-precedence debate stopped developing; kept in the ledger unprinted.
     url: https://code.claude.com/docs/en/changelog
     status: carryover
+  - id: fireworks-ember-1
+    line: Fireworks AI's Ember-1 token-efficient Kimi K3 derivative held as a serverless research preview with no new development; kept in the ledger unprinted.
+    url: https://fireworks.ai/blog/ember-1
+    status: carryover
 ---
 
 # ☀️ AI Morning Bulletin — Saturday, 2026-10-03

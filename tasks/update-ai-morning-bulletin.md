@@ -628,7 +628,11 @@ is there to stop the ledger becoming a second edition; it was never meant to rat
 **The reverse does not hold: the ledger may carry what the page does not.** A story retired
 under **Retiring a carryover** keeps its entry here, unprinted, with a `line` that says
 where it stands. Dropping the id instead would save one line of YAML and cost the serial —
-the story would read NEW the next time it moves.
+the story would read NEW the next time it moves. That happened: 2026-10-05 dropped 91 ids,
+and the next morning the Pentagon–Anthropic dispute, which had run since February, came back
+under a fresh id as the weekend's news. `doctor` now reports any id from the previous
+ledger that is missing here as a `retention` error. **Copy yesterday's whole ledger forward,
+then edit it.**
 
 | key | meaning |
 | --- | ------- |

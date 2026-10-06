@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFrontMatter, checkJournal, checkLedgerHistory, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFrontMatter, checkJournal, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -96,6 +96,57 @@ describe("checkFrontMatter", () =>
         const broken = valid({ coverage: [{ ...entry, status: "new" }, { ...entry, status: "ongoing" }] });
 
         expect(at(checkFrontMatter(broken, "2026-09-20"), "error", "coverage")).toHaveLength(2);
+    });
+});
+
+describe("checkLedgerRetention", () =>
+{
+    const previous = { date: "2026-10-04", ids: ["anthropic-pentagon-dispute", "reflection-open-weight-model"] };
+
+    it("errors when an id from the previous ledger is missing — the story would read as new", () =>
+    {
+        const findings = checkLedgerRetention([{ id: "reflection-open-weight-model", status: "escalating" }], previous, "2026-10-05");
+
+        expect(at(findings, "error", "retention")).toHaveLength(1);
+        expect(findings[0]?.message).toContain("anthropic-pentagon-dispute");
+    });
+
+    it("passes a ledger that keeps every earlier id, printed or not", () =>
+    {
+        const coverage = [
+            { id: "anthropic-pentagon-dispute", status: "carryover" },
+            { id: "reflection-open-weight-model", status: "escalating" },
+            { id: "brand-new-story", status: "new" },
+        ];
+
+        expect(checkLedgerRetention(coverage, previous, "2026-10-05")).toEqual([]);
+    });
+
+    it("does not apply before the rule existed, or with no earlier ledger", () =>
+    {
+        expect(checkLedgerRetention([], previous, "2026-09-21")).toEqual([]);
+        expect(checkLedgerRetention([], undefined, "2026-10-05")).toEqual([]);
+    });
+});
+
+describe("inheritedLedgerUrls", () =>
+{
+    const url = "https://www.bbc.co.uk/news/articles/c5j9x9pr0240o";
+    const history = [{ date: "2026-10-04", ids: ["anthropic-pentagon-dispute"], statuses: new Map(), urls: new Map([["anthropic-pentagon-dispute", url]]) }];
+
+    it("exempts an unprinted carryover whose URL an earlier ledger gave the same story", () =>
+    {
+        const coverage = [{ id: "anthropic-pentagon-dispute", status: "carryover", url }];
+
+        expect([...inheritedLedgerUrls(coverage, history, "2026-10-05", "no links here")]).toEqual([url]);
+    });
+
+    it("checks it as usual once the story is new or escalating, printed, or pointed somewhere else", () =>
+    {
+        expect(inheritedLedgerUrls([{ id: "anthropic-pentagon-dispute", status: "escalating", url }], history, "2026-10-05", "").size).toBe(0);
+        expect(inheritedLedgerUrls([{ id: "anthropic-pentagon-dispute", status: "carryover", url }], history, "2026-10-05", `[BBC](${url})`).size).toBe(0);
+        expect(inheritedLedgerUrls([{ id: "anthropic-pentagon-dispute", status: "carryover", url: "https://example.com/invented" }], history, "2026-10-05", "").size).toBe(0);
+        expect(inheritedLedgerUrls([{ id: "some-other-story", status: "carryover", url }], history, "2026-10-05", "").size).toBe(0);
     });
 });
 
@@ -363,6 +414,27 @@ function stillDeveloping(...bullets: string[])
 
 describe("printedIds", () =>
 {
+    it("counts a bullet for the story its bold lead names, not every id it shares a maker with", () =>
+    {
+        const ledger = [
+            { id: "openai-gpt55-retirement", status: "carryover" },
+            { id: "openai-codex-cloud", status: "carryover" },
+            { id: "openai-chatgpt-sites", status: "carryover" },
+            { id: "openai-dots-always-on-agents", status: "carryover" },
+            { id: "personal-agent-race", status: "carryover" },
+        ];
+        const body = [
+            "## 🔁 Still developing",
+            "",
+            "- **The personal-agent race** awaits the Apple v. OpenAI hearing, which could decide which agents get iPhone access.",
+            "",
+            "- **GPT-5.5 retirement from ChatGPT, ChatGPT Work and Codex** proceeds toward October 14; cloud users migrate.",
+            "",
+        ].join("\n");
+
+        expect([...printedIds(ledger, body)].sort()).toEqual(["openai-gpt55-retirement", "personal-agent-race"]);
+    });
+
     const coverage = [
         { id: "stepfun-step-5-preview", line: "StepFun held its October 15 date.", status: "carryover" },
         { id: "gemini-irregular-breakout", line: "No new technical detail.", status: "carryover" },

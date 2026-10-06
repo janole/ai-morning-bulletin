@@ -632,17 +632,35 @@ export function printedIds(coverage, body)
         return new Set();
     }
 
+    /* A bullet is one story, so it counts for the id it matches best, not for every id
+       it brushes against. The ledger keeps retired stories, so most ids share a maker or
+       a noun with some bullet: `openai-agent-platform` once counted as printed because a
+       bullet about another OpenAI agent product said "OpenAI" and "agents". The bold lead
+       names the story, so a match there ranks first and the rest of the bullet breaks a
+       tie. Ids drop punctuation and prose keeps it (`openai-gpt55-retirement` is
+       "GPT-5.5"), so each word is also tried against the text with it stripped. */
     const printed = new Set();
-
-    for (const entry of Array.isArray(coverage) ? coverage : [])
+    const candidates = (Array.isArray(coverage) ? coverage : []).map((entry) =>
     {
         const id = String(entry?.id ?? "");
         const words = id.split("-").filter((word) => word.length >= 4 && !FILLER.has(word));
-        const needed = words.length < 2 ? words.length : Math.max(2, Math.ceil(words.length / 2));
 
-        if (words.length > 0 && bullets.some((bullet) => words.filter((word) => bullet.includes(word)).length >= needed))
+        return { id, needed: words.length < 2 ? words.length : Math.max(2, Math.ceil(words.length / 2)), words };
+    }).filter((candidate) => candidate.words.length > 0);
+    const hits = (words, text) => words.filter((word) => text.includes(word) || text.replace(/[^a-z0-9]/g, "").includes(word)).length;
+
+    for (const bullet of bullets)
+    {
+        const lead = bullet.match(/\*\*([^*]+)\*\*/)?.[1] ?? "";
+        const scored = candidates
+            .map((candidate) => ({ ...candidate, all: hits(candidate.words, bullet), lead: hits(candidate.words, lead) / candidate.words.length }))
+            .filter((candidate) => candidate.all >= candidate.needed)
+            .map((candidate) => ({ ...candidate, rank: candidate.lead * 10 + candidate.all / candidate.words.length }));
+        const best = Math.max(...scored.map((candidate) => candidate.rank));
+
+        for (const candidate of scored.filter((candidate) => candidate.rank === best))
         {
-            printed.add(id);
+            printed.add(candidate.id);
         }
     }
 
@@ -1096,6 +1114,71 @@ function checkProvenance(urls, date)
     return out;
 }
 
+/**
+ * Ledger URLs a carryover inherited from an earlier edition, which the provenance check skips.
+ *
+ * A retired story stays in the ledger unprinted, with the `url` it was given when it was
+ * covered. That URL was checked against the transcript of the run that first wrote it, and
+ * today's run has no reason to fetch it again. Without this exemption, keeping the ledger
+ * whole would put an unfetched URL in every edition. The exemption is narrow: the entry
+ * must be a `carryover`, an earlier ledger must hold the same id with the same URL, and the
+ * URL must not also appear in the body. A link the reader can click is checked as usual.
+ */
+export function inheritedLedgerUrls(coverage, history, date, body)
+{
+    const out = new Set();
+
+    for (const entry of Array.isArray(coverage) ? coverage : [])
+    {
+        if (entry?.status !== "carryover" || typeof entry.url !== "string" || body.includes(entry.url))
+        {
+            continue;
+        }
+
+        if (history.some((edition) => edition.date < date && edition.urls?.get(entry.id) === entry.url))
+        {
+            out.add(entry.url);
+        }
+    }
+
+    return out;
+}
+
+/** The day `tasks/update-ai-morning-bulletin.md` began requiring a retired story to keep its ledger entry. */
+const RETENTION_SINCE = "2026-09-22";
+
+/**
+ * Every id in the previous edition's ledger must still be in this one.
+ *
+ * A story leaves the page on a count and stays in the ledger indefinitely. That is what
+ * lets it return as `escalating` under the same id. On 2026-10-05 a run dropped 91 ids.
+ * The next morning the Pentagon–Anthropic dispute, which the ledger had carried since
+ * 2026-09-23, came back as `new` under a fresh id, and the headline called a months-old
+ * story the weekend's news. The renamed id cannot be caught reliably: across the archive,
+ * word overlap between ids flags about forty related-but-different pairs for each real
+ * duplicate. The drop that made the rename possible can be caught exactly.
+ */
+export function checkLedgerRetention(coverage, previous, date)
+{
+    if (previous === undefined || date < RETENTION_SINCE)
+    {
+        return [];
+    }
+
+    const kept = new Set((Array.isArray(coverage) ? coverage : []).map((entry) => entry?.id));
+    const dropped = previous.ids.filter((id) => !kept.has(id));
+
+    if (dropped.length === 0)
+    {
+        return [];
+    }
+
+    const shown = dropped.slice(0, 5).map((id) => `\`${id}\``).join(", ");
+    const more = dropped.length > 5 ? ` and ${dropped.length - 5} more` : "";
+
+    return [finding("error", "retention", `${dropped.length} id${dropped.length === 1 ? "" : "s"} from ${previous.date}'s ledger dropped (${shown}${more}): a retired story keeps its entry as an unprinted carryover, or it reads as new when it moves again`)];
+}
+
 /** Read every edition's ledger, so an edition can be checked against the ones before it. */
 function readHistory(entries)
 {
@@ -1106,7 +1189,7 @@ function readHistory(entries)
         const { meta } = readEdition(fs.readFileSync(file, "utf8"));
         const ledger = (Array.isArray(meta?.coverage) ? meta.coverage : []).filter((entry) => entry?.id);
 
-        history.push({ date, ids: ledger.map((entry) => entry.id), statuses: new Map(ledger.map((entry) => [entry.id, entry.status])) });
+        history.push({ date, ids: ledger.map((entry) => entry.id), statuses: new Map(ledger.map((entry) => [entry.id, entry.status])), urls: new Map(ledger.map((entry) => [entry.id, entry.url])) });
     }
 
     return history;
@@ -1217,9 +1300,12 @@ function checkEdition(date, file, history)
         ];
     }
 
+    const inherited = inheritedLedgerUrls(meta.coverage, history, date, body);
+
     return [
         ...checkFrontMatter(meta, date),
         ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date), printedIds(meta.coverage, body), new Set(pendingCarryovers(meta.coverage, date).keys())),
+        ...checkLedgerRetention(meta.coverage, history.filter((entry) => entry.date < date && entry.ids.length > 0).at(-1), date),
         ...checkDatedCarryovers(meta.coverage, body, date),
         ...checkBody(body, date, true),
         ...checkEngagement(meta, body),
@@ -1227,7 +1313,7 @@ function checkEdition(date, file, history)
         ...checkEmDashes(body),
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),
-        ...checkProvenance(collectUrls(source), date),
+        ...checkProvenance(collectUrls(source).filter((url) => !inherited.has(url)), date),
         ...checkJournal(readIfPresent(path.join(REVIEWS, `${date}.md`)), date),
     ];
 }
