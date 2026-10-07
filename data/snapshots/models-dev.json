@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-06",
-  "fetched": "2026-10-06T11:14:25.773Z",
+  "date": "2026-10-07",
+  "fetched": "2026-10-07T11:02:12.792Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -4396,14 +4396,15 @@
           "tool_call": true,
           "modalities": {
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
             ]
           },
           "limit": {
-            "context": 128000,
+            "context": 131072,
             "output": 128000
           },
           "cost": {
@@ -4423,14 +4424,15 @@
           "tool_call": true,
           "modalities": {
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
             ]
           },
           "limit": {
-            "context": 128000,
+            "context": 262144,
             "output": 128000
           },
           "cost": {
@@ -4519,6 +4521,36 @@
             "input": 0.5,
             "output": 1.5,
             "cache_read": 0.05
+          }
+        },
+        {
+          "id": "mistral-large-4",
+          "name": "Mistral Large 4",
+          "family": "mistral-large",
+          "canonical_model_id": "mistral/mistral-large-4",
+          "status": "beta",
+          "release_date": "2026-10-06",
+          "last_updated": "2026-10-06",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 524288,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.68,
+            "output": 2.09,
+            "cache_read": 0.07
           }
         },
         {
@@ -4738,7 +4770,7 @@
             ]
           },
           "limit": {
-            "context": 256000,
+            "context": 262144,
             "output": 256000
           },
           "cost": {
@@ -4767,7 +4799,7 @@
             ]
           },
           "limit": {
-            "context": 256000,
+            "context": 262144,
             "output": 256000
           },
           "cost": {
@@ -5004,7 +5036,7 @@
             ]
           },
           "limit": {
-            "context": 32000,
+            "context": 32768,
             "output": 32000
           },
           "cost": {
@@ -5032,7 +5064,7 @@
             ]
           },
           "limit": {
-            "context": 1000000,
+            "context": 1048576,
             "output": 131072
           },
           "cost": {
@@ -5060,7 +5092,7 @@
             ]
           },
           "limit": {
-            "context": 1000000,
+            "context": 1048576,
             "output": 131072
           },
           "cost": {
@@ -7746,6 +7778,32 @@
           }
         },
         {
+          "id": "exo-free",
+          "name": "Exo Free",
+          "release_date": "2026-10-06",
+          "last_updated": "2026-10-06",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
+        },
+        {
           "id": "fledge-alpha-free",
           "name": "Fledge Alpha Free",
           "release_date": "2026-10-01",
@@ -10281,6 +10339,35 @@
             "input": 0,
             "output": 0,
             "cache_read": 0
+          }
+        },
+        {
+          "id": "mistral-large-4",
+          "name": "Mistral Large 4",
+          "family": "mistral-large",
+          "canonical_model_id": "mistral/mistral-large-4",
+          "release_date": "2026-10-06",
+          "last_updated": "2026-10-06",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 524288,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.68,
+            "output": 2.09,
+            "cache_read": 0.07
           }
         },
         {
