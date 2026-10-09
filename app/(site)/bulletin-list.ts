@@ -12,12 +12,28 @@ export type Bulletin = {
     summary?: string;
 };
 
+/** One entry of an edition's `finds` list: a post, repo or tool worth a reader's time. */
+export type Find = {
+    id: string;
+    kind: "post" | "repo" | "tool";
+    title: string;
+    line: string;
+    url: string;
+    release?: string;
+    /** The edition that recommended it. */
+    date: string;
+    route: string;
+};
+
 type BulletinFrontMatter = {
     title?: string;
     headline?: string;
     teaser?: string;
     description?: string;
+    finds?: Omit<Find, "date" | "route">[];
 };
+
+const FIND_KINDS = new Set(["post", "repo", "tool"]);
 
 function toBulletin(item: PageMapEntry): Bulletin | undefined
 {
@@ -61,6 +77,42 @@ export async function listBulletins(): Promise<Bulletin[]>
         .map(toBulletin)
         .filter((bulletin): bulletin is Bulletin => bulletin !== undefined)
         .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/**
+ * Every edition's finds, newest edition first and in the edition's own order within it.
+ *
+ * Read from the same page map as the listing: `pnpm run import` passes the frontmatter
+ * through, so `finds` reaches here the way `teaser` does. Editions before 2026-10-10 have
+ * none and contribute nothing. An entry missing a field the page prints is skipped rather
+ * than rendered half-empty; `pnpm run doctor` is what fails an edition for it.
+ */
+export async function listFinds(): Promise<Find[]>
+{
+    const pageMap = await getPageMap();
+    const finds: Find[] = [];
+
+    for (const item of pageMap)
+    {
+        const bulletin = toBulletin(item);
+
+        if (!bulletin || !("frontMatter" in item))
+        {
+            continue;
+        }
+
+        const listed = (item.frontMatter as BulletinFrontMatter).finds;
+
+        for (const entry of Array.isArray(listed) ? listed : [])
+        {
+            if (entry?.title && entry.line && entry.url && FIND_KINDS.has(entry.kind))
+            {
+                finds.push({ ...entry, date: bulletin.date, route: bulletin.route });
+            }
+        }
+    }
+
+    return finds.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /** The date in the four parts the stamp stacks: day, weekday, month, year.

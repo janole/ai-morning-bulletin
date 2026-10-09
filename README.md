@@ -56,6 +56,7 @@ dropped, so a day's diff shows only real changes.
 | --- | --- |
 | `/` | The front page: the latest bulletin, then recent articles beside recent editions |
 | `/archive/` | Every edition, newest first |
+| `/finds/` | Every edition's 🔗 Finds: posts, repos and tools worth a reader's time, newest first. Read from each edition's `finds` frontmatter, which starts with 2026-10-10 |
 | `/YYYY-MM-DD/` | One morning's bulletin |
 | `/articles/` | The articles front: the newest piece, then the rest with their standfirsts |
 | `/articles/<slug>` | One article |

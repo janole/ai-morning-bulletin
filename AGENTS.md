@@ -298,7 +298,8 @@ These cost real time to rediscover. Do not "clean them up".
 Every surface renders the Swiss theme. What separates the three route groups is which
 shell wraps it, not which design they use.
 
-- `app/(site)/` — the front page at `/`, the archive at `/archive/`, and the model registry at
+- `app/(site)/` — the front page at `/`, the archive at `/archive/`, the link list at `/finds/`
+  (every edition's `finds`, the one list on the site that is not news), and the model registry at
   `/models/` and `/models/<id>/`, which is unlinked for now: `app/(content)/layout.tsx` filters it
   out of the bulletin page map, and nothing else points at it. Its layout owns the
   colophon and renders the shared masthead; both pages wanted the same ones.

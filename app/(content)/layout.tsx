@@ -81,6 +81,7 @@ export default async function ContentLayout({ children }: { children: ReactNode 
                             <span className={`${bands.metaLabel} ${bands.mastheadLinks}`} data-nav-links="">
                                 <Link data-nav-link="" href="/archive/">Archive</Link>
                                 <Link data-nav-link="" href="/articles/">Articles</Link>
+                                <Link data-nav-link="" href="/finds/">Finds</Link>
                             </span>
                             <ThemeSwitch lite />
                         </Navbar>

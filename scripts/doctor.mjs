@@ -39,6 +39,13 @@ const BASE_TAGS = ["ai", "bulletin", "news", "morning-briefing"];
 const STATUSES = ["new", "escalating", "carryover"];
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const REQUIRED_KEYS = ["title", "headline", "teaser", "description", "type", "tags", "topics", "coverage"];
+const FIND_KINDS = ["post", "repo", "tool"];
+const FIND_KEYS = ["id", "kind", "title", "line", "url"];
+const FINDS_BUDGET = { min: 3, max: 6 };
+
+/* The first edition the task asked for finds. Before it, a missing list is the archive's
+   age, not a defect — the same reason the contract checks skip pre-contract editions. */
+const FINDS_SINCE = "2026-10-10";
 
 /* Sections the format calls for on any morning. The conditional ones — Breaking today,
    The Big Picture, Big-lab launch, Still developing — are absent on a slow day by design
@@ -853,6 +860,174 @@ export function checkArtifactLinks(meta, body)
     return out;
 }
 
+/**
+ * A URL reduced to what names the thing: no scheme, no `www.`, no trailing slash, no
+ * fragment. Two editions linking the same repo once with and once without a slash link the
+ * same repo.
+ */
+export function urlKey(url)
+{
+    try
+    {
+        const parsed = new URL(url);
+
+        return `${parsed.hostname.replace(/^www\./, "")}${parsed.pathname.replace(/\/+$/, "")}${parsed.search}`.toLowerCase();
+    }
+    catch
+    {
+        return String(url).toLowerCase();
+    }
+}
+
+/** The text of the first `##` section whose heading contains `heading`, or "" without one. */
+function sectionText(body, heading)
+{
+    return body.split(/^##\s/m).find((chunk) => chunk.split("\n")[0].includes(heading)) ?? "";
+}
+
+/** The names 🚀 New apps & services gives its items: `###` headings and bold lead-ins. */
+function launchNames(text)
+{
+    const headings = [...text.matchAll(/^###\s+(.+?)(?:\s+—.*)?$/gm)].map((match) => match[1]);
+    const leads = [...text.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((match) => match[1]);
+
+    return new Set([...headings, ...leads].map((name) => name.trim().toLowerCase()));
+}
+
+/**
+ * 🔗 Finds: things worth a reader's time that are new to this bulletin.
+ *
+ * A find is not a second mention of a launch (🚀 New apps & services has those), and it is
+ * a find once — unless it ships a major new release, which it names in `release`. Those
+ * are errors because each is provable against the archive. A find linked somewhere in an
+ * earlier edition only warns: a repo cited as the source of last week's story was not
+ * recommended then, and only an editor can say whether recommending it now is news.
+ *
+ * `earlier` is the history before this edition, as `readHistory` builds it.
+ */
+export function checkFinds(meta, body, date, earlier)
+{
+    const finds = meta.finds;
+
+    if (finds === undefined || finds === null)
+    {
+        return date >= FINDS_SINCE ? [finding("error", "finds", "missing `finds` — 🔗 Finds and its list are part of the format from 2026-10-10")] : [];
+    }
+
+    if (!Array.isArray(finds))
+    {
+        return [finding("error", "finds", "`finds` is not a list")];
+    }
+
+    const out = [];
+    const section = sectionText(body, "Finds");
+    const bullets = sectionBullets(body, "Finds");
+    const launches = sectionText(body, "New apps & services");
+    const launchLinks = new Set(collectUrls(launches).map(urlKey));
+    const names = launchNames(launches);
+    const byId = new Map();
+    const byUrl = new Map();
+    const linked = new Map();
+    const seen = new Set();
+
+    for (const edition of earlier)
+    {
+        for (const find of edition.finds ?? [])
+        {
+            byId.set(find.id, [...(byId.get(find.id) ?? []), { date: edition.date, release: find.release }]);
+            byUrl.set(urlKey(find.url), { date: edition.date, id: find.id });
+        }
+
+        for (const link of edition.links ?? [])
+        {
+            linked.set(link, edition.date);
+        }
+    }
+
+    if (finds.length < FINDS_BUDGET.min || finds.length > FINDS_BUDGET.max)
+    {
+        out.push(finding("warn", "finds", `${finds.length} finds — the section carries ${FINDS_BUDGET.min}-${FINDS_BUDGET.max}`));
+    }
+
+    if (bullets.length !== finds.length)
+    {
+        out.push(finding("error", "finds", `🔗 Finds prints ${bullets.length} bullet${bullets.length === 1 ? "" : "s"} and \`finds\` lists ${finds.length} — one entry per bullet`));
+    }
+
+    for (const entry of finds)
+    {
+        const missing = FIND_KEYS.filter((key) => entry?.[key] === undefined || entry?.[key] === null || entry?.[key] === "");
+
+        if (missing.length > 0)
+        {
+            out.push(finding("error", "finds", `a find is missing ${missing.map((key) => `\`${key}\``).join(", ")}`));
+            continue;
+        }
+
+        const id = String(entry.id);
+        const url = String(entry.url);
+        const key = urlKey(url);
+
+        if (!KEBAB.test(id))
+        {
+            out.push(finding("error", "finds", `find id \`${id}\` is not kebab-case`));
+        }
+
+        if (seen.has(id))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` is listed twice`));
+        }
+
+        seen.add(id);
+
+        if (!FIND_KINDS.includes(entry.kind))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` has kind \`${entry.kind}\` — one of ${FIND_KINDS.join(", ")}`));
+        }
+
+        if (HN_ITEM.test(url))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` links its HN item — a find links the thing itself`));
+        }
+
+        if (!section.includes(url))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` is not linked in 🔗 Finds: ${url}`));
+        }
+
+        if (launchLinks.has(key) || names.has(String(entry.title).trim().toLowerCase()))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` is already in 🚀 New apps & services — a find is not a second mention of a launch`));
+        }
+
+        const earlierUrl = byUrl.get(key);
+        const earlierId = byId.get(id);
+
+        if (earlierUrl && earlierUrl.id !== id)
+        {
+            out.push(finding("error", "finds", `find \`${id}\` was a find on ${earlierUrl.date} as \`${earlierUrl.id}\` — reuse that id`));
+        }
+        else if (earlierId && entry.release === undefined)
+        {
+            out.push(finding("error", "finds", `find \`${id}\` was a find on ${earlierId.at(-1).date} — it returns only for a major new release, named in \`release\``));
+        }
+        else if (earlierId && earlierId.some((before) => String(before.release) === String(entry.release)))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` release ${entry.release} was already a find on ${earlierId.find((before) => String(before.release) === String(entry.release)).date}`));
+        }
+        else if (!earlierId && entry.release !== undefined)
+        {
+            out.push(finding("warn", "finds", `find \`${id}\` sets \`release\` on its first appearance — release marks a return`));
+        }
+        else if (!earlierId && linked.has(key))
+        {
+            out.push(finding("warn", "finds", `find \`${id}\` was already linked in the ${linked.get(key)} edition — a find should be new to the reader`));
+        }
+    }
+
+    return out;
+}
+
 /* "It's not X, it's Y" and its relatives, which style guides call negative parallelism: deny
    a reading nobody offered, then assert the real one. It sounds like insight and costs
    nothing, which is why a model reaches for it. Each shape needs its second half — the
@@ -1192,10 +1367,19 @@ function readHistory(entries)
 
     for (const [date, file] of entries)
     {
-        const { meta } = readEdition(fs.readFileSync(file, "utf8"));
+        const source = fs.readFileSync(file, "utf8");
+        const { meta } = readEdition(source);
         const ledger = (Array.isArray(meta?.coverage) ? meta.coverage : []).filter((entry) => entry?.id);
+        const finds = (Array.isArray(meta?.finds) ? meta.finds : []).filter((entry) => entry?.id);
 
-        history.push({ date, ids: ledger.map((entry) => entry.id), statuses: new Map(ledger.map((entry) => [entry.id, entry.status])), urls: new Map(ledger.map((entry) => [entry.id, entry.url])) });
+        history.push({
+            date,
+            ids: ledger.map((entry) => entry.id),
+            statuses: new Map(ledger.map((entry) => [entry.id, entry.status])),
+            urls: new Map(ledger.map((entry) => [entry.id, entry.url])),
+            finds: finds.map((entry) => ({ id: entry.id, url: String(entry.url ?? ""), release: entry.release })),
+            links: new Set(collectUrls(source).map(urlKey)),
+        });
     }
 
     return history;
@@ -1316,6 +1500,7 @@ function checkEdition(date, file, history)
         ...checkBody(body, date, true),
         ...checkEngagement(meta, body),
         ...checkArtifactLinks(meta, body),
+        ...checkFinds(meta, body, date, history.filter((entry) => entry.date < date)),
         ...checkEmDashes(body),
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFrontMatter, checkJournal, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -803,5 +803,92 @@ describe("checkJournal", () =>
         expect(checkJournal("---\nedition: 2026-10-05\nstatus: done\n---\n", "2026-10-05")).toEqual([]);
         expect(checkJournal("---\nedition: 2026-09-23\nchanges: 8\n---\n", "2026-09-23")).toEqual([]);
         expect(checkJournal(undefined, "2026-10-05")).toEqual([]);
+    });
+});
+
+describe("checkFinds", () =>
+{
+    type Find = { id: string; kind: string; title: string; line: string; url: string; release?: string };
+    type Earlier = { date: string; finds: { id: string; url: string; release?: string }[]; links: Set<string> };
+
+    const find = (id: string, url: string, extra: Partial<Find> = {}): Find => ({ id, kind: "repo", title: id, line: "Worth a look.", url, ...extra });
+    const trio = [
+        find("whistle", "https://github.com/cactus/whistle"),
+        find("codemode-essay", "https://lucumr.pocoo.org/2026/10/6/codemode/", { kind: "post" }),
+        find("lifeos", "https://github.com/edrisranjbar/lifeos"),
+    ];
+    const bodyFor = (finds: Find[], launches = "- **Penguin Mail**: an email client ([site](https://penguin-mail.com/)).") => [
+        "## 🚀 New apps & services",
+        "",
+        launches,
+        "",
+        "## 🔗 Finds",
+        "",
+        ...finds.map((entry) => `- **${entry.title}** (${entry.kind}): ${entry.line} ([source](${entry.url})).`),
+        "",
+        "## 🔁 Still developing",
+    ].join("\n");
+    const check = (finds: Find[], earlier: Earlier[] = [], body = bodyFor(finds)) => checkFinds({ finds }, body, "2026-10-12", earlier);
+
+    it("passes three new finds printed one per bullet", () =>
+    {
+        expect(check(trio)).toEqual([]);
+    });
+
+    it("requires the list from 2026-10-10 and not before", () =>
+    {
+        expect(at(checkFinds({}, "", "2026-10-10", []), "error", "finds")).toHaveLength(1);
+        expect(checkFinds({}, "", "2026-10-09", [])).toEqual([]);
+    });
+
+    it("refuses a find that is already a launch, by link or by name", () =>
+    {
+        const byLink = [...trio.slice(1), find("penguin", "https://penguin-mail.com")];
+        const byName = [...trio.slice(1), find("penguin-mail", "https://github.com/penguin/mail", { title: "Penguin Mail" })];
+
+        expect(at(check(byLink), "error", "finds")[0]).toMatch(/already in 🚀 New apps/);
+        expect(at(check(byName), "error", "finds")[0]).toMatch(/already in 🚀 New apps/);
+    });
+
+    it("refuses a repeat find unless it names a new major release", () =>
+    {
+        const earlier = [{ date: "2026-10-10", finds: [{ id: "whistle", url: "https://github.com/cactus/whistle" }], links: new Set<string>() }];
+        const returning = [find("whistle", "https://github.com/cactus/whistle", { release: "2.0" }), ...trio.slice(1)];
+
+        expect(at(check(trio, earlier), "error", "finds")[0]).toMatch(/was a find on 2026-10-10/);
+        expect(check(returning, earlier)).toEqual([]);
+
+        const again: Earlier[] = [...earlier, { date: "2026-10-11", finds: [{ id: "whistle", url: "https://github.com/cactus/whistle", release: "2.0" }], links: new Set<string>() }];
+
+        expect(at(check(returning, again), "error", "finds")[0]).toMatch(/release 2.0 was already a find on 2026-10-11/);
+    });
+
+    it("refuses the same thing under a new id", () =>
+    {
+        const earlier = [{ date: "2026-10-10", finds: [{ id: "whistle-stt", url: "https://github.com/cactus/whistle/" }], links: new Set<string>() }];
+
+        expect(at(check(trio, earlier), "error", "finds")[0]).toMatch(/as `whistle-stt` — reuse that id/);
+    });
+
+    it("warns, not fails, on a find an earlier edition only linked", () =>
+    {
+        const earlier = [{ date: "2026-10-08", finds: [], links: new Set([urlKey("https://www.github.com/edrisranjbar/lifeos/")]) }];
+        const findings = check(trio, earlier);
+
+        expect(at(findings, "error", "finds")).toEqual([]);
+        expect(at(findings, "warn", "finds")[0]).toMatch(/already linked in the 2026-10-08 edition/);
+    });
+
+    it("refuses an HN item, an unprinted find and a list that does not match the section", () =>
+    {
+        const hn = [find("thread", "https://news.ycombinator.com/item?id=1"), ...trio.slice(1)];
+
+        expect(at(check(hn), "error", "finds")[0]).toMatch(/links its HN item/);
+        expect(at(check(trio, [], bodyFor(trio.slice(0, 2))), "error", "finds").join(" ")).toMatch(/prints 2 bullets and `finds` lists 3.*not linked in 🔗 Finds/);
+    });
+
+    it("warns outside three to six", () =>
+    {
+        expect(at(check(trio.slice(0, 2)), "warn", "finds")[0]).toMatch(/2 finds/);
     });
 });

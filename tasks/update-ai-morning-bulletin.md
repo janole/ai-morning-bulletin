@@ -171,6 +171,7 @@ drifted from its policy, not an invitation to work around it: say so in the run 
 | HN search — models | `hackernews_search({ query, tags:["story"], sort:"date", numericFilters, limit:25 })` | Model/company news                                                                     |
 | HN search — coding | same, queries around "AI coding agent / Claude Code / Codex / Cursor / MCP"           | Coding-tool news                                                                       |
 | HN search — apps   | same, queries around "AI app / service / launch"                                      | New apps/services                                                                      |
+| HN — finds         | `hackernews_top({ list: "show", limit: 30 })`, `hackernews_search` with `tags:["show_hn"]` | Repos, tools and posts for 🔗 Finds — see **Finds**                                   |
 | HN discussion      | `hackernews_thread({ id, depth:1, limit:10-12 })` for the 3-5 biggest items           | Nuance, counter-takes, the "why"                                                       |
 | Web — models       | `web_search`                                                                          | Official announcements + non-HN coverage (Axios, FT, BI, Verge, Guardian, AP, Reuters) |
 | Web — coding       | `web_search`                                                                          | Tool changelogs/releases (Claude Code, Codex CLI, Cursor)                              |
@@ -393,13 +394,16 @@ Write these sections, in order. Match the voice of the previous bulletins (like
    highest-leverage items (e.g. a model→coding-surface read).
 9. **🚀 New apps & services:** the standout launch gets a paragraph; smaller ones get
    one-line bullets.
-10. **🔁 Still developing:** one-line bullets for CARRYOVER stories — the ongoing-story
+10. **🔗 Finds:** 3-6 one-line bullets — a blog post worth reading, a repo or tool worth
+    trying, each new to this bulletin. The section header is exactly `## 🔗 Finds`. See
+    **Finds**.
+11. **🔁 Still developing:** one-line bullets for CARRYOVER stories — the ongoing-story
     ledger a reader can track day to day. **At most six**, and nothing on its third
     consecutive carryover; see **Retiring a carryover**. Drop the section when empty.
-11. **👀 What to watch this week:** 4-5 numbered items — imminent launches, cliffs,
+12. **👀 What to watch this week:** 4-5 numbered items — imminent launches, cliffs,
     expected follow-ons.
-12. **📰 Notable context & opinion:** 3-5 bullets of analysis pieces / Tell HN / research.
-13. **Footer:** **none.** Do **not** emit a `*Compiled …*` block — no compile date, no
+13. **📰 Notable context & opinion:** 3-5 bullets of analysis pieces / Tell HN / research.
+14. **Footer:** **none.** Do **not** emit a `*Compiled …*` block — no compile date, no
     source list, no "scheduled, unattended run" / "want it daily?" reminder, no trailing
     `---` divider to introduce one. The bulletin ends on its last content section. The
     **only** permitted footer line is the one-line HN-only note **when web search was
@@ -449,6 +453,44 @@ internal concern; the bulletin is public-facing output and must read as self-con
 Cross-references between *bulletin items* are fine (e.g. "see the 🔮 thread"), but never
 link out to internal documents.
 
+## Finds
+
+**The one section that is not news.** Everything else in the edition asks *what happened*;
+🔗 Finds asks *what is worth a reader's evening*: a blog post that explains something well,
+a repo or tool someone would actually install. A find does not need to be from today, only
+new to this bulletin. The site collects every edition's finds into one running list at
+`/finds/`, which is why each one must still make sense out of the day's context.
+
+It exists because the good ones were already turning up and getting lost. Each of the 14
+editions to 2026-10-09 linked 0-4 GitHub repos and a handful of posts, all of them
+incidental to a news item, and nothing marked any of them as worth the reader's time.
+
+**Where they come from.** Show HN (`hackernews_top({ list: "show" })`, or
+`hackernews_search` with `tags: ["show_hn"]`), the blog posts on the front page, and the
+repos and write-ups HN threads point at. A story's artifact can be a find when the thing
+itself outlasts the news — the essay, not the controversy about it.
+
+**What makes one new.** Three rules, and doctor checks each:
+
+- **Not in 🚀 New apps & services.** That section is the day's launches; a find is not a
+  second mention of one. Pick something else, or leave it to the launch section.
+- **Not a previous find.** Before choosing, `grep` `bulletins/` for the URL and for the
+  `id` you are about to use. A thing is a find once.
+- **Except a major new release.** When something that was a find ships a genuinely new
+  version (a 2.0, a rewrite, a successor), it may return once for that version: reuse the
+  earlier `id` and set `release` to the version. A point release or a changelog entry is
+  not one.
+
+**Ideally not linked anywhere in an earlier edition either.** A repo that was the source of
+a news item last week is not a discovery today. doctor warns rather than fails here, because
+a passing link in a story about something else is not the same as having been recommended.
+
+**Format.** One bullet each:
+`- **<title>** (<kind>): <one line on what it is and why it is worth the time> ([<source>](<url>)).`
+The link is the thing itself — the post, the repo, the tool's site — never an HN item. The
+line is a recommendation, so say what a reader gets out of it; it is not a `💡` take and
+needs none.
+
 ## Header
 
 The document must start with:
@@ -494,7 +536,7 @@ priority order; pick exactly one:
 
 ## The frontmatter contract
 
-Seven fields carry meaning, and each has exactly one consumer — plus `type: note`, which is
+Eight fields carry meaning, and each has exactly one consumer — plus `type: note`, which is
 vault taxonomy that the site's import strips. That one-consumer rule is what the old
 version broke: `description` was asked to be a public summary *and* the machine-readable
 memory the next morning reads, the machine won because it was the reader with a spec, and
@@ -536,6 +578,12 @@ coverage:
     line: Huawei's million-processor Peerium architecture drew further analysis; no new specifications.
     url: https://www.huawei.com/...
     status: carryover
+finds:
+  - id: whistle-speech-to-text
+    kind: repo
+    title: Whistle
+    line: A 16.9 MB speech-to-text model that runs on a laptop CPU, with the training recipe in the README.
+    url: https://github.com/...
 ```
 
 The last entry is the one to copy: `huawei-peerium` got a single 🔁 Still developing
@@ -652,10 +700,26 @@ then edit it.**
 Ids are the part to get right. `anthropic-cowork-claude` covered today and continued next
 week must carry the same id both times, or the serial silently restarts.
 
+### `finds` — the link list
+
+**What `/finds/` prints, and nothing else reads it.** One entry per 🔗 Finds bullet, in the
+same order; see **Finds** for what earns one. The page lists every edition's finds newest
+first, so `title` and `line` are read with no edition around them: say what the thing is,
+not how it relates to today's news.
+
+| key | meaning |
+| --- | ------- |
+| `id` | Stable kebab-case slug for the *thing*, not today's mention of it: `whistle-speech-to-text`. A returning find reuses its earlier id. |
+| `kind` | `post` (something to read), `repo` (source code to clone) or `tool` (a product or site to use). |
+| `title` | The thing's own name, as its author writes it. |
+| `line` | The bullet's sentence: what it is and why it is worth the time. No links, no engagement counts. |
+| `url` | The thing itself, copied verbatim from a tool result, and the same URL the bullet links. Never an HN item. |
+| `release` | **Only on a returning find**: the major version that earned the return, e.g. `"2.0"`. Absent on a first appearance. |
+
 ### What the site does with a missing field
 
 The 73 editions written before this contract have no `teaser`, no `topics` and no
-`coverage`. The site degrades rather than breaking: it falls back to `description` where a
+`coverage`, and nothing before 2026-10-10 has `finds` — `/finds/` simply starts there. The site degrades rather than breaking: it falls back to `description` where a
 `teaser` is missing, and to `tags` minus the four base tags where `topics` is missing. Those
 editions will keep showing their long descriptions until they are backfilled, which is a
 separate job and not this task's.
@@ -683,6 +747,8 @@ one.
 5. **Web sweep — fixed topics + derived queries.** Run `web_search` in parallel for:
    today/yesterday's AI news, coding-tool updates, new app launches, **and the derived
    queries from step 4**. If web_search fails, note it and proceed HN-only.
+   Collect **finds** as you go: `hackernews_top({ list: "show" })` and the posts and repos
+   the threads point at (see **Finds**).
 6. **Read the example + the coverage ledger.** `fs_read` on
    `bulletins/ai-morning-bulletin-2026-07-08.md` to calibrate structure, voice and
    commentary style (the style canon — do not restyle against newer editions). Then read
@@ -722,6 +788,10 @@ one.
    - **Every "X, not Y" in a summary layer:** does the section with the detail say not-Y?
      2026-09-23's TL;DR had the frontier getting "cheaper, not smarter" above a body
      reporting Opus 5.5 at Fable 5.1's level.
+   - **Every find is new.** `grep` `bulletins/` for each find's URL and `id`. A hit in an
+     earlier `finds:` list means pick another, unless this is a major new release (then
+     reuse the id and set `release`); a hit anywhere else in an earlier edition is worth
+     reconsidering. And none of them may be in today's 🚀 New apps & services.
    - **Ledger completeness:** does every id this edition prints — including every 🔁 Still
      developing bullet and every "(carryover)" table row — appear in `coverage`? Those
      entries sit *above* the 8-12, so there is never a reason to drop one.
