@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-08",
-  "fetched": "2026-10-08T11:19:59.063Z",
+  "date": "2026-10-09",
+  "fetched": "2026-10-09T11:18:02.495Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -4763,7 +4763,7 @@
             ]
           },
           "limit": {
-            "context": 524288,
+            "context": 1048576,
             "output": 262144
           },
           "cost": {
@@ -8106,6 +8106,7 @@
         {
           "id": "fledge-alpha-free",
           "name": "Fledge Alpha Free",
+          "status": "deprecated",
           "release_date": "2026-10-01",
           "last_updated": "2026-10-01",
           "open_weights": false,
@@ -11152,6 +11153,36 @@
             "output": 0,
             "cache_read": 0,
             "cache_write": 0
+          }
+        },
+        {
+          "id": "step-5-preview-free",
+          "name": "Step 5 Preview Free",
+          "canonical_model_id": "stepfun/step-5-preview",
+          "release_date": "2026-09-16",
+          "last_updated": "2026-09-20",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
           }
         },
         {
