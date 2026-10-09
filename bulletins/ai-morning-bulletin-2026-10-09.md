@@ -710,8 +710,6 @@ Anthropic launched a critical-infrastructure cybersecurity program with a free o
 
 The free open-source scanner is the program's on-ramp: it gives defenders a tool that runs on Anthropic's models without requiring direct model access, lowering the barrier to adoption while keeping the capability inside the trusted-partner tier. The program did not surface as an HN story, but the cybersecurity community on Reddit discussed the expansion of the cyber verification program and access to Anthropic's cyber-capable models.
 
-> 💡 **Insider take — cyber capability is becoming a distribution channel, and Anthropic is building the pipe.** The critical-infrastructure program formalizes who gets access to Anthropic's top cyber-capable models, and the free scanner is the wedge that gets the tool into defenders' hands first. This is the same architecture as the July export-control saga, where Mythos stayed restricted to approved US cyber organizations: cyber capability stays a trusted-partner tier, distributed through vetted channels. Cross-reference the Pentagon's cessation of Anthropic products in the ledger: the department that stopped using Claude over guardrails against mass surveillance and autonomous weapons is the same kind of institution this program targets.
-
 ---
 
 ## 💻 AI & Coding
