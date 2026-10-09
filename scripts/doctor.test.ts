@@ -535,6 +535,18 @@ describe("checkDatedCarryovers", () =>
         expect(findings).toHaveLength(1);
     });
 
+    it("reads past a passed date to the pending one in the same line", () =>
+    {
+        const line = "Hearing continued from October 1 to October 14 in San Jose.";
+
+        expect(pendingCarryovers(entry(line, "personal-agent-race"), "2026-10-04").get("personal-agent-race")).toEqual({ phrase: "October 14", days: 10 });
+    });
+
+    it("holds the nearest of two pending dates", () =>
+    {
+        expect(pendingCarryovers(entry("Briefs due October 20, hearing October 9."), "2026-10-01").get("stepfun-step-5-preview")?.days).toBe(8);
+    });
+
     it("names the held ids the dormant check has to spare", () =>
     {
         expect([...pendingCarryovers(entry("Held its October 15 release date."), "2026-09-23").keys()]).toEqual(["stepfun-step-5-preview"]);

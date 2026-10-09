@@ -702,23 +702,29 @@ export function pendingCarryovers(coverage, date)
 
     for (const entry of Array.isArray(coverage) ? coverage : [])
     {
-        const match = entry?.status === "carryover" ? DATED.exec(String(entry?.line ?? "")) : null;
-
-        if (!match)
+        if (entry?.status !== "carryover")
         {
             continue;
         }
 
-        const due = new Date(`${match[1]} ${match[2]}, ${today.getUTCFullYear()} UTC`);
-
-        /* No year in the prose, so a month already past means next year's. */
-        if (due < today) { due.setUTCFullYear(due.getUTCFullYear() + 1); }
-
-        const days = Math.round((due - today) / 86400000);
-
-        if (days >= 0 && days <= HORIZON_DAYS)
+        /* Every date, not the first: "continued from October 1 to October 14" names a
+           passed date before the pending one, and reading only the first rolled October 1
+           into next year and lost the hearing — four editions warned `dormant` about a
+           bullet this check should have held. The nearest date still ahead is the one at
+           stake. */
+        for (const match of String(entry?.line ?? "").matchAll(new RegExp(DATED.source, "gi")))
         {
-            pending.set(entry.id, { phrase: match[0], days });
+            const due = new Date(`${match[1]} ${match[2]}, ${today.getUTCFullYear()} UTC`);
+
+            /* No year in the prose, so a month already past means next year's. */
+            if (due < today) { due.setUTCFullYear(due.getUTCFullYear() + 1); }
+
+            const days = Math.round((due - today) / 86400000);
+
+            if (days >= 0 && days <= HORIZON_DAYS && !(pending.get(entry.id)?.days <= days))
+            {
+                pending.set(entry.id, { phrase: match[0], days });
+            }
         }
     }
 

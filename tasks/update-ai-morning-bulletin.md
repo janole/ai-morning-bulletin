@@ -95,7 +95,15 @@ printed is not.
   day-precision date still ahead — a release, a hearing, a summit, a deadline — is printed
   regardless of its streak, because the date is the thing at stake. It leaves the page
   when the date passes or the story resolves, not on a count.
-- A bare year is a plan, not a commitment: "doubling output in 2027" earns nothing.
+- **Within 30 days.** A date further out is scheduled, not pending: keep the entry with a
+  `line` that still names the date, stop printing it, and it comes back on its own once the
+  date is inside the window. `openai-cursor-model-access` was printed for a November 12
+  date from its first carryover, five editions running, a month before anything was at
+  stake.
+- **A day, not a period.** A bare year is a plan, not a commitment: "doubling output in
+  2027" earns nothing. Nor does a month or part of one — "opposition briefs due in early
+  October" kept `authors-guild-piracy-lawsuit` printed into its fifth carryover. Find the
+  actual date, or let the streak retire it.
 - **Zero bullets is a real answer**, but only when no carryover holds a pending date.
   `doctor` checks exactly this and reports it as `pending`.
 
