@@ -99,10 +99,16 @@ contract** section is the agreement between the generator and the pages that ren
 a new field and its surface change in one commit.
 
 ```bash
-boba run-task tasks/update-ai-morning-bulletin.md   # from the repository root
-git commit …                                        # the edition exactly as written
-boba run-task tasks/proofread-ai-morning-bulletin.md
+pnpm run bulletin:run         # boba run-task tasks/update-ai-morning-bulletin.md, guarded
+git commit …                  # the edition exactly as written
+pnpm run bulletin:proofread   # boba run-task tasks/proofread-ai-morning-bulletin.md, guarded
 ```
+
+The two scripts (`scripts/run-task.mjs`) run the task from the repository root with
+`BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` cleared, so the root `botbandit.config.yaml`
+is the one that loads even when they are started from inside another botbandit agent, and
+they fail if the run left no transcript in `.sessions/`. A bare `boba run-task` from the
+root still works in a plain shell.
 
 The second task reads the edition cold, corrects what a writer cannot see in its own prose
 (a claim about a named party that no tool returned, a summary the body contradicts, a

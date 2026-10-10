@@ -274,6 +274,18 @@ These cost real time to rediscover. Do not "clean them up".
   one pointing at the same file. It also redirects the session store to `.sessions/`
   (gitignored) by a **relative** path, which resolves against the working directory
   — the same condition that makes the config findable, so both hold or neither does.
+- **A session of the Newsroom agent hands its config to everything it launches.** It runs
+  with `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` set to `newsroom/`'s config and
+  `~/.botbandit-newsroom`, and both override the "first config in the working directory"
+  rule above. A `boba run-task` it starts for the bulletin therefore loads the Newsroom's
+  config, not the root one. On 2026-10-10 that failed loudly, because the Newsroom has no
+  `bulletin` profile. Had it had one, the edition would have run under the Newsroom's
+  approval policy and written its transcript to `~/.botbandit-newsroom/sessions/`, where
+  `doctor` cannot read it, and `doctor` only *warns* when a transcript is missing. Do not
+  fix this by copying the `bulletin` profile into the Newsroom config: that creates exactly
+  that silent case. Run the bulletin tasks with `pnpm run bulletin:run` and
+  `pnpm run bulletin:proofread` (`scripts/run-task.mjs`), which clear both variables, run
+  from the root, and exit non-zero if no new transcript landed in `.sessions/`.
 - **`run-task` reads `cwd` from a `scheduled:` block only**, never from top-level
   frontmatter, where `profile` and `model` *are* read. Without one the session starts
   in botbandit's scratch home while the config still loads from this directory, and
@@ -335,6 +347,9 @@ shell wraps it, not which design they use.
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
+- `scripts/run-task.mjs` — `pnpm run bulletin:run` / `bulletin:proofread`: runs a task under
+  the root `botbandit.config.yaml` whatever the caller's environment, and fails unless the
+  run's transcript landed in `.sessions/`. See **Known traps**.
 - `scripts/proofread-state.mjs` — `pnpm run proofread:state -- --only=<date>`: the proofread
   task's first step. Compares the committed edition, the edited one and the journal in
   `reviews/<date>.md`, and says whether a run starts, resumes or stops — which is what
