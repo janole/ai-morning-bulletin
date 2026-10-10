@@ -51,7 +51,7 @@ coverage:
     url: https://deno.com/blog/cloudflare
     status: new
   - id: openai-math-proofs
-    line: Terence Tao posted a detailed analysis of the Lean theorem prover's reliability and AI autoformalization, warning that the correlation between formalized results and original papers is extremely poor, following OpenAI's retraction of three math manuscripts and the AHM statement's boycott call.
+    line: Terence Tao posted a detailed analysis of the Lean theorem prover's reliability and AI autoformalization, following OpenAI's retraction of three math manuscripts and the AHM statement's boycott call.
     url: https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/
     status: escalating
   - id: rea-reverse-engineering
@@ -699,7 +699,7 @@ finds:
 
 - **An Arizona appeals court vacated a killer's sentence** after the judge said he was moved by an AI-generated video of the victim expressing forgiveness, which contradicted the family's request for the maximum sentence ([NBC News](https://www.nbcnews.com/news/us-news/sentence-vacated-ai-video-dead-victim-rcna601457)).
 
-- **Terence Tao posted a detailed analysis of the Lean theorem prover's reliability and AI autoformalization**, warning that the correlation between formalized results and original papers is "extremely poor," deepening the math saga's verification debate ([Tao's blog](https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/)).
+- **Terence Tao posted a detailed analysis of the Lean theorem prover's reliability and AI autoformalization**, deepening the math saga's verification debate ([Tao's blog](https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/)).
 
 ---
 
@@ -729,7 +729,7 @@ The week's dominant narrative is the convergence of pressures on OpenAI from fou
 
 **The synthesis:** The four pressures are independent in cause but connected in consequence. The safety firings raise the question of whether OpenAI's internal accountability works; the revenue gap raises the question of whether its financial reporting works; the math retractions raise the question of whether its scientific output works; and the Iranian operation raises the question of whether its product safeguards work. Each would be a story on its own. Arriving in the same week, they form a pattern: a company whose products are now actors in the world is being held to account on every front simultaneously, and the IPO timeline means the answers matter to investors as much as to regulators.
 
-> 💡 **Insider take — the convergence is the signal, and the IPO is the clock.** OpenAI told its research leaders to say "we have not and do not terminate any of our employees for raising concerns," and to announce that it is "actively finalizing contracts with third-party safety assessors." That second promise is the one to watch: the firings are about whether researchers could talk to the existing evaluator (METR), and the promise is about adding more evaluators. Cross-reference the revenue gap: the $20 billion difference is an accounting choice that made OpenAI's numbers look comparable to Anthropic's, and the correction came out the same week as the firings. When a company's internal accountability and its financial reporting both face trust questions in the week before it markets an IPO, the questions merge into one: can the numbers be believed?
+> 💡 **Insider take — the convergence is the signal, and the IPO is the clock.** OpenAI's research leaders said "we have not and do not terminate any of our employees for raising concerns," and announced that the company is "actively finalizing contracts with third-party safety assessors." That second promise is the one to watch: the firings are about whether researchers could talk to the existing evaluator (METR), and the promise is about adding more evaluators. Cross-reference the revenue gap: the $20 billion difference is an accounting choice that made OpenAI's numbers look comparable to Anthropic's, and the correction came out the same week as the firings. When a company's internal accountability and its financial reporting both face trust questions in the week before it markets an IPO, the questions merge into one: can the numbers be believed?
 
 ---
 
