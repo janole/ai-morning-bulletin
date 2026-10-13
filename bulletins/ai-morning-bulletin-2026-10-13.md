@@ -763,7 +763,7 @@ finds:
 
 # ☀️ AI Morning Bulletin — Tuesday, 2026-10-13
 
-> *The same morning Anthropic posted extraction defenses, the lab it accused shipped a legal product on the model Anthropic says was built from stolen capabilities.*
+> *The same morning Anthropic posted extraction defenses, the lab it accused shipped a legal product on the model Anthropic flags for lacking distillation safeguards.*
 
 ---
 
@@ -787,11 +787,11 @@ finds:
 
 ## 🔮 The strategic read
 
-1. **The distillation conflict has a product front.** The same morning Anthropic published new extraction defenses, the lab it accused shipped a legal product on the accused model family. The conflict has moved from allegation to vertical competition: the model Anthropic says was built from stolen output is now the foundation of a law-practice tool. The defense and the offense arrived together, and the product is the escalation.
+1. **The distillation conflict has a product front.** The same morning Anthropic published new extraction defenses, the lab it accused shipped a legal product on the accused model family. The conflict has moved from allegation to vertical competition: the model Anthropic flags for lacking distillation safeguards is now the foundation of a law-practice tool. The defense and the offense arrived together, and the product is the escalation.
 
 2. **Meta's open-weight brand just broke.** Muse Wonder is the first Meta frontier model kept closed, and it arrives as the Muse Spark open-weights promise from September remains undelivered. The lab that built its AI credibility on open weights is now gating its best model behind a subscription, while Glimmer carries the open-weight flag. As models approach frontier capability, the commercial incentive to close outweighs the open-source brand advantage.
 
-3. **Coding-agent trust is eroding on the basics.** The Codex CLI daemon thread's sharpest discovery was that Claude Code runs the same persistent background process. Both major coding agents outlive the session without advertising it, and neither offers a UI toggle. The trust axis that opened with the China/Claude Code data-flow flap in July is widening from geopolitics to operational transparency. The question is no longer just whose data flows where, but what your coding agent is running when you have stopped using it.
+3. **Coding-agent trust is eroding on the basics.** The Codex CLI daemon thread made coding-agent trust an operational question. The trust axis that opened with the China/Claude Code data-flow flap in July is widening from geopolitics to operational transparency. The question is no longer just whose data flows where, but what your coding agent is running when you have stopped using it.
 
 ---
 
@@ -805,13 +805,13 @@ The new post follows Anthropic's earlier report accusing DeepSeek, Moonshot, and
 
 The HN thread was small but hostile. One commenter called the framing hypocritical, writing that labs "first steal pretty much all of humanity's cultural output, then you try locking that up behind a paywall and complain when people do the same to you." Another summarized it as "Now that we've distilled all we could lets close the doors so nobody can distill from us" ([HN](https://news.ycombinator.com/item?id=50065553)).
 
-> 💡 **Insider take — the defense is a market argument as much as a security one.** The post does not independently establish that GLM-5.3's capabilities came from extracting Claude outputs; it argues that the safeguards are absent and the capability is comparable. If the open-weight frontier matches the closed frontier, the closed labs' remaining moat is preventing extraction, and Anthropic is first to build that publicly. The same-day timing with z.ai's legal product launch makes the argument concrete: the model Anthropic says was built from stolen output is now a commercial competitor in a professional vertical.
+> 💡 **Insider take — the defense is a market argument as much as a security one.** The post does not independently establish that GLM-5.3's capabilities came from extracting Claude outputs; it argues that the safeguards are absent and the capability is comparable. If the open-weight frontier matches the closed frontier, the closed labs' remaining moat is preventing extraction, and Anthropic is first to build that publicly. The same-day timing with z.ai's legal product launch makes the argument concrete: the model Anthropic flags for lacking distillation safeguards is now a commercial competitor in a professional vertical.
 
 ---
 
 ## 🏛️ The Big Picture: the closing frontier
 
-The week's dominant narrative is the frontier closing from two directions simultaneously: labs building defenses against capability extraction, and labs closing their best models, while the open-weight labs ship products on the models the closed labs say were built from stolen capabilities.
+The week's dominant narrative is the frontier closing from two directions simultaneously: labs building defenses against capability extraction, and labs closing their best models, while the open-weight labs ship products on the models the closed labs say lack distillation safeguards.
 
 1. **July 8** — The US lifted GPT-5.6 restrictions while China flagged Claude Code over an alleged data-leak backdoor. Sovereign gates appeared on both sides, and coding-tool choice became a jurisdictional decision.
 2. **September 2** — Meta debuted Muse Spark 1.3 and promised open weights ([Axios](https://www.axios.com/2026/09/02/meta-debuts-muse-spark-13-as-personal-agent-work-continues)). The promise remains unfulfilled.
@@ -871,9 +871,9 @@ Intel formally launched the GPU D270, previously known as Crescent Island, an in
 
 Codex CLI version 0.157.0 installs a persistent, self-updating background daemon by default, and the daemon survives after the CLI exits ([GitHub issue](https://github.com/openai/codex/issues/48195) · [HN](https://news.ycombinator.com/item?id=50060694)). There is no documented UI setting to disable it, but a feature flag exists: setting `daemon_auto_start = false` in `~/.codex/config.toml` turns it off. Users in the thread reported the daemon accumulating 12 GB of old binary versions, breaking .git permissions during auto-updates, and causing startup failures when a session's working directory was deleted.
 
-The thread's sharpest discovery was that Claude Code runs the same operational model: prior binary versions persist in `~/.local/share/claude/versions/`, and background tasks continue running after the foreground session ends. Both major coding agents run persistent background processes that outlive the user's session, and neither makes it obvious.
+One commenter in the thread reported that Claude Code runs the same operational model, with prior binary versions persisting in `~/.local/share/claude/versions/` and background tasks continuing after the foreground session ends.
 
-> 💡 **Insider take — the coding-agent trust axis is widening from geopolitics to operations.** The China/Claude Code data-flow flap in July made coding-tool choice a jurisdictional question; the Codex daemon thread makes it an operational one. Both Codex and Claude Code run background processes that survive session end, accumulate disk, and auto-update without asking. The trust question is no longer just whose data flows where but what your coding agent is running when you have stopped using it. The commenters who migrated to bare-bones harnesses like hax, or to opencode, are voting for transparency over convenience.
+> 💡 **Insider take — the coding-agent trust axis is widening from geopolitics to operations.** The China/Claude Code data-flow flap in July made coding-tool choice a jurisdictional question; the Codex daemon thread makes it an operational one. Codex's default-on daemon runs a background process that survives session end, accumulates disk, and auto-updates without asking. The trust question is no longer just whose data flows where but what your coding agent is running when you have stopped using it. The commenters who migrated to bare-bones harnesses like hax, or to opencode, are voting for transparency over convenience.
 
 ### Smaller coding items
 
