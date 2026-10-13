@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-12",
-  "fetched": "2026-10-12T11:54:40.518Z",
+  "date": "2026-10-13",
+  "fetched": "2026-10-13T11:43:37.855Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -3948,6 +3948,33 @@
             "output": 0.2,
             "cache_read": 0.002
           }
+        },
+        {
+          "id": "muse-wonder-1.0",
+          "name": "Muse Wonder",
+          "family": "muse",
+          "canonical_model_id": "meta/muse-wonder-1.0",
+          "release_date": "2026-10-12",
+          "last_updated": "2026-10-12",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
         }
       ]
     },
@@ -7310,8 +7337,8 @@
     },
     "opencode": {
       "id": "opencode",
-      "name": "OpenCode Zen",
-      "doc": "https://opencode.ai/docs/zen",
+      "name": "OpenCode",
+      "doc": "https://opencode.ai/v2/docs/console/models/",
       "maker": null,
       "models": [
         {
@@ -7342,6 +7369,32 @@
             "output": 0,
             "cache_read": 0,
             "cache_write": 0
+          }
+        },
+        {
+          "id": "cat-jam-free",
+          "name": "Cat Jam Free",
+          "release_date": "2026-10-12",
+          "last_updated": "2026-10-12",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
           }
         },
         {
@@ -11962,6 +12015,7 @@
           "id": "grok-imagine-image",
           "name": "Grok Imagine Image",
           "family": "grok",
+          "canonical_model_id": "xai/grok-imagine-image",
           "release_date": "2026-01-28",
           "last_updated": "2026-01-28",
           "open_weights": false,
