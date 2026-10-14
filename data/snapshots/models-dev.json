@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-13",
-  "fetched": "2026-10-13T11:43:37.855Z",
+  "date": "2026-10-14",
+  "fetched": "2026-10-14T09:29:23.595Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -3451,6 +3451,40 @@
           }
         },
         {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-4-argon",
+          "release_date": "2026-10-13",
+          "last_updated": "2026-10-13",
+          "knowledge": "2026-03",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.1,
+            "input_audio": 2
+          }
+        },
+        {
           "id": "gemini-embedding-001",
           "name": "Gemini Embedding 001",
           "family": "gemini",
@@ -3974,6 +4008,11 @@
           "limit": {
             "context": 1048576,
             "output": 131072
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.2
           }
         }
       ]
@@ -8477,6 +8516,40 @@
             "output": 7.5,
             "cache_read": 0.15,
             "input_audio": 1.5
+          }
+        },
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-4-argon",
+          "release_date": "2026-10-13",
+          "last_updated": "2026-10-13",
+          "knowledge": "2026-03",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.1,
+            "input_audio": 2
           }
         },
         {
