@@ -150,12 +150,18 @@ stalling it. What it grants, and the whole of it:
 
 | Allowed | For |
 | --- | --- |
-| `fs_read`, `fs_ls`, `grep` | reading the repo — past editions, the reference, this contract |
+| `fs_read`, `fs_ls`, `bash(grep *)`, `bash(wc *)` | reading and searching the repo — past editions, the reference, this contract. There is no `grep` *tool*; grep is a shell command |
 | `fs_write(bulletins/*)`, `fs_patch(bulletins/*)` | writing today's edition, and only that |
 | `bash(pnpm run doctor*)`, `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
 | `bash(pnpm run evidence*)`, `bash(pnpm run proofread*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
 | `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks and the proofread journal, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
 | `bash(git status*)`, `bash(git diff*)`, `bash(ls *)`, `bash(cat *)` | reading back what the import produced |
+
+A command may pipe into `grep`, `head`, `tail` or `wc`, merge stderr with `2>&1`, chain
+allowed commands with `&&`, and start with `cd <dir> &&`. It may not redirect into a file,
+use `$(…)`, or contain a `..` path segment; those are refused even when the command itself
+is allowed. To check finds, one `grep -rn -e <url> -e <id> bulletins/` searches the whole
+archive in one call.
 
 Nothing else — no network beyond the research tools, no `git commit`, no `git push`. A run
 finishes by leaving a dirty working tree for a human to read. Do not attempt to publish.

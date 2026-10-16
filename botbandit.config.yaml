@@ -136,13 +136,28 @@ extensions:
     # an absolute path to the same file is not covered. The task says to write
     # relative for exactly that reason. `..` in a path and shell control operators in
     # a command both void a prefix match, so the rules cannot be smuggled past.
+    #
+    # `pipelines: true` relaxes that one notch, and only into forms it can parse: a pipe
+    # into a stdin-only `grep`/`head`/`tail`/`wc`, a chain whose every command is itself
+    # allowed, `2>&1` / `2>/dev/null`, and a leading `cd <dir> &&`. File redirects, `$()`
+    # and `..` still fall through to deny. Before it, `pnpm run doctor … 2>&1` and
+    # `… | head` were refused 50-odd times across the archive's transcripts, each one a turn
+    # the model spent retrying a command it was allowed to run.
     approval:
         default: deny
+        pipelines: true
         rules:
             # Read the repo: last week's editions, the format reference, the contract.
             - { match: fs_read, action: allow }
             - { match: fs_ls, action: allow }
-            - { match: grep, action: allow }
+
+            # Search it. There is no `grep` tool in baseTools — a `{ match: grep }` rule
+            # stood here for weeks, allowing nothing, while `bash(grep …)` was refused 58
+            # times; on 2026-10-16 the run checked its finds against two editions by
+            # paging one of them in sixteen reads. grep and wc only read, and reach no file
+            # `fs_read` and `cat` cannot already.
+            - { match: bash(grep *), action: allow }
+            - { match: bash(wc *), action: allow }
 
             # Write exactly one thing: today's bulletin, under `bulletins/`.
             - { match: fs_write(bulletins/*), action: allow }

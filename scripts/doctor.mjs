@@ -629,15 +629,48 @@ export function checkLedgerHistory(coverage, history, provable, streaks = new Ma
  */
 export function printedIds(coverage, body)
 {
-    /* Link targets are dropped before matching: a URL slug is not something the reader
-       sees, and `…-muse-instinct-grok-apple` once made `xai-grok-4-7` count as printed. */
-    const bullets = sectionBullets(body, "Still developing")
-        .map((bullet) => bullet.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "").toLowerCase());
+    const raw = sectionBullets(body, "Still developing");
 
-    if (bullets.length === 0)
+    if (raw.length === 0)
     {
         return new Set();
     }
+
+    /* A bullet that links the exact URL a ledger entry records is that entry, and no
+       prose match can outrank it. Words alone missed it on 2026-10-16: "cruel" is not
+       `cruelty`, so `anthropic-cruelty-ban` read as unprinted while the same bullet
+       ("Anthropic … its models") counted for `anthropic-new-model-ipo` — one bullet,
+       two wrong warnings. Only a bullet with no such link falls through to the words. */
+    const byUrl = new Map();
+
+    for (const entry of Array.isArray(coverage) ? coverage : [])
+    {
+        if (entry?.id && entry?.url)
+        {
+            byUrl.set(urlKey(entry.url), [...byUrl.get(urlKey(entry.url)) ?? [], String(entry.id)]);
+        }
+    }
+
+    const printed = new Set();
+    const unlinked = [];
+
+    for (const bullet of raw)
+    {
+        const ids = [...bullet.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].flatMap((match) => byUrl.get(urlKey(match[1])) ?? []);
+
+        if (ids.length > 0)
+        {
+            ids.forEach((id) => printed.add(id));
+        }
+        else
+        {
+            unlinked.push(bullet);
+        }
+    }
+
+    /* Link targets are dropped before matching: a URL slug is not something the reader
+       sees, and `…-muse-instinct-grok-apple` once made `xai-grok-4-7` count as printed. */
+    const bullets = unlinked.map((bullet) => bullet.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "").toLowerCase());
 
     /* A bullet is one story, so it counts for the id it matches best, not for every id
        it brushes against. The ledger keeps retired stories, so most ids share a maker or
@@ -646,7 +679,6 @@ export function printedIds(coverage, body)
        names the story, so a match there ranks first and the rest of the bullet breaks a
        tie. Ids drop punctuation and prose keeps it (`openai-gpt55-retirement` is
        "GPT-5.5"), so each word is also tried against the text with it stripped. */
-    const printed = new Set();
     const candidates = (Array.isArray(coverage) ? coverage : []).map((entry) =>
     {
         const id = String(entry?.id ?? "");

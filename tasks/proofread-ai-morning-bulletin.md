@@ -102,6 +102,13 @@ returned it. Read the tool label, not just the count:
 both sides. The edition presented it as the vendor's position in three places, including the
 strategic read.
 
+**Superlatives are claims too.** "The largest", "the first", "the only", "a record": run
+`evidence` on the word itself. A superlative reads as color and so slips past a check
+aimed at names, but it is a factual claim about every other member of a class.
+
+*2026-10-16:* "the largest US open-weight release" sat in the teaser, the 🔮 read and a
+heading, and the proofread passed it. `evidence` for "largest" returned nothing at all.
+
 Work through the named parties in the summary layers first (TL;DR, 🔮, 🏛️, each 💡), then
 the body. Prices, dates and model names in the body get the same check. You will not
 have time for every sentence. Spend it where a wrong claim is most visible.

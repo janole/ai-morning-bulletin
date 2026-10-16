@@ -155,8 +155,8 @@ sentence in the body claims. "Two red lines on the same day" says both limits we
 that day. In `a-contract-not-a-law` only the announcements fell on that day, and two
 reviews passed it because each fact beneath it was sourced. Check a frame as a claim.
 
-**Every source URL.** Each one must appear in `bulletins/` (search with the `grep` tool;
-the allowlist has no shell `grep`) or in a result you can reproduce with `web_search`. A
+**Every source URL.** Each one must appear in `bulletins/` (search with shell `grep -rn`;
+there is no `grep` tool) or in a result you can reproduce with `web_search`. A
 URL in neither place may be invented. List it as a question. Do not delete a source a
 sentence still cites; ask instead.
 

@@ -467,6 +467,17 @@ describe("printedIds", () =>
 
         expect(printedIds(grok, body)).toEqual(new Set());
     });
+
+    it("counts a bullet for the entry whose own URL it links, over any word match", () =>
+    {
+        const ledger = [
+            { id: "anthropic-new-model-ipo", status: "carryover", url: "https://www.theguardian.com/ipo" },
+            { id: "anthropic-cruelty-ban", status: "carryover", url: "https://www.theverge.com/anthropic-new-usage-policy-abuse-claude" },
+        ];
+        const body = stillDeveloping("- **Anthropic's prohibition on sustained cruel behavior toward its models** takes effect November 12 ([The Verge](https://theverge.com/anthropic-new-usage-policy-abuse-claude/)).");
+
+        expect(printedIds(ledger, body)).toEqual(new Set(["anthropic-cruelty-ban"]));
+    });
 });
 
 describe("checkLedgerHistory — dormant", () =>
