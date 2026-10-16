@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-15",
-  "fetched": "2026-10-15T09:07:28.489Z",
+  "date": "2026-10-16",
+  "fetched": "2026-10-16T09:00:00.829Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -7427,7 +7427,7 @@
             ]
           },
           "limit": {
-            "context": 262144,
+            "context": 1048576,
             "output": 131072
           },
           "cost": {
@@ -8840,6 +8840,37 @@
             "input": 0.15,
             "output": 0.5,
             "cache_read": 0.03
+          }
+        },
+        {
+          "id": "glm-5.3-flash-free",
+          "name": "GLM-5.3-Flash Free",
+          "family": "glm-flash",
+          "canonical_model_id": "zhipuai/glm-5.3-flash",
+          "release_date": "2026-08-26",
+          "last_updated": "2026-08-26",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
           }
         },
         {
@@ -10387,6 +10418,33 @@
           }
         },
         {
+          "id": "ll-alpha-free",
+          "name": "LL Alpha Free",
+          "release_date": "2026-10-15",
+          "last_updated": "2026-10-15",
+          "knowledge": "2026-06",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
           "id": "longcat-2.0-free",
           "name": "LongCat-2.0 Free",
           "family": "longcat",
@@ -11046,6 +11104,36 @@
           }
         },
         {
+          "id": "nemotron-3.5-super-vl-free",
+          "name": "Nemotron 3.5 Super VL Free",
+          "family": "nemotron-free",
+          "canonical_model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "release_date": "2026-10-15",
+          "last_updated": "2026-10-15",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "input": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
           "id": "north-mini-code-free",
           "name": "North Mini Code Free",
           "family": "north-free",
@@ -11318,6 +11406,7 @@
           "id": "step-5-preview-free",
           "name": "Step 5 Preview Free",
           "canonical_model_id": "stepfun/step-5-preview",
+          "status": "deprecated",
           "release_date": "2026-09-16",
           "last_updated": "2026-09-20",
           "open_weights": false,
@@ -12348,6 +12437,7 @@
           "id": "mimo-v2.5",
           "name": "MiMo-V2.5",
           "family": "mimo",
+          "status": "deprecated",
           "release_date": "2026-04-22",
           "last_updated": "2026-06-24",
           "knowledge": "2024-12",
@@ -12379,6 +12469,7 @@
           "id": "mimo-v2.5-pro",
           "name": "MiMo-V2.5-Pro",
           "family": "mimo",
+          "status": "deprecated",
           "release_date": "2026-04-22",
           "last_updated": "2026-06-24",
           "knowledge": "2024-12",
@@ -12407,7 +12498,7 @@
           "id": "mimo-v2.5-pro-ultraspeed",
           "name": "MiMo-V2.5-Pro-UltraSpeed",
           "family": "mimo",
-          "status": "beta",
+          "status": "deprecated",
           "release_date": "2026-06-08",
           "last_updated": "2026-06-09",
           "knowledge": "2024-12",
