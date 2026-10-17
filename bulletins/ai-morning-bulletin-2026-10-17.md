@@ -937,7 +937,7 @@ The week's dominant arc is a run of open-weight releases met by the first credib
 
 3. **October 16 — Muse Spark Open arrives, trailing the open pack.** Meta's 816B-parameter, 42B-active model landed as open weights, but Artificial Analysis scored it at 39, behind GLM 5.3 Flash and Qwen3.8-Flash-Next, and behind Gemini 4 Argon's closed lead.
 
-4. **October 16 — Apple and Meta's Mac Studio collaboration surfaces.** Axios reported months of joint work to run Muse Spark Open locally on M5 Ultra Mac Studios, with Meta's AI chief saying local execution means Meta does not receive users' prompts.
+4. **October 16 — Apple and Meta's Mac Studio collaboration surfaces.** Axios reported months of joint work to run Muse Spark Open locally on M5 Ultra Mac Studios, noting that local execution means Meta does not receive users' prompts.
 
 5. **October 17 — Apple publishes the MLX distributed-inference path.** The MLX team's post gives the benchmark: 36.73 tokens per second on four M5 Ultra Mac Studios at an 8,192-token context in 4-bit NVFP4, linked by RDMA over Thunderbolt, with the model not fitting on a single 512 GB machine.
 
@@ -957,7 +957,7 @@ The synthesis: the open frontier closed the breadth gap this week, if not yet th
 
 ### FLUX 3 Image Klein — the open weights arrive
 
-Black Forest Labs released FLUX 3 Image Klein as open weights on October 15, the open version of the FLUX 3 Image model that launched on October 1 with bounding-box composition, native 4K and pixel-level editing ([bfl.ai](https://bfl.ai/blog/flux-3-image-klein) · [HN](https://news.ycombinator.com/item?id=50123580)). The release includes a fast distilled checkpoint and a base model for customization, supports text-to-image, edits using multiple reference images, and bounding-box layout control. It follows the pattern of earlier FLUX releases, which shipped closed and opened the weights later, and it lands two days after Krea 3 opened its image-editing beta at $0.06 per 2K image. The image-editing surface is now crowded on both the open and the hosted sides.
+Black Forest Labs released FLUX 3 Image Klein as open weights on October 15, the open version of the FLUX 3 Image model that launched on October 1 with bounding-box composition, native 4K and pixel-level editing ([bfl.ai](https://bfl.ai/blog/flux-3-image-klein) · [HN](https://news.ycombinator.com/item?id=50123580)). The release includes a fast distilled checkpoint and a base model for customization, supports text-to-image, edits using multiple reference images, and bounding-box layout control. It follows the pattern of earlier FLUX releases, which shipped closed and opened the weights later, and it lands the same day Krea 3 opened its image-editing beta at $0.06 per 2K image. The image-editing surface is now crowded on both the open and the hosted sides.
 
 ### StarSkirmish — a coding-game benchmark, and a harness finding
 
@@ -997,7 +997,7 @@ rStation launched as a shared research lab that lets teams run and coordinate AI
 
 Smaller launches:
 
-- **Fakeipedia** — an automatic world-building platform that takes an imagined world and generates an explorable wiki around it, using Gemini 4 Argon to write the articles, with a nominal per-article charge to cover AI and Stripe costs ([fakeipedia.org](https://fakeipedia.org) · [HN](https://news.ycombinator.com/item?id=50126334)).
+- **Fakeipedia** — an automatic world-building platform that takes an imagined world and generates an explorable wiki around it, using Gemini to write the articles, with a nominal per-article charge to cover AI and Stripe costs ([fakeipedia.org](https://fakeipedia.org) · [HN](https://news.ycombinator.com/item?id=50126334)).
 
 - **Stoke Money** — a personal-finance app built around a cash-flow forecast engine, with an MCP integration that lets Claude import transactions from PDF statements and categorize them ([stoke.money](https://stoke.money) · [HN](https://news.ycombinator.com/item?id=50122776)).
 
@@ -1035,7 +1035,7 @@ Smaller launches:
 
 2. **The state lawsuits and the FTC investigation.** Eight states filed October 15, and Axios reports the FTC has issued investigative demands to OpenAI and Anthropic. Watch for whether the state cases consolidate, whether the Florida injunction request moves, and whether federal and state action converge on a single consumer-protection theory for chatbot harms.
 
-3. **The open image-editing weights against the hosted field.** The Klein release landed two days after Krea 3's hosted beta. Watch for whether open weights shift the image-editing market toward self-hosting, and whether the closed-then-open release pattern becomes the default shape for image models.
+3. **The open image-editing weights against the hosted field.** The Klein release landed the same day as Krea 3's hosted beta. Watch for whether open weights shift the image-editing market toward self-hosting, and whether the closed-then-open release pattern becomes the default shape for image models.
 
 4. **Mercor's benchmark gap as a research and policy prompt.** The finding that 90% of working hours sit outside the benchmark map is an invitation to build broad task benchmarks. Watch for whether a lab, NIST or an independent group responds, and whether the O*NET-based method holds up under critique of the O*NET dataset itself.
 
