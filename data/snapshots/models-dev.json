@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-16",
-  "fetched": "2026-10-16T09:00:00.829Z",
+  "date": "2026-10-17",
+  "fetched": "2026-10-17T08:31:40.892Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -7381,6 +7381,35 @@
       "maker": null,
       "models": [
         {
+          "id": "beam-free",
+          "name": "Beam Free",
+          "family": "beam",
+          "canonical_model_id": "reflection/beam-1.0-501b-a23b",
+          "release_date": "2026-10-05",
+          "last_updated": "2026-10-16",
+          "knowledge": "2026-06-30",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
           "id": "big-pickle",
           "name": "Big Pickle",
           "family": "big-pickle",
@@ -7413,6 +7442,7 @@
         {
           "id": "cat-jam-free",
           "name": "Cat Jam Free",
+          "status": "deprecated",
           "release_date": "2026-10-12",
           "last_updated": "2026-10-12",
           "open_weights": false,
@@ -10420,6 +10450,7 @@
         {
           "id": "ll-alpha-free",
           "name": "LL Alpha Free",
+          "status": "deprecated",
           "release_date": "2026-10-15",
           "last_updated": "2026-10-15",
           "knowledge": "2026-06",
@@ -10989,6 +11020,7 @@
           "id": "muse-spark-1.3-contributor-free",
           "name": "Muse Spark 1.3 Free",
           "family": "muse-free",
+          "status": "deprecated",
           "release_date": "2026-09-02",
           "last_updated": "2026-09-02",
           "open_weights": false,
