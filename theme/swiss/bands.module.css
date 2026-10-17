@@ -158,6 +158,15 @@
     border-bottom: var(--hairline) solid var(--rule);
 }
 
+/* The article's argument is a thesis, so it speaks in the chapter voice: the same 600
+   weight as `prose`'s section headings, not the dek primitive's lighter 500. The
+   primitive stays lighter for a surface that wants its dek to read as a caption;
+   pasting this class beside it is what makes the article's read as an assertion. */
+.argument
+{
+    font-weight: 600;
+}
+
 .standfirst
 {
     padding: 1.25rem 0 2rem;

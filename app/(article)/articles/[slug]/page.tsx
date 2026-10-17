@@ -102,7 +102,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
                 {article.subtitle && (
                     <div className={`${primitives.grid} ${bands.dek}`}>
                         <Label>Argument</Label>
-                        <p className={primitives.subtitle}>{article.subtitle}</p>
+                        <p className={`${primitives.subtitle} ${bands.argument}`}>{article.subtitle}</p>
                     </div>
                 )}
 
