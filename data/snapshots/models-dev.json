@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-17",
-  "fetched": "2026-10-17T08:31:40.892Z",
+  "date": "2026-10-18",
+  "fetched": "2026-10-18T08:49:29.659Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -2368,11 +2368,11 @@
       "models": [
         {
           "id": "deepseek-flash",
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 1017",
           "family": "deepseek-flash",
-          "canonical_model_id": "deepseek/deepseek-v4.1-flash",
-          "release_date": "2026-09-10",
-          "last_updated": "2026-09-10",
+          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "release_date": "2026-10-17",
+          "last_updated": "2026-10-17",
           "knowledge": "2025-05",
           "open_weights": true,
           "reasoning": true,
@@ -2401,10 +2401,10 @@
           "id": "deepseek-v4-flash",
           "name": "DeepSeek V4 Flash",
           "family": "deepseek-flash",
-          "canonical_model_id": "deepseek/deepseek-v4.1-flash",
+          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
           "status": "deprecated",
-          "release_date": "2026-09-10",
-          "last_updated": "2026-09-10",
+          "release_date": "2026-10-17",
+          "last_updated": "2026-10-17",
           "knowledge": "2025-05",
           "open_weights": true,
           "reasoning": true,
@@ -2433,10 +2433,10 @@
           "id": "deepseek-v4-flash-vision-exp",
           "name": "DeepSeek V4 Flash Vision Exp",
           "family": "deepseek-flash",
-          "canonical_model_id": "deepseek/deepseek-v4.1-flash",
+          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
           "status": "deprecated",
-          "release_date": "2026-09-10",
-          "last_updated": "2026-09-10",
+          "release_date": "2026-10-17",
+          "last_updated": "2026-10-17",
           "knowledge": "2025-05",
           "open_weights": true,
           "reasoning": true,
@@ -12766,7 +12766,8 @@
           },
           "cost": {
             "input": 0.6,
-            "output": 1.8
+            "output": 1.8,
+            "cache_read": 0.11
           }
         },
         {
@@ -12824,7 +12825,8 @@
           },
           "cost": {
             "input": 0.3,
-            "output": 0.9
+            "output": 0.9,
+            "cache_read": 0.05
           }
         },
         {
