@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-18",
-  "fetched": "2026-10-18T08:49:29.659Z",
+  "date": "2026-10-19",
+  "fetched": "2026-10-19T09:50:39.184Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -4232,6 +4232,36 @@
               "output": 2.4,
               "cache_read": 0.12
             }
+          }
+        },
+        {
+          "id": "MiniMax-M3.1-Flash",
+          "name": "MiniMax-M3.1-Flash",
+          "family": "minimax",
+          "canonical_model_id": "minimax/MiniMax-M3.1-Flash",
+          "release_date": "2026-10-19",
+          "last_updated": "2026-10-19",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 512000
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.015
           }
         }
       ]
@@ -11441,7 +11471,7 @@
           "status": "deprecated",
           "release_date": "2026-09-16",
           "last_updated": "2026-09-20",
-          "open_weights": false,
+          "open_weights": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
@@ -11680,7 +11710,7 @@
           "canonical_model_id": "stepfun/step-5-preview",
           "release_date": "2026-09-16",
           "last_updated": "2026-09-20",
-          "open_weights": false,
+          "open_weights": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
