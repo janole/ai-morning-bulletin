@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-20",
-  "fetched": "2026-10-20T09:23:50.788Z",
+  "date": "2026-10-21",
+  "fetched": "2026-10-21T09:20:11.223Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -3765,6 +3765,55 @@
           "cost": {
             "input": 1.5,
             "output": 17.5
+          }
+        },
+        {
+          "id": "gemini-pro-latest",
+          "name": "Gemini Pro Latest",
+          "family": "gemini-pro",
+          "canonical_model_id": "google/gemini-3.1-pro-preview",
+          "release_date": "2026-02-19",
+          "last_updated": "2026-02-19",
+          "knowledge": "2025-01",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 2,
+            "output": 12,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 18,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 18,
+              "cache_read": 0.4
+            }
           }
         },
         {
@@ -11119,6 +11168,38 @@
           }
         },
         {
+          "id": "muse-wonder-1.0",
+          "name": "Muse Wonder",
+          "family": "muse",
+          "canonical_model_id": "meta/muse-wonder-1.0",
+          "release_date": "2026-10-12",
+          "last_updated": "2026-10-12",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.2
+          }
+        },
+        {
           "id": "nemotron-3-super-free",
           "name": "Nemotron 3 Super Free",
           "family": "nemotron-free",
@@ -11606,6 +11687,7 @@
         {
           "id": "step-1-32k",
           "name": "Step 1 (32K)",
+          "status": "deprecated",
           "release_date": "2025-01-01",
           "last_updated": "2026-02-13",
           "knowledge": "2024-06",
@@ -11634,6 +11716,7 @@
         {
           "id": "step-2-16k",
           "name": "Step 2 (16K)",
+          "status": "deprecated",
           "release_date": "2025-01-01",
           "last_updated": "2026-02-13",
           "knowledge": "2024-06",
@@ -11662,8 +11745,9 @@
         {
           "id": "step-3.5-flash",
           "name": "Step 3.5 Flash",
+          "canonical_model_id": "stepfun/step-3.5-flash",
           "release_date": "2026-01-29",
-          "last_updated": "2026-06-15",
+          "last_updated": "2026-02-13",
           "knowledge": "2025-01",
           "open_weights": true,
           "reasoning": true,
@@ -11682,14 +11766,15 @@
             "output": 256000
           },
           "cost": {
-            "input": 0.1,
-            "output": 0.3,
-            "cache_read": 0.02
+            "input": 0.10461,
+            "output": 0.31384,
+            "cache_read": 0.02092
           }
         },
         {
           "id": "step-3.5-flash-2603",
           "name": "Step 3.5 Flash 2603",
+          "canonical_model_id": "stepfun/step-3.5-flash-2603",
           "release_date": "2026-04-02",
           "last_updated": "2026-04-02",
           "knowledge": "2025-01",
@@ -11710,9 +11795,9 @@
             "output": 256000
           },
           "cost": {
-            "input": 0.1,
-            "output": 0.3,
-            "cache_read": 0.02
+            "input": 0.10461,
+            "output": 0.31384,
+            "cache_read": 0.02092
           }
         },
         {
@@ -11720,7 +11805,7 @@
           "name": "Step 3.7 Flash",
           "canonical_model_id": "stepfun/step-3.7-flash",
           "release_date": "2026-05-29",
-          "last_updated": "2026-06-29",
+          "last_updated": "2026-05-29",
           "knowledge": "2026-03-01",
           "open_weights": true,
           "reasoning": true,
@@ -11741,9 +11826,9 @@
             "output": 256000
           },
           "cost": {
-            "input": 0.185,
-            "output": 1.11,
-            "cache_read": 0.037
+            "input": 0.20175,
+            "output": 1.21052,
+            "cache_read": 0.04035
           }
         },
         {
@@ -11771,9 +11856,9 @@
             "output": 65536
           },
           "cost": {
-            "input": 0.959,
-            "output": 2.741,
-            "cache_read": 0.048
+            "input": 1.04613,
+            "output": 2.98895,
+            "cache_read": 0.10461
           }
         },
         {
@@ -12444,9 +12529,10 @@
           "id": "mimo-v2-flash",
           "name": "MiMo-V2-Flash",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2-flash",
           "status": "deprecated",
           "release_date": "2025-12-16",
-          "last_updated": "2026-06-24",
+          "last_updated": "2026-02-04",
           "knowledge": "2024-12-01",
           "open_weights": true,
           "reasoning": true,
@@ -12473,9 +12559,10 @@
           "id": "mimo-v2-omni",
           "name": "MiMo-V2-Omni",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2-omni",
           "status": "deprecated",
           "release_date": "2026-03-18",
-          "last_updated": "2026-06-24",
+          "last_updated": "2026-03-18",
           "knowledge": "2024-12",
           "open_weights": false,
           "reasoning": true,
@@ -12506,9 +12593,10 @@
           "id": "mimo-v2-pro",
           "name": "MiMo-V2-Pro",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2-pro",
           "status": "deprecated",
           "release_date": "2026-03-18",
-          "last_updated": "2026-06-24",
+          "last_updated": "2026-03-18",
           "knowledge": "2024-12",
           "open_weights": false,
           "reasoning": true,
@@ -12535,9 +12623,10 @@
           "id": "mimo-v2.5",
           "name": "MiMo-V2.5",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2.5",
           "status": "deprecated",
           "release_date": "2026-04-22",
-          "last_updated": "2026-06-24",
+          "last_updated": "2026-04-22",
           "knowledge": "2024-12",
           "open_weights": true,
           "reasoning": true,
@@ -12567,9 +12656,10 @@
           "id": "mimo-v2.5-pro",
           "name": "MiMo-V2.5-Pro",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2.5-pro",
           "status": "deprecated",
           "release_date": "2026-04-22",
-          "last_updated": "2026-06-24",
+          "last_updated": "2026-04-22",
           "knowledge": "2024-12",
           "open_weights": true,
           "reasoning": true,
@@ -12596,6 +12686,7 @@
           "id": "mimo-v2.5-pro-ultraspeed",
           "name": "MiMo-V2.5-Pro-UltraSpeed",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2.5-pro-ultraspeed",
           "status": "deprecated",
           "release_date": "2026-06-08",
           "last_updated": "2026-06-09",
@@ -12625,6 +12716,7 @@
           "id": "mimo-v2.6-flash",
           "name": "MiMo-V2.6-Flash",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2.6-flash",
           "release_date": "2026-09-22",
           "last_updated": "2026-09-22",
           "open_weights": true,
@@ -12655,6 +12747,7 @@
           "id": "mimo-v2.6-pro",
           "name": "MiMo-V2.6-Pro",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2.6-pro",
           "release_date": "2026-09-22",
           "last_updated": "2026-09-22",
           "open_weights": true,
@@ -12685,6 +12778,7 @@
           "id": "mimo-v2.6-pro-ultraspeed",
           "name": "MiMo-V2.6-Pro-UltraSpeed",
           "family": "mimo",
+          "canonical_model_id": "xiaomi/mimo-v2.6-pro-ultraspeed",
           "release_date": "2026-09-21",
           "last_updated": "2026-09-21",
           "open_weights": true,
