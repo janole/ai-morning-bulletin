@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-23",
-  "fetched": "2026-10-23T09:18:43.411Z",
+  "date": "2026-10-24",
+  "fetched": "2026-10-24T08:51:08.420Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -5340,6 +5340,68 @@
             "cache_read": 0.3,
             "cache_write": 3
           }
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "family": "kimi-k3",
+          "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+          "release_date": "2026-10-23",
+          "last_updated": "2026-10-23",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.2,
+            "cache_write": 2
+          }
+        },
+        {
+          "id": "kimi-k3.1-pro-highspeed",
+          "name": "Kimi K3.1 Pro Highspeed",
+          "family": "kimi-k3",
+          "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+          "release_date": "2026-10-23",
+          "last_updated": "2026-10-23",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.2,
+            "cache_write": 4
+          }
         }
       ]
     },
@@ -10073,7 +10135,8 @@
           "cost": {
             "input": 3,
             "output": 15,
-            "cache_read": 0.3
+            "cache_read": 0.3,
+            "cache_write": 3
           }
         },
         {
