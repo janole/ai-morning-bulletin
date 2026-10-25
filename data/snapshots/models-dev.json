@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-24",
-  "fetched": "2026-10-24T08:51:08.420Z",
+  "date": "2026-10-25",
+  "fetched": "2026-10-25T09:07:21.298Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -8694,8 +8694,7 @@
             "input": [
               "text",
               "image",
-              "video",
-              "pdf"
+              "video"
             ],
             "output": [
               "text"
@@ -8725,8 +8724,7 @@
             "input": [
               "text",
               "image",
-              "video",
-              "pdf"
+              "video"
             ],
             "output": [
               "text"
