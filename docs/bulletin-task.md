@@ -108,6 +108,11 @@ timed out after two unlogged edits, and a rerun would have taken them for the wr
 prose. `pnpm run proofread:state` reads git and the journal and says whether a run
 starts, resumes or stops, so that call is not left to a model reading the file.
 
+It also makes a last, separate round for typos and grammar over the whole edition. That was
+added after 2026-10-28 published a doubled list marker and a dropped slash in its TL;DR. The
+writer had read past both, and so had a proofread aimed only at claims. The round fixes the
+word or character and leaves a clumsy but correct sentence alone.
+
 The reviews feed step 1 of **How a rule earns its place**. A defect that shows up in a
 month of reviews is chronic and earns a rule for the writer. One that shows up once was a
 bad day. Today's four are already in the writer's task, because the reference review found

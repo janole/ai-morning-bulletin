@@ -70,7 +70,7 @@ The approval policy is the writer's: see **Approval / unattended execution** in
 
 **Never touch in `coverage`:** `id`, `status`, `url`. Those are what tomorrow's run
 classifies against, and changing one breaks a serial. You may correct a `line`, but only
-when the same fact is corrected in the body.
+when the same fact is corrected in the body, or to fix a typo or grammar slip under item 6.
 
 ## What you are looking for
 
@@ -147,6 +147,27 @@ subsection, and again in the take under that subsection.
 The 🏛️ numbered timeline must run in date order. *2026-09-23* put Sep 21-22 after
 Sep 22 afternoon; about one edition in eight does the same.
 
+### 6. Typos and grammar
+
+Last in damage and last in order: a separate round over the **whole** edition, frontmatter
+included, once the claims are done. It is mechanical reading, not editing. Look for:
+
+- **Broken Markdown:** a doubled list marker (`- - `), an unclosed `**` or link, a stray
+  heading marker. These render visibly wrong.
+- **Spelling and doubled words:** "the the", a misspelt name. A name is checked against
+  `evidence`, not corrected from memory.
+- **Agreement and a dropped or extra word:** a plural noun used as a modifier, a verb that
+  disagrees with its subject, a sentence missing its article or preposition.
+
+*2026-10-28:* the TL;DR shipped "- - **Apple announced…**", a doubled list marker, and
+"ten reusable presets slots" in two layers where the body had "/presets slots". A human
+found both after the edition was published.
+
+The fix is the corrected word or character and nothing else. A sentence that is clumsy but
+grammatical is the writer's; leave it. Where two layers carry the same slip, fix each, as
+separate changes. Log every fix like any other change, with **Why** naming the slip in a
+few words; no `evidence` is needed unless a name or term is in question.
+
 ## How to edit
 
 - **The smallest edit that makes the sentence true.** Not the best sentence you could
@@ -158,7 +179,8 @@ Sep 22 afternoon; about one edition in eight does the same.
 - **No new stories, no new claims.** You may use the research tools to check a claim. A
   URL you add must come from your own tool results, and `doctor` checks that.
 - **Do not restyle.** Voice, structure, section order and emoji are the writer's. A
-  sentence you would have written differently but is true stays.
+  sentence you would have written differently but is true stays. Fixing a typo or a
+  grammatical error is not restyling; rephrasing a correct sentence is.
 - **When unsure, flag instead of fix.** A question for the editor costs nothing. A
   confident wrong correction on a site that publishes on push costs a retraction.
 
@@ -240,7 +262,8 @@ record is how anyone can tell this task ran.
 4. **Read `reviews/2026-09-23.md`** for the shape of the output, and, unless you are
    resuming, **create the journal** as described in **The review file**.
 5. **Check** in the order of **What you are looking for**, running `pnpm run evidence` for
-   every named-party claim in the summary layers and every one you doubt below them.
+   every named-party claim in the summary layers and every one you doubt below them. Item
+   6 is its own read of the whole file, top to bottom, after items 1–5.
 6. **Edit** with `fs_patch`, one hunk per change, and **log each change in the journal
    before moving on**.
 7. **Re-read your changes for lost qualifiers.** Then

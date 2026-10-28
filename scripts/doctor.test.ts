@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -568,6 +568,24 @@ describe("checkDatedCarryovers", () =>
         const escalating = [{ id: "x-y-zulu", line: "Lands October 15.", status: "escalating" }];
 
         expect(checkDatedCarryovers(escalating, "", "2026-09-22")).toEqual([]);
+    });
+});
+
+describe("doubledListMarkers", () =>
+{
+    it("catches a bullet that opens with a second marker", () =>
+    {
+        expect(doubledListMarkers("- **A** fine line.\n- - **Apple announced** a thing.\n1. - nested by mistake\n")).toHaveLength(2);
+    });
+
+    it("leaves bold, italics, thematic breaks and code fences alone", () =>
+    {
+        expect(doubledListMarkers("- **Bold** lead.\n- *Italic* lead.\n* * *\n- ---\n```\n- - literal\n```\n")).toEqual([]);
+    });
+
+    it("is an error in checkBody", () =>
+    {
+        expect(at(checkBody("- - stray\n", "2026-10-28", false), "error", "markdown")).toHaveLength(1);
     });
 });
 

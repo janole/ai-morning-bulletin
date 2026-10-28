@@ -391,7 +391,36 @@ export function checkBody(body, date, strict)
         out.push(finding("warn", "footer", "ends on a `---` divider, which is how a footer starts"));
     }
 
+    const doubled = doubledListMarkers(body);
+
+    if (doubled.length > 0)
+    {
+        out.push(finding("error", "markdown", `${doubled.length} line${doubled.length === 1 ? " starts" : "s start"} with two list markers, which renders as a list nested inside an empty item: ${doubled[0].trim().slice(0, 60)}…`));
+    }
+
     return strict ? [...out, ...checkTldr(body), ...checkStillDeveloping(body)] : out;
+}
+
+/**
+ * Lines that open with two list markers, such as `- - **Apple announced…**`.
+ *
+ * 2026-10-28 published one in its TL;DR and the proofread read past it. Fenced code is
+ * skipped, and so is `* * *`, which is a thematic break rather than a list.
+ */
+export function doubledListMarkers(body)
+{
+    let fenced = false;
+
+    return body.split("\n").filter((line) =>
+    {
+        if (/^\s*(```|~~~)/.test(line))
+        {
+            fenced = !fenced;
+            return false;
+        }
+
+        return !fenced && /^\s*(?:[-*+]|\d+\.)\s+[-*+](?:\s|$)/.test(line) && !/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line);
+    });
 }
 
 /**
