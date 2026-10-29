@@ -1229,13 +1229,13 @@ finds:
 A single day's Carbon announcement sits inside a broader cadence. Google shipped across the full AI stack in two weeks:
 
 1. **October 13 — Gemini 4 Argon, global release.** The reasoning model went broadly available through the API and Google AI Studio, the one product in this window that reached general availability.
-2. **October 23 — Kimi K3.1 Pro, announced.** Moonshot's 2.8-trillion-parameter MoE scored 55 on the Intelligence Index, with weights promised open by November 4 (see 🔁 Still developing).
-4. **October 28 — Gemini 4 Carbon, Fairwind gated.** Google's strongest model, security-first, opens to cyber defenders only with no public date.
-5. **October 28 — xReal Aura, Android XR.** Google and xReal announced the first wired XR glasses on Android XR, extending the platform to a hardware partnership.
+2. **October 27 — Gemini Robotics ER 2, Cloud public preview.** The embodied-reasoning model gained enterprise orchestration on Google Cloud, but is not yet generally available.
+3. **October 28 — Gemini 4 Carbon, Fairwind gated.** Google's strongest model, security-first, opens to cyber defenders only with no public date.
+4. **October 28 — xReal Aura, Android XR.** Google and xReal announced the first wired XR glasses on Android XR, extending the platform to a hardware partnership.
 
-**The synthesis:** four of five products in this window are gated to a trusted tier, and only Argon reached general availability. The frontier launch has become a gated preview by default; the announcement and the release are now different events, and the release is the one without a date.
+**The synthesis:** of four launches in this window, only Argon reached general availability; the others are a preview, a Fairwind-only tier and a hardware announcement. The frontier launch has become a gated preview by default; the announcement and the release are now different events, and the release is the one without a date.
 
-> 💡 **Insider take — the breadth is the moat.** A lab that ships across the full AI stack in two weeks, from a reasoning model to an XR hardware partnership, is building a platform, not a product portfolio. The gated-preview default is the tell: Google can announce and benchmark across the stack while keeping the highest-capability tiers off the open market, which is the same structure the export-control frame established in July. The competitive question is whether breadth plus gating outlasts a narrow benchmark lead that two competitors are already within one point of.
+> 💡 **Insider take — the breadth is the moat.** A lab that ships across the full AI stack in two weeks, from a reasoning model to an XR hardware partnership, is building a platform, not a product portfolio. The gated-preview default is the tell: Google can announce and benchmark across the stack while keeping the highest-capability tiers off the open market, which is the same structure the export-control frame established in July. The competitive question is whether breadth plus gating outlasts a narrow benchmark lead that two competitors are already within two points of.
 
 ---
 
