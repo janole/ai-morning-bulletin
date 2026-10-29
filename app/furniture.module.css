@@ -1285,6 +1285,36 @@
     -webkit-overflow-scrolling: touch;
 }
 
+/* Where the whole table fits (it needs about 1174px; the page column is 1178px at 80rem),
+   the head band sticks to the top of the window. A scroller would make it stick to the
+   scroller instead, which never scrolls vertically, so the wrapper stops scrolling here.
+   Narrower, the table scrolls sideways and its head scrolls away with the page. The
+   background is on the thead, not its cells: a later cell's background would paint over
+   the previous head's label, which leans into its band. */
+@media (min-width: 80rem)
+{
+    .modelTableWrap
+    {
+        overflow-x: visible;
+    }
+
+    .modelTable thead
+    {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--paper);
+    }
+
+    /* A collapsed border belongs to the table, not the cell, and stays behind when the
+       head sticks; an inset shadow is the cell's own and travels with it. */
+    .modelTable thead th
+    {
+        border-bottom: 0;
+        box-shadow: inset 0 calc(-1 * var(--hairline)) var(--rule);
+    }
+}
+
 .modelTable
 {
     width: 100%;
@@ -1739,13 +1769,21 @@
    sort arrow. The label is
    absolutely placed, so it gives its column no width: the cells below set it.
 
+   Every head is set as display type that nearly fills the band, at one size: fitted sizes
+   made the band look like different signs. The band's height and that size are set
+   together so the longest label, "FrontierMath", fits; "Terminal-Bench" is printed as
+   "T-Bench" for the same reason (see the models page). `line-height: 1` keeps the slanted
+   lettering thin enough for the narrow columns, and the offsets are in `em` because the
+   drop below the corner scales with the type. The grey is the band's own: at this size,
+   full ink outweighed the data.
+
    The label hangs off the rule at a fixed distance, never from the column's middle:
    columns differ in width, and centred labels landed at a different distance from their
    rule in every one. `translateY(100%)` drops the rotated box below its own baseline, so
    its top edge, not its bottom, runs along the line through its corner. */
 .modelTable
 {
-    --slant-height: 9.75rem;
+    --slant-height: 10.75rem;
     /* The rule's lean from vertical: 90° minus the 50° it rises at. */
     --slant-lean: 40deg;
 }
@@ -1769,31 +1807,15 @@
 .slantLabel
 {
     position: absolute;
-    bottom: 1.25rem;
-    left: 0.35rem;
-    font-weight: 700;
-    white-space: nowrap;
-    transform: skewX(var(--slant-lean)) rotate(calc(var(--slant-lean) - 90deg)) translateY(100%);
-    transform-origin: bottom left;
-}
-
-/* The heads with short names, set as display type that nearly fills the band: the four
-   that say which model a row is, then release, context, the two prices and the combined
-   score. The benchmark boards keep the small caps; their names are too long for this size.
-   One size for all, not one per label: fitted sizes made the band look like different
-   signs. The longest, "Combined" with its sort arrow, sets it with the band's height. `line-height: 1` keeps the slanted lettering thin enough for
-   the rank column, and the offsets are in `em` because the drop below the corner scales
-   with the type (see .slantLabel). */
-.slantKey .slantLabel
-{
     bottom: calc(0.8em + 0.35rem);
     left: 0.3rem;
-    font-size: 1.55rem;
+    font-size: 1.3rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.02em;
-    /* The same grey as the measurement heads: at this size, full ink outweighed the data. */
-    color: var(--ink-muted);
+    white-space: nowrap;
+    transform: skewX(var(--slant-lean)) rotate(calc(var(--slant-lean) - 90deg)) translateY(100%);
+    transform-origin: bottom left;
 }
 
 /* The table ends in an empty column as wide as the last rule reaches right, so the last head's
@@ -1826,8 +1848,7 @@
     min-width: 3.5rem;
 }
 
-.modelTable [aria-sort],
-.modelTable [aria-sort] .slantLabel
+.modelTable [aria-sort]
 {
     color: var(--ink);
 }

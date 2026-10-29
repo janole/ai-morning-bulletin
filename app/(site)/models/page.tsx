@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     description: "The models the bulletin tracks, with every specification sourced field by field.",
 };
 
+/**
+ * Shorter column heads where a board's name is too long for the table's head band. The
+ * head's tooltip still names the whole board, and every other page uses the full name.
+ */
+const HEAD_LABELS: Record<string, string> = { "terminal-bench": "T-Bench" };
+
 /** Epoch's boards, which share one attribution: CC BY 4.0 requires it wherever their numbers appear. */
 function EpochCredit({ boards }: { boards: Leaderboard[] })
 {
@@ -80,7 +86,7 @@ export default function ModelsPage()
     const boards = readBoards(models);
     const combined = boards.find((board) => board.key === "combined");
     const parts = COMBINED_PARTS.flatMap((key) => boards.filter((board) => board.key === key));
-    const columns = boards.map((board) => ({ key: board.key, label: board.label, title: `${board.title}: ${board.rows.length} of ${models.length} models have a score` }));
+    const columns = boards.map((board) => ({ key: board.key, label: HEAD_LABELS[board.key] ?? board.label, title: `${board.title}: ${board.rows.length} of ${models.length} models have a score` }));
 
     return (
         <>
