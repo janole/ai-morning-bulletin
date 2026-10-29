@@ -126,8 +126,12 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
         setSort(next);
     };
 
-    const head = (key: string, label: string, title?: string) => (
-        <th aria-sort={sort.key === key ? (sort.descending ? "descending" : "ascending") : undefined} className={styles.slantHead} scope="col">
+    const head = (key: string, label: string, title?: string, display = false) => (
+        <th
+            aria-sort={sort.key === key ? (sort.descending ? "descending" : "ascending") : undefined}
+            className={display ? `${styles.slantHead} ${styles.slantKey}` : styles.slantHead}
+            scope="col"
+        >
             <Slant>
                 <button className={styles.sortButton} onClick={() => choose(key)} title={title} type="button">
                     {label}
@@ -145,11 +149,11 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
                     <th className={`${styles.slantHead} ${styles.slantKey}`} scope="col"><Slant>Model</Slant></th>
                     <th className={`${styles.slantHead} ${styles.slantKey}`} scope="col"><Slant>Maker</Slant></th>
                     <th className={`${styles.slantHead} ${styles.slantKey}`} scope="col"><Slant>Status</Slant></th>
-                    {head("released", "Released")}
-                    {head("context", "Context")}
-                    {head("in", "In")}
-                    {head("out", "Out")}
-                    {columns.map((column) => head(column.key, column.label, column.title))}
+                    {head("released", "Released", undefined, true)}
+                    {head("context", "Context", undefined, true)}
+                    {head("in", "In", undefined, true)}
+                    {head("out", "Out", undefined, true)}
+                    {columns.map((column) => head(column.key, column.label, column.title, column.key === "combined"))}
                     <th className={`${styles.slantHead} ${styles.weightsHead}`} scope="col"><Slant>Open weights</Slant></th>
                     {/* The closing band: its rule closes the last head's, and the row rules run on under it. */}
                     <th aria-hidden="true" className={`${styles.slantHead} ${styles.slantEnd}`}><span className={styles.slant} /></th>

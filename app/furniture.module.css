@@ -1297,7 +1297,7 @@
 .modelTable th,
 .modelTable td
 {
-    padding: 0.875rem 0.75rem 0.875rem 0;
+    padding: 0.875rem 0.625rem 0.875rem 0;
     border-bottom: var(--hairline) solid var(--rule);
     text-align: left;
     vertical-align: baseline;
@@ -1742,7 +1742,7 @@
    its top edge, not its bottom, runs along the line through its corner. */
 .modelTable
 {
-    --slant-height: 7.5rem;
+    --slant-height: 9rem;
 }
 
 .modelTable thead .slantHead
@@ -1772,17 +1772,18 @@
     transform-origin: bottom left;
 }
 
-/* The four heads that say which model a row is, set as display type that nearly fills the
-   band, so the band reads as identity on the left and measurements on the right. One size for all
-   four, not one per label: fitted sizes made the band look like four different signs. The
-   longest, "Status", sets it. `line-height: 1` keeps the slanted lettering thin enough for
+/* The heads with short names, set as display type that nearly fills the band: the four
+   that say which model a row is, then release, context, the two prices and the combined
+   score. The benchmark boards keep the small caps; their names are too long for this size.
+   One size for all, not one per label: fitted sizes made the band look like different
+   signs. The longest, "Combined" with its sort arrow, sets it with the band's height. `line-height: 1` keeps the slanted lettering thin enough for
    the rank column, and the offsets are in `em` because the drop below the corner scales
    with the type (see .slantLabel). */
 .slantKey .slantLabel
 {
     bottom: calc(0.8em + 0.35rem);
     left: 0.3rem;
-    font-size: 1.8rem;
+    font-size: 1.55rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -1820,7 +1821,8 @@
     min-width: 3.5rem;
 }
 
-.modelTable [aria-sort]
+.modelTable [aria-sort],
+.modelTable [aria-sort] .slantLabel
 {
     color: var(--ink);
 }
