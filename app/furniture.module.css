@@ -1288,7 +1288,9 @@
 .modelTable
 {
     width: 100%;
-    min-width: 70rem;
+    /* Short of the full width by the overhang of the last slanted head (see .slant). */
+    width: calc(100% - var(--slant-height));
+    min-width: 50rem;
     border-collapse: collapse;
     border-top: 2px solid var(--rule-strong);
     font-size: 0.9375rem;
@@ -1310,9 +1312,6 @@
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
     color: var(--ink-muted);
-    /* Heads may break ("Terminal-" over "Bench"): five benchmark columns of short numbers
-       would otherwise be as wide as their names and push the table past the page. */
-    white-space: normal;
     vertical-align: bottom;
 }
 
@@ -1706,11 +1705,8 @@
 
 /* The column heads of the models table are buttons, so they sort by keyboard too; they
    keep the head's type and colour and add only the arrow of the active sort. */
-/* A flex row, so a head that wraps keeps its arrow beside the last word, not on a line of its own. */
 .sortButton
 {
-    display: inline-flex;
-    align-items: flex-end;
     padding: 0;
     text-align: inherit;
     border: 0;
@@ -1728,12 +1724,47 @@
     color: var(--ink);
 }
 
-/* A fixed slot, so the column does not widen when its arrow appears. */
+/* A fixed slot, so a head does not grow when its arrow appears. */
 .sortMark
 {
-    flex: none;
+    display: inline-block;
     width: 0.875em;
     text-align: right;
+}
+
+/* Slanted column heads. The cell keeps no padding and the height of the band; inside it, a
+   box skewed 45° from its bottom-left corner draws the column's left edge as a diagonal
+   rule, and the label is un-skewed and rotated to run up that band. The label is absolutely
+   placed, so it gives its column no width: the numbers below set it. */
+.modelTable
+{
+    --slant-height: 8.5rem;
+}
+
+.modelTable thead .slantHead
+{
+    position: relative;
+    height: var(--slant-height);
+    padding: 0;
+}
+
+.slant
+{
+    position: absolute;
+    inset: 0;
+    border-left: var(--hairline) solid var(--rule);
+    transform: skewX(-45deg);
+    transform-origin: bottom left;
+}
+
+.slantLabel
+{
+    position: absolute;
+    bottom: 0.5rem;
+    left: calc(50% - 0.35em);
+    white-space: nowrap;
+    transform: skewX(45deg) rotate(-45deg);
+    transform-origin: bottom left;
 }
 
 .modelTable [aria-sort]

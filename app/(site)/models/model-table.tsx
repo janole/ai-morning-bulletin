@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 import bands from "../../../theme/swiss/bands.module.css";
 import styles from "../../furniture.module.css";
@@ -79,6 +79,20 @@ function sorted(rows: TableRow[], sort: Sort): TableRow[]
 }
 
 /**
+ * A column head set at 45°, between rules that continue the column's edges up and to the
+ * right. Thirteen columns of short numbers under flat heads were as wide as their names and
+ * pushed the table past the page; slanted, a head takes no width from its column.
+ */
+function Slant({ children }: { children: ReactNode })
+{
+    return (
+        <span className={styles.slant}>
+            <span className={styles.slantLabel}>{children}</span>
+        </span>
+    );
+}
+
+/**
  * The model registry as one table, sortable by release, context, price and every benchmark.
  *
  * Sorting by a benchmark adds a rank column and marks the scores within the leader's interval
@@ -111,12 +125,14 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
         setSort(next);
     };
 
-    const head = (key: string, label: string, className: string, title?: string) => (
-        <th aria-sort={sort.key === key ? (sort.descending ? "descending" : "ascending") : undefined} className={className} scope="col">
-            <button className={styles.sortButton} onClick={() => choose(key)} title={title} type="button">
-                {label}
-                <span aria-hidden="true" className={styles.sortMark}>{sort.key === key ? (sort.descending ? "↓" : "↑") : ""}</span>
-            </button>
+    const head = (key: string, label: string, title?: string) => (
+        <th aria-sort={sort.key === key ? (sort.descending ? "descending" : "ascending") : undefined} className={styles.slantHead} scope="col">
+            <Slant>
+                <button className={styles.sortButton} onClick={() => choose(key)} title={title} type="button">
+                    {label}
+                    <span aria-hidden="true" className={styles.sortMark}>{sort.key === key ? (sort.descending ? "↓" : "↑") : ""}</span>
+                </button>
+            </Slant>
         </th>
     );
 
@@ -128,12 +144,12 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
                     <th scope="col">Model</th>
                     <th scope="col">Maker</th>
                     <th className={styles.center} scope="col">Status</th>
-                    {head("released", "Released", styles.end!)}
-                    {head("context", "Context", styles.numeric!)}
-                    {head("in", "In", styles.numeric!)}
-                    {head("out", "Out", styles.numeric!)}
-                    {columns.map((column) => head(column.key, column.label, styles.numeric!, column.title))}
-                    <th className={styles.end} scope="col">Open weights</th>
+                    {head("released", "Released")}
+                    {head("context", "Context")}
+                    {head("in", "In")}
+                    {head("out", "Out")}
+                    {columns.map((column) => head(column.key, column.label, column.title))}
+                    <th className={styles.slantHead} scope="col"><Slant>Open weights</Slant></th>
                 </tr>
             </thead>
             <tbody>
