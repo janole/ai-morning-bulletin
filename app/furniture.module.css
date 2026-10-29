@@ -1732,8 +1732,10 @@
 }
 
 /* Slanted column heads. The cell keeps no padding and the height of the band; inside it, a
-   box skewed 45° from its bottom-left corner draws the column's left edge as a diagonal
-   rule, and the label is un-skewed and rotated to run up beside that rule. The label is
+   box skewed from its bottom-left corner draws the column's left edge as a rule rising at
+   60°, and the label is un-skewed and rotated to run up beside that rule. 60° rather than
+   45° reads more upright and reaches less far right, at the price of a taller band: a
+   label's room along the rule is the band's height over sin 60°, not times √2. The label is
    absolutely placed, so it gives its column no width: the cells below set it.
 
    The label hangs off the rule at a fixed distance, never from the column's middle:
@@ -1742,7 +1744,9 @@
    its top edge, not its bottom, runs along the line through its corner. */
 .modelTable
 {
-    --slant-height: 9rem;
+    --slant-height: 10.5rem;
+    /* The rule's lean from vertical: 90° minus the 60° it rises at. */
+    --slant-lean: 30deg;
 }
 
 .modelTable thead .slantHead
@@ -1757,7 +1761,7 @@
     position: absolute;
     inset: 0;
     border-left: var(--hairline) solid var(--rule);
-    transform: skewX(-45deg);
+    transform: skewX(calc(-1 * var(--slant-lean)));
     transform-origin: bottom left;
 }
 
@@ -1768,7 +1772,7 @@
     left: 0.35rem;
     font-weight: 700;
     white-space: nowrap;
-    transform: skewX(45deg) rotate(-45deg) translateY(100%);
+    transform: skewX(var(--slant-lean)) rotate(calc(var(--slant-lean) - 90deg)) translateY(100%);
     transform-origin: bottom left;
 }
 
@@ -1791,14 +1795,14 @@
     color: var(--ink-muted);
 }
 
-/* The table ends in an empty column as wide as the band is tall, so the last head's
+/* The table ends in an empty column as wide as the last rule reaches right, so the last head's
    slant has room and the row rules run on past it, as the first column gives the table
    room on the left. Only its left rule is drawn: a full skewed box would overhang the
    table by its own width. */
 .modelTable .slantEnd
 {
-    width: var(--slant-height);
-    min-width: var(--slant-height);
+    width: calc(var(--slant-height) * tan(var(--slant-lean)));
+    min-width: calc(var(--slant-height) * tan(var(--slant-lean)));
 }
 
 .slantEnd .slant

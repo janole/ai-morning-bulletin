@@ -79,7 +79,7 @@ function sorted(rows: TableRow[], sort: Sort): TableRow[]
 }
 
 /**
- * A column head set at 45°, between rules that continue the column's edges up and to the
+ * A column head set at 60°, between rules that continue the column's edges up and to the
  * right. Thirteen columns of short numbers under flat heads were as wide as their names and
  * pushed the table past the page; slanted, a head takes no width from its column. Every
  * head is slanted, so the band reads as one.
