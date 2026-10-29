@@ -1285,26 +1285,23 @@
     -webkit-overflow-scrolling: touch;
 }
 
-/* The head band sits on a faint tint of the ink, so it reads as one block and the rows
-   scrolling under it when it sticks stay hidden. Mixed from the tokens, it is a light grey
-   on paper and a dark grey on the dark scheme without a token of its own. It is on the
-   thead, not its cells: a later cell's background would paint over the previous head's
-   label, which leans into its band.
+/* The head band is a gradient from the paper at its top to a faint tint of the ink at its
+   foot, ending on the hairline under the heads. Mixed from the tokens, the tint is a light
+   grey on paper and a dark grey on the dark scheme without a token of its own; it also hides
+   the rows scrolling under the band when it sticks.
 
-   The tint and the hairline under it run the full width of the window while the table
-   keeps the page column. A spread shadow carries the tint sideways and `clip-path` trims it
-   to the band's height; neither adds scrollable overflow, so the page does not grow a
-   sideways scrollbar. The hairline cannot be a second shadow, because the tint's spread
-   covers it, nor a cell's shadow, which a table cell does not paint here; so it is a line
-   drawn by the empty end cell, run out to the left edge and copied to the right by a shadow.
-   Under 80rem the table's scroller clips both to the page column. */
+   The band runs the full width of the window while the table keeps the page column. It is
+   painted by the empty end cell, whose box spans the band's height, through a `border-image`
+   on a pseudo-element: a border image's outset paints beyond the box without adding
+   scrollable overflow, so the page grows no sideways scrollbar, and unlike a spread shadow it
+   can be a gradient. It cannot sit on the thead or a cell, because border images do not apply
+   to the parts of a collapsed table. `z-index: -1` puts it under every head's rule and label;
+   the thead isolates it so it stays above the page. Its reach is a window plus a table, so
+   it still spans the whole band when a narrow window has scrolled the end cell far to the
+   right; under 80rem the table's scroller clips it to the page column. */
 .modelTable thead
 {
-    --head-tint: color-mix(in oklab, var(--ink) 4%, var(--paper));
-
-    background: var(--head-tint);
-    box-shadow: 0 0 0 100vmax var(--head-tint);
-    clip-path: inset(0 -100vmax);
+    isolation: isolate;
 }
 
 .modelTable thead th
@@ -1312,15 +1309,19 @@
     border-bottom: 0;
 }
 
-.modelTable thead .slantEnd::after
+.modelTable thead .slantEnd::before
 {
     position: absolute;
-    right: 0;
-    bottom: 0;
-    left: -100vmax;
-    height: var(--hairline);
-    background: var(--rule);
-    box-shadow: 100vmax 0 0 var(--rule);
+    z-index: -1;
+    inset: 0;
+    border-image:
+        linear-gradient(
+            to bottom,
+            var(--paper),
+            color-mix(in oklab, var(--ink) 7%, var(--paper)) calc(100% - var(--hairline)),
+            var(--rule) calc(100% - var(--hairline))
+        )
+        fill 0 / 0 / 0 calc(100vmax + 80rem);
     content: "";
 }
 
@@ -1355,7 +1356,7 @@
 .modelTable th,
 .modelTable td
 {
-    padding: 0.875rem 0.625rem 0.875rem 0;
+    padding: 0.875rem 0.375rem;
     border-bottom: var(--hairline) solid var(--rule);
     text-align: left;
     vertical-align: baseline;
@@ -1377,6 +1378,34 @@
     min-width: 10rem;
     font-weight: inherit;
     white-space: normal;
+}
+
+/* Dashed rules between the columns, continuing the heads' slanted rules down the table. None
+   at either end: the first column's left and the end column are open, so the table's edges
+   are the row rules running on, not a frame. */
+.modelTable tbody td,
+.modelTable tbody th
+{
+    border-left: var(--hairline) dashed var(--rule);
+}
+
+.modelTable tbody tr > :first-child,
+.modelTable tbody tr > :last-child
+{
+    border-left: 0;
+}
+
+/* Every cell keeps a little room on both sides of the rules; the first sits flush on the page
+   column, and the text set flush left, the model's name and the maker, gets a little more. */
+.modelTable tbody tr > :first-child
+{
+    padding-left: 0;
+}
+
+.modelTable tbody th:not(:first-child),
+.modelTable tbody th + td
+{
+    padding-left: 0.5rem;
 }
 
 .modelName
@@ -1827,9 +1856,14 @@
 {
     position: absolute;
     inset: 0;
-    border-left: var(--hairline) solid var(--rule);
+    border-left: var(--hairline) dashed var(--rule);
     transform: skewX(calc(-1 * var(--slant-lean)));
     transform-origin: bottom left;
+}
+
+.modelTable thead th:first-child .slant
+{
+    border-left: 0;
 }
 
 .slantLabel
@@ -1846,13 +1880,14 @@
     transform-origin: bottom left;
 }
 
-/* The table ends in an empty column as wide as the last rule reaches right, so the last
-   head has room to lean into and the row rules run on past it, as the first column gives
-   the table room on the left. It draws no rule of its own: the last label stands open. */
+/* The table ends in an empty column so the last head has room to lean into and the row
+   rules run on past it, as the first column gives the table room on the left. It is as
+   wide as "Open weights" needs to end inside the table, and no wider: the table has to fit
+   the page column with the rank column showing. It draws no rule of its own. */
 .modelTable .slantEnd
 {
-    width: calc(var(--slant-height) * tan(var(--slant-lean)));
-    min-width: calc(var(--slant-height) * tan(var(--slant-lean)));
+    width: 6.5rem;
+    min-width: 6.5rem;
 }
 
 /* Its cells are mostly empty (a check mark only for open weights), so without a floor the
