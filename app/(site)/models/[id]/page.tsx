@@ -7,7 +7,7 @@ import bands from "../../../../theme/swiss/bands.module.css";
 import primitives from "../../../../theme/swiss/primitives.module.css";
 import styles from "../../../furniture.module.css";
 import { footnotes, formatDay, formatFlag, formatPrice, formatTokens, NOT_SOURCED, price, statusLabel } from "../../model-format";
-import { type Benchmark, BENCHMARK_NAMES, MAKER_NAMES, type Mention, type Model, type ModelSource, type RankedModel, readLeaderboard, readMentions, readModel, readModels, runAsBenchmark } from "../../model-source";
+import { type Benchmark, BENCHMARK_NAMES, BOARD_LABELS, formatScore, type Leaderboard, MAKER_NAMES, type Mention, type Model, type ModelSource, type RankedModel, readBoards, readMentions, readModel, readModels, runAsBenchmark } from "../../model-source";
 
 /** Every model is a build-time page; the site is a static export. */
 export function generateStaticParams()
@@ -146,6 +146,28 @@ function tieNote(row: RankedModel, rows: RankedModel[]): string
     return row.tied ? ", within the leader's interval: not distinguishable from first" : "";
 }
 
+/**
+ * A model's place on one board, linked to the table sorted by it. The combined score has no
+ * run to list above, so its line carries the score and its parts too.
+ */
+function Placing({ board, row }: { board: Leaderboard; row: RankedModel })
+{
+    const place = <Link href={`/models/#sort=${board.key}`}>#{row.rank} of {board.rows.length}</Link>;
+
+    if (board.key !== "combined")
+    {
+        return <>{place} on {board.title}{tieNote(row, board.rows)}.</>;
+    }
+
+    return (
+        <>
+            <Link href="/models/#combined-score">Combined score</Link> {formatScore(row.best.accuracy, board)}
+            {row.best.margin !== null && <> ± {row.best.margin.toFixed(1)}</>}, {place}{tieNote(row, board.rows)}.
+            {" "}Its parts, each rescaled from guessing to ceiling: {row.best.components?.map((part) => `${BOARD_LABELS[part.key] ?? part.key} ${(part.normalized * 100).toFixed(1)}`).join(", ")}.
+        </>
+    );
+}
+
 /** One model: the spec sheet, the benchmarks by who reported them, the mentions, and the sources every value cites. */
 export default async function ModelPage(props: { params: Promise<{ id: string }> })
 {
@@ -162,11 +184,15 @@ export default async function ModelPage(props: { params: Promise<{ id: string }>
     const mentions = readMentions(models).get(model.id) ?? [];
     const base = models.find((entry) => entry.id === model.variant_of);
     const variants = models.filter((entry) => entry.variant_of === model.id);
-    const board = readLeaderboard(models);
-    const ranked = board?.rows.find((row) => row.id === model.id);
+    const placed = readBoards(models).flatMap((board) =>
+    {
+        const row = board.rows.find((entry) => entry.id === model.id);
+
+        return row ? [{ board, row }] : [];
+    });
     const measured = [
         ...model.benchmarks.filter((entry) => entry.reported_by === "independent"),
-        ...(board && ranked ? ranked.runs.map((run) => runAsBenchmark(run, board.title)) : []),
+        ...placed.filter(({ board }) => board.key !== "combined").flatMap(({ board, row }) => row.runs.map((run) => runAsBenchmark(run, board))),
     ];
     const statusDate = model.sources.filter((source) => source.supports.includes("status")).map((source) => source.date).sort().at(-1);
 
@@ -219,11 +245,10 @@ export default async function ModelPage(props: { params: Promise<{ id: string }>
                 <div>
                     <Benchmarks entries={model.benchmarks.filter((entry) => entry.reported_by === "vendor")} title="Reported by the maker" />
                     <Benchmarks entries={measured} title="Measured independently" />
-                    {board && ranked && (
-                        <p className={styles.benchmarkEmpty}>
-                            <Link href="/models/#terminal-bench">#{ranked.rank} of {board.rows.length}</Link> on {board.title}
-                            {tieNote(ranked, board.rows)}.
-                        </p>
+                    {placed.length > 0 && (
+                        <ul className={styles.rankList}>
+                            {placed.map(({ board, row }) => <li key={board.key}><Placing board={board} row={row} /></li>)}
+                        </ul>
                     )}
                 </div>
             </section>

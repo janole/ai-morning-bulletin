@@ -438,10 +438,11 @@ snapshot, benchmark version, score and unit, source, date, agent software, resou
 budget and aggregation method where disclosed. Missing setup details stay explicit.
 Different versions, corrected task sets and resource budgets are not silently pooled.
 An attributed score can be displayed without a shared rank when comparability is
-uncertain. Missing scores remain unranked; there is no combined overall score.
-The current index sorts by release date. Before adding sortable benchmark views,
-research must establish comparison cohorts and any needed structured fields must
-land with their checker and rendering consumers.
+uncertain. Missing scores remain unranked. The one combined score is defined under
+**The combined score** below, from the independent boards only, and a model missing any of
+its parts has none. The index sorts by release date by default and by any independent board
+on request; those boards are the comparison cohorts **The independent leaderboards**
+establishes.
 
 The set the operator chose on 2026-10-03: coding and agent benchmarks first, from the
 extract's count of editions that name each one anywhere.
@@ -478,11 +479,15 @@ content may be "copied, reproduced, aggregated, republished" without express per
 A ranking built from it is that. It joins this table, and the snapshot, only with written
 permission from ARC Prize.
 
-### The independent leaderboard (agreed 2026-10-29)
+### The independent leaderboards (agreed 2026-10-29)
 
-**Terminal-Bench 4.0 is the one cohort the registry ranks by.** It met all four conditions
-the 2026-10-29 survey in [model-leaderboard-references.md](model-leaderboard-references.md)
-tested for, and no other leaderboard met all four:
+**Two publishers, four boards.** Terminal-Bench 4.0, and three of Epoch AI's own measurements:
+the Epoch Capabilities Index (ECI), FrontierMath tiers 1–3 and GPQA Diamond. They met all
+four conditions the 2026-10-29 survey in
+[model-leaderboard-references.md](model-leaderboard-references.md) tested for, and no other
+source met all four.
+
+**Terminal-Bench 4.0** measures agentic work in a terminal:
 
 - **Independent.** Community submissions to 4.0 are closed; every row is a maintainer run,
   on one pinned task set, with at least five trials per task and a 95% interval.
@@ -490,33 +495,79 @@ tested for, and no other leaderboard met all four:
 - **Licensed.** Its submission files live in `harbor-framework/terminal-bench`, Apache-2.0.
 - **Machine-readable.** One JSON file per row, at a commit a citation can pin.
 
-`scripts/snapshot-benchmarks.mjs` reads those files into `data/snapshots/terminal-bench.json`
-daily, beside the catalogues. The ranking on `/models/` and the run on each spec sheet are
-**computed from that file and never written into `benchmarks`**: an independent
-Terminal-Bench score authored by hand would be a second copy of a number the snapshot
-already holds. `benchmarks` keeps every other score, vendor-reported ones included.
+**Epoch AI's boards** come from the ZIP its benchmarking hub publishes for download:
 
-How it ranks:
+- **Independent.** Epoch runs every row itself, through its own harness, and links each run's
+  log. The ZIP also carries other projects' leaderboards as `*_external.csv`; those are
+  under their makers' terms, not Epoch's, and are never read.
+- **Current.** ECI covers 40 of the registry's models, FrontierMath 37, GPQA Diamond 36.
+- **Licensed.** CC BY 4.0, which requires the attribution the `/models/` page prints:
+  "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai."
+- **Machine-readable.** One CSV per benchmark, plus a metadata file with each benchmark's
+  score column, random baseline and ceiling.
+
+GPQA Diamond is near saturation: at the top, most of the field falls within the leader's
+interval, and the page says so rather than hiding the board. ECI's interval is printed as
+half the width of the one Epoch publishes, whose confidence level the hub does not state;
+the other two boards' margins are 1.96 × Epoch's standard error.
+
+`scripts/snapshot-benchmarks.mjs` writes `data/snapshots/terminal-bench.json` and
+`data/snapshots/epoch.json` daily, beside the catalogues. The rankings on `/models/` and the
+runs on each spec sheet are **computed from those files and never written into
+`benchmarks`**: an independent score authored by hand would be a second copy of a number
+a snapshot already holds. `benchmarks` keeps every other score, vendor-reported ones
+included.
+
+How each board ranks:
 
 - **One row per model**, ranked by its best run; other runs stay attached, so an effort
   sweep does not put one model in five rows. The run's agent and effort are printed beside it.
 - **Competition ranks** (1, 2, 2, 4) on the exact score.
-- **The interval is printed, and rows within the leader's interval are marked as not
-  distinguishable from first.** At the top of 4.0 the intervals are about three points and
-  the gaps about three; a bare rank would assert an order the measurement does not support.
+- **Rows within the leader's interval are marked as not distinguishable from first**, and
+  the interval is printed on the spec sheet. At the top of Terminal-Bench 4.0 the intervals
+  are about three points and the gaps about three; a bare rank would assert an order the
+  measurement does not support.
 - **Absent is not last.** A model with no run is not in the ranking, and the page says how
   many models have one.
 
-**It refuses another version.** The submissions directory carries no version per file, so
+**Terminal-Bench refuses another version.** The submissions directory carries no version per file, so
 the script checks the repository's `leaderboard.yaml` title and fails on anything but
 "Terminal-Bench 4.0". The 5.0 milestone is announced; when it lands, its scores are a new
-cohort and need a decision, not a silent merge. The workflow lets that step fail without
-stopping the catalogues, and the page prints the snapshot date, so a stale ranking shows it.
+cohort and need a decision, not a silent merge. Epoch's side fails the same way when a file
+it reads is renamed. Each publisher is fetched on its own, so one failing does not stop the
+other; the workflow lets the step fail without stopping the catalogues, and the page prints
+the snapshot date, so a stale ranking shows it.
 
 **What the repository does not hold.** The Harbor Hub page lists more rows than the
 repository: effort sweeps, and models such as GPT-6 Astra and Grok 4.7 that have no
 submission file. Those are not scraped from the Hub. A model missing from the ranking for
 that reason can still carry a Hub score in `benchmarks` as an ordinary attributed entry.
+
+### The combined score
+
+**One number of the site's own, defined here so it can be checked.** It is the mean of a
+model's best run on each of Terminal-Bench 4.0, FrontierMath tiers 1–3 and GPQA Diamond,
+each first rescaled so that the board's random baseline is 0 and its ceiling 100, and
+clamped to that range. Terminal-Bench runs 0 to 100%; the other two take their baseline and
+ceiling from Epoch's own metadata (GPQA Diamond's baseline is 25%, a four-way guess).
+
+- **Why these three.** One agentic, one mathematical, one scientific, each measured
+  independently, with an interval, on a fixed task set. Rescaling stops a test a guesser
+  passes a quarter of from outweighing one nobody completes by chance.
+- **Why not ECI.** It is itself fitted from FrontierMath, GPQA Diamond and dozens more, so
+  including it would count two parts twice. It is printed beside the combined score instead,
+  as the outside check on it.
+- **All three or none.** A model missing a part has no combined score, rather than one
+  computed from what happens to exist. That is what makes 19 models comparable on it today.
+- **Best run per part.** The parts may come from different efforts or agents; the spec
+  sheet lists each.
+- **Its margin** is 100 × √Σ(mᵢ / rangeᵢ)² / 3, where mᵢ is a part's margin and rangeᵢ its
+  ceiling minus its baseline: the parts' intervals, combined as if their errors were
+  independent. It ranks like any other board, ties marked the same way.
+
+It is computed by `combinedRuns` in `scripts/benchmark-runs.mjs`, which the tests pin to
+this definition. Changing a part, a scale or the "all three" rule is a change to this
+section first.
 
 ## What is computed, not authored
 
@@ -529,9 +580,10 @@ script derives them from data that already exists and a hand-written copy would 
   `released`, because the static export rebuilds only when something is committed.
 - **Release events and intervals.** They come from `released`, `line`, `maker` and
   `variant_of`.
-- **The Terminal-Bench ranking.** Ranks, intervals and each spec sheet's independent
-  Terminal-Bench run come from `data/snapshots/terminal-bench.json`, resolved to ids through
-  `aliases`. See **The independent leaderboard**.
+- **The independent rankings and the combined score.** Ranks, intervals, each spec sheet's
+  independent runs and the combined score come from `data/snapshots/terminal-bench.json`
+  and `data/snapshots/epoch.json`, resolved to ids through `aliases`. See **The independent
+  leaderboards** and **The combined score**.
 - **Gateway availability and prices.** The `match` item of plan-008 will add explicit
   per-variant OpenRouter and OpenCode Zen ids. Prices come from the committed snapshots,
   never from this file.
@@ -565,8 +617,9 @@ for the checker, and its tests follow it in order.
 
 - a model named in the newest edition's table that resolves to no id (every edition's with
   `--all`);
-- a run in the Terminal-Bench snapshot that resolves to no id, which the ranking would
-  otherwise drop without a word;
+- a run in a benchmark snapshot that resolves to no id, which the ranking would
+  otherwise drop without a word; on Epoch's boards, only for a model released in the 90
+  days before the snapshot;
 - a `catalogue` value that disagrees with the first-party entry in the newest snapshot,
   which is the registry's daily fact-check feed;
 - a `status` source older than 30 days;
@@ -584,7 +637,10 @@ for the checker, and its tests follow it in order.
 - `benchmarks` and `strengths` carry their own `url`, so they need no entry in `supports`,
   though a source may name them.
 - The **leaderboard** warning resolves a run by its API model name without the provider
-  prefix, then by its display label. Like the unresolved-name warning, it runs only on a
+  prefix, then by its display label, then by the name without a dated build suffix
+  (`-1017`). It warns once per board and name. Epoch measures hundreds of models released
+  since 2023 that the bulletin never named, and re-runs old ones, so its window is on the
+  model's release date, not the run's. Like the unresolved-name warning, it runs only on a
   full sweep.
 - The **unresolved-name** warning skips the archive entries the extract classed as not a
   model (chips, results, families), and runs only on a full sweep, not with `--only=`.

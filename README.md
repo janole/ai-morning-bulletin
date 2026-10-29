@@ -38,7 +38,7 @@ whether one piece stands up alone.
 `doctor:models` checks `models/*.yaml` against `docs/model-registry-contract.md`: every
 field written out, every claim backed by a source of a kind that field accepts, aliases
 claimed once, every catalogue citation matched to a committed snapshot, and the newest
-edition's model names and every Terminal-Bench run resolved to an id. `models/` is empty until the registry is seeded,
+edition's model names and every benchmark run resolved to an id. `models/` is empty until the registry is seeded,
 and the check passes on it.
 
 `snapshot:models` and `snapshot:benchmarks` are the only scripts that touch the network,
@@ -51,10 +51,14 @@ its own `date`, so `git log -p data/snapshots/` is the price history. Values are
 each catalogue's own units, and fields that churn between fetches (uptime, latency) are
 dropped, so a day's diff shows only real changes.
 
-`snapshot:benchmarks` does the same for the one independent leaderboard the registry ranks
-by, Terminal-Bench 4.0: it reads the leaderboard's submission files from its Apache-2.0
-repository at one pinned commit, and refuses once the leaderboard moves to another version.
-Why that leaderboard and no other is in `docs/model-leaderboard-references.md`.
+`snapshot:benchmarks` does the same for the independent benchmarks the registry ranks by,
+one file per publisher. `terminal-bench.json` holds Terminal-Bench 4.0, read from the
+leaderboard's Apache-2.0 repository at one pinned commit; the script refuses once the
+leaderboard moves to another version. `epoch.json` holds three of Epoch AI's own
+measurements (the Epoch Capabilities Index, FrontierMath tiers 1–3 and GPQA Diamond), read
+from its CC BY 4.0 download, whose attribution `/models/` prints. Why these and no others is
+in `docs/model-leaderboard-references.md`; the combined score built from them is defined in
+`docs/model-registry-contract.md`.
 
 ## Surfaces
 
@@ -68,7 +72,7 @@ Why that leaderboard and no other is in `docs/model-leaderboard-references.md`.
 | `/articles/<slug>` | One article |
 | `/articles/<slug>/article.md` | That article's markdown, verbatim from `articles/` |
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
-| `/models/` | The model registry as one table, then the models ranked by Terminal-Bench 4.0 — **unlinked for now**: no masthead entry, kept out of the bulletin navigation and the search index |
+| `/models/` | The model registry as one table, sortable by price, context and five benchmark columns: the site's combined score, ECI, Terminal-Bench 4.0, FrontierMath and GPQA Diamond. `#sort=<board>` opens it ranked by one — **unlinked for now**: no masthead entry, kept out of the bulletin navigation and the search index |
 | `/models/<id>/` | One model's spec sheet, every value footnoted to its source in `models/<id>.yaml` |
 
 The seven HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`

@@ -27,7 +27,7 @@ import { parse as parseYaml } from "yaml";
 
 import { finding, parseArgv } from "./doctor.mjs";
 import { keyOf, modelNames, normalize, NOT_A_MODEL, resolver, tableRows } from "./model-names.mjs";
-import { unmatchedRuns } from "./benchmark-runs.mjs";
+import { snapshotBoards, unmatchedRuns } from "./benchmark-runs.mjs";
 import { MAKERS } from "./snapshot-models.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -106,8 +106,8 @@ const REPORTERS = ["vendor", "independent"];
 /** The only two paths a `catalogue` source may cite. */
 export const SNAPSHOTS = ["data/snapshots/models-dev.json", "data/snapshots/openrouter.json"];
 
-/** The independent benchmark snapshot; never a `catalogue` source, so not in `SNAPSHOTS`. */
-export const LEADERBOARD_SNAPSHOT = "data/snapshots/terminal-bench.json";
+/** The independent benchmark snapshots; never a `catalogue` source, so not in `SNAPSHOTS`. */
+export const LEADERBOARD_SNAPSHOTS = { terminalBench: "data/snapshots/terminal-bench.json", epoch: "data/snapshots/epoch.json" };
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -657,16 +657,21 @@ export function unresolvedFindings(dated, resolve)
 }
 
 /**
- * Leaderboard runs that resolve to no registry model. The ranking drops such a run
- * silently, so this is the only place a model missing from the registry, or a label the
- * aliases do not cover, becomes visible.
+ * Leaderboard runs that resolve to no registry model, one warning per board and name. The
+ * ranking drops such a run silently, so this is the only place a model missing from the
+ * registry, or a label the aliases do not cover, becomes visible. A board's `warnSince`
+ * scopes it to models released recently; see `snapshotBoards`.
  */
-export function leaderboardFindings(snapshot, resolve)
+export function leaderboardFindings(boards, resolve)
 {
-    if (!snapshot?.runs) return [];
+    return boards.flatMap((board) =>
+    {
+        const names = new Set(unmatchedRuns(board.runs, resolve)
+            .filter((run) => !board.warnSince || (run.released ?? "") >= board.warnSince)
+            .map((run) => run.model_label ?? run.model_name));
 
-    return unmatchedRuns(snapshot.runs, resolve).map((run) => finding("warn", "leaderboard",
-        `${snapshot.leaderboard} run "${run.model_label ?? run.model_name}" (${run.file}) resolves to no id — add a model or an alias`));
+        return [...names].map((name) => finding("warn", "leaderboard", `${board.title} run of "${name}" resolves to no id — add a model or an alias`));
+    });
 }
 
 /** Print one group of findings the way `doctor:articles` does. */
@@ -745,11 +750,11 @@ async function main(argv)
     if (!args.only)
     {
         const dated = editions();
-        const leaderboardFile = path.join(ROOT, LEADERBOARD_SNAPSHOT);
-        const leaderboard = fs.existsSync(leaderboardFile) ? JSON.parse(fs.readFileSync(leaderboardFile, "utf8")) : null;
+        const snapshot = (file) => fs.existsSync(path.join(ROOT, file)) ? JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")) : null;
+        const boards = snapshotBoards(snapshot(LEADERBOARD_SNAPSHOTS.terminalBench), snapshot(LEADERBOARD_SNAPSHOTS.epoch));
         const registry = [
             ...unresolvedFindings(args.all ? dated : dated.slice(-1), resolver(models)),
-            ...leaderboardFindings(leaderboard, resolver(models)),
+            ...leaderboardFindings(boards, resolver(models)),
         ];
 
         report("registry", registry);

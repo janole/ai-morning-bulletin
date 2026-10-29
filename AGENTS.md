@@ -374,12 +374,15 @@ shell wraps it, not which design they use.
   there is added here.
 - `scripts/snapshot-benchmarks.mjs` — `pnpm run snapshot:benchmarks`: reads the Terminal-Bench
   4.0 leaderboard's submission files from its Apache-2.0 repository at a pinned commit into
-  `data/snapshots/terminal-bench.json`, daily in the same workflow. It refuses any other
-  leaderboard version. Why this leaderboard and not ARC-AGI-3, whose terms forbid it, is in
-  `docs/model-leaderboard-references.md`.
-- `scripts/benchmark-runs.mjs` — the pure half of that snapshot: which registry model a run
-  belongs to and the ranking `/models/` prints, shared with `doctor:models` for the reason
-  `model-names.mjs` is.
+  `data/snapshots/terminal-bench.json`, and three of Epoch AI's own boards from its CC BY 4.0
+  ZIP into `data/snapshots/epoch.json`, daily in the same workflow. It refuses any other
+  Terminal-Bench version, and never reads the ZIP's `*_external.csv` files, which are other
+  projects' data under their own terms. Why these and not ARC-AGI-3, whose terms forbid it,
+  is in `docs/model-leaderboard-references.md`.
+- `scripts/benchmark-runs.mjs` — the pure half of those snapshots: the boards, which registry
+  model a run belongs to, the rankings `/models/` prints and the combined score, whose
+  definition is in `docs/model-registry-contract.md`. Shared with `doctor:models` for the
+  reason `model-names.mjs` is.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
 - `newsroom/botbandit.config.yaml` — a second agent, "Newsroom", for articles: a Claude

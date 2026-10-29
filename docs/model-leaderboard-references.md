@@ -16,14 +16,20 @@ the benchmarks' own maintainers run, against the 59-model registry, with one que
 source: is every row the maintainer's measurement, does it cover current models, may it be
 republished, and can a script read it? The result is in
 [model-registry-contract.md](model-registry-contract.md) under **The independent
-leaderboard**: Terminal-Bench 4.0 is the one cohort the registry ranks by.
+leaderboards**: Terminal-Bench 4.0, and Epoch AI's ECI, FrontierMath tiers 1–3 and GPQA
+Diamond, which a second pass the same day added after the user asked which other sources
+allow reuse.
 
 | Leaderboard | Who measures | Registry models covered | Reuse | Machine-readable | Outcome |
 | --- | --- | --- | --- | --- | --- |
 | Terminal-Bench 4.0 | maintainers only; community submissions closed | 21 in the repository, 23 on the Hub page | Apache-2.0 repository | one JSON per row | **ranked** |
+| Epoch AI benchmarking hub | Epoch, its own harness, a log per run | ECI 40, FrontierMath 37, GPQA Diamond 36 | CC BY 4.0, attribution required | ZIP of CSVs | **ranked** (three boards) |
 | ARC-AGI-3 (ARC Prize) | ARC Prize, two named harnesses | 17 | terms forbid automated access and aggregation | yes, JSON | parked: needs permission |
-| OSWorld-Verified | maintainers, unified setup | a few; newest row 2026-08-01 | not checked | `.xlsx` | not pursued |
+| OSWorld-Verified | maintainers, unified setup | a few; newest row 2026-08-01 | no licence on the results | `.xlsx` | not pursued |
+| SWE-bench (experiments repository) | submitters, verified by maintainers | some | no licence on the results | yes | not pursued |
 | SWE-bench Pro (Scale) | Scale | about one; newest rows Muse Spark 1.1, GPT-5.4 | not checked | no | behind the registry |
+| LiveBench | maintainers | some | no licence on the results | yes | not pursued |
+| Aider polyglot | maintainer | few current models | — | YAML | stale |
 | METR time horizon | METR | none since 2026-05 | not checked | YAML | "no longer actively updated" |
 | Text Arena (arena.ai, formerly LMArena) | crowd preference votes | likely many | not checked | behind a Cloudflare bot check | not automatable |
 
@@ -40,7 +46,32 @@ which is why the snapshot reads the repository and not the page. The Hub shows 3
 against the repository's 21 files: effort sweeps, and GPT-6 Astra and Grok 4.7, which have
 no file. Terminal-Bench 5.0 ("new tasks") is a milestone, not a release.
 
-**ARC-AGI-3.** The best-maintained of the six and the easiest to read: the
+**Epoch AI.** The [benchmarking hub](https://epoch.ai/benchmarks) offers its data as one
+download, `https://epoch.ai/data/benchmark_data.zip`, under CC BY 4.0, with the citation
+"Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from
+‘https://epoch.ai/benchmarks’". The ZIP holds one CSV per benchmark Epoch runs itself, a
+`benchmark_metadata.csv` naming each one's score column, random baseline and ceiling, and
+the Epoch Capabilities Index in `epoch_capabilities_index/eci_scores.csv`. It also holds
+`*_external.csv` files, which are other projects' leaderboards collected by Epoch. Those
+are those projects' data under their own terms, so the snapshot never opens them. Three
+boards were taken:
+
+- **ECI**, Epoch's index fitted from scores on over 50 benchmarks, so a model with patchy
+  coverage still gets a place. Its published interval has no stated confidence level, which
+  is why the registry calls it a margin and not a 95% interval.
+- **FrontierMath tiers 1–3** (the `_v2` file), research mathematics; the hardest board at
+  the top that is not yet saturated.
+- **GPQA Diamond**, graduate-level science multiple choice. Close to saturation: Epoch's
+  ceiling is 97% and the leader is within a point of it. It is kept because it is the one
+  science board and because the combined score rescales it from its 25% guessing floor.
+
+FrontierMath tier 4, SWE-bench Verified, OTIS mock AIME, SimpleQA Verified and the puzzle
+boards are in the same ZIP and could be added the same way. They were left out to keep the
+table readable, and SWE-bench Verified because Terminal-Bench already covers agentic coding.
+Model versions carry the effort as a suffix (`gpt-6.1-sol_max`), which the snapshot splits
+off; a dated build (`deepseek-v4.1-flash-1017`) is matched by dropping the date.
+
+**ARC-AGI-3.** Among those that are not licensed for reuse, the best-maintained and the easiest to read: the
 [leaderboard](https://arcprize.org/leaderboard) loads `media/data/leaderboard/v3.json`. The
 [terms of use](https://arcprize.org/terms) are the obstacle. §3 forbids accessing the
 services "through automated or non-human means"; §2 says no content may be "copied,

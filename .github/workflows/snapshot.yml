@@ -1,7 +1,7 @@
 name: Snapshot model catalogues
 
-# The models registry's daily snapshot of OpenRouter, models.dev and the Terminal-Bench
-# leaderboard (plan-008,
+# The models registry's daily snapshot of OpenRouter, models.dev, the Terminal-Bench
+# leaderboard and Epoch AI's benchmarks (plan-008,
 # `snapshot-action`; docs/model-registry-contract.md cites these files). It runs here,
 # on a timer, rather than inside the bulletin agent: it is one fixed command with no
 # judgement in it, and its price history only grows on days it runs.
@@ -45,10 +45,12 @@ jobs:
       - name: Take the snapshot
         run: node scripts/snapshot-models.mjs
 
-      # The Terminal-Bench leaderboard, read from its Apache-2.0 repository. The token
-      # only lifts GitHub's anonymous API limit; the repository is public. It may fail
-      # without stopping the catalogues: the script refuses on purpose when the
-      # leaderboard moves past 4.0, and a day's price history should not be lost to that.
+      # The Terminal-Bench leaderboard, read from its Apache-2.0 repository, and Epoch AI's
+      # CC BY download. The token only lifts GitHub's anonymous API limit; both sources are
+      # public. Each publisher is written on its own, so one failing still commits the
+      # other. The step may fail without stopping the catalogues: the script refuses on
+      # purpose when the leaderboard moves past 4.0 or Epoch renames a file it reads, and a
+      # day's price history should not be lost to that.
       # The page prints the snapshot's date, so a stale ranking says it is stale.
       - name: Take the benchmark snapshot
         continue-on-error: true

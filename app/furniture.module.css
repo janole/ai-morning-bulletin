@@ -1288,7 +1288,7 @@
 .modelTable
 {
     width: 100%;
-    min-width: 50rem;
+    min-width: 70rem;
     border-collapse: collapse;
     border-top: 2px solid var(--rule-strong);
     font-size: 0.9375rem;
@@ -1298,7 +1298,7 @@
 .modelTable th,
 .modelTable td
 {
-    padding: 0.875rem 1rem 0.875rem 0;
+    padding: 0.875rem 0.75rem 0.875rem 0;
     border-bottom: var(--hairline) solid var(--rule);
     text-align: left;
     vertical-align: baseline;
@@ -1310,6 +1310,10 @@
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
     color: var(--ink-muted);
+    /* Heads may break ("Terminal-" over "Bench"): five benchmark columns of short numbers
+       would otherwise be as wide as their names and push the table past the page. */
+    white-space: normal;
+    vertical-align: bottom;
 }
 
 .modelTable tbody th
@@ -1698,4 +1702,57 @@
         gap: 1rem;
         padding-top: 0;
     }
+}
+
+/* The column heads of the models table are buttons, so they sort by keyboard too; they
+   keep the head's type and colour and add only the arrow of the active sort. */
+/* A flex row, so a head that wraps keeps its arrow beside the last word, not on a line of its own. */
+.sortButton
+{
+    display: inline-flex;
+    align-items: flex-end;
+    padding: 0;
+    text-align: inherit;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.sortButton:hover,
+.sortButton:focus-visible
+{
+    color: var(--ink);
+}
+
+/* A fixed slot, so the column does not widen when its arrow appears. */
+.sortMark
+{
+    flex: none;
+    width: 0.875em;
+    text-align: right;
+}
+
+.modelTable [aria-sort]
+{
+    color: var(--ink);
+}
+
+/* A model's place on each board, under its spec sheet's benchmark lists. */
+.rankList
+{
+    max-width: 44rem;
+    margin: 1rem 0 0;
+    font-size: 0.9375rem;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-muted);
+}
+
+.rankList li + li
+{
+    margin-top: 0.375rem;
 }

@@ -3,12 +3,12 @@ import path from "node:path";
 
 import { parse as parseYaml } from "yaml";
 
-import { rankRuns } from "../../scripts/benchmark-runs.mjs";
+import { combinedRuns, rankRuns, snapshotBoards } from "../../scripts/benchmark-runs.mjs";
 import { modelNames, normalize, resolver, tableRows } from "../../scripts/model-names.mjs";
 
 const MODELS = path.join(process.cwd(), "models");
 const BULLETINS = path.join(process.cwd(), "bulletins");
-const TERMINAL_BENCH = path.join(process.cwd(), "data", "snapshots", "terminal-bench.json");
+const SNAPSHOTS = path.join(process.cwd(), "data", "snapshots");
 
 /** A field value the registry has not sourced, or one it has sourced as not existing. */
 export type Unsourced = "unknown" | "none";
@@ -60,27 +60,46 @@ export type Model = {
 /** One edition whose "Models on the move" table names a model. */
 export type Mention = { date: string; route: string };
 
-/** One run from the Terminal-Bench snapshot, as `scripts/snapshot-benchmarks.mjs` trims it. */
+/**
+ * One run from a benchmark snapshot, as `scripts/snapshot-benchmarks.mjs` trims it. The agent
+ * fields are Terminal-Bench's; `components` belongs to the combined score alone.
+ */
 export type BenchmarkRun = {
-    file: string;
-    url: string;
+    url: string | null;
     listed: string | null;
     model_name: string | null;
     model_label: string | null;
-    agent: string | null;
-    agent_version: string | null;
+    agent?: string | null;
+    agent_version?: string | null;
     effort: string | null;
     accuracy: number;
-    ci95: number | null;
-    trials: number | null;
-    cost_usd: number | null;
+    margin: number | null;
+    trials?: number | null;
+    components?: { key: string; accuracy: number; normalized: number }[];
 };
 
-/** One registry model's place on the leaderboard: its best run ranks it, the rest stay attached. */
+/** One registry model's place on a board: its best run ranks it, the rest stay attached. */
 export type RankedModel = { id: string; rank: number; tied: boolean; best: BenchmarkRun; runs: BenchmarkRun[] };
 
-/** The leaderboard snapshot, ranked against the registry; `null` when no snapshot is committed. */
-export type Leaderboard = { title: string; source: string; date: string; rows: RankedModel[] };
+/** One benchmark board ranked against the registry, as `snapshotBoards` describes it, or the combined score. */
+export type Leaderboard = {
+    key: string;
+    title: string;
+    /** The table's column head: short, because five of them sit side by side. */
+    label: string;
+    source: string | null;
+    date: string;
+    license: string | null;
+    attribution: string | null;
+    unit: "%" | "index" | "score";
+    /** Percent: what guessing scores, and what the publisher treats as full marks. Null for an index. */
+    baseline: number | null;
+    ceiling: number | null;
+    interval: string;
+    /** Who produced the numbers, as a phrase: `run by Epoch AI`. */
+    by: string;
+    rows: RankedModel[];
+};
 
 /** The contract's **Makers** table, display column. */
 export const MAKER_NAMES: Record<string, string> = {
@@ -125,38 +144,99 @@ export function readModels(): Model[]
         .sort((a, b) => sortKey(b).localeCompare(sortKey(a)) || a.name.localeCompare(b.name));
 }
 
+/** Column heads for the boards, by key. */
+export const BOARD_LABELS: Record<string, string> = {
+    "combined": "Combined",
+    "eci": "ECI",
+    "terminal-bench": "Terminal-Bench",
+    "frontiermath": "FrontierMath",
+    "gpqa-diamond": "GPQA",
+};
+
+/** A committed snapshot file, or null when it is absent. */
+function readSnapshot(file: string): unknown
+{
+    const full = path.join(SNAPSHOTS, file);
+
+    return fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, "utf8")) : null;
+}
+
 /**
- * The committed Terminal-Bench snapshot, one row per registry model, best first.
+ * Every committed benchmark board, ranked against the registry, the combined score first.
+ * Boards with no matched model are dropped, and the combined score is dropped when any of
+ * its parts is missing, so a lost snapshot loses its columns rather than failing the build.
  *
- * Computed, never authored: `docs/model-registry-contract.md` lists it under "What is
+ * Computed, never authored: `docs/model-registry-contract.md` lists these under "What is
  * computed", because a score copied into a model file would drift from the snapshot it
  * was read from. Matching goes through the same alias resolver as the mentions.
  */
-export function readLeaderboard(models: Model[]): Leaderboard | null
+export function readBoards(models: Model[]): Leaderboard[]
 {
-    if (!fs.existsSync(TERMINAL_BENCH))
+    const resolve: Map<string, string> = resolver(new Map(models.map((model) => [model.id, model])));
+    const boards = snapshotBoards(readSnapshot("terminal-bench.json"), readSnapshot("epoch.json"));
+    const combined = combinedRuns(boards, resolve);
+    const ranked: Leaderboard[] = boards.map((board) => ({
+        key: board.key,
+        title: board.title,
+        label: BOARD_LABELS[board.key] ?? board.title,
+        source: board.source,
+        date: board.date,
+        license: board.license,
+        attribution: board.attribution,
+        unit: board.unit,
+        baseline: board.baseline,
+        ceiling: board.ceiling,
+        interval: board.interval,
+        by: board.by,
+        rows: rankRuns(board.runs, resolve) as RankedModel[],
+    }));
+
+    if (combined.length > 0)
     {
-        return null;
+        ranked.unshift({
+            key: "combined",
+            title: "Combined score",
+            label: BOARD_LABELS.combined!,
+            source: null,
+            date: boards.map((board) => board.date).sort()[0]!,
+            license: null,
+            attribution: null,
+            unit: "score",
+            baseline: 0,
+            ceiling: 100,
+            interval: "the parts' intervals, combined as if independent",
+            by: "computed by this site from the three boards",
+            rows: rankRuns(combined, resolve) as RankedModel[],
+        });
     }
 
-    const snapshot = JSON.parse(fs.readFileSync(TERMINAL_BENCH, "utf8")) as { leaderboard: string; source: string; date: string; runs: BenchmarkRun[] };
-    const resolve: Map<string, string> = resolver(new Map(models.map((model) => [model.id, model])));
-
-    return { title: snapshot.leaderboard, source: snapshot.source, date: snapshot.date, rows: rankRuns(snapshot.runs, resolve) as RankedModel[] };
+    return ranked.filter((board) => board.rows.length > 0);
 }
 
-/** A leaderboard run as a benchmark entry, so a spec sheet lists it beside the authored ones. */
-export function runAsBenchmark(run: BenchmarkRun, title: string): Benchmark
+/** A score as the page prints it: `61.8%`, or `168.8` for an index or the combined score. */
+export function formatScore(value: number, board: Leaderboard): string
 {
-    const setup = [title, run.agent && `${run.agent}${run.agent_version ? ` ${run.agent_version}` : ""}`, run.effort && `effort ${run.effort}`, run.trials && `${run.trials} trials`, "run by the benchmark's maintainers"];
+    return `${value.toFixed(1)}${board.unit === "%" ? "%" : ""}`;
+}
+
+/** A board's run as a benchmark entry, so a spec sheet lists it beside the authored ones. */
+export function runAsBenchmark(run: BenchmarkRun, board: Leaderboard): Benchmark
+{
+    const setup = [
+        board.title,
+        run.agent && `${run.agent}${run.agent_version ? ` ${run.agent_version}` : ""}`,
+        run.effort && `effort ${run.effort}`,
+        run.trials && `${run.trials} trials`,
+        board.by,
+    ];
 
     return {
-        name: "terminal-bench",
-        score: `${run.accuracy.toFixed(1)}%${run.ci95 === null ? "" : ` ± ${run.ci95.toFixed(1)}`}`,
+        name: board.label,
+        score: `${formatScore(run.accuracy, board)}${run.margin === null ? "" : ` ± ${run.margin.toFixed(1)}`}`,
         harness: setup.filter(Boolean).join(", "),
         reported_by: "independent",
-        date: run.listed ?? "",
-        url: run.url,
+        date: run.listed ?? board.date,
+        url: run.url ?? board.source ?? "",
     };
 }
 
