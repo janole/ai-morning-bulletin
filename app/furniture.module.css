@@ -1311,9 +1311,8 @@
     padding-bottom: 0.625rem;
     color: var(--ink-muted);
     vertical-align: bottom;
-    /* The strong rule sits under the heads, not over them: slanted heads leave the top of
-       the band open, and a rule there only boxed them in. */
-    border-bottom: 2px solid var(--rule-strong);
+    /* No strong rule above the heads: slanted heads leave the top of the band open, and a
+       rule there only boxed them in. Under them, the same hairline as between rows. */
 }
 
 .modelTable tbody th
@@ -1766,7 +1765,7 @@
 .slantLabel
 {
     position: absolute;
-    bottom: 0.9rem;
+    bottom: 1.25rem;
     left: 0.35rem;
     font-weight: 700;
     white-space: nowrap;
@@ -1782,9 +1781,9 @@
    with the type (see .slantLabel). */
 .slantKey .slantLabel
 {
-    bottom: 0.8em;
+    bottom: calc(0.8em + 0.35rem);
     left: 0.3rem;
-    font-size: 2.25rem;
+    font-size: 1.8rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -1796,7 +1795,7 @@
    between its rule and Model's. */
 .modelTable .rankCell
 {
-    min-width: 4rem;
+    min-width: 3.5rem;
 }
 
 .modelTable [aria-sort]
