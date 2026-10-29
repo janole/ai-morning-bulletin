@@ -141,10 +141,10 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
         <table className={styles.modelTable}>
             <thead className={bands.metaLabel}>
                 <tr>
-                    {board && <th className={styles.slantHead} scope="col"><Slant>Rank</Slant></th>}
-                    <th className={styles.slantHead} scope="col"><Slant>Model</Slant></th>
-                    <th className={styles.slantHead} scope="col"><Slant>Maker</Slant></th>
-                    <th className={styles.slantHead} scope="col"><Slant>Status</Slant></th>
+                    {board && <th className={`${styles.slantHead} ${styles.slantKey}`} scope="col"><Slant>Rank</Slant></th>}
+                    <th className={`${styles.slantHead} ${styles.slantKey}`} scope="col"><Slant>Model</Slant></th>
+                    <th className={`${styles.slantHead} ${styles.slantKey}`} scope="col"><Slant>Maker</Slant></th>
+                    <th className={`${styles.slantHead} ${styles.slantKey}`} scope="col"><Slant>Status</Slant></th>
                     {head("released", "Released")}
                     {head("context", "Context")}
                     {head("in", "In")}
@@ -160,7 +160,7 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
 
                     return (
                         <tr data-status={row.status} key={row.id}>
-                            {board && <td className={styles.numeric}>{cell?.rank}</td>}
+                            {board && <td className={`${styles.numeric} ${styles.rankCell}`}>{cell?.rank}</td>}
                             <th scope="row">
                                 <Link className={styles.modelName} href={`/models/${row.id}/`}>{row.name}</Link>
                                 {row.variantOf && <span className={styles.modelVariant}>variant of {row.variantOf}</span>}

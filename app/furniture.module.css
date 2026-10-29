@@ -1773,6 +1773,22 @@
     transform-origin: bottom left;
 }
 
+/* The four heads that say which model a row is, set larger and darker than the measurements
+   beside them, so the band reads as identity on the left and numbers on the right. */
+.slantKey .slantLabel
+{
+    font-size: 0.9375rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+/* Wide enough for its slanted head: the one-digit ranks alone would leave "Rank" no room
+   between its rule and the next. */
+.modelTable .rankCell
+{
+    min-width: 2.75rem;
+}
+
 .modelTable [aria-sort]
 {
     color: var(--ink);
