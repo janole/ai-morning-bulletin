@@ -1289,10 +1289,39 @@
    scrolling under it when it sticks stay hidden. Mixed from the tokens, it is a light grey
    on paper and a dark grey on the dark scheme without a token of its own. It is on the
    thead, not its cells: a later cell's background would paint over the previous head's
-   label, which leans into its band. */
+   label, which leans into its band.
+
+   The tint and the hairline under it run the full width of the window while the table
+   keeps the page column. A spread shadow carries the tint sideways and `clip-path` trims it
+   to the band's height; neither adds scrollable overflow, so the page does not grow a
+   sideways scrollbar. The hairline cannot be a second shadow, because the tint's spread
+   covers it, nor a cell's shadow, which a table cell does not paint here; so it is a line
+   drawn by the empty end cell, run out to the left edge and copied to the right by a shadow.
+   Under 80rem the table's scroller clips both to the page column. */
 .modelTable thead
 {
-    background: color-mix(in oklab, var(--ink) 4%, var(--paper));
+    --head-tint: color-mix(in oklab, var(--ink) 4%, var(--paper));
+
+    background: var(--head-tint);
+    box-shadow: 0 0 0 100vmax var(--head-tint);
+    clip-path: inset(0 -100vmax);
+}
+
+.modelTable thead th
+{
+    border-bottom: 0;
+}
+
+.modelTable thead .slantEnd::after
+{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: -100vmax;
+    height: var(--hairline);
+    background: var(--rule);
+    box-shadow: 100vmax 0 0 var(--rule);
+    content: "";
 }
 
 /* Where the whole table fits (it needs about 1174px; the page column is 1178px at 80rem),
@@ -1311,14 +1340,6 @@
         position: sticky;
         top: 0;
         z-index: 1;
-    }
-
-    /* A collapsed border belongs to the table, not the cell, and stays behind when the
-       head sticks; an inset shadow is the cell's own and travels with it. */
-    .modelTable thead th
-    {
-        border-bottom: 0;
-        box-shadow: inset 0 calc(-1 * var(--hairline)) var(--rule);
     }
 }
 
