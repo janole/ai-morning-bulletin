@@ -150,7 +150,9 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
                     {head("in", "In")}
                     {head("out", "Out")}
                     {columns.map((column) => head(column.key, column.label, column.title))}
-                    <th className={styles.slantHead} scope="col"><Slant>Open weights</Slant></th>
+                    <th className={`${styles.slantHead} ${styles.weightsHead}`} scope="col"><Slant>Open weights</Slant></th>
+                    {/* The closing band: its rule closes the last head's, and the row rules run on under it. */}
+                    <th aria-hidden="true" className={`${styles.slantHead} ${styles.slantEnd}`}><span className={styles.slant} /></th>
                 </tr>
             </thead>
             <tbody>
@@ -193,6 +195,7 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
                                         </>
                                     )}
                             </td>
+                            <td aria-hidden="true" />
                         </tr>
                     );
                 })}

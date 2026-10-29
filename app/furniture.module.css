@@ -1287,8 +1287,7 @@
 
 .modelTable
 {
-    /* Short of the full width by the overhang of the last slanted head (see .slant). */
-    width: calc(100% - var(--slant-height));
+    width: 100%;
     min-width: 50rem;
     border-collapse: collapse;
     font-size: 0.9375rem;
@@ -1317,7 +1316,7 @@
 
 .modelTable tbody th
 {
-    min-width: 11rem;
+    min-width: 10rem;
     font-weight: inherit;
     white-space: normal;
 }
@@ -1743,7 +1742,7 @@
    its top edge, not its bottom, runs along the line through its corner. */
 .modelTable
 {
-    --slant-height: 8.5rem;
+    --slant-height: 7.5rem;
 }
 
 .modelTable thead .slantHead
@@ -1789,6 +1788,29 @@
     letter-spacing: 0.02em;
     /* The same grey as the measurement heads: at this size, full ink outweighed the data. */
     color: var(--ink-muted);
+}
+
+/* The table ends in an empty column as wide as the band is tall, so the last head's
+   slant has room and the row rules run on past it, as the first column gives the table
+   room on the left. Only its left rule is drawn: a full skewed box would overhang the
+   table by its own width. */
+.modelTable .slantEnd
+{
+    width: var(--slant-height);
+    min-width: var(--slant-height);
+}
+
+.slantEnd .slant
+{
+    right: auto;
+    width: 0;
+}
+
+/* Its cells are mostly empty (a check mark only for open weights), so without a floor the
+   column collapses and its band is too thin for its head. */
+.modelTable .weightsHead
+{
+    min-width: 2.75rem;
 }
 
 /* Wide enough for its slanted head: one-digit ranks alone would leave "Rank" no room
