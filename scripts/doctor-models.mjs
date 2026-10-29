@@ -27,6 +27,7 @@ import { parse as parseYaml } from "yaml";
 
 import { finding, parseArgv } from "./doctor.mjs";
 import { keyOf, modelNames, normalize, NOT_A_MODEL, resolver, tableRows } from "./model-names.mjs";
+import { unmatchedRuns } from "./benchmark-runs.mjs";
 import { MAKERS } from "./snapshot-models.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -104,6 +105,9 @@ const REPORTERS = ["vendor", "independent"];
 
 /** The only two paths a `catalogue` source may cite. */
 export const SNAPSHOTS = ["data/snapshots/models-dev.json", "data/snapshots/openrouter.json"];
+
+/** The independent benchmark snapshot; never a `catalogue` source, so not in `SNAPSHOTS`. */
+export const LEADERBOARD_SNAPSHOT = "data/snapshots/terminal-bench.json";
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -652,6 +656,19 @@ export function unresolvedFindings(dated, resolve)
         : `"${name}" in ${seen.length} editions' tables (${seen[0]} to ${seen.at(-1)}) resolves to no id — add a model or an alias`));
 }
 
+/**
+ * Leaderboard runs that resolve to no registry model. The ranking drops such a run
+ * silently, so this is the only place a model missing from the registry, or a label the
+ * aliases do not cover, becomes visible.
+ */
+export function leaderboardFindings(snapshot, resolve)
+{
+    if (!snapshot?.runs) return [];
+
+    return unmatchedRuns(snapshot.runs, resolve).map((run) => finding("warn", "leaderboard",
+        `${snapshot.leaderboard} run "${run.model_label ?? run.model_name}" (${run.file}) resolves to no id — add a model or an alias`));
+}
+
 /** Print one group of findings the way `doctor:articles` does. */
 function report(label, findings)
 {
@@ -728,7 +745,12 @@ async function main(argv)
     if (!args.only)
     {
         const dated = editions();
-        const registry = unresolvedFindings(args.all ? dated : dated.slice(-1), resolver(models));
+        const leaderboardFile = path.join(ROOT, LEADERBOARD_SNAPSHOT);
+        const leaderboard = fs.existsSync(leaderboardFile) ? JSON.parse(fs.readFileSync(leaderboardFile, "utf8")) : null;
+        const registry = [
+            ...unresolvedFindings(args.all ? dated : dated.slice(-1), resolver(models)),
+            ...leaderboardFindings(leaderboard, resolver(models)),
+        ];
 
         report("registry", registry);
         all.push(...registry);

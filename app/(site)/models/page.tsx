@@ -5,7 +5,7 @@ import bands from "../../../theme/swiss/bands.module.css";
 import primitives from "../../../theme/swiss/primitives.module.css";
 import styles from "../../furniture.module.css";
 import { formatDay, formatFlag, formatPrice, formatTokensShort, NOT_SOURCED, price, statusLabel } from "../model-format";
-import { MAKER_NAMES, type Model, readModels } from "../model-source";
+import { type Leaderboard, MAKER_NAMES, type Model, readLeaderboard, readModels } from "../model-source";
 
 /* Bare, for the same reason as the archive's: the layout's template adds the site name. */
 export const metadata: Metadata = {
@@ -34,6 +34,66 @@ function WeightsMark({ value }: { value: Model["open_weights"] })
 }
 
 /**
+ * One leaderboard, ranked. A ranking only within one benchmark and one setup: the contract
+ * forbids a combined score, and a model with no run here is absent, not last.
+ *
+ * The interval is printed beside every score and the rows within the leader's interval are
+ * marked, because Terminal-Bench's own error bars (about three points) are wider than most
+ * gaps at the top, and a bare rank would claim an order the measurement does not support.
+ */
+function Ranking({ board, names }: { board: Leaderboard; names: Map<string, string> })
+{
+    return (
+        <section className={styles.indexSection} id="terminal-bench">
+            <h2 className={`${primitives.headline} ${styles.columnHead}`}>Ranked by {board.title}</h2>
+            <p className={`${primitives.micro} ${styles.modelLegend}`}>
+                Share of the benchmark&apos;s terminal tasks completed, with its 95% interval. Every run is the
+                benchmark maintainers&apos; own, at the setting shown; a model with several runs is ranked by its best.
+                {" "}<span aria-hidden="true">≈</span> marks a score within the leader&apos;s interval: not
+                distinguishable from first. {board.rows.length} of {names.size} models have a run. From the
+                {" "}<a href={board.source} rel="noopener noreferrer" target="_blank">leaderboard&apos;s submission files</a>,
+                {" "}snapshot of {formatDay(board.date)}.
+            </p>
+
+            <div className={styles.modelTableWrap}>
+                <table className={styles.modelTable}>
+                    <thead className={bands.metaLabel}>
+                        <tr>
+                            <th className={styles.numeric} scope="col">Rank</th>
+                            <th scope="col">Model</th>
+                            <th className={styles.numeric} scope="col">Score</th>
+                            <th scope="col">Agent</th>
+                            <th scope="col">Effort</th>
+                            <th className={styles.end} scope="col">Run</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {board.rows.map((row) => (
+                            <tr key={row.id}>
+                                <td className={styles.numeric}>{row.rank}</td>
+                                <th scope="row">
+                                    <Link className={styles.modelName} href={`/models/${row.id}/`}>{names.get(row.id) ?? row.id}</Link>
+                                </th>
+                                <td className={styles.numeric}>
+                                    {row.tied && row.id !== board.rows[0]?.id && <span title="Within the leader's 95% interval">≈ </span>}
+                                    {row.best.accuracy.toFixed(1)}%
+                                    {row.best.ci95 !== null && <span className={styles.notSourced}> ±{row.best.ci95.toFixed(1)}</span>}
+                                </td>
+                                <td>{row.best.agent ?? NOT_SOURCED}</td>
+                                <td>{row.best.effort ?? NOT_SOURCED}</td>
+                                <td className={`${styles.tabular} ${styles.end}`}>
+                                    <a href={row.best.url} rel="noopener noreferrer" target="_blank">{row.best.listed ? formatDay(row.best.listed) : "file"}</a>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    );
+}
+
+/**
  * The model registry as one flat table, newest release first.
  *
  * FLAT ON PURPOSE, for now: grouping by maker, a scope toggle and sortable columns are all
@@ -48,6 +108,7 @@ export default function ModelsPage()
 {
     const models = readModels();
     const names = new Map(models.map((model) => [model.id, model.name]));
+    const board = readLeaderboard(models);
 
     return (
         <>
@@ -103,6 +164,8 @@ export default function ModelsPage()
                     </table>
                 </div>
             </section>
+
+            {board && board.rows.length > 0 && <Ranking board={board} names={names} />}
         </>
     );
 }

@@ -464,6 +464,60 @@ OpenRouter's snapshot carries `design_arena` and `artificial_analysis` figures f
 models. They may be cited as `independent` for a benchmark in this table, attributed and
 dated, and are not copied in wholesale.
 
+The 2026-10-29 survey changed what two of these are worth. METR's time-horizon page says it
+"is no longer actively updated", and its newest entry was added on 2026-05-08, so it has
+measured none of the registry's models released since. Until METR resumes,
+`metr-time-horizon` holds what makers cite of it. Scale's
+SWE-bench Pro leaderboard is likewise behind the registry: its newest rows are Muse Spark
+1.1 and GPT-5.4. The ids stay, because existing entries use them and a vendor still
+publishes both.
+
+**ARC-AGI-3 stays a candidate, now for a second reason.** ARC Prize's leaderboard is
+current and served as plain JSON, but its terms of use forbid automated access and say no
+content may be "copied, reproduced, aggregated, republished" without express permission.
+A ranking built from it is that. It joins this table, and the snapshot, only with written
+permission from ARC Prize.
+
+### The independent leaderboard (agreed 2026-10-29)
+
+**Terminal-Bench 4.0 is the one cohort the registry ranks by.** It met all four conditions
+the 2026-10-29 survey in [model-leaderboard-references.md](model-leaderboard-references.md)
+tested for, and no other leaderboard met all four:
+
+- **Independent.** Community submissions to 4.0 are closed; every row is a maintainer run,
+  on one pinned task set, with at least five trials per task and a 95% interval.
+- **Current.** It covers 21 of the registry's models, including the newest frontier ones.
+- **Licensed.** Its submission files live in `harbor-framework/terminal-bench`, Apache-2.0.
+- **Machine-readable.** One JSON file per row, at a commit a citation can pin.
+
+`scripts/snapshot-benchmarks.mjs` reads those files into `data/snapshots/terminal-bench.json`
+daily, beside the catalogues. The ranking on `/models/` and the run on each spec sheet are
+**computed from that file and never written into `benchmarks`**: an independent
+Terminal-Bench score authored by hand would be a second copy of a number the snapshot
+already holds. `benchmarks` keeps every other score, vendor-reported ones included.
+
+How it ranks:
+
+- **One row per model**, ranked by its best run; other runs stay attached, so an effort
+  sweep does not put one model in five rows. The run's agent and effort are printed beside it.
+- **Competition ranks** (1, 2, 2, 4) on the exact score.
+- **The interval is printed, and rows within the leader's interval are marked as not
+  distinguishable from first.** At the top of 4.0 the intervals are about three points and
+  the gaps about three; a bare rank would assert an order the measurement does not support.
+- **Absent is not last.** A model with no run is not in the ranking, and the page says how
+  many models have one.
+
+**It refuses another version.** The submissions directory carries no version per file, so
+the script checks the repository's `leaderboard.yaml` title and fails on anything but
+"Terminal-Bench 4.0". The 5.0 milestone is announced; when it lands, its scores are a new
+cohort and need a decision, not a silent merge. The workflow lets that step fail without
+stopping the catalogues, and the page prints the snapshot date, so a stale ranking shows it.
+
+**What the repository does not hold.** The Harbor Hub page lists more rows than the
+repository: effort sweeps, and models such as GPT-6 Astra and Grok 4.7 that have no
+submission file. Those are not scraped from the Hub. A model missing from the ranking for
+that reason can still carry a Hub score in `benchmarks` as an ordinary attributed entry.
+
 ## What is computed, not authored
 
 These things would be tempting to write into a model file and must not be, because a
@@ -475,6 +529,9 @@ script derives them from data that already exists and a hand-written copy would 
   `released`, because the static export rebuilds only when something is committed.
 - **Release events and intervals.** They come from `released`, `line`, `maker` and
   `variant_of`.
+- **The Terminal-Bench ranking.** Ranks, intervals and each spec sheet's independent
+  Terminal-Bench run come from `data/snapshots/terminal-bench.json`, resolved to ids through
+  `aliases`. See **The independent leaderboard**.
 - **Gateway availability and prices.** The `match` item of plan-008 will add explicit
   per-variant OpenRouter and OpenCode Zen ids. Prices come from the committed snapshots,
   never from this file.
@@ -508,6 +565,8 @@ for the checker, and its tests follow it in order.
 
 - a model named in the newest edition's table that resolves to no id (every edition's with
   `--all`);
+- a run in the Terminal-Bench snapshot that resolves to no id, which the ranking would
+  otherwise drop without a word;
 - a `catalogue` value that disagrees with the first-party entry in the newest snapshot,
   which is the registry's daily fact-check feed;
 - a `status` source older than 30 days;
@@ -524,6 +583,9 @@ for the checker, and its tests follow it in order.
 - `pricing` holds `unknown` only when all three prices do; one sourced price needs a source.
 - `benchmarks` and `strengths` carry their own `url`, so they need no entry in `supports`,
   though a source may name them.
+- The **leaderboard** warning resolves a run by its API model name without the provider
+  prefix, then by its display label. Like the unresolved-name warning, it runs only on a
+  full sweep.
 - The **unresolved-name** warning skips the archive entries the extract classed as not a
   model (chips, results, families), and runs only on a full sweep, not with `--only=`.
   With `models/` empty the checker reports nothing to check and exits 0.

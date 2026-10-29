@@ -7,7 +7,7 @@ import bands from "../../../../theme/swiss/bands.module.css";
 import primitives from "../../../../theme/swiss/primitives.module.css";
 import styles from "../../../furniture.module.css";
 import { footnotes, formatDay, formatFlag, formatPrice, formatTokens, NOT_SOURCED, price, statusLabel } from "../../model-format";
-import { type Benchmark, BENCHMARK_NAMES, MAKER_NAMES, type Mention, type Model, type ModelSource, readMentions, readModel, readModels } from "../../model-source";
+import { type Benchmark, BENCHMARK_NAMES, MAKER_NAMES, type Mention, type Model, type ModelSource, type RankedModel, readLeaderboard, readMentions, readModel, readModels, runAsBenchmark } from "../../model-source";
 
 /** Every model is a build-time page; the site is a static export. */
 export function generateStaticParams()
@@ -133,6 +133,19 @@ function readerAliases(model: Model): string[]
     return model.aliases.filter((alias) => plain(alias) !== plain(model.name) && plain(alias) !== plain(model.id));
 }
 
+/** The rider on a rank the error bars do not support: the leader with company, or a row level with it. */
+function tieNote(row: RankedModel, rows: RankedModel[]): string
+{
+    const level = rows.filter((other) => other.tied && other.id !== row.id).length;
+
+    if (row.rank === 1)
+    {
+        return level === 0 ? "" : `, though ${level === 1 ? "one other score falls" : `${level} other scores fall`} within its interval`;
+    }
+
+    return row.tied ? ", within the leader's interval: not distinguishable from first" : "";
+}
+
 /** One model: the spec sheet, the benchmarks by who reported them, the mentions, and the sources every value cites. */
 export default async function ModelPage(props: { params: Promise<{ id: string }> })
 {
@@ -149,6 +162,12 @@ export default async function ModelPage(props: { params: Promise<{ id: string }>
     const mentions = readMentions(models).get(model.id) ?? [];
     const base = models.find((entry) => entry.id === model.variant_of);
     const variants = models.filter((entry) => entry.variant_of === model.id);
+    const board = readLeaderboard(models);
+    const ranked = board?.rows.find((row) => row.id === model.id);
+    const measured = [
+        ...model.benchmarks.filter((entry) => entry.reported_by === "independent"),
+        ...(board && ranked ? ranked.runs.map((run) => runAsBenchmark(run, board.title)) : []),
+    ];
     const statusDate = model.sources.filter((source) => source.supports.includes("status")).map((source) => source.date).sort().at(-1);
 
     return (
@@ -199,7 +218,13 @@ export default async function ModelPage(props: { params: Promise<{ id: string }>
                 <Label>Benchmarks</Label>
                 <div>
                     <Benchmarks entries={model.benchmarks.filter((entry) => entry.reported_by === "vendor")} title="Reported by the maker" />
-                    <Benchmarks entries={model.benchmarks.filter((entry) => entry.reported_by === "independent")} title="Measured independently" />
+                    <Benchmarks entries={measured} title="Measured independently" />
+                    {board && ranked && (
+                        <p className={styles.benchmarkEmpty}>
+                            <Link href="/models/#terminal-bench">#{ranked.rank} of {board.rows.length}</Link> on {board.title}
+                            {tieNote(ranked, board.rows)}.
+                        </p>
+                    )}
                 </div>
             </section>
 

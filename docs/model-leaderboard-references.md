@@ -9,6 +9,55 @@ index remains a flat table sorted by release date. The contract is
 The operator wants published results collected from the web. No evaluations, model API
 scoring calls or paid benchmark jobs are part of this work.
 
+## The benchmark maintainers' own leaderboards (checked 2026-10-29)
+
+The 2026-10-04 survey below looked at aggregators. This one looked at the leaderboards
+the benchmarks' own maintainers run, against the 59-model registry, with one question per
+source: is every row the maintainer's measurement, does it cover current models, may it be
+republished, and can a script read it? The result is in
+[model-registry-contract.md](model-registry-contract.md) under **The independent
+leaderboard**: Terminal-Bench 4.0 is the one cohort the registry ranks by.
+
+| Leaderboard | Who measures | Registry models covered | Reuse | Machine-readable | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| Terminal-Bench 4.0 | maintainers only; community submissions closed | 21 in the repository, 23 on the Hub page | Apache-2.0 repository | one JSON per row | **ranked** |
+| ARC-AGI-3 (ARC Prize) | ARC Prize, two named harnesses | 17 | terms forbid automated access and aggregation | yes, JSON | parked: needs permission |
+| OSWorld-Verified | maintainers, unified setup | a few; newest row 2026-08-01 | not checked | `.xlsx` | not pursued |
+| SWE-bench Pro (Scale) | Scale | about one; newest rows Muse Spark 1.1, GPT-5.4 | not checked | no | behind the registry |
+| METR time horizon | METR | none since 2026-05 | not checked | YAML | "no longer actively updated" |
+| Text Arena (arena.ai, formerly LMArena) | crowd preference votes | likely many | not checked | behind a Cloudflare bot check | not automatable |
+
+**Terminal-Bench 4.0.** The leaderboard renders on the
+[Harbor Hub](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-0-0),
+but its rows are files in
+[`harbor-framework/terminal-bench/leaderboard/submissions`](https://github.com/harbor-framework/terminal-bench/tree/main/leaderboard/submissions),
+an Apache-2.0 repository. `leaderboard/SUBMIT.md` says "Community submissions are
+currently closed for Terminal-Bench 4.0. Only submissions run by the maintainers will be
+added", which is what makes each row independent. Each file carries the agent and its
+version, the reasoning effort, accuracy with a 95% half-width, trial count, tokens and
+cost. The Hub's own terms make results its customers' content and grant no reuse right,
+which is why the snapshot reads the repository and not the page. The Hub shows 35 rows
+against the repository's 21 files: effort sweeps, and GPT-6 Astra and Grok 4.7, which have
+no file. Terminal-Bench 5.0 ("new tasks") is a milestone, not a release.
+
+**ARC-AGI-3.** The best-maintained of the six and the easiest to read: the
+[leaderboard](https://arcprize.org/leaderboard) loads `media/data/leaderboard/v3.json`. The
+[terms of use](https://arcprize.org/terms) are the obstacle. §3 forbids accessing the
+services "through automated or non-human means"; §2 says no content may be "copied,
+reproduced, aggregated, republished" without express permission; §4 forbids systematically
+retrieving data "to create or compile" a collection. A daily snapshot is the first, a
+ranking the second. One copy of the JSON was fetched by script during this survey, before
+the terms were read; nothing was kept. **What would unblock it:** written permission from
+ARC Prize for an attributed, non-commercial ranking. Until then an individual score can be
+cited in `benchmarks` by hand, as the bulletin already does.
+
+**The claim that started this.** On 2026-10-28 the operator saw it said on X that a new
+"version 5" benchmark puts Claude Opus 5.5 first. No benchmark at version 5 with a
+leaderboard turned up. Terminal-Bench 4.0 does put Opus 5.5 first, at 64.8% ± 3.1, with
+Claude Sonnet 5.5's 61.8% ± 2.9 inside that interval; BenchLM's composite "BenchAlign
+v5.8" also puts it first, and composites are excluded below. The registry prints the
+interval beside the rank for this reason: a first place inside an error bar is a tie.
+
 ## Which sites can contribute
 
 ### Artificial Analysis: original independent measurements, access conditions matter

@@ -372,6 +372,14 @@ shell wraps it, not which design they use.
   `.github/workflows/snapshot.yml`, not in the bulletin agent, which commits to `main`;
   see **Committing**. Its `MAKERS` table mirrors the contract's **Makers** table; a maker added
   there is added here.
+- `scripts/snapshot-benchmarks.mjs` — `pnpm run snapshot:benchmarks`: reads the Terminal-Bench
+  4.0 leaderboard's submission files from its Apache-2.0 repository at a pinned commit into
+  `data/snapshots/terminal-bench.json`, daily in the same workflow. It refuses any other
+  leaderboard version. Why this leaderboard and not ARC-AGI-3, whose terms forbid it, is in
+  `docs/model-leaderboard-references.md`.
+- `scripts/benchmark-runs.mjs` — the pure half of that snapshot: which registry model a run
+  belongs to and the ranking `/models/` prints, shared with `doctor:models` for the reason
+  `model-names.mjs` is.
 - `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
   and the allowlist that bounds it. See **Known traps**.
 - `newsroom/botbandit.config.yaml` — a second agent, "Newsroom", for articles: a Claude

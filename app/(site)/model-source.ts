@@ -3,10 +3,12 @@ import path from "node:path";
 
 import { parse as parseYaml } from "yaml";
 
+import { rankRuns } from "../../scripts/benchmark-runs.mjs";
 import { modelNames, normalize, resolver, tableRows } from "../../scripts/model-names.mjs";
 
 const MODELS = path.join(process.cwd(), "models");
 const BULLETINS = path.join(process.cwd(), "bulletins");
+const TERMINAL_BENCH = path.join(process.cwd(), "data", "snapshots", "terminal-bench.json");
 
 /** A field value the registry has not sourced, or one it has sourced as not existing. */
 export type Unsourced = "unknown" | "none";
@@ -58,6 +60,28 @@ export type Model = {
 /** One edition whose "Models on the move" table names a model. */
 export type Mention = { date: string; route: string };
 
+/** One run from the Terminal-Bench snapshot, as `scripts/snapshot-benchmarks.mjs` trims it. */
+export type BenchmarkRun = {
+    file: string;
+    url: string;
+    listed: string | null;
+    model_name: string | null;
+    model_label: string | null;
+    agent: string | null;
+    agent_version: string | null;
+    effort: string | null;
+    accuracy: number;
+    ci95: number | null;
+    trials: number | null;
+    cost_usd: number | null;
+};
+
+/** One registry model's place on the leaderboard: its best run ranks it, the rest stay attached. */
+export type RankedModel = { id: string; rank: number; tied: boolean; best: BenchmarkRun; runs: BenchmarkRun[] };
+
+/** The leaderboard snapshot, ranked against the registry; `null` when no snapshot is committed. */
+export type Leaderboard = { title: string; source: string; date: string; rows: RankedModel[] };
+
 /** The contract's **Makers** table, display column. */
 export const MAKER_NAMES: Record<string, string> = {
     alibaba: "Alibaba",
@@ -99,6 +123,41 @@ export function readModels(): Model[]
         .filter((file) => file.endsWith(".yaml"))
         .map((file) => ({ ...parseYaml(fs.readFileSync(path.join(MODELS, file), "utf8")), id: file.replace(/\.yaml$/, "") }) as Model)
         .sort((a, b) => sortKey(b).localeCompare(sortKey(a)) || a.name.localeCompare(b.name));
+}
+
+/**
+ * The committed Terminal-Bench snapshot, one row per registry model, best first.
+ *
+ * Computed, never authored: `docs/model-registry-contract.md` lists it under "What is
+ * computed", because a score copied into a model file would drift from the snapshot it
+ * was read from. Matching goes through the same alias resolver as the mentions.
+ */
+export function readLeaderboard(models: Model[]): Leaderboard | null
+{
+    if (!fs.existsSync(TERMINAL_BENCH))
+    {
+        return null;
+    }
+
+    const snapshot = JSON.parse(fs.readFileSync(TERMINAL_BENCH, "utf8")) as { leaderboard: string; source: string; date: string; runs: BenchmarkRun[] };
+    const resolve: Map<string, string> = resolver(new Map(models.map((model) => [model.id, model])));
+
+    return { title: snapshot.leaderboard, source: snapshot.source, date: snapshot.date, rows: rankRuns(snapshot.runs, resolve) as RankedModel[] };
+}
+
+/** A leaderboard run as a benchmark entry, so a spec sheet lists it beside the authored ones. */
+export function runAsBenchmark(run: BenchmarkRun, title: string): Benchmark
+{
+    const setup = [title, run.agent && `${run.agent}${run.agent_version ? ` ${run.agent_version}` : ""}`, run.effort && `effort ${run.effort}`, run.trials && `${run.trials} trials`, "run by the benchmark's maintainers"];
+
+    return {
+        name: "terminal-bench",
+        score: `${run.accuracy.toFixed(1)}%${run.ci95 === null ? "" : ` ± ${run.ci95.toFixed(1)}`}`,
+        harness: setup.filter(Boolean).join(", "),
+        reported_by: "independent",
+        date: run.listed ?? "",
+        url: run.url,
+    };
 }
 
 /** One model by id, or undefined. */

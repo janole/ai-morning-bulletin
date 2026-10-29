@@ -27,6 +27,7 @@
         "ok": "pnpm run build && pnpm run typecheck && pnpm run lint:fix && pnpm run test",
         "postbuild": "pagefind --site out --output-path out/_pagefind",
         "qa": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run test",
+        "snapshot:benchmarks": "node scripts/snapshot-benchmarks.mjs",
         "snapshot:models": "node scripts/snapshot-models.mjs",
         "start": "next start",
         "test": "vitest run --passWithNoTests",

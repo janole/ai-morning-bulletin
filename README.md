@@ -21,6 +21,7 @@ pnpm run doctor:articles  # check every article (--only=<slug>)
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
 pnpm run snapshot:models  # refresh data/snapshots/ from OpenRouter + models.dev
+pnpm run snapshot:benchmarks  # refresh data/snapshots/terminal-bench.json
 ```
 
 `ok` checks the code; `doctor` checks an edition — measured frontmatter budgets, the
@@ -37,11 +38,11 @@ whether one piece stands up alone.
 `doctor:models` checks `models/*.yaml` against `docs/model-registry-contract.md`: every
 field written out, every claim backed by a source of a kind that field accepts, aliases
 claimed once, every catalogue citation matched to a committed snapshot, and the newest
-edition's model names resolved to an id. `models/` is empty until the registry is seeded,
+edition's model names and every Terminal-Bench run resolved to an id. `models/` is empty until the registry is seeded,
 and the check passes on it.
 
-`snapshot:models` is the only script that touches the network, and it is run by hand,
-never by the build. It overwrites `data/snapshots/openrouter.json` and
+`snapshot:models` and `snapshot:benchmarks` are the only scripts that touch the network,
+and they are run by hand, never by the build. It overwrites `data/snapshots/openrouter.json` and
 `models-dev.json` — the gateway and catalogue data the models registry
 (`docs/model-registry-contract.md`) cites and compares against — and the result is
 committed daily by `.github/workflows/snapshot.yml`, so pull before committing an
@@ -49,6 +50,11 @@ edition. Git history is the archive: each file carries
 its own `date`, so `git log -p data/snapshots/` is the price history. Values are kept in
 each catalogue's own units, and fields that churn between fetches (uptime, latency) are
 dropped, so a day's diff shows only real changes.
+
+`snapshot:benchmarks` does the same for the one independent leaderboard the registry ranks
+by, Terminal-Bench 4.0: it reads the leaderboard's submission files from its Apache-2.0
+repository at one pinned commit, and refuses once the leaderboard moves to another version.
+Why that leaderboard and no other is in `docs/model-leaderboard-references.md`.
 
 ## Surfaces
 
@@ -62,7 +68,7 @@ dropped, so a day's diff shows only real changes.
 | `/articles/<slug>` | One article |
 | `/articles/<slug>/article.md` | That article's markdown, verbatim from `articles/` |
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
-| `/models/` | The model registry as one table — **unlinked for now**: no masthead entry, kept out of the bulletin navigation and the search index |
+| `/models/` | The model registry as one table, then the models ranked by Terminal-Bench 4.0 — **unlinked for now**: no masthead entry, kept out of the bulletin navigation and the search index |
 | `/models/<id>/` | One model's spec sheet, every value footnoted to its source in `models/<id>.yaml` |
 
 The seven HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
