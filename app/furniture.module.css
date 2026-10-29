@@ -1774,7 +1774,7 @@
 }
 
 /* The four heads that say which model a row is, set as display type that nearly fills the
-   band, so it reads as identity on the left and measurements on the right. One size for all
+   band, so the band reads as identity on the left and measurements on the right. One size for all
    four, not one per label: fitted sizes made the band look like four different signs. The
    longest, "Status", sets it. `line-height: 1` keeps the slanted lettering thin enough for
    the rank column, and the offsets are in `em` because the drop below the corner scales
@@ -1787,7 +1787,8 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.02em;
-    color: var(--ink);
+    /* The same grey as the measurement heads: at this size, full ink outweighed the data. */
+    color: var(--ink-muted);
 }
 
 /* Wide enough for its slanted head: one-digit ranks alone would leave "Rank" no room
