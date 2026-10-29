@@ -1818,20 +1818,13 @@
     transform-origin: bottom left;
 }
 
-/* The table ends in an empty column as wide as the last rule reaches right, so the last head's
-   slant has room and the row rules run on past it, as the first column gives the table
-   room on the left. Only its left rule is drawn: a full skewed box would overhang the
-   table by its own width. */
+/* The table ends in an empty column as wide as the last rule reaches right, so the last
+   head has room to lean into and the row rules run on past it, as the first column gives
+   the table room on the left. It draws no rule of its own: the last label stands open. */
 .modelTable .slantEnd
 {
     width: calc(var(--slant-height) * tan(var(--slant-lean)));
     min-width: calc(var(--slant-height) * tan(var(--slant-lean)));
-}
-
-.slantEnd .slant
-{
-    right: auto;
-    width: 0;
 }
 
 /* Its cells are mostly empty (a check mark only for open weights), so without a floor the
