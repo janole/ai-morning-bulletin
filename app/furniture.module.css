@@ -1287,12 +1287,10 @@
 
 .modelTable
 {
-    width: 100%;
     /* Short of the full width by the overhang of the last slanted head (see .slant). */
     width: calc(100% - var(--slant-height));
     min-width: 50rem;
     border-collapse: collapse;
-    border-top: 2px solid var(--rule-strong);
     font-size: 0.9375rem;
     line-height: 1.4;
 }
@@ -1313,6 +1311,9 @@
     padding-bottom: 0.625rem;
     color: var(--ink-muted);
     vertical-align: bottom;
+    /* The strong rule sits under the heads, not over them: slanted heads leave the top of
+       the band open, and a rule there only boxed them in. */
+    border-bottom: 2px solid var(--rule-strong);
 }
 
 .modelTable tbody th
