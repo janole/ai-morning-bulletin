@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-10-28",
-  "fetched": "2026-10-28T10:32:12.002Z",
+  "date": "2026-10-29",
+  "fetched": "2026-10-29T10:51:56.121Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -2661,6 +2661,7 @@
           "name": "Nano Banana",
           "family": "gemini-flash",
           "canonical_model_id": "google/gemini-2.5-flash-image",
+          "status": "deprecated",
           "release_date": "2025-08-26",
           "last_updated": "2025-08-26",
           "knowledge": "2024-06",
@@ -2887,36 +2888,6 @@
           }
         },
         {
-          "id": "gemini-3-pro-image-preview",
-          "name": "Nano Banana Pro",
-          "family": "gemini-pro",
-          "canonical_model_id": "google/gemini-3-pro-image-preview",
-          "release_date": "2025-11-20",
-          "last_updated": "2025-11-20",
-          "knowledge": "2025-01",
-          "open_weights": false,
-          "reasoning": true,
-          "tool_call": false,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text",
-              "image"
-            ]
-          },
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          },
-          "cost": {
-            "input": 2,
-            "output": 120
-          }
-        },
-        {
           "id": "gemini-3.1-flash-image",
           "name": "Nano Banana 2",
           "family": "gemini-flash",
@@ -2942,36 +2913,6 @@
           "limit": {
             "context": 131072,
             "output": 32768
-          },
-          "cost": {
-            "input": 0.5,
-            "output": 60
-          }
-        },
-        {
-          "id": "gemini-3.1-flash-image-preview",
-          "name": "Nano Banana 2",
-          "family": "gemini-flash",
-          "release_date": "2026-02-26",
-          "last_updated": "2026-02-26",
-          "knowledge": "2025-01",
-          "open_weights": false,
-          "reasoning": true,
-          "tool_call": false,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text",
-              "image"
-            ]
-          },
-          "limit": {
-            "context": 65536,
-            "output": 65536
           },
           "cost": {
             "input": 0.5,
@@ -4293,6 +4234,35 @@
           }
         },
         {
+          "id": "deepseek-v4-1-flash-1017",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "family": "deepseek-flash",
+          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "release_date": "2026-10-17",
+          "last_updated": "2026-10-17",
+          "knowledge": "2025-05",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 128000
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.007
+          }
+        },
+        {
           "id": "devstral-2512",
           "name": "Devstral 2",
           "family": "devstral",
@@ -5415,6 +5385,7 @@
           "id": "chatgpt-image-latest",
           "name": "chatgpt-image-latest",
           "family": "gpt-image",
+          "status": "deprecated",
           "release_date": "2025-12-16",
           "last_updated": "2025-12-16",
           "open_weights": false,
@@ -6814,35 +6785,10 @@
           }
         },
         {
-          "id": "gpt-image-1",
-          "name": "gpt-image-1",
-          "family": "gpt-image",
-          "canonical_model_id": "openai/gpt-image-1",
-          "status": "deprecated",
-          "release_date": "2025-04-24",
-          "last_updated": "2025-04-24",
-          "open_weights": false,
-          "reasoning": false,
-          "tool_call": false,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "image"
-            ]
-          },
-          "limit": {
-            "context": 0,
-            "input": 0,
-            "output": 0
-          }
-        },
-        {
           "id": "gpt-image-1-mini",
           "name": "gpt-image-1-mini",
           "family": "gpt-image",
+          "status": "deprecated",
           "release_date": "2025-09-26",
           "last_updated": "2025-09-26",
           "open_weights": false,
@@ -6869,6 +6815,7 @@
           "name": "gpt-image-1.5",
           "family": "gpt-image",
           "canonical_model_id": "openai/gpt-image-1.5",
+          "status": "deprecated",
           "release_date": "2025-11-25",
           "last_updated": "2025-11-25",
           "open_weights": false,
@@ -11071,6 +11018,7 @@
           "name": "Nemotron 3 Ultra Free",
           "family": "nemotron",
           "canonical_model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "status": "deprecated",
           "release_date": "2026-06-04",
           "last_updated": "2026-06-04",
           "knowledge": "2025-09",
