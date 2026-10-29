@@ -109,6 +109,7 @@ export default function ModelsPage()
     const models = readModels();
     const names = new Map(models.map((model) => [model.id, model.name]));
     const board = readLeaderboard(models);
+    const scores = new Map(board?.rows.map((row) => [row.id, row.best]) ?? []);
 
     return (
         <>
@@ -126,6 +127,7 @@ export default function ModelsPage()
                 <p className={`${primitives.micro} ${styles.modelLegend}`}>
                     Prices are the maker&apos;s own list price in US dollars per million tokens.
                     {" "}{NOT_SOURCED} means not yet sourced; <em>none</em> means it does not exist.
+                    {board && <>{" "}Terminal-Bench is the model&apos;s best score on {board.title}; an empty cell means the benchmark has no run of it. <a href="#terminal-bench">Ranked below</a>.</>}
                 </p>
 
                 <div className={styles.modelTableWrap}>
@@ -139,6 +141,7 @@ export default function ModelsPage()
                                 <th className={styles.numeric} scope="col">Context</th>
                                 <th className={styles.numeric} scope="col">In</th>
                                 <th className={styles.numeric} scope="col">Out</th>
+                                {board && <th className={styles.numeric} scope="col">Terminal-Bench</th>}
                                 <th className={styles.end} scope="col">Open weights</th>
                             </tr>
                         </thead>
@@ -157,6 +160,7 @@ export default function ModelsPage()
                                     <td className={styles.numeric}>{formatTokensShort(model.context)}</td>
                                     <td className={styles.numeric}>{formatPrice(price(model, "in"))}</td>
                                     <td className={styles.numeric}>{formatPrice(price(model, "out"))}</td>
+                                    {board && <td className={styles.numeric}>{scores.has(model.id) && `${scores.get(model.id)!.accuracy.toFixed(1)}%`}</td>}
                                     <td className={styles.end}><WeightsMark value={model.open_weights} /></td>
                                 </tr>
                             ))}
