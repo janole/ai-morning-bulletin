@@ -1734,8 +1734,13 @@
 
 /* Slanted column heads. The cell keeps no padding and the height of the band; inside it, a
    box skewed 45° from its bottom-left corner draws the column's left edge as a diagonal
-   rule, and the label is un-skewed and rotated to run up that band. The label is absolutely
-   placed, so it gives its column no width: the numbers below set it. */
+   rule, and the label is un-skewed and rotated to run up beside that rule. The label is
+   absolutely placed, so it gives its column no width: the cells below set it.
+
+   The label hangs off the rule at a fixed distance, never from the column's middle:
+   columns differ in width, and centred labels landed at a different distance from their
+   rule in every one. `translateY(100%)` drops the rotated box below its own baseline, so
+   its top edge, not its bottom, runs along the line through its corner. */
 .modelTable
 {
     --slant-height: 8.5rem;
@@ -1760,10 +1765,11 @@
 .slantLabel
 {
     position: absolute;
-    bottom: 0.5rem;
-    left: calc(50% - 0.35em);
+    bottom: 0.9rem;
+    left: 0.35rem;
+    font-weight: 700;
     white-space: nowrap;
-    transform: skewX(45deg) rotate(-45deg);
+    transform: skewX(45deg) rotate(-45deg) translateY(100%);
     transform-origin: bottom left;
 }
 

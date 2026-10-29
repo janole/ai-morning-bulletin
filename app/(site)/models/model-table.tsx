@@ -81,7 +81,8 @@ function sorted(rows: TableRow[], sort: Sort): TableRow[]
 /**
  * A column head set at 45°, between rules that continue the column's edges up and to the
  * right. Thirteen columns of short numbers under flat heads were as wide as their names and
- * pushed the table past the page; slanted, a head takes no width from its column.
+ * pushed the table past the page; slanted, a head takes no width from its column. Every
+ * head is slanted, so the band reads as one.
  */
 function Slant({ children }: { children: ReactNode })
 {
@@ -140,10 +141,10 @@ export function ModelTable({ rows, columns }: { rows: TableRow[]; columns: Score
         <table className={styles.modelTable}>
             <thead className={bands.metaLabel}>
                 <tr>
-                    {board && <th className={styles.numeric} scope="col">Rank</th>}
-                    <th scope="col">Model</th>
-                    <th scope="col">Maker</th>
-                    <th className={styles.center} scope="col">Status</th>
+                    {board && <th className={styles.slantHead} scope="col"><Slant>Rank</Slant></th>}
+                    <th className={styles.slantHead} scope="col"><Slant>Model</Slant></th>
+                    <th className={styles.slantHead} scope="col"><Slant>Maker</Slant></th>
+                    <th className={styles.slantHead} scope="col"><Slant>Status</Slant></th>
                     {head("released", "Released")}
                     {head("context", "Context")}
                     {head("in", "In")}
