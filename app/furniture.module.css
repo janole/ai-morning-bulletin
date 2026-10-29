@@ -1285,12 +1285,20 @@
     -webkit-overflow-scrolling: touch;
 }
 
+/* The head band sits on a faint tint of the ink, so it reads as one block and the rows
+   scrolling under it when it sticks stay hidden. Mixed from the tokens, it is a light grey
+   on paper and a dark grey on the dark scheme without a token of its own. It is on the
+   thead, not its cells: a later cell's background would paint over the previous head's
+   label, which leans into its band. */
+.modelTable thead
+{
+    background: color-mix(in oklab, var(--ink) 4%, var(--paper));
+}
+
 /* Where the whole table fits (it needs about 1174px; the page column is 1178px at 80rem),
    the head band sticks to the top of the window. A scroller would make it stick to the
    scroller instead, which never scrolls vertically, so the wrapper stops scrolling here.
-   Narrower, the table scrolls sideways and its head scrolls away with the page. The
-   background is on the thead, not its cells: a later cell's background would paint over
-   the previous head's label, which leans into its band. */
+   Narrower, the table scrolls sideways and its head scrolls away with the page. */
 @media (min-width: 80rem)
 {
     .modelTableWrap
@@ -1303,7 +1311,6 @@
         position: sticky;
         top: 0;
         z-index: 1;
-        background: var(--paper);
     }
 
     /* A collapsed border belongs to the table, not the cell, and stays behind when the
