@@ -1240,7 +1240,7 @@ finds:
 - **Amazon is winding down most of its flagship Nova models** and closing its San Francisco AGI lab, refocusing frontier work under researcher Pieter Abbeel while saying advanced model building remains a priority ([GeekWire](https://www.geekwire.com/2026/amazon-confirms-its-closing-key-ai-site-in-san-francisco-but-says-work-on-its-top-models-continues/)).
 - **Amazon's Q3 results put AWS up 39.3 percent** to $46B while trailing-12-month free cash flow swung to negative $42.4B, driven by a $94.8B year-over-year jump in AI-related property purchases ([Amazon IR](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx)).
 - **YC Labs ran 50-agent swarms through Minecraft and Mindustry**, watching agents invent bureaucracy and ration food; GPT-6.1 Sol teams beat Claude Opus 5.5 in both Bed Wars and Mindustry ([YC Labs](https://labs.ycombinator.com/projects/games/index.html)).
-- **Claude Code v2.1.314 can block write and edit operations** outside configured working directories in every permission mode, the tightest write-path guard the tool has shipped ([Claude Code releases](https://github.com/anthropics/claude-code/releases)).
+- **Claude Code v2.1.314 can block write and edit operations** outside configured working directories in every permission mode ([Claude Code releases](https://github.com/anthropics/claude-code/releases)).
 - **OpenAI Codex v0.166.0 added GPT-6.1 Terra** to its Bedrock and Vertex model catalogs, the same day Claude Code tightened its blast radius ([Codex releases](https://releases.sh/openai/codex)).
 - **Martin Fowler posted "LLM Voice"** to his bliki on the uncanny valley of machine prose and the cost of delegating thinking to a model, drawing a long and divided thread ([martinfowler.com](https://martinfowler.com/bliki/LLM-Voice.html)).
 
@@ -1318,7 +1318,7 @@ Google's Gemini 4 Carbon, announced October 28 and gated to cyber defenders, hel
 
 ### Claude Code tightens its write path
 
-Claude Code v2.1.314 added an option to block Write, Edit and NotebookEdit operations outside configured working directories in every permission mode ([Claude Code releases](https://github.com/anthropics/claude-code/releases)). The release also adds identity-group routing for Claude apps gateway upstreams and idle compaction in the VS Code and Desktop Code tabs. The write-path guard is the notable change for anyone running agents against shared or sensitive filesystems: it is the first time the restriction applies across every permission mode rather than only the stricter ones.
+Claude Code v2.1.314 added an option to block Write, Edit and NotebookEdit operations outside configured working directories in every permission mode ([Claude Code releases](https://github.com/anthropics/claude-code/releases)). The release also adds identity-group routing for Claude apps gateway upstreams and idle compaction in the VS Code and Desktop Code tabs. The write-path guard is the notable change for anyone running agents against shared or sensitive filesystems: it is the first time the restriction applies across every permission mode.
 
 ### OpenAI Codex widens its model reach
 
