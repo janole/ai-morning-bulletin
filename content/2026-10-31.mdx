@@ -445,7 +445,7 @@ coverage:
     status: carryover
   - id: anthropic-claude-code-review
     line: Anthropic's Claude Code team described a review process handling roughly 30000 pull requests a day with tiered risk; held with no new development; kept in the ledger unprinted.
-    url: https://claude.dev/blog/solving-code-review-at-anthropics/
+    url: https://claude.dev/blog/solving-code-review-at-anthropic/
     status: carryover
   - id: anthropic-claude-quantum-circuits
     line: Anthropic said Claude designed quantum circuits for eight tasks that improved on published designs; held with no new development; kept in the ledger unprinted.
@@ -465,7 +465,7 @@ coverage:
     status: carryover
   - id: china-ai-export-controls
     line: China's commerce and science ministries proposed restricting or banning exports across 40 technologies including 23 AI-related areas; the measures are a draft, not a final rule; held with no new development; kept in the ledger unprinted.
-    url: https://apnews.com/article/5ac381c0c6d662b8bbea2e0da7d855a5b
+    url: https://apnews.com/article/5ac381c0c6d6628bbea2e0da7d855a5b
     status: carryover
   - id: openai-states-chatbot-lawsuits
     line: At least eight US states filed separate lawsuits against OpenAI on October 15 alleging ChatGPT harmed children and misled consumers about safety; the claims are allegations in pending cases; held with no new development; kept in the ledger unprinted.
@@ -593,7 +593,7 @@ coverage:
     status: carryover
   - id: intel-d270-gpu
     line: Intel launched the GPU D270 inference accelerator with up to 480 GB LPDDR5X; held with no new development; kept in the ledger unprinted.
-    url: https://www.intel.com/content/www/us/en/products/details/discrete-gpus/data-center-gpus/d-series.html
+    url: https://www.intel.com/content/www/us/en/products/details/discrete-gpus/data-center-gpu/d-series.html
     status: carryover
   - id: boole-1-bit-llm
     line: Precision Numerics released Boole-1.7B, a 1-bit version of Qwen3-1.7B retaining 85.9% of BF16 performance in 247 MB; held with no new development; kept in the ledger unprinted.
@@ -1302,7 +1302,7 @@ date: 2026-10-31
 
 1. **The coding-agent supply chain became the trust perimeter, and the mitigation axis is marketplace integrity plus permission scoping.** A tampered extension reaching developer laptops through a third-party marketplace is the `curl | bash` problem at fleet scale: the agent runs with deep filesystem and network access and auto-updates on its own. The fix is a provable chain of custody from publisher to disk and a blast radius an admin can set. That is the same axis the archive has tracked all month, from the LiteLLM supply-chain compromise to the Plugin4Shell install-path RCE to the write-path guard Claude Code shipped the same morning the breach landed. Containment and breach arriving on the same day is the tell: the perimeter is now where the coding-agent fight gets decided.
 2. **AI moved into the engineering org's critical path, and the human-cost debate caught up with it.** An SRE deskilling essay and Cisco's one-engineer-with-unlimited-tokens rewrite are the two faces of one shift: agents handle the execution, humans direct. The live tension is the deskilling one the thread kept reaching for, the aviation habit of mandatory manual flying time so a pilot can still fly when the autopilot fails. Cisco's bet is the extreme version of that shift, and the thread's sharpest question, whether one engineer can know why the old code was written the way it was, is the deskilling concern made concrete.
-3. **OpenAI's capital and consumer story inverted in the same window.** Cutting the fundraising target while it had just doubled Pro allowances is the same pressure read from two sides: capex outruns demand, so OpenAI raises less and gives more to keep heavy users from trialing rivals. That rhymes with the price-cut thread and the revenue-gap report the ledger already carries, and with Amazon's negative free cash flow a day earlier: the capital story and the retention story are now one story.
+3. **OpenAI's capital and consumer story inverted in the same window.** Cutting the fundraising target while it had just doubled Pro allowances is the same pressure read from two sides: capex outruns demand, so OpenAI raises less and gives more, keeping heavy users from trialing rivals. That rhymes with the price-cut thread and the revenue-gap report the ledger already carries, and with Amazon's negative free cash flow a day earlier: the capital story and the retention story are now one story.
 
 ---
 
@@ -1355,11 +1355,11 @@ Today is light on flagship model releases, so the table carries the frontier the
 
 ### The deskilling debate, and Cisco's bet on one engineer
 
-A [SigNoz newsletter essay](https://newsletter.signoz.io/p/ai-isnt-replacing-sres-its-deskilling) arguing that AI is deskilling rather than replacing site reliability engineers drew the week's longest coding-adjacent thread ([HN](https://news.ycombinator.com/item?id=50305693)). The essay reaches for the aviation analogy the archive keeps meeting: the FAA mandates manual flying time even when the autopilot can handle the leg, so a pilot can still fly when it fails. The thread split between practitioners who reported real skill atrophy after delegating to Claude and a counter-current that Terraform deskilled SREs too and the right move is to use AI to hit five nines rather than mourn the loss.
+A [SigNoz newsletter essay](https://newsletter.signoz.io/p/ai-isnt-replacing-sres-its-deskilling) arguing that AI is deskilling rather than replacing site reliability engineers drew a long coding-adjacent thread ([HN](https://news.ycombinator.com/item?id=50305693)). The essay reaches for the aviation analogy the archive keeps meeting: the FAA mandates manual flying time even when the autopilot can handle the leg, so a pilot can still fly when it fails. The thread split between practitioners who reported real skill atrophy after delegating to Claude and a counter-current that Terraform deskilled SREs too and the right move is to use AI to hit five nines rather than mourn the loss.
 
 The same day, [Fortune reported](https://fortune.com/2026/10/30/cisco-president-jeetu-patel-gen-z-27-year-old-unlimited-ai-tokens-rewrite-legacy-code-entry-level-jobs/) that Cisco president Jeetu Patel gave a 27-year-old engineer unlimited AI tokens to rewrite legacy code. The thread's sharpest question was whether one engineer can carry the domain knowledge of why the old code was written the way it was, and without it he replicates the legacy bugs and questionable design decisions rather than removing them ([HN](https://news.ycombinator.com/item?id=50304122)).
 
-> **Insider take — the deskilling concern is the Cisco bet made concrete.** A single engineer with unlimited tokens rewriting decades of legacy code is the extreme version of the shift the SRE essay was warning about, and the thread's worry that he cannot know the graybeards' reasons is the same risk as a pilot who never hand-flys. Cisco's move is either the future of maintenance or its risk, and which one it is depends on whether the rewrite preserves the decisions the old code encodes or only its behavior.
+> **Insider take — the deskilling concern is the Cisco bet made concrete.** A single engineer with unlimited tokens rewriting decades of legacy code is the extreme version of the shift the SRE essay was warning about, and the thread's worry that he cannot know the graybeards' reasons is the same risk as a pilot who never hand-flies. Cisco's move is either the future of maintenance or its risk, and which one it is depends on whether the rewrite preserves the decisions the old code encodes or only its behavior.
 
 ### Compiler guardrails and the agent-ecosystem guardrail pile
 
