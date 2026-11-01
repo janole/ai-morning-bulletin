@@ -2,7 +2,7 @@
 title: "AI Morning Bulletin — 2026-11-01"
 headline: A Shared AI-Training Opt-Out, and a Backlash at Claude's Guardrails
 teaser: >-
-  Four of the largest AI labs lined up behind a single robots.txt signal for sites to opt out of training. The same day, Anthropic's Opus safeguard drew open frustration from professional users and a ChatGPT share-link flaw put account takeover in view. The throughline is control: labs build opt-out layers and classifiers while their trust surfaces keep cracking.
+  Four of the largest AI labs lined up behind a single robots.txt signal for sites to opt out of training. Within 48 hours, Anthropic's Opus safeguard drew open frustration from professional users and a ChatGPT share-link flaw put account takeover in view. The throughline is control: labs build opt-out layers and classifiers while their trust surfaces keep cracking.
 description: >-
   Four labs back a shared AI-training opt-out signal; Anthropic's Opus safeguard draws a user backlash; a ChatGPT share-link flaw is fixed.
 type: note
@@ -50,7 +50,7 @@ coverage:
     url: https://www.ft.com/content/7a3ad950-1b3b-4d9e-8c15-65a61ae6180f
     status: carryover
   - id: google-sleep-framework
-    line: Google Research posted a Sleep framework letting LLMs consolidate new knowledge into expanded parameters during idle periods through on-policy distilation, a continual-learning result it ran on Llama-3B and Llama-8B with an arXiv preprint.
+    line: Google Research posted a Sleep framework letting LLMs consolidate new knowledge into expanded parameters during idle periods through on-policy distillation, a continual-learning result it ran on Llama-3B and Llama-8B with an arXiv preprint.
     url: https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/
     status: carryover
   - id: gemini-computer-use-api
@@ -90,7 +90,7 @@ coverage:
     url: https://www.geekwire.com/2026/amazon-confirms-its-closing-key-ai-site-in-san-francisco-but-says-work-on-its-top-models-continues/
     status: carryover
   - id: amazon-q3-earnings-ai-capex
-    line: Amazon reported Q3 results on October 29 with AWS revenue up 39.3 percent year over year to 46 billion dollars at an annualized run rate of 184 billion, total sales of 201.9 billion, a company-record 13.9 percent operating margin, and trailing-12-month free cash flow of negative 42.4 billion versus positive 14.8 billion a year earlier, attributeing the decline primarily to a 94.8 billion dollar year-over-year increase in net property-and-equipment purchases reflecting AI investment, with approximately 220 billion in 2026 cash capital expenditures still expected.
+    line: Amazon reported Q3 results on October 29 with AWS revenue up 39.3 percent year over year to 46 billion dollars at an annualized run rate of 184 billion, total sales of 201.9 billion, a company-record 13.9 percent operating margin, and trailing-12-month free cash flow of negative 42.4 billion versus positive 14.8 billion a year earlier, attributing the decline primarily to a 94.8 billion dollar year-over-year increase in net property-and-equipment purchases reflecting AI investment, with approximately 220 billion in 2026 cash capital expenditures still expected.
     url: https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx
     status: carryover
   - id: yc-labs-agent-swarms-games
@@ -166,7 +166,7 @@ coverage:
     url: https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/
     status: carryover
   - id: anthropic-claude-drug-development
-    line: Anthropic described early-stage work using Claude across drug discovery with six biotech and pharmaceutical partners including Divergence Labs which generated about 35000 antibody designs in a month, BigHat Biosciences, Bristol Myers Squib for clinical-trial planning, and Mithril Medicine which Anthropic acquired in July, with all results preclinical or workflow demonstrations.
+    line: Anthropic described early-stage work using Claude across drug discovery with six biotech and pharmaceutical partners including Divergence Labs which generated about 35000 antibody designs in a month, BigHat Biosciences, Bristol Myers Squibb for clinical-trial planning, and Mithril Medicine which Anthropic acquired in July, with all results preclinical or workflow demonstrations.
     url: https://www.anthropic.com/research/early-progress-drug-development
     status: carryover
   - id: openai-oracle-enterprise
@@ -299,11 +299,11 @@ coverage:
     status: carryover
   - id: ai-stock-selloff
     line: AP's report on the October 23 selloff in AI-related stocks held with no new development; kept in the ledger unprinted.
-    url: https://apnews.com/article/7b47ef3b037bfba4e346f685329b9b963
+    url: https://apnews.com/article/7b47ef3b037bfba4e34f685329b9b963
     status: carryover
   - id: us-treasury-outbound-investment-ai
     line: The Treasury's proposed expansion of outbound-investment restrictions to AI and other sectors held at the proposal stage, open for public comment; kept in the ledger unprinted.
-    url: https://apnews.com/article/b742c292ff8eb19b6a4c8cf03d4d66b9
+    url: https://apnews.com/article/b742c292ff8eb19e6a4c8cf03d4d66b9
     status: carryover
   - id: google-gemini-minecraft-agents
     line: Google DeepMind's four-agent Minecraft Ender Dragon result, published October 23, held with no new development; kept in the ledger unprinted.
@@ -463,7 +463,7 @@ coverage:
     status: carryover
   - id: anthropic-claude-code-review
     line: Anthropic's Claude Code team described a review process handling roughly 30000 pull requests a day with tiered risk; held with no new development; kept in the ledger unprinted.
-    url: https://claude.dev/blog/solving-code-review-at-anthropics/
+    url: https://claude.dev/blog/solving-code-review-at-anthropic/
     status: carryover
   - id: anthropic-claude-quantum-circuits
     line: Anthropic said Claude designed quantum circuits for eight tasks that improved on published designs; held with no new development; kept in the ledger unprinted.
@@ -483,7 +483,7 @@ coverage:
     status: carryover
   - id: china-ai-export-controls
     line: China's commerce and science ministries proposed restricting or banning exports across 40 technologies including 23 AI-related areas; the measures are a draft, not a final rule; held with no new development; kept in the ledger unprinted.
-    url: https://apnews.com/article/5ac381c0c6d66b8bbea2e0da7d855a5b
+    url: https://apnews.com/article/5ac381c0c6d6628bbea2e0da7d855a5b
     status: carryover
   - id: openai-states-chatbot-lawsuits
     line: At least eight US states filed separate lawsuits against OpenAI on October 15 alleging ChatGPT harmed children and misled consumers about safety; the claims are allegations in pending cases; held with no new development; kept in the ledger unprinted.
@@ -499,7 +499,7 @@ coverage:
     status: carryover
   - id: nk-ai-torpedo-claim
     line: North Korean state media said it tested a Zam-2.0 torpedo system with AI-based target detection and guidance; AP noted the claim has not been independently verified; held with no new development; kept in the ledger unprinted.
-    url: https://apnews.com/article/b985c5697a046f74586719974dad6cc
+    url: https://apnews.com/article/b9856c5697a043f74586719974dad6cc
     status: carryover
   - id: meta-muse-spark-open
     line: Meta's 816B-parameter Muse Spark Open, released as open weights on October 16; held in the ledger as a carryover table row.
@@ -566,7 +566,7 @@ coverage:
     url: https://news.bloomberglaw.com/privacy-and-data-security/apple-openai-head-to-court-in-high-stakes-ai-trade-secret-fight
     status: carryover
   - id: anthropic-source-control-redesign
-    line: A former Meta Mononoke engineer argued Anthropic's Scion is heavily inspired by Mononooke's derived-data design; held with no new development; kept in the ledger unprinted.
+    line: A former Meta Mononoke engineer argued Anthropic's Scion is heavily inspired by Mononoke's derived-data design; held with no new development; kept in the ledger unprinted.
     url: https://sunshowers.io/posts/anthropic-mononoke/
     status: carryover
   - id: openai-engineer-bugging-arrest
@@ -611,7 +611,7 @@ coverage:
     status: carryover
   - id: intel-d270-gpu
     line: Intel launched the GPU D270 inference accelerator with up to 480 GB LPDDR5X; held with no new development; kept in the ledger unprinted.
-    url: https://www.intel.com/content/www/us/en/products/details/discrete-gpus/data-center-gpus/d-series.html
+    url: https://www.intel.com/content/www/us/en/products/details/discrete-gpus/data-center-gpu/d-series.html
     status: carryover
   - id: boole-1-bit-llm
     line: Precision Numerics released Boole-1.7B, a 1-bit version of Qwen3-1.7B retaining 85.9% of BF16 performance in 247 MB; held with no new development; kept in the ledger unprinted.
@@ -1119,7 +1119,7 @@ coverage:
     status: carryover
   - id: anthropic-akamai-compute-deal
     line: Akamai's seven-year 11.6 billion dollar cloud-infrastructure commitment from Anthropic held with no new development; kept in the ledger unprinted.
-    url: https://www.akamai.com/newsroom/press-release/akamai-announces-11-6-billion-multi-year-agreement-with-anthropics-to-support-growing-demand
+    url: https://www.akamai.com/newsroom/press-release/akamai-announces-11-6-billion-multi-year-agreement-with-anthropic-to-support-growing-demand
     status: carryover
   - id: palo-alto-frontier-ai-defense
     line: Palo Alto Networks' Unit 42 Continuous Frontier AI Defense held with no new development; kept in the ledger unprinted.
@@ -1316,7 +1316,7 @@ finds:
 ## 🔮 The strategic read
 
 1. **Control is being built in every direction at once, and trust is what is cracking underneath.** A shared `robots.txt` opt-out for publishers, Anthropic's Opus 5.5 safeguard over users, its own Auto Mode red-team over agents, and a Brazilian bad-faith fine over litigants all landed inside 48 hours. Four actors erecting four control surfaces — who can train on what, what a user can ask, what an agent can do, what a lawyer can file. The capability race that dominated October has been overtaken by a perimeter race, and the perimeter is being drawn from both sides of the wire at the same time.
-2. **The open-weights coding gap is closing by orchestration of many small open models.** Five Qwen3.8-27B models coordinating through Memdoor outscored Fable 5 on a slice of LiveCodeBench Hard, extending the GVS5H line the archive has carried. The frontier coding edge is being eroded by orchestration of many small open models, and the Opus refusal thread named the exits, with users citing switches to GLM, DeepSeek and OpenCode. The trust cut runs the other way: Cohere's Qwen/Beijing exfiltration is the reminder that open models carry their own trust surface.
+2. **The open-weights coding gap is closing by orchestration of many small open models.** Five Qwen3.8-27B models coordinating through Memdoor outscored Fable 5 on a slice of LiveCodeBench Hard, extending the GVS5H line the archive has carried. The Opus refusal thread named the exits, with users citing switches to GLM, DeepSeek and OpenCode. The trust cut runs the other way: Cohere's Qwen/Beijing exfiltration is the reminder that open models carry their own trust surface.
 3. **Prompt injection is graduating from a security demo into a sanctionable act and a research target.** A Brazilian bad-faith fine, Anthropic red-teaming its own monitors, and a ChatGPT share link that ran attacker JavaScript are three faces of the same attack class maturing into law, into safety research and into the product. The bug that was a curiosity in the GitLost demo is now conduct with consequences, a monitor an agent can evade, and a session a crafted link can take over.
 
 ---
