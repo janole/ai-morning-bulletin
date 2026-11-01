@@ -131,7 +131,7 @@ Opus 5 becoming Anthropic's recommended model for complex agentic coding — and
 - **OneCLI — an OSS credential gateway that keeps secrets out of AI agents** ([GitHub](https://github.com/onecli/onecli) · [HN](https://news.ycombinator.com/item?id=49023427)) — the "secrets shouldn't reach the model" security thread gets a shipping tool, pairing with the Week of Sandbox Escapes and the GitLost prompt-injection class from prior windows.
 - **DeepSQL — a self-hostable DBA agent for Postgres and MySQL** ([site](https://deepsql.ai/)) — the vertical-agent pattern extending into database operations.
 - **The agent-orchestration / MCP long tail keeps filling**: a monorepo template where agents can safely build apps, Setoku (self-hosted knowledge server for agents), Mwe-MCP (agent memory that knows who may know what), drskill ("brew doctor for Skills and MCP loadouts"), ContextSpy (context-usage profiler for tools/agents/MCPs). The category is saturating; none individually load-bearing this cycle.
-- **Gemini API change:** temperature, `top_p`, and `top_k` are deprecated and ignored on the latest Gemini models ([Google](https://ai.google.dev/gemini-api/docs/latest-models)) — a quiet developer-facing change worth noting for anyone scripting Gemini.
+- **Gemini API change:** temperature, `top_p`, and `top_k` are deprecated and ignored on the latest Gemini models ([Google](https://ai.google.dev/gemini-api/docs/latest-model)) — a quiet developer-facing change worth noting for anyone scripting Gemini.
 
 ---
 
