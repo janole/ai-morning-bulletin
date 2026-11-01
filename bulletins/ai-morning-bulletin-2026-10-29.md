@@ -387,7 +387,7 @@ coverage:
     status: carryover
   - id: china-ai-export-controls
     line: China's commerce and science ministries proposed restricting or banning exports across 40 technologies including 23 AI-related areas; the measures are a draft, not a final rule; held with no new development; kept in the ledger unprinted.
-    url: https://apnews.com/article/5ac381c0c6d6628bbe2a2e0da7d855a5b
+    url: https://apnews.com/article/5ac381c0c6d6628bbea2e0da7d855a5b
     status: carryover
   - id: openai-states-chatbot-lawsuits
     line: At least eight US states filed separate lawsuits against OpenAI on October 15 alleging ChatGPT harmed children and misled consumers about safety; the claims are allegations in pending cases; held with no new development; kept in the ledger unprinted.
