@@ -18,9 +18,9 @@ For documentation-only changes, do not run the full gate by default.
 
 **The gate says nothing about an edition.** `pnpm run doctor` is the one that reads
 `bulletins/`: measured budgets, ledger integrity against the editions before it (including
-an id the previous ledger held and this one dropped), one claim
-restated across the summary layers, a carryover still printed past its third strike **or
-retired while it still holds a pending date**, em dashes chained past the pair that is a
+an id the previous ledger held and this one dropped, and a carried URL that came back a
+character or two off), one claim restated across the summary layers, a carryover still
+printed past its third strike **or retired while it still holds a pending date**, em dashes chained past the pair that is a
 parenthesis, "not X, but Y" past its cap, an HN engagement count anywhere in the edition
 (an error in the frontmatter and the ledger, a warning in the body) or a lone HN link where
 the story has an artifact, a line opening with two list markers (`- - `), the

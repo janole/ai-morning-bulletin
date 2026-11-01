@@ -1421,6 +1421,78 @@ export function checkLedgerRetention(coverage, previous, date)
     return [finding("error", "retention", `${dropped.length} id${dropped.length === 1 ? "" : "s"} from ${previous.date}'s ledger dropped (${shown}${more}): a retired story keeps its entry as an unprinted carryover, or it reads as new when it moves again`)];
 }
 
+/** How far apart two strings are, in single-character insertions, deletions and substitutions. */
+export function editDistance(a, b)
+{
+    let row = Array.from({ length: b.length + 1 }, (_, index) => index);
+
+    for (let i = 1; i <= a.length; i++)
+    {
+        const next = [i];
+
+        for (let j = 1; j <= b.length; j++)
+        {
+            next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+
+        row = next;
+    }
+
+    return row[b.length];
+}
+
+/** The most characters a carried URL may differ by and still be read as a slip, not a replacement. */
+const DRIFT_DISTANCE = 3;
+
+/**
+ * A carried ledger URL that came back a character or two off the previous edition's.
+ *
+ * A run carries the whole ledger forward by retyping it, and past about 280 carried ids
+ * it started making copying slips: none in the 38 editions before 2026-10-29, then 1, 1, 3
+ * and 5 a day, all one or two characters (`anthropic` → `anthropics`, a transposed hex
+ * digit in an AP article id). The provenance check did flag them, but as "no tool result
+ * mentions" a token, and on 2026-11-01 the run read that as a doctor quirk, compared the
+ * strings by eye, found them "byte-identical" and shipped all seven. This names the value
+ * to restore. Every deliberate URL change in the archive is at least six characters, and a
+ * close one is still allowed when this run's tools returned it verbatim or an earlier
+ * ledger held it for the same id, which is a restore.
+ *
+ * @param {(url: string) => boolean} [evidenced] whether this run's tool results hold the URL verbatim
+ */
+export function checkLedgerDrift(coverage, history, date, evidenced = () => false)
+{
+    const earlier = history.filter((entry) => entry.date < date && entry.ids.length > 0);
+    const previous = earlier.at(-1);
+
+    if (previous === undefined)
+    {
+        return [];
+    }
+
+    const out = [];
+
+    for (const entry of Array.isArray(coverage) ? coverage : [])
+    {
+        const was = previous.urls.get(entry?.id);
+
+        if (typeof was !== "string" || typeof entry.url !== "string" || was === entry.url)
+        {
+            continue;
+        }
+
+        const distance = editDistance(was, entry.url);
+
+        if (distance > DRIFT_DISTANCE || evidenced(entry.url) || earlier.some((edition) => edition.urls.get(entry.id) === entry.url))
+        {
+            continue;
+        }
+
+        out.push({ ...finding("error", "drift", `\`${entry.id}\` url is ${distance} character${distance === 1 ? "" : "s"} off ${previous.date}'s ledger — restore ${was} (now ${entry.url}), wherever the edition prints it: a carried URL is copied, never retyped`), url: entry.url });
+    }
+
+    return out;
+}
+
 /** Read every edition's ledger, so an edition can be checked against the ones before it. */
 function readHistory(entries)
 {
@@ -1552,8 +1624,12 @@ function checkEdition(date, file, history)
     }
 
     const inherited = inheritedLedgerUrls(meta.coverage, history, date, body);
+    const results = transcriptsFor(date).map((text) => toolResults(text, date));
+    const drift = checkLedgerDrift(meta.coverage, history, date, (url) => results.some((text) => text.includes(url)));
+    const drifted = new Set(drift.map((entry) => entry.url));
 
     return [
+        ...drift,
         ...checkFrontMatter(meta, date),
         ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date), printedIds(meta.coverage, body), new Set(pendingCarryovers(meta.coverage, date).keys())),
         ...checkLedgerRetention(meta.coverage, history.filter((entry) => entry.date < date && entry.ids.length > 0).at(-1), date),
@@ -1565,7 +1641,9 @@ function checkEdition(date, file, history)
         ...checkEmDashes(body),
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),
-        ...checkProvenance(collectUrls(source).filter((url) => !inherited.has(url)), date),
+        /* A drifted URL already has an error that names the value to restore; the
+           provenance error for the same URL only says what is missing, which misled. */
+        ...checkProvenance(collectUrls(source).filter((url) => !inherited.has(url) && !drifted.has(url)), date),
         ...checkJournal(readIfPresent(path.join(REVIEWS, `${date}.md`)), date),
     ];
 }

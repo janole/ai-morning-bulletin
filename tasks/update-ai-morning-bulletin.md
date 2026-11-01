@@ -696,6 +696,18 @@ under a fresh id as the weekend's news. `doctor` now reports any id from the pre
 ledger that is missing here as a `retention` error. **Copy yesterday's whole ledger forward,
 then edit it.**
 
+**A carried `url` is copied character for character, never retyped from memory.** Change
+one only when the story has a new primary source this run's tools returned. With some 300
+carried ids, retyping is where links break: none of the 38 editions before 2026-10-29 had
+a carried URL slip, then four editions in a row had 1, 1, 3 and 5, every one a character
+or two off (`anthropic` → `anthropics`, `data-center-gpu` → `-gpus`, a swapped hex digit in
+an AP article id). Each is a dead link on the published page. On 2026-11-01 the run
+compared the strings by eye, called them "byte-identical" to yesterday's, wrote them off as
+a doctor quirk and shipped all seven. You cannot see a swapped hex digit. Trust `doctor`
+here, not your own reading. It reports these as `drift` errors and names the URL to
+restore. Patch in the value from that message, copied, in the ledger and anywhere the body
+prints the same link. A drift error is never a quirk.
+
 | key | meaning |
 | --- | ------- |
 | `id` | Stable kebab-case slug for the *story*, not the article — `openai-astra-law`, not `openai-launches-astra-for-law-today`. **Reuse the previous edition's id** when continuing a story; that match is the whole mechanism. |

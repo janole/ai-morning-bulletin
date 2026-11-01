@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -96,6 +96,52 @@ describe("checkFrontMatter", () =>
         const broken = valid({ coverage: [{ ...entry, status: "new" }, { ...entry, status: "ongoing" }] });
 
         expect(at(checkFrontMatter(broken, "2026-09-20"), "error", "coverage")).toHaveLength(2);
+    });
+});
+
+describe("checkLedgerDrift", () =>
+{
+    const right = "https://apnews.com/article/5ac381c0c6d6628bbea2e0da7d855a5b";
+    const slip = "https://apnews.com/article/5ac381c0c6d66b8bbea2e0da7d855a5b";
+    const edition = (date: string, url: string) => ({ date, ids: ["china-ai-export-controls"], urls: new Map([["china-ai-export-controls", url]]) });
+    const carried = (url: string) => [{ id: "china-ai-export-controls", status: "carryover", url }];
+
+    it("errors on a carried URL a character or two off yesterday's, naming the value to restore", () =>
+    {
+        const findings = checkLedgerDrift(carried(slip), [edition("2026-10-31", right)], "2026-11-01");
+
+        expect(at(findings, "error", "drift")).toHaveLength(1);
+        expect(findings[0]?.message).toContain(`restore ${right}`);
+    });
+
+    it("passes a URL copied unchanged", () =>
+    {
+        expect(checkLedgerDrift(carried(right), [edition("2026-10-31", right)], "2026-11-01")).toEqual([]);
+    });
+
+    it("passes a replacement source, which is never a near miss", () =>
+    {
+        expect(checkLedgerDrift(carried("https://www.reuters.com/technology/export-controls"), [edition("2026-10-31", right)], "2026-11-01")).toEqual([]);
+    });
+
+    it("passes a close URL this run's tools returned verbatim — a version bump is not a slip", () =>
+    {
+        expect(checkLedgerDrift(carried(slip), [edition("2026-10-31", right)], "2026-11-01", (url) => url === slip)).toEqual([]);
+    });
+
+    it("passes a restore to what an earlier ledger held for the same id", () =>
+    {
+        expect(checkLedgerDrift(carried(right), [edition("2026-10-28", right), edition("2026-10-29", slip)], "2026-10-30")).toEqual([]);
+    });
+});
+
+describe("editDistance", () =>
+{
+    it("counts single-character edits", () =>
+    {
+        expect(editDistance("anthropic", "anthropics")).toBe(1);
+        expect(editDistance("data-center-gpu", "data-center-gpu")).toBe(0);
+        expect(editDistance("kitten", "sitting")).toBe(3);
     });
 });
 
