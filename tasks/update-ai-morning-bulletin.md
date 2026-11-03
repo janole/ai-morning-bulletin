@@ -63,21 +63,23 @@ story. Before drafting, classify every candidate story against the previous edit
 
 ### Retiring a carryover
 
-**A carryover stops being printed long before it stops being remembered.** The ledger and
-the page have different readers: `coverage` is tomorrow's classifier and costs a line of
-YAML, 🔁 Still developing is a person at 6am and costs their attention. So a story leaves
-the page on its own schedule and **keeps its `coverage` entry either way** — that is what
-lets it come back as ESCALATING months later with its serial intact.
+**A carryover stops being printed long before it stops being remembered.** The memory and
+the page have different readers: the story index (`pnpm run ledger`) is tomorrow's
+classifier and costs you nothing, 🔁 Still developing is a person at 6am and costs their
+attention. So a story leaves the page on its own schedule, and **leaving the page means
+leaving `coverage` too**: the index derives every story from every edition that ever
+recorded it, which is what lets it come back as ESCALATING months later with its serial
+intact.
 
 Two limits, and the tighter one wins:
 
 - **Third strike.** A story that is CARRYOVER in three consecutive editions has stopped
-  developing. From the third, keep the id in `coverage` with a `carryover` status and
-  **stop printing it**. If it produces a new primary fact later it is ESCALATING again and
-  returns to the page on its own merit.
+  developing. From the third, **stop printing it** and leave it out of `coverage`. If it
+  produces a new primary fact later it is ESCALATING again, under the id the index holds,
+  and returns to the page on its own merit.
 - **Six bullets.** 🔁 Still developing prints **at most six** — the ones with something at
   stake this week: a date, a hearing, a promised release, a pending response. The rest
-  stay in the ledger unprinted.
+  stay in the index, unprinted and out of `coverage`.
 
 The test is the sentence you are about to write. "No new filings", "stayed in focus", "no
 new figure", "awaited delivery" — a bullet whose content is *that nothing happened* is not
@@ -91,13 +93,13 @@ print *less*, so the safe reading of this section is to print nothing — which 
 one of them nine days out. An over-long section is visible; the bullet that was never
 printed is not.
 
-- **A pending date keeps a story on the page.** A CARRYOVER whose ledger `line` names a
+- **A pending date keeps a story on the page.** A CARRYOVER whose latest `line` names a
   day-precision date still ahead — a release, a hearing, a summit, a deadline — is printed
   regardless of its streak, because the date is the thing at stake. It leaves the page
   when the date passes or the story resolves, not on a count.
-- **Within 30 days.** A date further out is scheduled, not pending: keep the entry with a
-  `line` that still names the date, stop printing it, and it comes back on its own once the
-  date is inside the window. `openai-cursor-model-access` was printed for a November 12
+- **Within 30 days.** A date further out is scheduled, not pending: give its last ledger
+  entry a `line` that still names the date, stop printing it, and it comes back on its own
+  once the date is inside the window — the index shows it in full with the date flagged. `openai-cursor-model-access` was printed for a November 12
   date from its first carryover, five editions running, a month before anything was at
   stake.
 - **A day, not a period.** A bare year is a plan, not a commitment: "doubling output in
@@ -110,14 +112,23 @@ printed is not.
 **The TL;DR is delta-first:** a story covered in a previous edition earns a TL;DR bullet
 only when it is ESCALATING.
 
-**Classify from `coverage`, not from prose.** Previous editions carry a structured
-`coverage` list (see the frontmatter contract). Read the last three editions' `coverage`
-and match candidates by `id`: an id you do not find is NEW; an id you find with a new
-primary fact is ESCALATING; an id you find with nothing new is CARRYOVER. That is a set
-comparison, not a reading-comprehension exercise, and it is the reason the field exists.
+**Classify from the story index, not from prose.** `pnpm run ledger -- --before=YYYY-MM-DD`
+(today's date) prints every story any edition's `coverage` has recorded, one entry per `id`
+with its latest `line` and `url`. Match candidates by `id`: an id you do not find is NEW; an
+id you find with a new primary fact is ESCALATING; an id you find with nothing new is
+CARRYOVER. That is a set comparison, not a reading-comprehension exercise, and it is the
+reason the field exists.
 
-Editions written before `coverage` existed have none. Fall back to reading their
-`description` prose for those, and do not backfill them from here.
+The index prints two tiers. Stories that moved in the last week, sit in yesterday's ledger,
+or hold a date inside the 30-day window come in full. The rest of the archive is one row
+each, an `id` and the date it last moved, which is enough to recognise a story and not
+enough to write about it. **Before reusing a dormant id, look it up:**
+`pnpm run ledger -- --search=<word>` or `--id=<id>` prints it in full. A candidate that
+looks new is worth one search too: `doctor` fails an id marked `new` that any earlier
+edition recorded, and it cannot catch the same story under a fresh id.
+
+Editions written before `coverage` existed have none, and the index starts on 2026-09-19.
+For a story older than that, `grep` the archive's prose, and do not backfill it from here.
 
 ## Approval / unattended execution
 
@@ -152,6 +163,7 @@ stalling it. What it grants, and the whole of it:
 | --- | --- |
 | `fs_read`, `fs_ls`, `bash(grep *)`, `bash(wc *)` | reading and searching the repo — past editions, the reference, this contract. There is no `grep` *tool*; grep is a shell command |
 | `fs_write(bulletins/*)`, `fs_patch(bulletins/*)` | writing today's edition, and only that |
+| `bash(pnpm run ledger*)` | the story index you classify against |
 | `bash(pnpm run doctor*)`, `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
 | `bash(pnpm run evidence*)`, `bash(pnpm run proofread*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
 | `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks and the proofread journal, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
@@ -183,7 +195,7 @@ drifted from its policy, not an invitation to work around it: say so in the run 
 | Web — coding       | `web_search`                                                                          | Tool changelogs/releases (Claude Code, Codex CLI, Cursor)                              |
 | Web — apps         | `web_search`                                                                          | Product launches the HN crowd misses (e.g. Meta, Google)                               |
 | Format reference   | `fs_read` on `bulletins/ai-morning-bulletin-2026-07-08.md`                            | The canonical example to match in structure & voice — kept beside yours for this      |
-| Coverage ledger    | `fs_read` on `bulletins/ai-morning-bulletin-<yesterday>.md` + the `coverage` frontmatter of the 2 editions before | NEW / ESCALATING / CARRYOVER classification                                      |
+| Story index        | `pnpm run ledger -- --before=<today>`, plus `fs_read` on yesterday's edition         | NEW / ESCALATING / CARRYOVER classification                                      |
 | Today's date       | session current-date context (avoid shell)                                            | Filename + header date                                                                 |
 
 **Time window.** Search HN with `created_at_i` > (now − 7 days), but **prioritize today /
@@ -593,8 +605,9 @@ finds:
 ```
 
 The last entry is the one to copy: `huawei-peerium` got a single 🔁 Still developing
-bullet, not a section, and it is in the ledger anyway. That is what keeps its id alive for
-tomorrow.
+bullet, not a section, and it is in the ledger anyway. A carryover the page prints is a
+story this edition covered. One it does not print is not in the ledger at all; the story
+index keeps it.
 
 ### `title` — the archive's spine
 
@@ -669,10 +682,11 @@ kebab-case. **These are rendered on the bulletin page.**
 one only for a genuinely new topic, never a synonym of an existing one — a tag that appears
 once is noise, and the value is entirely in matching across days.
 
-### `coverage` — the ledger the next edition reads
+### `coverage` — what this edition covered
 
-The structured record of what this edition actually covered, and the single input to
-tomorrow's NEW/ESCALATING/CARRYOVER classification.
+The structured record of what this edition actually covered. Every edition's ledger
+together is the bulletin's memory: `pnpm run ledger` folds them into the story index that
+tomorrow's NEW/ESCALATING/CARRYOVER classification reads.
 
 **8-12 entries for the stories that got real treatment** — roughly the TL;DR set plus
 anything with its own section — **plus one entry for every carryover id the edition prints
@@ -684,33 +698,30 @@ That is not hypothetical. The 2026-09-20 edition filled the ledger to 12 with it
 escalating stories, then carried `california-ai-kill-switch-order` as a Still-developing
 bullet and the GPT-6 Astra cipher dispute as a models-table row with neither id in
 `coverage`. Tomorrow those two read as NEW and get re-explained from the top — the exact
-failure this field exists to prevent, caused by the cap rather than by inattention. The cap
-is there to stop the ledger becoming a second edition; it was never meant to ration ids.
+failure this field exists to prevent, caused by the cap rather than by inattention.
 
-**The reverse does not hold: the ledger may carry what the page does not.** A story retired
-under **Retiring a carryover** keeps its entry here, unprinted, with a `line` that says
-where it stands. Dropping the id instead would save one line of YAML and cost the serial —
-the story would read NEW the next time it moves. That happened: 2026-10-05 dropped 91 ids,
-and the next morning the Pentagon–Anthropic dispute, which had run since February, came back
-under a fresh id as the weekend's news. `doctor` now reports any id from the previous
-ledger that is missing here as a `retention` error. **Copy yesterday's whole ledger forward,
-then edit it.**
+**And nothing else. Do not copy yesterday's ledger forward.** A story this edition did not
+print is not in its `coverage`; the index remembers it from the editions that did. From
+2026-10-05 to 2026-11-03 the rule was the opposite, every ledger carrying every story ever
+covered so that tomorrow could still find the id, and the copy grew by about ten entries a
+day. Past about 280 the run began retyping carried URLs a character off (1, 1, 3 and 5 a
+day, each a dead link); at 323, on 2026-11-02, it ran out of context before writing
+anything; at 333, on 2026-11-03, it stopped 61 entries short. The memory is now derived,
+because a list copied by hand every morning only gets longer. `doctor` warns when a
+ledger passes 24 entries.
 
-**A carried `url` is copied character for character, never retyped from memory.** Change
-one only when the story has a new primary source this run's tools returned. With some 300
-carried ids, retyping is where links break: none of the 38 editions before 2026-10-29 had
-a carried URL slip, then four editions in a row had 1, 1, 3 and 5, every one a character
-or two off (`anthropic` → `anthropics`, `data-center-gpu` → `-gpus`, a swapped hex digit in
-an AP article id). Each is a dead link on the published page. On 2026-11-01 the run
-compared the strings by eye, called them "byte-identical" to yesterday's, wrote them off as
-a doctor quirk and shipped all seven. You cannot see a swapped hex digit. Trust `doctor`
-here, not your own reading. It reports these as `drift` errors and names the URL to
-restore. Patch in the value from that message, copied, in the ledger and anywhere the body
-prints the same link. A drift error is never a quirk.
+**A carryover's `url` is copied from the index output, character for character, never
+retyped from memory.** Change one only when the story has a new primary source this run's
+tools returned. You cannot see a swapped hex digit, so trust `doctor` here, not your own
+reading: on 2026-11-01 the run compared seven mangled URLs by eye, called them
+"byte-identical" and shipped them. `doctor` reports a URL a character or two off the last
+ledger that held the id as a `drift` error and names the value to restore. Patch it in,
+copied, in the ledger and anywhere the body prints the same link. A drift error is never a
+quirk.
 
 | key | meaning |
 | --- | ------- |
-| `id` | Stable kebab-case slug for the *story*, not the article — `openai-astra-law`, not `openai-launches-astra-for-law-today`. **Reuse the previous edition's id** when continuing a story; that match is the whole mechanism. |
+| `id` | Stable kebab-case slug for the *story*, not the article — `openai-astra-law`, not `openai-launches-astra-for-law-today`. **Reuse the id the index holds** when continuing a story; that match is the whole mechanism. |
 | `line` | One factual sentence. No opinion, no hedging prose, no links, no engagement counts (Sourcing rule 8). |
 | `url` | The primary source, copied verbatim from a tool result: the artifact, not its HN item. |
 | `status` | `new`, `escalating`, or `carryover` — as classified for *this* edition. |
@@ -767,12 +778,13 @@ one.
    queries from step 4**. If web_search fails, note it and proceed HN-only.
    Collect **finds** as you go: `hackernews_top({ list: "show" })` and the posts and repos
    the threads point at (see **Finds**).
-6. **Read the example + the coverage ledger.** `fs_read` on
+6. **Read the example + the story index.** `fs_read` on
    `bulletins/ai-morning-bulletin-2026-07-08.md` to calibrate structure, voice and
-   commentary style (the style canon — do not restyle against newer editions). Then read
-   yesterday's edition in full plus the **`coverage` frontmatter of the two editions
-   before**, and classify every candidate story NEW / ESCALATING / CARRYOVER by matching
-   `id` (see Continuity).
+   commentary style (the style canon — do not restyle against newer editions). Then run
+   `pnpm run ledger -- --before=YYYY-MM-DD` with today's date, read yesterday's edition for
+   what the page said, and classify every candidate story NEW / ESCALATING / CARRYOVER by
+   matching `id` (see Continuity). Yesterday's own ledger is already in the index; an
+   edition from before 2026-11-04 carries some 300 lines of it that you need not read.
 
    Every edition has two forms and they are not equivalent. Prefer the source,
    `bulletins/ai-morning-bulletin-<date>.md`, which is what was actually written. The
@@ -812,7 +824,8 @@ one.
      reconsidering. And none of them may be in today's 🚀 New apps & services.
    - **Ledger completeness:** does every id this edition prints — including every 🔁 Still
      developing bullet and every "(carryover)" table row — appear in `coverage`? Those
-     entries sit *above* the 8-12, so there is never a reason to drop one.
+     entries sit *above* the 8-12, so there is never a reason to drop one. And the reverse:
+     a story the page does not print has no entry.
 10. **Write.** `fs_write` to `bulletins/ai-morning-bulletin-YYYY-MM-DD.md` — that exact
     relative path — with the full frontmatter contract.
 11. **Check it.** `pnpm run doctor -- --only=YYYY-MM-DD`. It measures every budget, reads

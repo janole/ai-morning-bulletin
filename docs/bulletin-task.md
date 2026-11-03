@@ -90,6 +90,48 @@ The same doctrine now appears at two levels, and both arrived by breaking it fir
 When adding anything, name its single consumer. If it has two, it will be written for the
 machine and the reader will get the leftovers.
 
+## Derive what can be derived
+
+**A model should never be asked to copy what a script can compute.** The `coverage` ledger
+broke this for six weeks, and the failure looked like a model getting worse when it was a
+task getting bigger.
+
+The ledger began as what it says: the 8-12 stories an edition covered, which tomorrow's run
+matched candidates against. On 2026-10-05 a run dropped 91 ids, and the next morning a
+months-old story came back as the weekend's news under a fresh id. The fix was a rule —
+every ledger carries every story ever covered, and `doctor` fails a dropped id — which
+fixed the memory by making the run retype it. The ledger then grew by about ten entries a
+day with nothing that would ever shrink it:
+
+| Edition | Entries | File |
+| --- | --- | --- |
+| 2026-10-01 | 90 | 50 KB |
+| 2026-10-16 | 199 | 77 KB |
+| 2026-10-28 | 279 | 107 KB |
+| 2026-11-03 | 333 | 134 KB |
+
+Past about 280 the run began retyping carried URLs a character off, then ran out of context
+before writing on 2026-11-02, then stopped 61 entries short on 2026-11-03. Two of every
+three entries said only "kept in the ledger unprinted".
+
+Every edition's ledger was already in `bulletins/`. So from 2026-11-04 the memory is the
+**story index**, `scripts/story-index.mjs`, which folds every ledger into one entry per id;
+`pnpm run ledger` prints it for the run, and `doctor` builds the same thing for its checks.
+The edition's `coverage` is back to what that edition covered. The continuity check that
+matters — an id marked `new` that any earlier edition recorded — always read the whole
+archive and still does. Retention stops applying at the cut-over, drift compares against the
+last ledger that held the id, and the pending-date floor reads retired stories from the
+index. Every one of those is gated on the date, so `doctor --all` judges the archive exactly
+as it did before.
+
+**The index is generated on every call, never committed.** It is a pure function of files
+that are already committed, so a stored copy could only ever be the same or stale. Its
+output reaching the run as a tool result is also what lets a printed carryover's URL pass the
+transcript check without being typed from memory.
+
+The test for the next field like this: if its content on day N is mostly its content on day
+N-1, it is state, and state belongs to a script.
+
 ## The second reader
 
 Step 5 above leaves the uncountable half of a rule to the run itself, and the run grades it

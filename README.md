@@ -17,6 +17,7 @@ pnpm run import  # compile bulletins/ into content/
 pnpm run dev     # http://localhost:3000
 pnpm run ok      # build + typecheck + lint + test
 pnpm run doctor  # check the newest edition (--only= / --since= / --all)
+pnpm run ledger -- --before=<date>  # the story index the bulletin run classifies against (--search= / --id=)
 pnpm run doctor:articles  # check every article (--only=<slug>)
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
@@ -25,7 +26,7 @@ pnpm run snapshot:benchmarks  # refresh data/snapshots/terminal-bench.json
 ```
 
 `ok` checks the code; `doctor` checks an edition — measured frontmatter budgets, the
-continuity ledger against the editions before it, the output format, and every URL against
+continuity ledger against the story index of every edition before it, the output format, and every URL against
 the transcript of the run that wrote it, which is what catches a citation that came from
 no tool result.
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -133,6 +133,15 @@ describe("checkLedgerDrift", () =>
     {
         expect(checkLedgerDrift(carried(right), [edition("2026-10-28", right), edition("2026-10-29", slip)], "2026-10-30")).toEqual([]);
     });
+
+    it("compares against the last edition that held the id, which need not be yesterday", () =>
+    {
+        const yesterday = { date: "2026-11-04", ids: ["something-else"], urls: new Map([["something-else", "https://example.com/x"]]) };
+        const findings = checkLedgerDrift(carried(slip), [edition("2026-10-31", right), yesterday], "2026-11-05");
+
+        expect(at(findings, "error", "drift")).toHaveLength(1);
+        expect(findings[0]?.message).toContain("2026-10-31's ledger");
+    });
 });
 
 describe("editDistance", () =>
@@ -172,6 +181,56 @@ describe("checkLedgerRetention", () =>
     {
         expect(checkLedgerRetention([], previous, "2026-09-21")).toEqual([]);
         expect(checkLedgerRetention([], undefined, "2026-10-05")).toEqual([]);
+    });
+
+    it("stops applying once the story index is the memory", () =>
+    {
+        expect(checkLedgerRetention([], { date: "2026-11-03", ids: ["anthropic-pentagon-dispute"] }, "2026-11-04")).toEqual([]);
+    });
+});
+
+describe("carryoverCandidates", () =>
+{
+    const history = [
+        { coverage: [{ id: "openai-cursor-model-access", line: "Access ends November 12.", status: "new", url: "https://example.com/a" }], date: "2026-11-01" },
+        { coverage: [{ id: "printed-today", line: "Old line.", status: "new", url: "https://example.com/b" }], date: "2026-11-02" },
+    ];
+    const ledger = [{ id: "printed-today", line: "Today's line.", status: "carryover", url: "https://example.com/b" }];
+
+    it("adds every story the index remembers and the ledger leaves out, as a carryover", () =>
+    {
+        const candidates = carryoverCandidates(ledger, history, "2026-11-04");
+
+        expect(candidates.map((entry) => [entry.id, entry.status, entry.line])).toEqual([
+            ["printed-today", "carryover", "Today's line."],
+            ["openai-cursor-model-access", "carryover", "Access ends November 12."],
+        ]);
+    });
+
+    it("feeds the pending check a dated story no ledger carries any more", () =>
+    {
+        expect(at(checkDatedCarryovers(carryoverCandidates([], history, "2026-11-04"), "", "2026-11-04"), "warn", "pending")).toHaveLength(1);
+    });
+
+    it("is the ledger alone before the cut-over, when the ledger held everything", () =>
+    {
+        expect(carryoverCandidates(ledger, history, "2026-11-03")).toEqual(ledger);
+    });
+});
+
+describe("checkLedgerSize", () =>
+{
+    const ledger = (count: number) => Array.from({ length: count }, (_, index) => ({ id: `story-${index}` }));
+
+    it("warns when a ledger goes back to carrying every story forward", () =>
+    {
+        expect(at(checkLedgerSize(ledger(25), "2026-11-04"), "warn", "ledger")).toHaveLength(1);
+    });
+
+    it("passes a ledger of what one edition covered, and every ledger before the cut-over", () =>
+    {
+        expect(checkLedgerSize(ledger(20), "2026-11-04")).toEqual([]);
+        expect(checkLedgerSize(ledger(333), "2026-11-03")).toEqual([]);
     });
 });
 

@@ -31,7 +31,8 @@
         "snapshot:models": "node scripts/snapshot-models.mjs",
         "start": "next start",
         "test": "vitest run --passWithNoTests",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "ledger": "node scripts/ledger.mjs"
     },
     "dependencies": {
         "next": "16.1.6",

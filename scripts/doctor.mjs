@@ -29,6 +29,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 
+import { LEDGER_INDEX_SINCE, storyIndex } from "./story-index.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "bulletins");
 const SESSIONS = path.join(ROOT, ".sessions");
@@ -762,6 +764,53 @@ export function checkDatedCarryovers(coverage, body, date)
             finding("warn", "pending", `\`${id}\` is carryover with ${phrase} pending in ${days} day${days === 1 ? "" : "s"} and is not printed — a dated commitment is what 🔁 Still developing is for`));
 }
 
+/**
+ * The stories `checkDatedCarryovers` weighs: this edition's ledger, plus every story the index
+ * remembers that the ledger leaves out, as the carryover it would be today.
+ *
+ * Before the cut-over the ledger already held every story ever covered. After it, a retired
+ * story is in no ledger but the index, and a dated commitment in its last line is exactly
+ * what the floor under **Retiring a carryover** exists to keep on the page.
+ */
+export function carryoverCandidates(coverage, history, date)
+{
+    const ledger = Array.isArray(coverage) ? coverage : [];
+
+    if (date < LEDGER_INDEX_SINCE)
+    {
+        return ledger;
+    }
+
+    const listed = new Set(ledger.map((entry) => entry?.id));
+    const remembered = [...storyIndex(history.filter((edition) => edition.date < date)).values()]
+        .filter((story) => !listed.has(story.id))
+        .map((story) => ({ id: story.id, line: story.line, status: "carryover", url: story.url }));
+
+    return [...ledger, ...remembered];
+}
+
+/** The most entries a ledger of what one edition covered plausibly needs: 12 treated, plus printed carryovers. */
+const LEDGER_CAP = 24;
+
+/**
+ * A ledger that went back to carrying every story forward.
+ *
+ * From the cut-over the index is the memory, so an edition's ledger is the 8-12 stories it
+ * treated plus the carryovers it printed. A long one is the old habit returning, and the
+ * old habit is what made the run retype three hundred entries every morning.
+ */
+export function checkLedgerSize(coverage, date)
+{
+    const count = Array.isArray(coverage) ? coverage.length : 0;
+
+    if (date < LEDGER_INDEX_SINCE || count <= LEDGER_CAP)
+    {
+        return [];
+    }
+
+    return [finding("warn", "ledger", `${count} entries — \`coverage\` lists what this edition covered; a story it did not print is remembered by \`pnpm run ledger\`, not carried`)];
+}
+
 /** Carryover ids whose ledger line names a day-precision date within the horizon. */
 export function pendingCarryovers(coverage, date)
 {
@@ -1390,7 +1439,7 @@ export function inheritedLedgerUrls(coverage, history, date, body)
 const RETENTION_SINCE = "2026-09-22";
 
 /**
- * Every id in the previous edition's ledger must still be in this one.
+ * Every id in the previous edition's ledger must still be in this one — until 2026-11-04.
  *
  * A story leaves the page on a count and stays in the ledger indefinitely. That is what
  * lets it return as `escalating` under the same id. On 2026-10-05 a run dropped 91 ids.
@@ -1402,7 +1451,9 @@ const RETENTION_SINCE = "2026-09-22";
  */
 export function checkLedgerRetention(coverage, previous, date)
 {
-    if (previous === undefined || date < RETENTION_SINCE)
+    /* From the cut-over the memory is the story index, derived from every edition, and a
+       ledger lists only what its edition covered. Dropping an id is the point. */
+    if (previous === undefined || date < RETENTION_SINCE || date >= LEDGER_INDEX_SINCE)
     {
         return [];
     }
@@ -1445,7 +1496,7 @@ export function editDistance(a, b)
 const DRIFT_DISTANCE = 3;
 
 /**
- * A carried ledger URL that came back a character or two off the previous edition's.
+ * A carried ledger URL that came back a character or two off the last edition that held it.
  *
  * A run carries the whole ledger forward by retyping it, and past about 280 carried ids
  * it started making copying slips: none in the 38 editions before 2026-10-29, then 1, 1, 3
@@ -1462,18 +1513,14 @@ const DRIFT_DISTANCE = 3;
 export function checkLedgerDrift(coverage, history, date, evidenced = () => false)
 {
     const earlier = history.filter((entry) => entry.date < date && entry.ids.length > 0);
-    const previous = earlier.at(-1);
-
-    if (previous === undefined)
-    {
-        return [];
-    }
-
     const out = [];
 
     for (const entry of Array.isArray(coverage) ? coverage : [])
     {
-        const was = previous.urls.get(entry?.id);
+        /* The latest edition that recorded the id, not simply the latest edition: since the
+           ledger stopped carrying every story, yesterday may not hold it. */
+        const previous = [...earlier].reverse().find((edition) => edition.urls.has(entry?.id));
+        const was = previous?.urls.get(entry?.id);
 
         if (typeof was !== "string" || typeof entry.url !== "string" || was === entry.url)
         {
@@ -1507,6 +1554,7 @@ function readHistory(entries)
 
         history.push({
             date,
+            coverage: ledger,
             ids: ledger.map((entry) => entry.id),
             statuses: new Map(ledger.map((entry) => [entry.id, entry.status])),
             urls: new Map(ledger.map((entry) => [entry.id, entry.url])),
@@ -1633,7 +1681,8 @@ function checkEdition(date, file, history)
         ...checkFrontMatter(meta, date),
         ...checkLedgerHistory(meta.coverage, historyBefore(history, date), ledgerCovers(history, date), carryoverStreaks(history, date), printedIds(meta.coverage, body), new Set(pendingCarryovers(meta.coverage, date).keys())),
         ...checkLedgerRetention(meta.coverage, history.filter((entry) => entry.date < date && entry.ids.length > 0).at(-1), date),
-        ...checkDatedCarryovers(meta.coverage, body, date),
+        ...checkDatedCarryovers(carryoverCandidates(meta.coverage, history, date), body, date),
+        ...checkLedgerSize(meta.coverage, date),
         ...checkBody(body, date, true),
         ...checkEngagement(meta, body),
         ...checkArtifactLinks(meta, body),

@@ -178,7 +178,10 @@ established *by work on public material*, not handed over. Four kinds of work pr
 Each uses something only this site holds, or something only this run will bother to do:
 
 - **The archive as a record.** Every edition since 2026-07-08 is in `bulletins/`, dated;
-  the structured `coverage` ledger exists from 2026-09-19. Count across them: every agent
+  the structured `coverage` ledger exists from 2026-09-19, and `pnpm run ledger` folds it
+  into one entry per story (`--search=<word>` finds one). An id's appearances measure
+  nothing from 2026-09-22 to 2026-11-03, when every ledger carried every story ever
+  covered; from 2026-11-04 a ledger lists only what its edition printed. Count across them: every agent
   incident and the gap between when it happened and when it was disclosed; every launch
   reported as planned and whether it shipped; every outlet's scoop and whether it held. A
   pattern across three months of editions is invisible to an outlet that covered each

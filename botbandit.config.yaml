@@ -180,6 +180,7 @@ extensions:
             # own output and one that can only hope. `doctor` is the important one: it
             # measures what the run's own checklist used to assert, and a model grading
             # its own homework in the context that wrote it passes itself.
+            - { match: bash(pnpm run ledger*), action: allow }
             - { match: bash(pnpm run doctor*), action: allow }
             - { match: bash(pnpm run evidence*), action: allow }
             # The proofread task's first step: whether to start, resume or stop. Read-only.

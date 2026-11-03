@@ -17,9 +17,10 @@ pnpm run ok  # => build + typecheck + lint:fix + test
 For documentation-only changes, do not run the full gate by default.
 
 **The gate says nothing about an edition.** `pnpm run doctor` is the one that reads
-`bulletins/`: measured budgets, ledger integrity against the editions before it (including
-an id the previous ledger held and this one dropped, and a carried URL that came back a
-character or two off), one claim restated across the summary layers, a carryover still
+`bulletins/`: measured budgets, ledger integrity against the editions before it (an id
+marked new that any earlier edition recorded, a carried URL that came back a character or
+two off the last ledger that held it, and, for editions up to 2026-11-03, an id the previous
+ledger held and this one dropped), one claim restated across the summary layers, a carryover still
 printed past its third strike **or retired while it still holds a pending date**, em dashes chained past the pair that is a
 parenthesis, "not X, but Y" past its cap, an HN engagement count anywhere in the edition
 (an error in the frontmatter and the ledger, a warning in the body) or a lone HN link where
@@ -347,6 +348,13 @@ shell wraps it, not which design they use.
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
+- `scripts/ledger.mjs` — `pnpm run ledger -- --before=<date>`: prints the story index, every
+  `coverage` id the archive has recorded folded into one entry per story, which the bulletin
+  run classifies against. `scripts/story-index.mjs` is its pure half, shared with `doctor`.
+  **The index is the memory, not the frontmatter:** from 2026-11-04 an edition's `coverage`
+  lists only what it covered. Until 2026-11-03 every ledger carried every story ever covered,
+  copied forward by hand each morning, and at 333 entries the run began to truncate it. Do not
+  bring the copy back. See `docs/bulletin-task.md`.
 - `scripts/run-task.mjs` — `pnpm run bulletin:run` / `bulletin:proofread`: runs a task under
   the root `botbandit.config.yaml` whatever the caller's environment, and fails unless the
   run's transcript landed in `.sessions/`. See **Known traps**.
