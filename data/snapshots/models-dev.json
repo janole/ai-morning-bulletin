@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-02",
-  "fetched": "2026-11-02T12:18:37.196Z",
+  "date": "2026-11-03",
+  "fetched": "2026-11-03T11:53:47.494Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -11163,6 +11163,33 @@
           }
         },
         {
+          "id": "pulse-alpha-free",
+          "name": "Pulse Alpha Free",
+          "release_date": "2026-11-02",
+          "last_updated": "2026-11-02",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
           "id": "qwen3-coder",
           "name": "Qwen3 Coder",
           "family": "qwen",
@@ -12166,31 +12193,6 @@
           "canonical_model_id": "xai/grok-imagine-image",
           "release_date": "2026-01-28",
           "last_updated": "2026-01-28",
-          "open_weights": false,
-          "reasoning": false,
-          "tool_call": false,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "image"
-            ]
-          },
-          "limit": {
-            "context": 16000,
-            "output": 0
-          }
-        },
-        {
-          "id": "grok-imagine-image-quality",
-          "name": "Grok Imagine Image Quality",
-          "family": "grok",
-          "canonical_model_id": "xai/grok-imagine-image-quality",
-          "status": "deprecated",
-          "release_date": "2026-04-03",
-          "last_updated": "2026-04-03",
           "open_weights": false,
           "reasoning": false,
           "tool_call": false,
