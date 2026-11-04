@@ -3,7 +3,7 @@ title: "AI Morning Bulletin — 2026-11-04"
 headline: Astra's Weight-Edit Claim Contested; Postman Silently Installs Agent Plugins
 teaser: >-
   A frontier model's claim to have directly edited a second model met a fast rebuttal from
-  interpretability researchers, and a laptop run showed an open model can do the same. The same day,
+  interpretability researchers, and a laptop run showed an open model can interpret weights too. The same day,
   Postman was caught silently installing its coding-agent plugins during an upgrade, testing the
   consent boundary of the agent stack. The shared question is who verifies what AI did to AI.
 description: >-
@@ -87,7 +87,7 @@ finds:
 
 - **Postman Desktop silently installed its Claude Code and OpenAI Codex plugins during an existing-user upgrade**, adding an MCP connection, a startup hook and a trusted Codex hook without a clear opt-in; Postman's head of product says the company will make opt-in clearer ([GitHub issue](https://github.com/postmanlabs/postman-app-support/issues/14370)).
 - **The "Astra reads and writes weights" claim is misleading, per a rebuttal from NLP researcher Matthew Honnibal**: the MATH-500 jump is an established steering-vector fix for a reasoning loop, not a new capability ([honnibal.dev](https://honnibal.dev/blog/astra-read-write-misleading)).
-- **Simon Willison showed Qwen 3.8 27B running on a laptop can do the same, responding to the same post** ([simonwillison.net](https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/)).
+- **Simon Willison showed Qwen 3.8 27B running on a laptop can interpret another model's weights too, responding to the same post** ([simonwillison.net](https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/)).
 - **Figma is training its own Figma-fluent editing model** on its native design format, reporting typical tasks about 20 percent faster and agent work undone 60 percent less often ([Figma](https://www.figma.com/blog/training-a-figma-fluent-editing-model/)).
 - **Alibaba Cloud's CTO reportedly told an Amsterdam event that Qwen 4 is coming next week**, per attendee accounts, with no official date announced ([Emergent](https://emergent.sh/news/alibaba-teases-qwen4-lineup-apsara-due-next)).
 - **Claude Code 2.1.317 shipped with email-send checks and a cost-report API**, and GitHub Copilot reportedly retires Opus 5 and GPT-5.6 Terra on November 16, per a coding-tools roundup ([roundup](https://oday-bakkour.com/blog/series/ai-coding-news)).
@@ -173,7 +173,7 @@ The thread's response was a rapid migration conversation. Commenters named Bruno
 ### Coding-tool notes
 
 - **Claude Code 2.1.317** shipped with email-send checks and a cost-report API, per a coding-tools roundup ([roundup](https://oday-bakkour.com/blog/series/ai-coding-news)). The email-send check is a guardrail worth noting alongside the Postman hook story: a coding agent asking before it emails is the consent step Postman's installer skipped.
-- **GitHub Copilot reportedly retires Opus 5 and GPT-5.6 Terra on November 16**, per the same roundup ([roundup](https://oday-bakkour.com/blog/series/ai-coding-news)). A dated retirement eight days out; watch whether it lands and what replaces the two models in Copilot's lineup.
+- **GitHub Copilot reportedly retires Opus 5 and GPT-5.6 Terra on November 16**, per the same roundup ([roundup](https://oday-bakkour.com/blog/series/ai-coding-news)). A dated retirement twelve days out; watch whether it lands and what replaces the two models in Copilot's lineup.
 
 ---
 
