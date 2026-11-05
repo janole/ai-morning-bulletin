@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-04",
-  "fetched": "2026-11-04T12:04:14.268Z",
+  "date": "2026-11-05",
+  "fetched": "2026-11-05T12:15:41.954Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -11812,6 +11812,36 @@
             "output": 0,
             "cache_read": 0,
             "cache_write": 0
+          }
+        },
+        {
+          "id": "hy4",
+          "name": "Hy4",
+          "family": "Hy",
+          "canonical_model_id": "tencent/hy4",
+          "release_date": "2026-11-04",
+          "last_updated": "2026-11-04",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "input": 983010,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.834,
+            "output": 2.501,
+            "cache_read": 0.042
           }
         },
         {
