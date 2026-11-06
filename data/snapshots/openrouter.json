@@ -1,8 +1,8 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
   "endpoints_source": "https://openrouter.ai/api/v1/models/<slug>/endpoints",
-  "date": "2026-11-05",
-  "fetched": "2026-11-05T12:15:41.954Z",
+  "date": "2026-11-06",
+  "fetched": "2026-11-06T12:02:29.822Z",
   "models": [
     {
       "id": "~anthropic/claude-fable-latest",
@@ -185,9 +185,9 @@
       "max_completion_tokens": 393216,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000927",
+        "prompt": "0.0000000999",
         "completion": "0.000008",
-        "input_cache_read": "0.0000000927"
+        "input_cache_read": "0.0000000999"
       },
       "benchmarks": null
     },
@@ -311,9 +311,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000001824",
-        "completion": "0.0000093388",
-        "input_cache_read": "0.00000018"
+        "prompt": "0.0000001624",
+        "completion": "0.0000101522",
+        "input_cache_read": "0.00000016"
       },
       "benchmarks": null
     },
@@ -590,9 +590,9 @@
       "max_completion_tokens": 131072,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000285",
+        "prompt": "0.0000000284",
         "completion": "0.0000000923",
-        "input_cache_read": "0.0000000285"
+        "input_cache_read": "0.0000000284"
       },
       "benchmarks": null
     },
@@ -7886,11 +7886,11 @@
           "text"
         ]
       },
-      "max_completion_tokens": 16000,
+      "max_completion_tokens": 16384,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000002574",
-        "completion": "0.0000010287"
+        "prompt": "0.00000032",
+        "completion": "0.00000089"
       },
       "benchmarks": {
         "design_arena": [
@@ -8773,20 +8773,6 @@
       },
       "endpoints": [
         {
-          "provider_name": "Alibaba",
-          "tag": "alibaba/fp8/us-east-1",
-          "quantization": "fp8",
-          "context_length": 1000000,
-          "max_completion_tokens": 393216,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.0000003",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          }
-        },
-        {
           "provider_name": "AtlasCloud",
           "tag": "atlas-cloud/fp4",
           "quantization": "fp4",
@@ -9329,6 +9315,20 @@
           }
         },
         {
+          "provider_name": "Nebius",
+          "tag": "nebius/fp8",
+          "quantization": "fp8",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000014",
+            "completion": "0.00000028",
+            "input_cache_read": "0.00000001",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "Novita",
           "tag": "novita/fp8",
           "quantization": "fp8",
@@ -9530,12 +9530,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 262144,
+      "max_completion_tokens": 943717,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000002156",
-        "completion": "0.0000006468",
-        "input_cache_read": "0.00000000686"
+        "prompt": "0.00000044",
+        "completion": "0.00000132",
+        "input_cache_read": "0.000000014"
       },
       "benchmarks": {
         "design_arena": [],
@@ -9593,12 +9593,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 393216,
+      "max_completion_tokens": 384000,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000016",
-        "completion": "0.0000032",
-        "input_cache_read": "0.000000135"
+        "prompt": "0.00000095526",
+        "completion": "0.00000191052",
+        "input_cache_read": "0.000000079605"
       },
       "benchmarks": {
         "design_arena": [
@@ -9850,7 +9850,7 @@
           "tools": true,
           "pricing": {
             "prompt": "0.000001",
-            "completion": "0.000003135",
+            "completion": "0.0000015",
             "input_cache_read": "0.000000135",
             "discount": 0
           }
@@ -9905,9 +9905,9 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.000000103",
-        "completion": "0.00000411",
-        "input_cache_read": "0.000000098"
+        "prompt": "0.0000001165",
+        "completion": "0.00000466",
+        "input_cache_read": "0.000000111"
       },
       "benchmarks": {
         "design_arena": [],
@@ -10186,20 +10186,6 @@
           }
         },
         {
-          "provider_name": "Ionstream",
-          "tag": "ionstream",
-          "quantization": "unknown",
-          "context_length": 1048576,
-          "max_completion_tokens": 943718,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.00000037",
-            "completion": "0.00000293",
-            "input_cache_read": "0.000000088",
-            "discount": 0
-          }
-        },
-        {
           "provider_name": "Nebius",
           "tag": "nebius/fp8",
           "quantization": "fp8",
@@ -10277,9 +10263,9 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000927",
+            "prompt": "0.0000000999",
             "completion": "0.000008",
-            "input_cache_read": "0.0000000927",
+            "input_cache_read": "0.0000000999",
             "discount": 0
           }
         },
@@ -10389,9 +10375,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000103",
-            "completion": "0.00000411",
-            "input_cache_read": "0.000000098",
+            "prompt": "0.0000001165",
+            "completion": "0.00000466",
+            "input_cache_read": "0.000000111",
             "discount": 0
           }
         }
@@ -10418,8 +10404,8 @@
       "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.000000045",
-        "completion": "0.0000005",
+        "prompt": "0.000000051",
+        "completion": "0.000000567",
         "input_cache_read": "0.000000018"
       },
       "benchmarks": null,
@@ -10432,24 +10418,24 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000033",
-            "completion": "0.00000132",
-            "input_cache_read": "0.000000033",
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000015",
             "discount": 0,
             "overrides": [
               {
                 "utc_start": 0,
                 "utc_end": 1400,
-                "prompt": "0.00000033",
-                "completion": "0.00000132",
-                "input_cache_read": "0.000000033"
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000015"
               },
               {
                 "utc_start": 1400,
                 "utc_end": 0,
-                "prompt": "0.000000165",
-                "completion": "0.00000066",
-                "input_cache_read": "0.0000000165"
+                "prompt": "0.000000075",
+                "completion": "0.0000003",
+                "input_cache_read": "0.0000000075"
               }
             ]
           }
@@ -10797,9 +10783,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000001",
-            "completion": "0.0000005",
-            "input_cache_read": "0.000000005",
+            "prompt": "0.0000000175",
+            "completion": "0.0000004",
+            "input_cache_read": "0.000000004",
             "discount": 0
           }
         },
@@ -10965,8 +10951,8 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000045",
-            "completion": "0.0000005",
+            "prompt": "0.000000051",
+            "completion": "0.000000567",
             "input_cache_read": "0.000000018",
             "discount": 0
           }
@@ -11160,24 +11146,24 @@
           "max_completion_tokens": 393216,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000033",
-            "completion": "0.00000132",
-            "input_cache_read": "0.000000033",
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000015",
             "discount": 0,
             "overrides": [
               {
                 "utc_start": 0,
                 "utc_end": 1400,
-                "prompt": "0.00000033",
-                "completion": "0.00000132",
-                "input_cache_read": "0.000000033"
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000015"
               },
               {
                 "utc_start": 1400,
                 "utc_end": 0,
-                "prompt": "0.000000165",
-                "completion": "0.00000066",
-                "input_cache_read": "0.0000000165"
+                "prompt": "0.000000075",
+                "completion": "0.0000003",
+                "input_cache_read": "0.0000000075"
               }
             ]
           }
@@ -11221,6 +11207,20 @@
             "prompt": "0.0000003",
             "completion": "0.0000012",
             "input_cache_read": "0.000000007",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "BaseTen",
+          "tag": "baseten/fast",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 262144,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000006",
+            "completion": "0.0000024",
+            "input_cache_read": "0.000000014",
             "discount": 0
           }
         },
@@ -11282,8 +11282,8 @@
         },
         {
           "provider_name": "Decart",
-          "tag": "decart/fp4",
-          "quantization": "fp4",
+          "tag": "decart/fp8",
+          "quantization": "fp8",
           "context_length": 1048576,
           "max_completion_tokens": 262144,
           "tools": true,
@@ -11677,9 +11677,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000001",
-            "completion": "0.0000005",
-            "input_cache_read": "0.000000005",
+            "prompt": "0.0000000175",
+            "completion": "0.0000004",
+            "input_cache_read": "0.000000004",
             "discount": 0
           }
         },
@@ -11740,6 +11740,20 @@
           }
         },
         {
+          "provider_name": "PrimaLabs",
+          "tag": "primalabs",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.0000009",
+            "completion": "0.0000036",
+            "input_cache_read": "0.000000018",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "PrimeIntellect",
           "tag": "primeintellect",
           "quantization": "unknown",
@@ -11747,7 +11761,7 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000156",
+            "prompt": "0.0000001092",
             "completion": "0.0000012",
             "input_cache_read": "0.000000006",
             "discount": 0
@@ -11803,9 +11817,9 @@
           "max_completion_tokens": 384000,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000101",
-            "completion": "0.00000015",
-            "input_cache_read": "0.000000006735",
+            "prompt": "0.0000001515",
+            "completion": "0.000000225",
+            "input_cache_read": "0.0000000101025",
             "discount": 0
           }
         },
@@ -11859,10 +11873,10 @@
           "max_completion_tokens": 384000,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000012",
-            "completion": "0.00000048",
-            "input_cache_read": "0.0000000024",
-            "discount": 0.6
+            "prompt": "0.000000111",
+            "completion": "0.000000444",
+            "input_cache_read": "0.00000000222",
+            "discount": 0.63
           }
         },
         {
@@ -11901,7 +11915,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000013",
+            "prompt": "0.00000016",
             "completion": "0.0000005",
             "input_cache_read": "0.000000008",
             "discount": 0
@@ -17437,6 +17451,96 @@
       ]
     },
     {
+      "id": "google/gemini-omni-1.1-flash",
+      "canonical_slug": "google/gemini-omni-1.1-flash-20260911",
+      "name": "Google: Gemini Omni 1.1 Flash",
+      "created": 1793825668,
+      "hugging_face_id": null,
+      "context_length": 131072,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "modalities": {
+        "in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "out": [
+          "text",
+          "video"
+        ]
+      },
+      "max_completion_tokens": 65536,
+      "tools": false,
+      "pricing": {
+        "prompt": "0.0000015",
+        "completion": "0.000009",
+        "web_search": "0.014"
+      },
+      "benchmarks": null,
+      "endpoints": [
+        {
+          "provider_name": "Google AI Studio",
+          "tag": "google-ai-studio",
+          "quantization": "unknown",
+          "context_length": 131072,
+          "max_completion_tokens": 65536,
+          "tools": false,
+          "pricing": {
+            "prompt": "0.0000015",
+            "completion": "0.000009",
+            "web_search": "0.014",
+            "discount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-omni-1.2-flash",
+      "canonical_slug": "google/gemini-omni-1.2-flash-20261105",
+      "name": "Google: Gemini Omni 1.2 Flash",
+      "created": 1793898961,
+      "hugging_face_id": null,
+      "context_length": 131072,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "modalities": {
+        "in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "out": [
+          "text",
+          "video"
+        ]
+      },
+      "max_completion_tokens": 65536,
+      "tools": false,
+      "pricing": {
+        "prompt": "0.0000015",
+        "completion": "0.000009",
+        "web_search": "0.014"
+      },
+      "benchmarks": null,
+      "endpoints": [
+        {
+          "provider_name": "Google AI Studio",
+          "tag": "google-ai-studio",
+          "quantization": "unknown",
+          "context_length": 131072,
+          "max_completion_tokens": 65536,
+          "tools": false,
+          "pricing": {
+            "prompt": "0.0000015",
+            "completion": "0.000009",
+            "web_search": "0.014",
+            "discount": 0
+          }
+        }
+      ]
+    },
+    {
       "id": "google/gemma-2-27b-it",
       "canonical_slug": "google/gemma-2-27b-it",
       "name": "Google: Gemma 2 27B",
@@ -17736,12 +17840,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 32768,
+      "max_completion_tokens": 235929,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000003",
-        "completion": "0.000000089",
-        "input_cache_read": "0.000000015"
+        "prompt": "0.00000009",
+        "completion": "0.0000003",
+        "input_cache_read": "0.00000005"
       },
       "benchmarks": {
         "design_arena": [],
@@ -17925,9 +18029,9 @@
           "max_completion_tokens": 32768,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000003",
-            "completion": "0.000000089",
-            "input_cache_read": "0.000000015",
+            "prompt": "0.000000023",
+            "completion": "0.00000007",
+            "input_cache_read": "0.000000012",
             "discount": 0
           }
         },
@@ -18140,6 +18244,20 @@
           }
         },
         {
+          "provider_name": "DekaLLM",
+          "tag": "dekallm",
+          "quantization": "unknown",
+          "context_length": 262144,
+          "max_completion_tokens": 235929,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000014",
+            "completion": "0.0000004",
+            "input_cache_read": "0.00000005",
+            "discount": 0
+          }
+        },
+        {
           "provider_name": "Friendli",
           "tag": "friendli",
           "quantization": "unknown",
@@ -18243,9 +18361,9 @@
           "max_completion_tokens": 16384,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000142",
-            "completion": "0.000000238",
-            "input_cache_read": "0.000000071",
+            "prompt": "0.000000084",
+            "completion": "0.000000141",
+            "input_cache_read": "0.000000042",
             "discount": 0
           }
         },
@@ -19135,7 +19253,7 @@
       "hugging_face_id": "meta-llama/Llama-3.2-1B-Instruct",
       "context_length": 60000,
       "knowledge_cutoff": "2023-12-31",
-      "expiration_date": null,
+      "expiration_date": "2026-11-15",
       "modalities": {
         "in": [
           "text"
@@ -19175,7 +19293,7 @@
       "hugging_face_id": "meta-llama/Llama-3.2-3B-Instruct",
       "context_length": 131072,
       "knowledge_cutoff": "2023-12-31",
-      "expiration_date": null,
+      "expiration_date": "2026-11-15",
       "modalities": {
         "in": [
           "text"
@@ -19237,12 +19355,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 128000,
+      "max_completion_tokens": 32768,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000002",
-        "completion": "0.00000052",
-        "input_cache_read": "0.0000001"
+        "prompt": "0.00000059",
+        "completion": "0.00000079",
+        "input_cache_read": "0.000000295"
       },
       "benchmarks": {
         "design_arena": [],
@@ -20727,47 +20845,6 @@
       "benchmarks": null
     },
     {
-      "id": "minimax/minimax-01",
-      "canonical_slug": "minimax/minimax-01",
-      "name": "MiniMax: MiniMax-01",
-      "created": 1736915462,
-      "hugging_face_id": "MiniMaxAI/MiniMax-Text-01",
-      "context_length": 1000192,
-      "knowledge_cutoff": "2024-03-31",
-      "expiration_date": "2026-11-05",
-      "modalities": {
-        "in": [
-          "text",
-          "image"
-        ],
-        "out": [
-          "text"
-        ]
-      },
-      "max_completion_tokens": 900172,
-      "tools": false,
-      "pricing": {
-        "prompt": "0.0000002",
-        "completion": "0.0000011"
-      },
-      "benchmarks": null,
-      "endpoints": [
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax",
-          "quantization": "unknown",
-          "context_length": 1000192,
-          "max_completion_tokens": 900172,
-          "tools": false,
-          "pricing": {
-            "prompt": "0.0000002",
-            "completion": "0.0000011",
-            "discount": 0
-          }
-        }
-      ]
-    },
-    {
       "id": "minimax/minimax-m1",
       "canonical_slug": "minimax/minimax-m1",
       "name": "MiniMax: MiniMax M1",
@@ -20793,19 +20870,6 @@
       "benchmarks": null,
       "endpoints": [
         {
-          "provider_name": "Minimax",
-          "tag": "minimax",
-          "quantization": "unknown",
-          "context_length": 1000000,
-          "max_completion_tokens": 40000,
-          "tools": false,
-          "pricing": {
-            "prompt": "0.0000004",
-            "completion": "0.0000022",
-            "discount": 0
-          }
-        },
-        {
           "provider_name": "Novita",
           "tag": "novita/bf16",
           "quantization": "bf16",
@@ -20815,248 +20879,6 @@
           "pricing": {
             "prompt": "0.00000055",
             "completion": "0.0000022",
-            "discount": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "minimax/minimax-m2",
-      "canonical_slug": "minimax/minimax-m2",
-      "name": "MiniMax: MiniMax M2",
-      "created": 1761252093,
-      "hugging_face_id": "MiniMaxAI/MiniMax-M2",
-      "context_length": 204800,
-      "knowledge_cutoff": null,
-      "expiration_date": "2026-11-05",
-      "modalities": {
-        "in": [
-          "text"
-        ],
-        "out": [
-          "text"
-        ]
-      },
-      "max_completion_tokens": 131072,
-      "tools": true,
-      "pricing": {
-        "prompt": "0.000000255",
-        "completion": "0.00000102"
-      },
-      "benchmarks": {
-        "design_arena": [
-          {
-            "arena": "models",
-            "category": "3d",
-            "elo": 1095,
-            "win_rate": 48.3,
-            "rank": 92
-          },
-          {
-            "arena": "models",
-            "category": "codecategories",
-            "elo": 1133,
-            "win_rate": 48.1,
-            "rank": 99
-          },
-          {
-            "arena": "models",
-            "category": "dataviz",
-            "elo": 1140,
-            "win_rate": 50,
-            "rank": 87
-          },
-          {
-            "arena": "models",
-            "category": "gamedev",
-            "elo": 1118,
-            "win_rate": 48.1,
-            "rank": 91
-          },
-          {
-            "arena": "models",
-            "category": "svg",
-            "elo": 1096,
-            "win_rate": 55.3,
-            "rank": 66
-          },
-          {
-            "arena": "models",
-            "category": "uicomponent",
-            "elo": 1131,
-            "win_rate": 49.2,
-            "rank": 89
-          },
-          {
-            "arena": "models",
-            "category": "website",
-            "elo": 1141,
-            "win_rate": 48,
-            "rank": 99
-          }
-        ]
-      },
-      "endpoints": [
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax/fp8",
-          "quantization": "fp8",
-          "context_length": 204800,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.000000255",
-            "completion": "0.00000102",
-            "discount": 0.15
-          }
-        }
-      ]
-    },
-    {
-      "id": "minimax/minimax-m2-her",
-      "canonical_slug": "minimax/minimax-m2-her-20260123",
-      "name": "MiniMax: MiniMax M2-her",
-      "created": 1769177239,
-      "hugging_face_id": "",
-      "context_length": 65536,
-      "knowledge_cutoff": null,
-      "expiration_date": "2026-11-05",
-      "modalities": {
-        "in": [
-          "text"
-        ],
-        "out": [
-          "text"
-        ]
-      },
-      "max_completion_tokens": 2048,
-      "tools": false,
-      "pricing": {
-        "prompt": "0.0000003",
-        "completion": "0.0000012",
-        "input_cache_read": "0.00000003"
-      },
-      "benchmarks": null,
-      "endpoints": [
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax",
-          "quantization": "unknown",
-          "context_length": 65536,
-          "max_completion_tokens": 2048,
-          "tools": false,
-          "pricing": {
-            "prompt": "0.0000003",
-            "completion": "0.0000012",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "minimax/minimax-m2.1",
-      "canonical_slug": "minimax/minimax-m2.1",
-      "name": "MiniMax: MiniMax M2.1",
-      "created": 1766454997,
-      "hugging_face_id": "MiniMaxAI/MiniMax-M2.1",
-      "context_length": 204800,
-      "knowledge_cutoff": null,
-      "expiration_date": "2026-11-05",
-      "modalities": {
-        "in": [
-          "text"
-        ],
-        "out": [
-          "text"
-        ]
-      },
-      "max_completion_tokens": 131072,
-      "tools": true,
-      "pricing": {
-        "prompt": "0.0000003",
-        "completion": "0.0000012",
-        "input_cache_read": "0.00000003"
-      },
-      "benchmarks": {
-        "design_arena": [
-          {
-            "arena": "models",
-            "category": "3d",
-            "elo": 1162,
-            "win_rate": 57.5,
-            "rank": 65
-          },
-          {
-            "arena": "models",
-            "category": "codecategories",
-            "elo": 1188,
-            "win_rate": 55.3,
-            "rank": 64
-          },
-          {
-            "arena": "models",
-            "category": "dataviz",
-            "elo": 1206,
-            "win_rate": 57,
-            "rank": 57
-          },
-          {
-            "arena": "models",
-            "category": "gamedev",
-            "elo": 1134,
-            "win_rate": 50.4,
-            "rank": 85
-          },
-          {
-            "arena": "models",
-            "category": "svg",
-            "elo": 1128,
-            "win_rate": 55.4,
-            "rank": 59
-          },
-          {
-            "arena": "models",
-            "category": "uicomponent",
-            "elo": 1218,
-            "win_rate": 60.9,
-            "rank": 54
-          },
-          {
-            "arena": "models",
-            "category": "website",
-            "elo": 1201,
-            "win_rate": 55.4,
-            "rank": 64
-          }
-        ]
-      },
-      "endpoints": [
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax",
-          "quantization": "unknown",
-          "context_length": 204800,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000003",
-            "completion": "0.0000012",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          }
-        },
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax/highspeed",
-          "quantization": "unknown",
-          "context_length": 204800,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000003",
-            "completion": "0.0000024",
-            "input_cache_read": "0.00000003",
             "discount": 0
           }
         }
@@ -21183,34 +21005,6 @@
           }
         },
         {
-          "provider_name": "Minimax",
-          "tag": "minimax",
-          "quantization": "unknown",
-          "context_length": 204800,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000003",
-            "completion": "0.0000012",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          }
-        },
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax/highspeed",
-          "quantization": "unknown",
-          "context_length": 204800,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000006",
-            "completion": "0.0000024",
-            "input_cache_read": "0.00000006",
-            "discount": 0
-          }
-        },
-        {
           "provider_name": "Novita",
           "tag": "novita/fp8",
           "quantization": "fp8",
@@ -21262,7 +21056,7 @@
       "hugging_face_id": "MiniMaxAI/MiniMax-M2.7",
       "context_length": 204800,
       "knowledge_cutoff": null,
-      "expiration_date": "2026-11-05",
+      "expiration_date": null,
       "modalities": {
         "in": [
           "text"
@@ -21271,12 +21065,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 131072,
+      "max_completion_tokens": 176947,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000003",
-        "completion": "0.0000012",
-        "input_cache_read": "0.00000006"
+        "prompt": "0.00000021",
+        "completion": "0.00000084",
+        "input_cache_read": "0.000000042"
       },
       "benchmarks": {
         "design_arena": [
@@ -21382,34 +21176,6 @@
           "pricing": {
             "prompt": "0.0000006",
             "completion": "0.0000018",
-            "discount": 0
-          }
-        },
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax",
-          "quantization": "unknown",
-          "context_length": 204800,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000003",
-            "completion": "0.0000012",
-            "input_cache_read": "0.00000006",
-            "discount": 0
-          }
-        },
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax/highspeed",
-          "quantization": "unknown",
-          "context_length": 204800,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000006",
-            "completion": "0.0000024",
-            "input_cache_read": "0.00000006",
             "discount": 0
           }
         },
@@ -21669,19 +21435,6 @@
           }
         },
         {
-          "provider_name": "Mara",
-          "tag": "mara",
-          "quantization": "unknown",
-          "context_length": 1048576,
-          "max_completion_tokens": 943718,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000006",
-            "completion": "0.0000024",
-            "discount": 0
-          }
-        },
-        {
           "provider_name": "Minimax",
           "tag": "minimax",
           "quantization": "unknown",
@@ -21720,6 +21473,20 @@
             "prompt": "0.0000003",
             "completion": "0.0000012",
             "input_cache_read": "0.00000006",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "Parasail",
+          "tag": "parasail/fast",
+          "quantization": "fp8",
+          "context_length": 1048576,
+          "max_completion_tokens": 524288,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.00000045",
+            "completion": "0.0000018",
+            "input_cache_read": "0.00000009",
             "discount": 0
           }
         },
@@ -24597,7 +24364,7 @@
       "pricing": {
         "prompt": "0.0000006",
         "completion": "0.0000035",
-        "input_cache_read": "0.00000015"
+        "input_cache_read": "0.00000016"
       },
       "benchmarks": {
         "design_arena": [
@@ -24787,7 +24554,7 @@
           "pricing": {
             "prompt": "0.0000006",
             "completion": "0.0000035",
-            "input_cache_read": "0.00000015",
+            "input_cache_read": "0.00000016",
             "discount": 0
           }
         },
@@ -25321,9 +25088,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000212",
+            "prompt": "0.000002167",
             "completion": "0.000012",
-            "input_cache_read": "0.000000523",
+            "input_cache_read": "0.000000534",
             "discount": 0
           }
         },
@@ -25392,7 +25159,7 @@
           "tools": true,
           "pricing": {
             "prompt": "0.0000001824",
-            "completion": "0.0000093388",
+            "completion": "0.0000101522",
             "input_cache_read": "0.00000018",
             "discount": 0
           }
@@ -25405,9 +25172,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000346",
-            "completion": "0.000016581",
-            "input_cache_read": "0.000000173",
+            "prompt": "0.000000276",
+            "completion": "0.000013264",
+            "input_cache_read": "0.000000138",
             "discount": 0
           }
         },
@@ -25419,9 +25186,9 @@
           "max_completion_tokens": 943718,
           "tools": false,
           "pricing": {
-            "prompt": "0.000000352",
-            "completion": "0.000016873",
-            "input_cache_read": "0.000000176",
+            "prompt": "0.000000281",
+            "completion": "0.000013498",
+            "input_cache_read": "0.00000014",
             "discount": 0
           }
         },
@@ -25461,9 +25228,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000165",
-            "completion": "0.000022",
-            "input_cache_read": "0.000000164",
+            "prompt": "0.000000152",
+            "completion": "0.000016",
+            "input_cache_read": "0.000000151",
             "discount": 0
           }
         },
@@ -25810,9 +25577,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000002",
+            "prompt": "0.0000018",
             "completion": "0.00001",
-            "input_cache_read": "0.0000002",
+            "input_cache_read": "0.00000018",
             "discount": 0
           }
         },
@@ -26013,9 +25780,23 @@
           }
         },
         {
-          "provider_name": "PrimaLabs",
-          "tag": "primalabs",
+          "provider_name": "Phala",
+          "tag": "phala/us",
           "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.00001",
+            "input_cache_read": "0.0000002",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "PrimaLabs",
+          "tag": "primalabs/mxfp4",
+          "quantization": "mxfp4",
           "context_length": 1048576,
           "max_completion_tokens": 943718,
           "tools": true,
@@ -26034,8 +25815,8 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000003853",
-            "completion": "0.0000079233",
+            "prompt": "0.0000003287",
+            "completion": "0.000008115",
             "input_cache_read": "0.0000002",
             "discount": 0
           }
@@ -26048,9 +25829,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000063",
-            "completion": "0.000030177",
-            "input_cache_read": "0.000000315",
+            "prompt": "0.000000346",
+            "completion": "0.000016581",
+            "input_cache_read": "0.000000173",
             "discount": 0
           }
         },
@@ -26062,9 +25843,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000063",
-            "completion": "0.000030177",
-            "input_cache_read": "0.000000315",
+            "prompt": "0.000000346",
+            "completion": "0.000016581",
+            "input_cache_read": "0.000000173",
             "discount": 0
           }
         },
@@ -26093,6 +25874,20 @@
             "prompt": "0.0000018",
             "completion": "0.000009",
             "input_cache_read": "0.00000018",
+            "discount": 0
+          }
+        },
+        {
+          "provider_name": "Wafer",
+          "tag": "wafer/us",
+          "quantization": "mxfp4",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "tools": true,
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.00001",
+            "input_cache_read": "0.0000002",
             "discount": 0
           }
         }
@@ -26313,12 +26108,11 @@
           "text"
         ]
       },
-      "max_completion_tokens": 262144,
+      "max_completion_tokens": 16384,
       "tools": true,
       "pricing": {
-        "prompt": "0.0000003",
-        "completion": "0.0000024",
-        "input_cache_read": "0.00000015"
+        "prompt": "0.000000075",
+        "completion": "0.0000004"
       },
       "benchmarks": {
         "design_arena": [],
@@ -26531,32 +26325,6 @@
       "pricing": {
         "prompt": "0.0000002",
         "completion": "0.0000002"
-      },
-      "benchmarks": null
-    },
-    {
-      "id": "nvidia/nemotron-3.5-content-safety:free",
-      "canonical_slug": "nvidia/nemotron-3.5-content-safety-20260604",
-      "name": "NVIDIA: Nemotron 3.5 Content Safety (free)",
-      "created": 1780581864,
-      "hugging_face_id": "nvidia/Nemotron-3.5-Content-Safety",
-      "context_length": 128000,
-      "knowledge_cutoff": null,
-      "expiration_date": null,
-      "modalities": {
-        "in": [
-          "text",
-          "image"
-        ],
-        "out": [
-          "text"
-        ]
-      },
-      "max_completion_tokens": 8192,
-      "tools": false,
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
       },
       "benchmarks": null
     },
@@ -36904,9 +36672,9 @@
       "max_completion_tokens": 65536,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000075"
+        "prompt": "0.000000021",
+        "completion": "0.000000077",
+        "input_cache_read": "0.000000019"
       },
       "benchmarks": {
         "design_arena": [
@@ -37165,19 +36933,6 @@
           }
         },
         {
-          "provider_name": "Mara",
-          "tag": "mara",
-          "quantization": "unknown",
-          "context_length": 131072,
-          "max_completion_tokens": 117964,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.00000075",
-            "discount": 0
-          }
-        },
-        {
           "provider_name": "Near AI",
           "tag": "near-ai/fp4",
           "quantization": "fp4",
@@ -37253,9 +37008,9 @@
           "max_completion_tokens": 65536,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000049",
-            "completion": "0.000000182",
-            "input_cache_read": "0.000000044",
+            "prompt": "0.00000002",
+            "completion": "0.000000075",
+            "input_cache_read": "0.000000018",
             "discount": 0
           }
         },
@@ -38074,7 +37829,7 @@
       "id": "openrouter/auto",
       "canonical_slug": "openrouter/auto",
       "name": "Auto Router",
-      "created": 1699401600,
+      "created": 1793885889,
       "hugging_face_id": null,
       "context_length": 2000000,
       "knowledge_cutoff": null,
@@ -38105,6 +37860,36 @@
       "canonical_slug": "openrouter/auto-beta",
       "name": "Auto Router (Beta)",
       "created": 1784311165,
+      "hugging_face_id": null,
+      "context_length": 2000000,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "modalities": {
+        "in": [
+          "text",
+          "image",
+          "audio",
+          "file",
+          "video"
+        ],
+        "out": [
+          "text",
+          "image"
+        ]
+      },
+      "max_completion_tokens": 65536,
+      "tools": true,
+      "pricing": {
+        "prompt": "-1",
+        "completion": "-1"
+      },
+      "benchmarks": null
+    },
+    {
+      "id": "openrouter/auto-code",
+      "canonical_slug": "openrouter/auto-code",
+      "name": "Auto Code",
+      "created": 1793884321,
       "hugging_face_id": null,
       "context_length": 2000000,
       "knowledge_cutoff": null,
@@ -40459,9 +40244,9 @@
           "max_completion_tokens": 40960,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000063",
-            "completion": "0.000000093",
-            "input_cache_read": "0.000000057",
+            "prompt": "0.000000088",
+            "completion": "0.000000129",
+            "input_cache_read": "0.000000079",
             "discount": 0
           }
         },
@@ -40995,9 +40780,9 @@
           "max_completion_tokens": 32768,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000024",
-            "completion": "0.000000219",
-            "input_cache_read": "0.000000021",
+            "prompt": "0.000000011",
+            "completion": "0.000000098",
+            "input_cache_read": "0.00000001",
             "discount": 0
           }
         },
@@ -42162,9 +41947,9 @@
           "max_completion_tokens": 32768,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000003",
-            "completion": "0.000001646",
-            "input_cache_read": "0.000000027",
+            "prompt": "0.000000036",
+            "completion": "0.000001981",
+            "input_cache_read": "0.000000032",
             "discount": 0
           }
         },
@@ -42495,12 +42280,12 @@
           "text"
         ]
       },
-      "max_completion_tokens": 131072,
+      "max_completion_tokens": 943718,
       "tools": true,
       "pricing": {
-        "prompt": "0.00000025",
+        "prompt": "0.0000003",
         "completion": "0.000001",
-        "input_cache_read": "0.00000005"
+        "input_cache_read": "0.00000004"
       },
       "benchmarks": {
         "design_arena": [
@@ -47009,16 +46794,16 @@
           "max_completion_tokens": 945000,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000348",
-            "completion": "0.000000696",
-            "input_cache_read": "0.0000000032",
-            "discount": 0.2
+            "prompt": "0.00000032625",
+            "completion": "0.0000006525",
+            "input_cache_read": "0.000000003",
+            "discount": 0.25
           }
         },
         {
           "provider_name": "PrimaLabs",
-          "tag": "primalabs/fp8",
-          "quantization": "fp8",
+          "tag": "primalabs/mxfp4",
+          "quantization": "mxfp4",
           "context_length": 1048576,
           "max_completion_tokens": 943718,
           "tools": true,
@@ -49231,10 +49016,10 @@
           "max_completion_tokens": 128000,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000061306",
-            "completion": "0.00000192676",
-            "input_cache_read": "0.000000113854",
-            "discount": 0.5621
+            "prompt": "0.00000056",
+            "completion": "0.00000176",
+            "input_cache_read": "0.000000104",
+            "discount": 0.6
           }
         },
         {
@@ -49611,9 +49396,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000062",
-            "completion": "0.00000196",
-            "input_cache_read": "0.00000011",
+            "prompt": "0.00000056",
+            "completion": "0.00000178",
+            "input_cache_read": "0.0000001",
             "discount": 0
           }
         },
@@ -49737,7 +49522,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000012",
+            "prompt": "0.000001",
             "completion": "0.00000308",
             "input_cache_read": "0.00000014",
             "discount": 0
@@ -49824,20 +49609,6 @@
             "prompt": "0.0000014",
             "completion": "0.0000044",
             "input_cache_read": "0.00000026",
-            "discount": 0
-          }
-        },
-        {
-          "provider_name": "ModelRun",
-          "tag": "modelrun/fp4",
-          "quantization": "fp4",
-          "context_length": 1048576,
-          "max_completion_tokens": 524288,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000021",
-            "completion": "0.0000066",
-            "input_cache_read": "0.0000004",
             "discount": 0
           }
         },
@@ -50007,20 +49778,6 @@
             "completion": "0.0000022",
             "input_cache_read": "0.00000013",
             "discount": 0.5
-          }
-        },
-        {
-          "provider_name": "Tenstorrent",
-          "tag": "tenstorrent/fp8",
-          "quantization": "fp8",
-          "context_length": 1044480,
-          "max_completion_tokens": 131072,
-          "tools": true,
-          "pricing": {
-            "prompt": "0.0000006",
-            "completion": "0.0000025",
-            "input_cache_read": "0.0000001",
-            "discount": 0
           }
         },
         {
@@ -50377,7 +50134,7 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.00000015",
+            "prompt": "0.000000175",
             "completion": "0.00000045",
             "input_cache_read": "0.00000004",
             "discount": 0
@@ -50421,7 +50178,7 @@
           "pricing": {
             "prompt": "0.00000014",
             "completion": "0.00000024",
-            "input_cache_read": "0.00000004",
+            "input_cache_read": "0.00000003",
             "discount": 0
           }
         },
@@ -50461,9 +50218,9 @@
           "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.000000062",
+            "prompt": "0.000000109",
             "completion": "0.000000248",
-            "input_cache_read": "0.000000027",
+            "input_cache_read": "0.000000047",
             "discount": 0
           }
         },
@@ -50629,9 +50386,9 @@
           "max_completion_tokens": 131072,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000285",
+            "prompt": "0.0000000284",
             "completion": "0.0000000923",
-            "input_cache_read": "0.0000000285",
+            "input_cache_read": "0.0000000284",
             "discount": 0
           }
         },
@@ -50738,7 +50495,7 @@
           "tag": "wafer/nvfp4",
           "quantization": "nvfp4",
           "context_length": 1048576,
-          "max_completion_tokens": 196608,
+          "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
             "prompt": "0.000000054",
@@ -50752,12 +50509,12 @@
           "tag": "wafer/us",
           "quantization": "nvfp4",
           "context_length": 1048576,
-          "max_completion_tokens": 196608,
+          "max_completion_tokens": 943718,
           "tools": true,
           "pricing": {
-            "prompt": "0.0000000405",
+            "prompt": "0.0000000353",
             "completion": "0.000000184",
-            "input_cache_read": "0.0000000395",
+            "input_cache_read": "0.0000000343",
             "discount": 0
           }
         },
