@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-06",
-  "fetched": "2026-11-06T12:02:29.822Z",
+  "date": "2026-11-07",
+  "fetched": "2026-11-07T11:01:05.537Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -9981,6 +9981,62 @@
           }
         },
         {
+          "id": "iceman-free",
+          "name": "Iceman Free",
+          "release_date": "2026-11-06",
+          "last_updated": "2026-11-06",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
+          "id": "inkling-2-small-free",
+          "name": "Inkling 2 Small Free",
+          "family": "ling",
+          "canonical_model_id": "thinkingmachines/inkling-2-small",
+          "release_date": "2026-11-05",
+          "last_updated": "2026-11-05",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_write": 0
+          }
+        },
+        {
           "id": "kimi-k2",
           "name": "Kimi K2",
           "family": "kimi-k2",
@@ -11194,6 +11250,7 @@
         {
           "id": "pulse-alpha-free",
           "name": "Pulse Alpha Free",
+          "status": "deprecated",
           "release_date": "2026-11-02",
           "last_updated": "2026-11-02",
           "open_weights": false,

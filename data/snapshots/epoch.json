@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-11-06",
-  "fetched": "2026-11-06T12:02:34.412Z",
+  "date": "2026-11-07",
+  "fetched": "2026-11-07T11:01:07.817Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -3416,6 +3416,16 @@
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
+          "model_name": "kimi-k3.1-pro-together",
+          "effort": "max",
+          "model_label": null,
+          "accuracy": 78.25,
+          "margin": 4.8,
+          "listed": "2026-11-06",
+          "released": "2026-10-23",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
           "model_name": "mistral-large-4-0",
           "effort": "high",
           "model_label": null,
@@ -5995,6 +6005,16 @@
           "listed": "2026-07-16",
           "released": "2026-07-16",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FB8MaPUe3EYwUZASsNqE7C9.eval"
+        },
+        {
+          "model_name": "kimi-k3.1-pro-together",
+          "effort": "max",
+          "model_label": null,
+          "accuracy": 94.19,
+          "margin": 2.82,
+          "listed": "2026-11-06",
+          "released": "2026-10-23",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2bhYPjF6VRWc5CeERGq8g5.eval"
         },
         {
           "model_name": "Llama-2-70b-chat-hf",
