@@ -4,9 +4,9 @@ headline: Nvidia Board Probes Jensen Huang as Spy-Targeting Allegations Surface
 teaser: >-
   Nvidia's board opened an investigation after US intelligence reportedly tied
   its CEO to a Chinese honeypot. The same week, the post-midterm selloff
-  repriced the AI buildout: OpenAI and Anthropic each raised below the
-  valuations they sought, even as Anthropic committed billions to power
-  equipment for its own data centres.
+  repriced the AI buildout: OpenAI raised below the valuation it sought and
+  Anthropic's IPO valuation fell below target, even as Anthropic
+  committed billions to power equipment for its own data centres.
 description: >-
   Nvidia's board investigates CEO Jensen Huang; OpenAI closed $11B at $1.25T;
   Anthropic IPO buyers see $1.1T; Anthropic buys $3.4B in gas power.
