@@ -201,7 +201,7 @@ TPU 8tx is built on 8t silicon paired with fifth-generation AMD EPYC hosts, targ
 
 The HN thread's recurring complaint was the lack of specifications. One commenter wrote that the article mentions "TPU" 79 times without explaining the term. Another asked why Google does not sell the chips directly. A commenter observed that the naming is inconsistent: "8t for large-scale training and 8i for real-time reasoning" in one paragraph, then "TPU 8i Max for massive context windows" and "TPU 8tx for secure and confidential inference" in the next.
 
-> 💡 **Insider take — confidential compute is the infrastructure answer to the privacy question the Gemini annotator story raises.** TPU 8tx protects data and model weights during processing; the consumer Gemini pipeline sending personal files to human reviewers is the demand for that protection. As agents handle more sensitive data across more services, the infrastructure that keeps computation confidential and the policies governing who sees the data are becoming the same product decision.
+> 💡 **Insider take — both new TPUs are configurations of existing silicon, and the thread's complaint about missing specifications is the cost of that approach.** Google is extending the TPU generation through packaging — confidential inference, long contexts — without the architecture details developers need to evaluate whether the segmentation is substantive.
 
 ---
 
@@ -238,7 +238,7 @@ Claude Code version 2.1.319 shipped on November 6 with background MCP task suppo
 
 1. **The November 11 congressional response deadline for Jensen Huang.** Does he respond by tomorrow, and does the closed-door briefing happen on November 18?
 2. **The November 12 double cliff.** Anthropic's cruelty ban and OpenAI's Cursor cutoff land together; does Cursor secure replacement model access?
-3. **Whether OpenAI counters Fable 5.2.** The HN thread speculated that OpenAI may hold a new Astra model in reserve; watch for a response to Fable 5.2's benchmark lead.
+3. **Whether OpenAI counters Fable 5.2.** The HN thread speculated that OpenAI may soon release a new Astra model; watch for a response to Fable 5.2's benchmark lead.
 4. **Inkling 2 Small's Apache 2.0 weights.** Thinking Machines promised them this week pending safety testing; do they ship?
 5. **Whether Anthropic's IPO prices amid the valuation pressure.** The IPO is targeting this month; does it price at the low end of the buyer range, or higher?
 
