@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-11-10",
-  "fetched": "2026-11-10T12:34:51.039Z",
+  "date": "2026-11-11",
+  "fetched": "2026-11-11T11:50:33.934Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -2886,6 +2886,16 @@
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
+          "model_name": "gemini-4-carbon",
+          "effort": "high",
+          "model_label": null,
+          "accuracy": 90.53,
+          "margin": 3.41,
+          "listed": "2026-11-02",
+          "released": "2026-10-28",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
           "model_name": "glm-5.1",
           "effort": "none",
           "model_label": null,
@@ -4965,6 +4975,16 @@
           "listed": "2026-10-13",
           "released": "2026-09-30",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQEouTvczNsxgkR4i7i8wBF.eval"
+        },
+        {
+          "model_name": "gemini-4-carbon",
+          "effort": "high",
+          "model_label": null,
+          "accuracy": 96.53,
+          "margin": 2.37,
+          "listed": "2026-11-02",
+          "released": "2026-10-28",
+          "url": "https://epoch.ai/benchmarks/gpqa-diamond"
         },
         {
           "model_name": "gemma-2-27b-it",
