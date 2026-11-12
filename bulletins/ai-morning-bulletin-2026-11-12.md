@@ -23,7 +23,7 @@ coverage:
     url: https://www.aboutamazon.com/news/aws/how-autonomous-ai-agents-built-aws-emulator
     status: new
   - id: united-airlines-ai-agent-ban
-    line: United Airlines moved to block unauthorized AI agents from booking flights, citing security risks and regulatory concerns, the first major US carrier to restrict automated booking.
+    line: United Airlines moved to block unauthorized AI agents from booking flights, citing security risks and regulatory concerns.
     url: https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/
     status: new
   - id: google-gemini-scoring-api
@@ -89,7 +89,7 @@ finds:
 
 - **Nvidia's board is preparing to remove co-founder and CEO Jensen Huang**, the WSJ reported, hours after the NYT revealed a second relationship with an Nvidia executive reporting to him, sending shares down more than 8 percent in after-hours trading ([WSJ](https://www.wsj.com/business/nvidia-is-preparing-to-oust-nvidia-ceo-jensen-huang-30f421ad)).
 - **Amazon said autonomous AI agents wrote the AWS Emulator in its entirety**, with no human-written or human-reviewed code, using three agent teams that generate tests, find discrepancies and fix issues concurrently ([Amazon](https://www.aboutamazon.com/news/aws/how-autonomous-ai-agents-built-aws-emulator)).
-- **United Airlines moved to block unauthorized AI agents from booking flights**, citing security risks and regulatory concerns, the first major US carrier to restrict automated booking ([CBS News](https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/)).
+- **United Airlines moved to block unauthorized AI agents from booking flights**, citing security risks and regulatory concerns ([CBS News](https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/)).
 - **Google launched the Gemini Decisions API**, a model that scores predefined options and returns probabilities rather than generating text, accepting text, images, audio and video at $0.10 per million input tokens ([Google](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/)).
 - **Huawei's Computing Systems Lab open-sourced MACaQ**, a quantization toolkit that compressed a 122-billion-parameter model in 64 minutes on 32.5 GB of GPU memory, supporting 2- to 4-bit GGUF workflows ([GitHub](https://github.com/huawei-csl/MACaQ)).
 - **Apple published research on faster retrieval for retrieval-augmented generation**, addressing the retrieval step that underpins RAG pipelines ([Apple](https://machinelearning.apple.com/research/faster-retrieval)).
@@ -160,7 +160,7 @@ The emulator lets developers and coding agents test AWS SDK and CLI calls locall
 
 The HN thread surfaced both enthusiasm and skepticism. A commenter noted the emulator was built using AWS's Smithy specification language, which models every service's API and ensures coverage of every endpoint variant, unlike community tools that implement only the commonly used ones. Others questioned the emulator's IAM and security-policy gaps: the security documentation says it does not evaluate resource-based policies, KMS key policies, or cross-account access the way real AWS does. One commenter called the code "heavily vibe slopped," while another argued that without AI agents, no one at AWS would have undertaken a project of this scope given the size of the service surface.
 
-> 💡 **Insider take — the line between assistance and authorship just crossed at a hyperscaler.** Agents writing production infrastructure code with no human review is a different category from agents assisting a developer who reviews every line. The three-team architecture is an autonomous development loop, and the merge gate is the only human-designed checkpoint. Cross-reference the United Airlines ban below: the same week agents ship infrastructure inside Amazon, a carrier blocks them from consumer transactions. Companies are deploying agents behind their own walls while erecting barriers in front of them.
+> 💡 **Insider take — the line between assistance and authorship just crossed at a hyperscaler.** Agents writing production infrastructure code with no human review is a different category from agents assisting a developer who reviews every line. The three-team architecture is an autonomous development loop, and the merge gate is the only human-designed checkpoint. Cross-reference the United Airlines ban below: the same week agents ship infrastructure inside Amazon, a carrier blocks them from consumer transactions.
 
 ### Huawei open-sources MACaQ quantizer
 
@@ -178,7 +178,7 @@ Per CBS News, United framed the move as avoiding "yet another, and potentially e
 
 The HN thread's sharpest analysis came from a commenter arguing that personal AI agents create a local optimum for the individual traveler while increasing costs for everyone else: if an agent snaps up underpriced seats, the remaining seats must rise in price to compensate, because the nominal cost of an economy seat is far higher than the promotional price. Others expressed frustration at what they described as an increasingly adversarial relationship with online merchants, with one commenter noting they will continue using browser-automation agents regardless of the ban.
 
-> 💡 **Insider take — the agent-commerce friction is live, and it is asymmetric.** United is the first major US carrier to block AI agents from booking, and the thread's analysis pointed to the structural tension: agents that comparison-shop at scale undermine the pricing power airlines are moving toward. Cross-reference the AWS Emulator above: Amazon deploys autonomous agents to write its infrastructure while United blocks them from consumer transactions. The agent frontier is bifurcating into agents companies deploy behind their own walls and agents companies refuse at the customer door.
+> 💡 **Insider take — the agent-commerce friction is live, and it is asymmetric.** United is moving to block AI agents from booking, and the thread's analysis pointed to the structural tension: agents that comparison-shop at scale undermine the pricing power airlines are moving toward. Cross-reference the AWS Emulator above: Amazon deploys autonomous agents to write its infrastructure while United blocks them from consumer transactions. The agent frontier is bifurcating into agents companies deploy behind their own walls and agents companies refuse at the customer door.
 
 ### Smaller launches
 
