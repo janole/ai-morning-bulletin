@@ -1,15 +1,15 @@
 {
-  "source": "https://github.com/harbor-framework/terminal-bench/tree/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions",
+  "source": "https://github.com/harbor-framework/terminal-bench/tree/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions",
   "license": "Apache-2.0",
   "leaderboard": "Terminal-Bench 4.0",
   "dataset": "terminal-bench/terminal-bench@4.0.0",
-  "commit": "c6bd095c817488f39a68d128e70a008185fee987",
-  "date": "2026-11-11",
-  "fetched": "2026-11-11T11:50:36.587Z",
+  "commit": "ca442817b1d5263f4fc843cec5f40966d5bda896",
+  "date": "2026-11-12",
+  "fetched": "2026-11-12T12:38:38.071Z",
   "runs": [
     {
       "file": "2026-08-26-anthropic-claude-fable-5-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-anthropic-claude-fable-5-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-anthropic-claude-fable-5-max-claude-code.json",
       "listed": "2026-08-26",
       "model_name": "anthropic/claude-fable-5",
       "model_label": "Fable 5",
@@ -27,7 +27,7 @@
     },
     {
       "file": "2026-08-26-anthropic-claude-opus-4-8-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-anthropic-claude-opus-4-8-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-anthropic-claude-opus-4-8-max-claude-code.json",
       "listed": "2026-08-26",
       "model_name": "anthropic/claude-opus-4-8",
       "model_label": "Opus 4.8",
@@ -45,7 +45,7 @@
     },
     {
       "file": "2026-08-26-anthropic-claude-opus-5-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-anthropic-claude-opus-5-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-anthropic-claude-opus-5-max-claude-code.json",
       "listed": "2026-08-26",
       "model_name": "anthropic/claude-opus-5",
       "model_label": "Opus 5",
@@ -63,7 +63,7 @@
     },
     {
       "file": "2026-08-26-anthropic-claude-sonnet-5-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-anthropic-claude-sonnet-5-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-anthropic-claude-sonnet-5-max-claude-code.json",
       "listed": "2026-08-26",
       "model_name": "anthropic/claude-sonnet-5",
       "model_label": "Sonnet 5",
@@ -81,7 +81,7 @@
     },
     {
       "file": "2026-08-26-anthropic-glm-5-3-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-anthropic-glm-5-3-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-anthropic-glm-5-3-max-claude-code.json",
       "listed": "2026-08-26",
       "model_name": "anthropic/glm-5.3",
       "model_label": "GLM-5.3",
@@ -99,7 +99,7 @@
     },
     {
       "file": "2026-08-26-openai-gpt-5-6-luna-max-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-openai-gpt-5-6-luna-max-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-openai-gpt-5-6-luna-max-codex.json",
       "listed": "2026-08-26",
       "model_name": "openai/gpt-5.6-luna",
       "model_label": "GPT-5.6 Luna",
@@ -117,7 +117,7 @@
     },
     {
       "file": "2026-08-26-openai-gpt-5-6-sol-max-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-openai-gpt-5-6-sol-max-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-openai-gpt-5-6-sol-max-codex.json",
       "listed": "2026-08-26",
       "model_name": "openai/gpt-5.6-sol",
       "model_label": "GPT-5.6 Sol",
@@ -135,7 +135,7 @@
     },
     {
       "file": "2026-08-26-openai-gpt-5-6-terra-max-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-openai-gpt-5-6-terra-max-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-openai-gpt-5-6-terra-max-codex.json",
       "listed": "2026-08-26",
       "model_name": "openai/gpt-5.6-terra",
       "model_label": "GPT-5.6 Terra",
@@ -153,7 +153,7 @@
     },
     {
       "file": "2026-08-26-xai-grok-4-5-none-grok-build.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-xai-grok-4-5-none-grok-build.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-xai-grok-4-5-none-grok-build.json",
       "listed": "2026-08-26",
       "model_name": "xai/grok-4.5",
       "model_label": "Grok 4.5",
@@ -171,7 +171,7 @@
     },
     {
       "file": "2026-08-26-xai-grok-4-6-none-grok-build.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-08-26-xai-grok-4-6-none-grok-build.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-08-26-xai-grok-4-6-none-grok-build.json",
       "listed": "2026-08-26",
       "model_name": "xai/grok-4.6",
       "model_label": "Grok 4.6",
@@ -189,7 +189,7 @@
     },
     {
       "file": "2026-09-01-gemini-gemini-3-8-flash-high-mini-swe-agent.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-01-gemini-gemini-3-8-flash-high-mini-swe-agent.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-01-gemini-gemini-3-8-flash-high-mini-swe-agent.json",
       "listed": "2026-09-01",
       "model_name": "gemini/gemini-3.8-flash",
       "model_label": "Gemini 3.8 Flash",
@@ -207,7 +207,7 @@
     },
     {
       "file": "2026-09-02-anthropic-claude-fable-5-1-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-02-anthropic-claude-fable-5-1-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-02-anthropic-claude-fable-5-1-max-claude-code.json",
       "listed": "2026-09-02",
       "model_name": "anthropic/claude-fable-5-1",
       "model_label": "Fable 5.1",
@@ -225,7 +225,7 @@
     },
     {
       "file": "2026-09-02-gemini-gemini-3-7-flash-high-mini-swe-agent.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-02-gemini-gemini-3-7-flash-high-mini-swe-agent.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-02-gemini-gemini-3-7-flash-high-mini-swe-agent.json",
       "listed": "2026-09-02",
       "model_name": "gemini/gemini-3.7-flash",
       "model_label": "Gemini 3.7 Flash",
@@ -243,7 +243,7 @@
     },
     {
       "file": "2026-09-30-anthropic-claude-opus-5-5-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-30-anthropic-claude-opus-5-5-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-30-anthropic-claude-opus-5-5-max-claude-code.json",
       "listed": "2026-09-30",
       "model_name": "anthropic/claude-opus-5-5",
       "model_label": "Opus 5.5",
@@ -261,7 +261,7 @@
     },
     {
       "file": "2026-09-30-anthropic-claude-sonnet-5-5-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-30-anthropic-claude-sonnet-5-5-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-30-anthropic-claude-sonnet-5-5-max-claude-code.json",
       "listed": "2026-09-30",
       "model_name": "anthropic/claude-sonnet-5-5",
       "model_label": "Sonnet 5.5",
@@ -279,7 +279,7 @@
     },
     {
       "file": "2026-09-30-meta-muse-spark-1-3-xhigh-muse-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-30-meta-muse-spark-1-3-xhigh-muse-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-30-meta-muse-spark-1-3-xhigh-muse-code.json",
       "listed": "2026-09-30",
       "model_name": "meta/muse-spark-1.3",
       "model_label": "Muse Spark 1.3",
@@ -297,7 +297,7 @@
     },
     {
       "file": "2026-09-30-openai-gpt-6-1-sol-max-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-30-openai-gpt-6-1-sol-max-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-30-openai-gpt-6-1-sol-max-codex.json",
       "listed": "2026-09-30",
       "model_name": "openai/gpt-6.1-sol",
       "model_label": "GPT-6.1 Sol",
@@ -315,7 +315,7 @@
     },
     {
       "file": "2026-09-30-openai-gpt-6-luna-max-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-30-openai-gpt-6-luna-max-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-30-openai-gpt-6-luna-max-codex.json",
       "listed": "2026-09-30",
       "model_name": "openai/gpt-6-luna",
       "model_label": "GPT-6 Luna",
@@ -333,7 +333,7 @@
     },
     {
       "file": "2026-09-30-openai-gpt-6-sol-max-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-09-30-openai-gpt-6-sol-max-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-09-30-openai-gpt-6-sol-max-codex.json",
       "listed": "2026-09-30",
       "model_name": "openai/gpt-6-sol",
       "model_label": "GPT-6 Sol",
@@ -351,7 +351,7 @@
     },
     {
       "file": "2026-10-06-qwen-qwen3-8-max-0902-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-10-06-qwen-qwen3-8-max-0902-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-10-06-qwen-qwen3-8-max-0902-max-claude-code.json",
       "listed": "2026-10-06",
       "model_name": "qwen/qwen3.8-max-0902",
       "model_label": "Qwen3.8-Max-0902",
@@ -369,7 +369,7 @@
     },
     {
       "file": "2026-10-06-z-ai-glm-5-3-flash-none-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-10-06-z-ai-glm-5-3-flash-none-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-10-06-z-ai-glm-5-3-flash-none-claude-code.json",
       "listed": "2026-10-06",
       "model_name": "z-ai/glm-5.3-flash",
       "model_label": "GLM-5.3-Flash",
@@ -387,7 +387,7 @@
     },
     {
       "file": "2026-10-28-openai-gpt-6-1-terra-max-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-10-28-openai-gpt-6-1-terra-max-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-10-28-openai-gpt-6-1-terra-max-codex.json",
       "listed": "2026-10-28",
       "model_name": "openai/gpt-6.1-terra",
       "model_label": "GPT-6.1 Terra",
@@ -405,7 +405,7 @@
     },
     {
       "file": "2026-10-30-moonshotai-kimi-k3-1-pro-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-10-30-moonshotai-kimi-k3-1-pro-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-10-30-moonshotai-kimi-k3-1-pro-max-claude-code.json",
       "listed": "2026-10-30",
       "model_name": "moonshotai/kimi-k3.1-pro",
       "model_label": "Kimi K3.1 Pro",
@@ -423,7 +423,7 @@
     },
     {
       "file": "2026-10-31-deepseek-v4-1-flash-1017-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-10-31-deepseek-v4-1-flash-1017-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-10-31-deepseek-v4-1-flash-1017-max-claude-code.json",
       "listed": "2026-10-31",
       "model_name": null,
       "model_label": "DeepSeek V4.1 Flash 1017",
@@ -441,7 +441,7 @@
     },
     {
       "file": "2026-11-02-z-ai-glm-5-3-flash-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-02-z-ai-glm-5-3-flash-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-02-z-ai-glm-5-3-flash-max-claude-code.json",
       "listed": "2026-11-02",
       "model_name": "z-ai/glm-5.3-flash",
       "model_label": "GLM-5.3-Flash",
@@ -459,7 +459,7 @@
     },
     {
       "file": "2026-11-04-mistral-large-4-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-04-mistral-large-4-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-04-mistral-large-4-max-claude-code.json",
       "listed": "2026-11-04",
       "model_name": "openrouter/mistralai/mistral-large-4-0",
       "model_label": "Mistral Large 4",
@@ -477,7 +477,7 @@
     },
     {
       "file": "2026-11-05-meta-muse-wonder-xhigh-muse-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-05-meta-muse-wonder-xhigh-muse-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-05-meta-muse-wonder-xhigh-muse-code.json",
       "listed": "2026-11-05",
       "model_name": "meta/muse-wonder-1.0",
       "model_label": "Muse Wonder",
@@ -495,7 +495,7 @@
     },
     {
       "file": "2026-11-06-gpt-5-4-mini-xhigh-codex.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-06-gpt-5-4-mini-xhigh-codex.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-06-gpt-5-4-mini-xhigh-codex.json",
       "listed": "2026-11-06",
       "model_name": "openai/gpt-5.4-mini",
       "model_label": "GPT-5.4 Mini",
@@ -513,7 +513,7 @@
     },
     {
       "file": "2026-11-06-haiku-5-5-max-claude-code.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-06-haiku-5-5-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-06-haiku-5-5-max-claude-code.json",
       "listed": "2026-11-06",
       "model_name": "anthropic/claude-haiku-5-5",
       "model_label": "Haiku 5.5",
@@ -531,7 +531,7 @@
     },
     {
       "file": "2026-11-06-inkling-default-mini-swe-agent.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-06-inkling-default-mini-swe-agent.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-06-inkling-default-mini-swe-agent.json",
       "listed": "2026-11-06",
       "model_name": "openrouter/thinkingmachines/inkling",
       "model_label": "Inkling",
@@ -549,7 +549,7 @@
     },
     {
       "file": "2026-11-06-inkling-small-default-mini-swe-agent.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-06-inkling-small-default-mini-swe-agent.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-06-inkling-small-default-mini-swe-agent.json",
       "listed": "2026-11-06",
       "model_name": "openrouter/thinkingmachines/inkling-small",
       "model_label": "Inkling Small",
@@ -567,7 +567,7 @@
     },
     {
       "file": "2026-11-09-beam-default-mini-swe-agent.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-09-beam-default-mini-swe-agent.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-09-beam-default-mini-swe-agent.json",
       "listed": "2026-11-09",
       "model_name": "openrouter/reflection/beam-1.0-501b-a23b",
       "model_label": "Beam 1.0",
@@ -585,7 +585,7 @@
     },
     {
       "file": "2026-11-09-nemotron-default-mini-swe-agent.json",
-      "url": "https://github.com/harbor-framework/terminal-bench/blob/c6bd095c817488f39a68d128e70a008185fee987/leaderboard/submissions/2026-11-09-nemotron-default-mini-swe-agent.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-09-nemotron-default-mini-swe-agent.json",
       "listed": "2026-11-09",
       "model_name": "openrouter/nvidia/nemotron-3.5-super-vl",
       "model_label": "Nemotron 3.5 Super VL",
@@ -600,6 +600,24 @@
       "disqualified": 0,
       "cost_usd": 167.29,
       "tokens": 3349579857
+    },
+    {
+      "file": "2026-11-10-openrouter-moonshotai-kimi-k3-max-claude-code.json",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/ca442817b1d5263f4fc843cec5f40966d5bda896/leaderboard/submissions/2026-11-10-openrouter-moonshotai-kimi-k3-max-claude-code.json",
+      "listed": "2026-11-10",
+      "model_name": "openrouter/moonshotai/kimi-k3",
+      "model_label": "Kimi K3",
+      "model_org": "Moonshot AI",
+      "agent": "Claude Code",
+      "agent_version": "2.1.311",
+      "effort": "max",
+      "accuracy": 22.42,
+      "margin": 3.8,
+      "trials": 330,
+      "successes": 74,
+      "disqualified": 0,
+      "cost_usd": 1919.83,
+      "tokens": 4923348457
     }
   ]
 }
