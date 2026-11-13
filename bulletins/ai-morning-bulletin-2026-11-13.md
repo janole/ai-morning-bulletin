@@ -4,7 +4,7 @@ headline: Jensen Huang Resigns From Nvidia as Its Indispensability Faces Three T
 teaser: >-
   A week of board-investigation reporting at Nvidia ended with co-founder
   Jensen Huang out as CEO, a succession crisis at the company powering the AI
-  boom. A forensic claim that Chinese labs trained on export-controlled
+  boom. A forensic claim that Chinese labs initialized models on export-controlled
   Blackwell chips and Anthropic's roadshow claim that it can port Claude off
   Nvidia hardware each landed the same day, testing the moat Huang built.
 description: >-
