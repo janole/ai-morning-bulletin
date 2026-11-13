@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-12",
-  "fetched": "2026-11-12T12:38:31.806Z",
+  "date": "2026-11-13",
+  "fetched": "2026-11-13T12:08:33.276Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -2639,21 +2639,7 @@
           },
           "cost": {
             "input": 1.25,
-            "output": 10,
-            "tiers": [
-              {
-                "input": 2.5,
-                "output": 15,
-                "tier": {
-                  "type": "context",
-                  "size": 200000
-                }
-              }
-            ],
-            "context_over_200k": {
-              "input": 2.5,
-              "output": 15
-            }
+            "output": 10
           }
         },
         {
@@ -3475,6 +3461,40 @@
           }
         },
         {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-4-hydrogen",
+          "release_date": "2026-11-12",
+          "last_updated": "2026-11-12",
+          "knowledge": "2026-03",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075,
+            "input_audio": 1.5
+          }
+        },
+        {
           "id": "gemini-embedding-001",
           "name": "Gemini Embedding 001",
           "family": "gemini",
@@ -3600,35 +3620,6 @@
           }
         },
         {
-          "id": "gemini-omni-flash-preview",
-          "name": "Gemini Omni Flash Preview",
-          "family": "gemini",
-          "canonical_model_id": "google/gemini-omni-flash-preview",
-          "release_date": "2026-06-30",
-          "last_updated": "2026-06-30",
-          "open_weights": false,
-          "reasoning": true,
-          "tool_call": false,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "video"
-            ],
-            "output": [
-              "video"
-            ]
-          },
-          "limit": {
-            "context": 131072,
-            "output": 65536
-          },
-          "cost": {
-            "input": 1.5,
-            "output": 17.5
-          }
-        },
-        {
           "id": "gemini-pro-latest",
           "name": "Gemini Pro Latest",
           "family": "gemini-pro",
@@ -3698,6 +3689,10 @@
           "limit": {
             "context": 262144,
             "output": 32768
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
           }
         },
         {
@@ -3721,6 +3716,10 @@
           "limit": {
             "context": 262144,
             "output": 32768
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
           }
         },
         {
@@ -4362,7 +4361,8 @@
           "tool_call": true,
           "modalities": {
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
@@ -4849,11 +4849,12 @@
           "id": "mistral-large-latest",
           "name": "Mistral Large (latest)",
           "family": "mistral-large",
-          "release_date": "2024-11-01",
-          "last_updated": "2025-12-02",
-          "knowledge": "2024-11",
-          "open_weights": true,
-          "reasoning": false,
+          "canonical_model_id": "mistral/mistral-large-4",
+          "status": "beta",
+          "release_date": "2026-10-06",
+          "last_updated": "2026-10-06",
+          "open_weights": false,
+          "reasoning": true,
           "tool_call": true,
           "modalities": {
             "input": [
@@ -4866,13 +4867,13 @@
             ]
           },
           "limit": {
-            "context": 262144,
+            "context": 1048576,
             "output": 262144
           },
           "cost": {
-            "input": 0.5,
-            "output": 1.5,
-            "cache_read": 0.05
+            "input": 0.7,
+            "output": 2.1,
+            "cache_read": 0.07
           }
         },
         {
@@ -5552,6 +5553,11 @@
             "context": 0,
             "input": 0,
             "output": 0
+          },
+          "cost": {
+            "input": 5,
+            "output": 10,
+            "cache_read": 1.25
           }
         },
         {
@@ -6982,6 +6988,11 @@
             "context": 0,
             "input": 0,
             "output": 0
+          },
+          "cost": {
+            "input": 5,
+            "output": 10,
+            "cache_read": 1.25
           }
         },
         {
@@ -8686,6 +8697,40 @@
             "output": 10,
             "cache_read": 0.1,
             "input_audio": 2
+          }
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-4-hydrogen",
+          "release_date": "2026-11-12",
+          "last_updated": "2026-11-12",
+          "knowledge": "2026-03",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075,
+            "input_audio": 1.5
           }
         },
         {

@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-11-12",
-  "fetched": "2026-11-12T12:38:34.411Z",
+  "date": "2026-11-13",
+  "fetched": "2026-11-13T12:08:37.708Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -2892,7 +2892,7 @@
           "accuracy": 85.96,
           "margin": 4.04,
           "listed": "2026-10-13",
-          "released": "2026-09-30",
+          "released": "2026-10-13",
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
@@ -2902,7 +2902,7 @@
           "accuracy": 90.53,
           "margin": 3.41,
           "listed": "2026-11-02",
-          "released": "2026-10-28",
+          "released": "2026-11-10",
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
@@ -4007,6 +4007,26 @@
           "url": "https://epoch.ai/benchmarks/gpqa-diamond"
         },
         {
+          "model_name": "claude-fable-5-2-fallback",
+          "effort": "max",
+          "model_label": null,
+          "accuracy": 96.02,
+          "margin": 2.58,
+          "listed": "2026-11-06",
+          "released": "2026-11-09",
+          "url": "https://epoch.ai/benchmarks/gpqa-diamond"
+        },
+        {
+          "model_name": "claude-fable-5-fallback",
+          "effort": "max",
+          "model_label": null,
+          "accuracy": 93.88,
+          "margin": 3.3,
+          "listed": "2026-08-06",
+          "released": "2026-06-09",
+          "url": "https://epoch.ai/benchmarks/gpqa-diamond"
+        },
+        {
           "model_name": "claude-haiku-4-5-20251001",
           "effort": null,
           "model_label": null,
@@ -4235,6 +4255,16 @@
           "listed": "2026-09-22",
           "released": "2026-09-22",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6gmbahPSxHf9xVhAYqpnhi.eval"
+        },
+        {
+          "model_name": "claude-opus-5-5-fallback",
+          "effort": "max",
+          "model_label": null,
+          "accuracy": 94.07,
+          "margin": 2.98,
+          "listed": "2026-09-22",
+          "released": "2026-09-22",
+          "url": "https://epoch.ai/benchmarks/gpqa-diamond"
         },
         {
           "model_name": "claude-sonnet-4-20250514",
@@ -4983,7 +5013,7 @@
           "accuracy": 96.4,
           "margin": 2.34,
           "listed": "2026-10-13",
-          "released": "2026-09-30",
+          "released": "2026-10-13",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQEouTvczNsxgkR4i7i8wBF.eval"
         },
         {
@@ -4993,7 +5023,7 @@
           "accuracy": 96.53,
           "margin": 2.37,
           "listed": "2026-11-02",
-          "released": "2026-10-28",
+          "released": "2026-11-10",
           "url": "https://epoch.ai/benchmarks/gpqa-diamond"
         },
         {
