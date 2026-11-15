@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-14",
-  "fetched": "2026-11-14T11:25:36.118Z",
+  "date": "2026-11-15",
+  "fetched": "2026-11-15T11:54:56.018Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -3282,7 +3282,7 @@
           },
           "limit": {
             "context": 16384,
-            "output": 32768
+            "output": 16384
           },
           "cost": {
             "input": 3.5,
@@ -3617,6 +3617,35 @@
             "input": 0.3,
             "output": 2.5,
             "cache_read": 0.03
+          }
+        },
+        {
+          "id": "gemini-omni-flash-preview",
+          "name": "Gemini Omni Flash Preview",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-omni-flash-preview",
+          "release_date": "2026-06-30",
+          "last_updated": "2026-06-30",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": false,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 17.5
           }
         },
         {
@@ -4629,7 +4658,7 @@
           },
           "limit": {
             "context": 131072,
-            "output": 262144
+            "output": 131072
           },
           "cost": {
             "input": 0.1,
@@ -10169,7 +10198,6 @@
           },
           "limit": {
             "context": 190000,
-            "input": 192000,
             "output": 64000
           },
           "cost": {
@@ -10240,8 +10268,8 @@
           "family": "ling",
           "canonical_model_id": "thinkingmachines/inkling-2-small",
           "release_date": "2026-11-05",
-          "last_updated": "2026-11-05",
-          "open_weights": false,
+          "last_updated": "2026-11-12",
+          "open_weights": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
@@ -10471,7 +10499,7 @@
           },
           "limit": {
             "context": 1048576,
-            "output": 131072
+            "output": 1048576
           },
           "cost": {
             "input": 3,
