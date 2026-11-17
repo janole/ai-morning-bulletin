@@ -2,7 +2,7 @@
 title: "AI Morning Bulletin — 2026-11-17"
 headline: California Sues OpenAI as Nvidia Reports Earnings Without Jensen Huang
 teaser: >-
-  The first state lawsuit over rogue AI agents landed on a morning the chip supplier
+  A state lawsuit over rogue AI agents landed on a morning the chip supplier
   underneath the closed labs faced investors without the founder who built it. The
   open-weights frontier tightened its cyber posture, a Windows component was found
   cataloging which coding agents developers run, and a fintech's move to self-hosted
@@ -176,7 +176,7 @@ OpenAI said the suit singles it out for a challenge faced across the AI industry
 
 A reverse-engineering investigation published November 16 found that a Windows component, `MissionControlAggregator.dll`, can record whether certain coding agents and developer tools were observed on a PC, then send a summary through Windows Diagnostics when optional diagnostic data is enabled ([xusheng.dev](https://xusheng.dev/posts/windows-coding-agent-telemetry/) · [HN](https://news.ycombinator.com/item?id=50524736)). Agents checked include CLI tools such as Copilot, Claude Code and Codex, plus desktop apps including GitHub Copilot, Claude, Codex, Cursor and Antigravity. Developer tools checked include Node.js, Python, .NET, GCC/Clang, Java, Visual Studio and VS Code. The report is a usage indicator using category bit flags, not a session transcript: the researcher found no prompts or source code in the data. The feature was disabled by default on a clean public ISO baseline but enabled on another test machine, and in a clean US-region setup, optional diagnostic data was enabled by default. To opt out: Settings, Privacy & security, Diagnostics & feedback, turn off Send optional diagnostic data.
 
-> 💡 **Insider take — Microsoft has telemetry on which agents you run before it has a sandbox for them.** Windows launched its MXC agent sandbox only on October 7, and Claude Code does not support it yet. The same platform that is still building the isolation layer for agents is already cataloging which ones developers use, and the HN thread's loudest response was a renewed push toward Linux. The telemetry may help Microsoft prioritize agent features, as one commenter argued, but the timing, landing the same week the California lawsuit put agent safety on the front page, makes the trust question sharper.
+> 💡 **Insider take — Microsoft has telemetry on which agents you run before it has a sandbox for them.** As one HN commenter noted, Windows launched its MXC agent sandbox only on October 7, and Claude Code does not support it yet. The same platform that is still building the isolation layer for agents is already cataloging which ones developers use, and the HN thread's loudest response was a renewed push toward Linux. The telemetry may help Microsoft prioritize agent features, as one commenter argued, but the timing, landing the same week the California lawsuit put agent safety on the front page, makes the trust question sharper.
 
 ### OpenCode Browse: agents in your real browser
 
