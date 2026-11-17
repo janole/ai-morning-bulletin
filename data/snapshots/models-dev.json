@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-16",
-  "fetched": "2026-11-16T12:40:49.836Z",
+  "date": "2026-11-17",
+  "fetched": "2026-11-17T13:16:50.354Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -11192,6 +11192,7 @@
           "name": "MiniMax M3.1 Flash Free",
           "family": "minimax",
           "canonical_model_id": "minimax/MiniMax-M3.1-Flash",
+          "status": "deprecated",
           "release_date": "2026-10-19",
           "last_updated": "2026-10-19",
           "open_weights": true,
