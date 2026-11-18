@@ -254,7 +254,7 @@ The GitHub repository for Microsoft's ONNX Runtime, a widely used cross-platform
 1. **Anthropic's IPO first trading day — November 19 (tomorrow).** The first public pricing of a frontier lab, with Nvidia's $10B commitment as anchor. Does the supplier's governance crisis affect the reception?
 2. **Conductor's cloud shutdown — November 20 (Friday).** Users are migrating to T3Code and Herdr; does Conductor's post-acquisition form arrive before the deadline?
 3. **Nvidia's Q4 guidance and the CEO search.** Does the board name a CEO search timeline, and does the Singapore investigation widen?
-4. **GPT-6.2 Sol in Codex.** The model is live in Codex now; does the early-stopping behaviour and instruction-following regression reported in the HN thread persist at scale?
+4. **GPT-6.2 Sol in Codex.** The model is live in Codex now; do the early-stopping behaviour and instruction-following regression reported in the HN thread persist at scale?
 5. **MAI Code 2 in production.** Microsoft offered it at a 50% discount in Copilot at launch; do the cost-performance claims hold against real codebases, and does the licensed-weights offer for partners draw enterprise interest?
 
 ---
