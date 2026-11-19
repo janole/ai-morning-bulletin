@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-18",
-  "fetched": "2026-11-18T12:59:49.049Z",
+  "date": "2026-11-19",
+  "fetched": "2026-11-19T12:57:40.848Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -3493,6 +3493,40 @@
             "output": 7.5,
             "cache_read": 0.075,
             "input_audio": 1.5
+          }
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-4-neon",
+          "release_date": "2026-11-18",
+          "last_updated": "2026-11-18",
+          "knowledge": "2026-03",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.15,
+            "input_audio": 3
           }
         },
         {
@@ -8861,6 +8895,40 @@
           }
         },
         {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-4-neon",
+          "release_date": "2026-11-18",
+          "last_updated": "2026-11-18",
+          "knowledge": "2026-03",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.15,
+            "input_audio": 3
+          }
+        },
+        {
           "id": "glm-4.6",
           "name": "GLM-4.6",
           "family": "glm",
@@ -8955,6 +9023,7 @@
           "name": "GLM-5",
           "family": "glm",
           "canonical_model_id": "zhipuai/glm-5",
+          "status": "deprecated",
           "release_date": "2026-02-12",
           "last_updated": "2026-02-12",
           "knowledge": "2025-04",
@@ -9014,6 +9083,7 @@
           "name": "GLM-5.1",
           "family": "glm",
           "canonical_model_id": "zhipuai/glm-5.1",
+          "status": "deprecated",
           "release_date": "2026-04-07",
           "last_updated": "2026-04-07",
           "knowledge": "2025-04",
@@ -9043,6 +9113,7 @@
           "name": "GLM-5.2",
           "family": "glm",
           "canonical_model_id": "zhipuai/glm-5.2",
+          "status": "deprecated",
           "release_date": "2026-06-13",
           "last_updated": "2026-06-13",
           "open_weights": true,
@@ -12110,6 +12181,32 @@
             "context": 1000000,
             "input": 1000000,
             "output": 65536
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
+          "id": "tidepool-alpha-free",
+          "name": "Tidepool Alpha Free",
+          "release_date": "2026-11-18",
+          "last_updated": "2026-11-18",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
           },
           "cost": {
             "input": 0,
