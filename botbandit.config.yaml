@@ -137,7 +137,10 @@ extensions:
         provider: compact-agent
 
     # Only the registry profile lists it. Headless; nothing here signs it in to anything.
+    # The extension has no locale key, but passes `args` to Chrome: these send
+    # `Accept-Language: en-US`, which keeps openai.com from serving this machine `/de-DE/`.
     browser:
+        args: ["--lang=en-US", "--accept-lang=en-US,en"]
 
     # Deny by default. An unattended run has no approver, so anything not listed here
     # is refused the moment it is asked for — which fails the run rather than stalling

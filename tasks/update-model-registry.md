@@ -64,8 +64,9 @@ mid-number, so when the two disagree, the page wins.
 
 Two things the browser does that a reader would not expect:
 
-- **It may land on a translated page.** openai.com redirects this machine to `/de-DE/`.
-  Read the translation, but cite the URL you navigated to, not the one it redirected to.
+- **It may land on a translated page.** The browser asks for English, but a site can still
+  redirect by location (openai.com sent this machine to `/de-DE/` before it asked). Read the
+  translation, but cite the URL you navigated to, not the one it redirected to.
 - **An announcement often has no date in its text.** OpenAI's GPT-6.2 page says only "from
   today" ("Ab heute"). **"Today" is the page's publication day, never the day you read it.**
   Take the date from a dateline the page shows, or from the maker's API changelog or release
