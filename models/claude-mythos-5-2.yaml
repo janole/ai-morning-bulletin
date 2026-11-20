@@ -1,0 +1,39 @@
+name: Claude Mythos 5.2
+# "Mythos 5.2" is the benchmark boards' short name (Epoch, Terminal-Bench). Fable and
+# Mythos 5.2 are the same underlying model with different safeguards; Mythos is gated, Fable is public.
+aliases: [claude-mythos-5-2, Mythos 5.2]
+maker: anthropic
+# Kept as a model, not an alias or variant of Fable 5.2, for the reasons given in claude-mythos-5.yaml.
+line: claude-mythos
+variant_of: none
+tier: frontier-lab
+status: gated
+announced: 2026-11-09
+# "Released November 9, 2026" on the overview page is the gated launch; the strict release
+# definition (public availability) makes released none for a gated model.
+released: none
+open_weights: false
+context: 1000000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+# The overview page says "same specifications as Claude Fable 5.2" but, like Mythos 5.1, never states
+# tool use, so it stays unknown.
+tool_use: unknown
+pricing: { in: 8, out: 40, cached: 0.2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Fable 5.2 and Claude Mythos 5.2
+    url: https://www.anthropic.com/claude-fable-and-mythos-5-2
+    publisher: Anthropic
+    kind: primary
+    date: 2026-11-09
+    supports: [name, announced, status]
+    note: "Anthropic announced Claude Fable 5.2 and Claude Mythos 5.2 on November 9. \"Mythos 5.2, which retains broader cyber and biology capabilities, is limited to vetted organizations and verification programs\" — status gated."
+  - title: Claude Mythos 5.2 model overview
+    url: https://platform.claude.com/docs/en/models/mythos-5-2/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-11-20
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "Status \"Active (verification required)\". \"Released November 9, 2026\" is the gated launch, so released is none. Context 1M, max output 128K. \"Text and images → text.\" Input $8, output $40, cache read $0.20 per MTok. \"It has the same specifications and pricing as Claude Fable 5.2.\" Verification-only; no weights offered. Read 2026-11-20."

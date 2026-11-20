@@ -1,0 +1,44 @@
+name: Hy4
+# The GA release adds image input the preview lacked and is not open-weighted through TokenHub, so it is a
+# different model from hy4-preview, not an alias of it. "Hy4 Flash" is a separate cheaper tier Tencent had
+# not launched at the time of writing; left for a later run.
+aliases: [hy4, Tencent Hy4]
+maker: tencent
+line: hy
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-04
+released: 2026-11-04
+open_weights: true
+context: 1048576
+max_output: 65536
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+# The announcement states "approximately US$0.90 / $2.70 / $0.045" (rounded); the TokenHub entry
+# in models.dev gives the exact figures, which match Hy4 preview's price.
+pricing: { in: 0.834, out: 2.501, cached: 0.042 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Tencent Launches Hy4, Joining the Ranks of the World's Leading Open-Source AI Models
+    url: https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/
+    publisher: Tencent
+    kind: primary
+    date: 2026-11-04
+    supports: [name, announced, released, status, modalities, tool_use]
+    note: "\"Tencent today announced the release of Tencent Hy4\" (November 4, 2026). \"The new model also introduces visual understanding capabilities for the first time\" (image input) and \"tool-calling capabilities\". Available across Tencent Cloud TokenHub, WorkBuddy, CodeBuddy and others. \"Tencent Hy plans to release model weights and system cards in the coming days.\" \"maintains the same pricing: approximately US$0.90 per million input tokens, US$2.70 per million output tokens and US$0.045 per million cached input tokens.\""
+  - title: tencent/Hy4 model card
+    url: https://huggingface.co/tencent/Hy4
+    publisher: Tencent
+    kind: primary
+    date: 2026-11-20
+    supports: [open_weights]
+    note: "Weights publicly downloadable under the Tencent Hy License (not an OSI licence): 245 safetensors shards, ~1.55 TB. Read 2026-11-20. The preview sits separately at tencent/Hy4-preview."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, pricing]
+    note: "Tencent's TokenHub entry: context 1048576, max output 65536, input $0.834, output $2.501, cached $0.042 per 1M tokens. Modalities text and image in, text out; tool calling listed."

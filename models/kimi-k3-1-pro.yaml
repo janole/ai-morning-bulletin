@@ -1,0 +1,57 @@
+name: Kimi K3.1 Pro
+# "Highspeed" is a speed tier, not other weights: the launch post says it "delivers 2-3x the speed of
+# K3.1 Pro", and models.dev gives the highspeed entry the same canonical_model_id (moonshotai/kimi-k3.1-pro).
+# "kimi-k3.1-pro-together" is the Together AI host listing of the same model.
+aliases: [kimi-k3.1-pro, Kimi K3.1 Pro Highspeed, Kimi K3.1 Highspeed, kimi-k3.1-pro-highspeed, kimi-k3.1-pro-together]
+maker: moonshot
+line: kimi
+# "the first model in our new K3.1 series" (launch post) — a new generation in the kimi line, not a
+# specialisation of K3.
+variant_of: none
+tier: frontier-lab
+status: ga
+# The post says "available today"; models.dev (release_date 2026-10-23) and Moonshot's forum announcement
+# date the release Oct 23 (the blog index lists the post under Oct 24).
+announced: 2026-10-24
+released: 2026-10-24
+open_weights: true
+context: 1048576
+# models.dev lists output 1048576, the same as the context; no Moonshot page states a max-output
+# limit, so it stays unknown (as for K3).
+max_output: unknown
+# The maker's HuggingFace card reads "Modality: Text, Image"; models.dev also lists video
+# input, which the maker's card does not, so the maker's page wins and video is not recorded.
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 10, cached: 0.2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Kimi K3.1 Pro
+    url: https://www.kimi.com/en/blog/kimi-k3-1-pro
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-10-24
+    supports: [name, announced, released, status]
+    note: "\"We're introducing Kimi K3.1 Pro, the first model in our new K3.1 series... with a 1-million-token context window.\" \"Kimi K3.1 Pro and Kimi K3.1 Pro Highspeed are available today on Kimi.com, Kimi Work, Kimi Code, and the Kimi API.\" \"The full model weights will be released by Nov 4, 2026.\" The post prints no date of its own; the date is the blog index's below. models.dev says 2026-10-23, and a search summary cited a Moonshot forum post of Oct 23 that was not opened; the maker's dated page wins. Backs the Highspeed alias, which the post calls 2-3x faster, not a separate model."
+  - title: Kimi Research Blog (index)
+    url: https://www.kimi.com/en/blog/
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-11-20
+    supports: [announced, released]
+    note: "Lists \"Kimi K3.1 Pro\" dated 2026-10-24. Read 2026-11-20."
+  - title: moonshotai/Kimi-K3.1-Pro model card
+    url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-11-20
+    supports: [open_weights, status, modalities]
+    note: "Weights downloadable under the Kimi K3.1 Pro License: 2.8T total, 104B active, Safetensors, 60,920 downloads last month. \"Modality: Text, Image\", Image-Text-to-Text. Read 2026-11-20."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, tool_use, pricing]
+    note: "Moonshot's first-party entry: context 1048576, output 1048576 (same as context), input $2, output $10, cache read $0.2 per 1M tokens; tool calling listed. Modalities text, image, video in, text out; the maker's HF card lists text and image only, so video is not recorded."

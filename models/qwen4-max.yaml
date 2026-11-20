@@ -1,0 +1,41 @@
+name: Qwen4-Max
+# "Qwen4-Max-Preview" is the Nov 11 preview of the same model; the blog ships the wide-availability
+# build on Nov 16. Smaller Qwen4 models are the ones coming to open source; Max is API/Token Plan only.
+aliases: [qwen4-max, Qwen4-Max-Preview, qwen4-max-preview]
+maker: alibaba
+line: qwen-max
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-11
+released: 2026-11-11
+open_weights: false
+context: 1000000
+max_output: 131000
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+pricing: { in: 1.5, out: 4.5, cached: 0.075 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Qwen4-Max: Your New Teammate Has Arrived"
+    url: https://qwen.ai/blog?id=qwen4-max
+    publisher: Qwen
+    kind: primary
+    date: 2026-11
+    supports: [name, open_weights]
+    note: "\"Today, we are introducing Qwen4-Max... built on the new Qwen4 architecture, with a 2.4-trillion-parameter backbone, native vision capabilities, and a one-million-token context window.\" \"Qwen4-Max is now available on QwenCloud... Token Plan or the API.\" \"Max is only the first look at Qwen4. Smaller models in the family are coming to open source\" — so Max is not open-weighted. The post carries only a month (Nov 2026) in its citation."
+  - title: Qwen4-Max-Preview (QwenCloud docs)
+    url: https://docs.qwencloud.com/models/qwen4-max-preview
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-11-11
+    supports: [announced, released]
+    note: "The preview began at 10:00 a.m. UTC+8 on November 11, 2026 (per the page, read via search). Preview is the first public availability, so it is the release date; the blog ships the wide-availability build on Nov 16."
+  - title: Qwen4-Max model page
+    url: https://www.qwencloud.com/models/qwen4-max
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-11-16
+    supports: [status, context, max_output, modalities, tool_use, pricing]
+    note: "Status ga (Updated Nov 16, 2026). Context 1M, max output 131K. Input Text, Image, Video; output Text. Function Calling listed. Input $1.5, output $4.5, cache read $0.075 per 1M tokens."

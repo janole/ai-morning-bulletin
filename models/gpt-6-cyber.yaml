@@ -1,0 +1,47 @@
+name: GPT-6 Cyber
+# "OpenAI cyber model" is the 2026-11-05 edition's pre-name description of the model that found
+# 948 Linux kernel flaws before OpenAI named it GPT-6 Cyber; it is an alias, not a separate model.
+aliases: [gpt-6-cyber, GPT-6 Cyber, OpenAI cyber model]
+maker: openai
+# The system card describes GPT-6 Cyber as a "cyber-specialized variant of GPT-6 Astra", so it sits in
+# Astra's line and is not counted as a release there. (GPT-5.6 Cyber was a variant of Sol; the cyber line follows its base.)
+line: gpt-astra
+variant_of: gpt-6-astra
+tier: other
+status: gated
+announced: 2026-11-05
+# "initially available through the API and Codex to a select group of approved Daybreak Red customers" —
+# gated, so released is none under the strict public-availability definition.
+released: none
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+# Standard prices (up to 272K input): $20 in, $2 cached, $100 out per 1M; cache writes $25.
+# Over 272K input: $40 in, $4 cached, $150 out.
+pricing: { in: 20, out: 100, cached: 2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents"
+    url: https://openai.com/index/introducing-gpt-6-cyber/
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-05
+    supports: [name, announced]
+    note: "\"We're introducing GPT-6 Cyber\" (November 5, 2026). \"GPT-6 Cyber is initially available through the API and Codex to a select group of approved Daybreak Red customers.\" The post links the system card."
+  - title: GPT-6 Cyber System Card
+    url: https://deploymentsafety.openai.com/gpt-6-cyber
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-05
+    supports: [status, released, open_weights]
+    note: "\"GPT-6 Cyber is a cyber-specialized variant of GPT-6 Astra designed for authorized security work.\" \"Access to GPT-6 Cyber is restricted through Daybreak Red, with identity verification, use restrictions, and organizational security requirements.\" Published November 5, 2026. Gated, so released is none and no weights are offered."
+  - title: GPT-6 Cyber model page
+    url: https://developers.openai.com/api/docs/models/gpt-6-cyber
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-20
+    supports: [status, context, max_output, modalities, tool_use, pricing, open_weights]
+    note: "\"Your organization needs Daybreak Red access and approval to use GPT-6 Cyber\" — status gated. 1,050,000 context window, 128,000 max output tokens. Input Text, Image; output Text. Function calling supported. Input $20, cached input $2, output $100 per 1M tokens (standard, up to 272K input; over 272K: $40/$4/$150). Daybreak Red API-only; no weights offered. Read 2026-11-20."

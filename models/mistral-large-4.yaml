@@ -1,0 +1,49 @@
+name: Mistral Large 4
+# "Le Chonk" and "ML4" are the launch post's nicknames; "Preview" and the 4.0.8 build are the
+# same model before its open-weight release, and mistral-large-4-0-oss is the open-weights API id, so all are aliases.
+aliases: [mistral-large-4, Mistral Large 4 Preview, mistral-large-4-0, mistral-large-4-0-8, Mistral Large 4.0.8, mistral-large-4-0-oss]
+maker: mistral
+# No Mistral line is in the Lines table; the mistral-large sequence needs one.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-10-06
+released: 2026-10-06
+open_weights: true
+context: 1048576
+max_output: 262144
+modalities: { in: [text, image, pdf], out: [text] }
+tool_use: true
+pricing: { in: 0.7, out: 2.1, cached: 0.07 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Mistral Large 4
+    url: https://mistral.ai/news/mistral-large-4/
+    publisher: Mistral
+    kind: primary
+    date: 2026-10-06
+    supports: [name, announced, released]
+    note: "\"Today, we're launching a public preview of Mistral Large 4.\" 1 trillion parameters, 52 billion active, natively multimodal. \"Weights drop end of this month.\" Public availability (preview) is the release date."
+  - title: Mistral Large 4 model page
+    url: https://docs.mistral.ai/models/mistral-large-4
+    publisher: Mistral
+    kind: primary
+    date: 2026-11-05
+    supports: [status, tool_use, pricing]
+    note: "Status GA (dated November 5, 2026). \"Mistral Large 4 is a state-of-the-art, open-weight, general-purpose multimodal model.\" Function Calling listed. Input $0.7, cached input $0.07, output $2.1 per 1M tokens."
+  - title: "Mistral Large 4 (Le Chonk) is now open weight"
+    url: https://mistral.ai/news/mistral-large-4-oss/
+    publisher: Mistral
+    kind: primary
+    date: 2026-11-20
+    supports: [open_weights]
+    note: "\"Today, we're releasing the weights of this improved Mistral Large 4... download the open weights from Hugging Face.\" \"available under the Mistral Ecosystem Open-Weight license, a modified MIT license.\" Read 2026-11-20; Mistral's Legal Center lists the model active, released Oct 29."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, modalities]
+    note: "Mistral's first-party entry: context 1048576, output 262144, input $0.7, output $2.1, cache read $0.07 per 1M tokens; tool calling listed. Modalities text, image, pdf in, text out. Open weights listed as false (the API entry); the maker's docs and the open-weight release post say weights are public."
