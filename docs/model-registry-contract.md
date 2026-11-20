@@ -657,6 +657,13 @@ for the checker, and its tests follow it in order.
   entry with no text output (image and video models) and a `-latest` id, which points at
   another entry. A host listing another maker's model, as Mistral lists a DeepSeek build,
   still warns: the fix is an alias on that model's file.
+- `--session=<id>` checks one registry run instead of the registry: for each model file
+  the run wrote or patched, every web URL it added since `HEAD` (or `--base=<ref>`) must
+  appear in a tool result of that run's transcript in `.sessions/`, whole or by every
+  distinguishing part, as the bulletin doctor's provenance check reads it. A model file the
+  run read back and `doctor` output do not count, since both quote the files under check.
+  An unevidenced URL is an error. It proves the URL came from a tool, not that the page
+  says what the field claims.
 - `--markdown` prints only these three gap warnings (catalogue, unresolved name,
   leaderboard), grouped, and always exits 0. `.github/workflows/registry-gaps.yml` runs it
   after each morning's snapshot and on every push that touches `models/` or `bulletins/`,

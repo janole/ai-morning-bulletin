@@ -44,7 +44,9 @@ resolved to an id. `--since=<date>` widens the name check; `--markdown` prints o
 gaps, which `.github/workflows/registry-gaps.yml` keeps in one open issue, "Model registry
 gaps", refreshed after each snapshot and on every push to `models/` or `bulletins/`.
 `pnpm run registry:run` closes those gaps: an agent run (`tasks/update-model-registry.md`)
-that writes up to eight sourced model files and leaves them uncommitted for review. `models/` is empty until the registry is seeded,
+that writes up to eight sourced model files and leaves them uncommitted for review.
+`pnpm run doctor:models -- --session=<id>` then checks that every URL the run added came
+from one of its own tool results. `models/` is empty until the registry is seeded,
 and the check passes on it.
 
 `snapshot:models` and `snapshot:benchmarks` are the only scripts that touch the network,

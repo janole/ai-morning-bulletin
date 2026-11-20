@@ -29,7 +29,9 @@ disagree, the contract wins.
 - **New files** `models/<id>.yaml`, with `fs_write`.
 - **Aliases on existing files** in `models/`, with `fs_patch`. Change nothing else in an
   existing file.
-- **One run log**, `reviews/models/YYYY-MM-DD.md` (today's date), with `fs_write`.
+- **One run log**, `reviews/models/YYYY-MM-DD.md` (today's date), with `fs_write`. If that
+  file already exists, an earlier run wrote it today: name yours `YYYY-MM-DD-2.md` (or the
+  next free number) and never overwrite it.
 
 Write every path **relative to the repository root**, exactly as above. The approval policy
 matches the path literally and refuses an absolute one.
@@ -69,8 +71,11 @@ Two things the browser does that a reader would not expect:
   translation, but cite the URL you navigated to, not the one it redirected to.
 - **An announcement often has no date in its text.** OpenAI's GPT-6.2 page says only "from
   today" ("Ab heute"). **"Today" is the page's publication day, never the day you read it.**
-  Take the date from a dateline the page shows, or from the maker's API changelog or release
-  notes, which list dates. If neither gives one, the field is `unknown`.
+  Take the date from a dateline the page shows, or from the maker's API changelog, release
+  notes or blog index, which list dates, and cite the page that prints it. A date from a
+  search summary or the catalogue is a lead, not a primary source. If no maker page prints
+  one, the field is `unknown`. (Kimi K3.1 Pro's post is undated; the catalogue said Oct 23,
+  Moonshot's blog index says Oct 24.)
 
 ## Procedure
 

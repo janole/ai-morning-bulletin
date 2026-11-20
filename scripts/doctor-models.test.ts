@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { catalogueFindings, checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, gapsMarkdown, isRegistryMaker, readModel, requiresPrimaryRelease, unresolvedFindings, unresolvedNames } from "./doctor-models.mjs";
+import { catalogueFindings, checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, gapsMarkdown, isRegistryMaker, provenanceFindings, readModel, registryToolResults, requiresPrimaryRelease, unresolvedFindings, unresolvedNames, writtenModels } from "./doctor-models.mjs";
 import { resolver } from "./model-names.mjs";
 
 type Finding = { check: string; level: string; message: string };
@@ -379,5 +379,36 @@ describe("committedSnapshot", () =>
     {
         expect(committedSnapshot("data/snapshots/models-dev.json", "2026-10-03")).toBe(true);
         expect(committedSnapshot("data/snapshots/models-dev.json", "1999-01-01")).toBe(false);
+    });
+});
+
+describe("registry provenance", () =>
+{
+    const call = (id: string, toolName: string, input: object) => JSON.stringify({ type: "message", message: { role: "assistant", content: [{ type: "tool-call", toolCallId: id, toolName, input }] } });
+    const result = (id: string, toolName: string, value: string) => JSON.stringify({ type: "message", message: { role: "tool", content: [{ type: "tool-result", toolCallId: id, toolName, output: { type: "text", value } }] } });
+    const prose = (text: string) => JSON.stringify({ type: "message", message: { role: "assistant", content: [{ type: "text", text }] } });
+    const transcript = [
+        call("a", "browser_navigate", { url: "https://openai.com/index/real/" }),
+        result("a", "browser_navigate", "Navigated to https://openai.com/index/real/"),
+        call("b", "fs_read", { path: "models/gpt-6-1-sol.yaml" }),
+        result("b", "fs_read", "url: https://developers.openai.com/api/docs/changelog"),
+        prose("I will cite https://openai.com/index/invented/"),
+        call("c", "fs_write", { path: "models/gpt-6-2-sol.yaml", content: "url: https://openai.com/index/invented/" }),
+    ].join("\n");
+
+    it("reads which models a run wrote from its own tool calls", () =>
+    {
+        expect(writtenModels(transcript)).toEqual(["gpt-6-2-sol"]);
+    });
+
+    it("passes a URL a tool returned, and fails one only the run's prose or a model file read back contains", () =>
+    {
+        const results = registryToolResults(transcript);
+        const findings = provenanceFindings(results, new Map([["gpt-6-2-sol", ["https://openai.com/index/real/", "https://openai.com/index/invented/", "https://developers.openai.com/api/docs/changelog"]]]));
+        const messages = findings.get("gpt-6-2-sol")!.map((entry: Finding) => entry.message);
+
+        expect(messages).toHaveLength(2);
+        expect(messages[0]).toContain("index/invented");
+        expect(messages[1]).toContain("changelog");
     });
 });

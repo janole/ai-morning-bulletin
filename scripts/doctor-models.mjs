@@ -7,6 +7,8 @@
  *      pnpm run doctor:models -- --all            # unresolved names across every edition, not just the newest
  *      pnpm run doctor:models -- --since=<date>   # unresolved names in every edition from <date> on
  *      pnpm run doctor:models -- --markdown       # only the registry gaps, as Markdown, for the daily issue
+ *      pnpm run doctor:models -- --session=<id>   # every URL a registry run added, against that run's transcript
+ *                                    [--base=<ref>]  # added since <ref> rather than since HEAD
  *
  * The contract's own section "What `doctor:models` checks" is the specification, and the
  * rules below follow it in its order. Separate from the bulletin and article doctors
@@ -27,13 +29,14 @@ import { fileURLToPath } from "node:url";
 
 import { parse as parseYaml } from "yaml";
 
-import { finding, parseArgv } from "./doctor.mjs";
+import { finding, parseArgv, urlTokens } from "./doctor.mjs";
 import { keyOf, modelNames, normalize, NOT_A_MODEL, resolver, tableRows } from "./model-names.mjs";
 import { shiftDays, snapshotBoards, unmatchedRuns } from "./benchmark-runs.mjs";
 import { MAKERS } from "./snapshot-models.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "models");
+const SESSIONS = path.join(ROOT, ".sessions");
 const BULLETINS = path.join(ROOT, "bulletins");
 
 /** Every field of a model file, in the contract's order. Each must be written out. */
@@ -757,6 +760,136 @@ export function gapsMarkdown(findings)
     return sections.join("\n\n");
 }
 
+/**
+ * What a registry run was told by its tools, without what it told itself. Like the bulletin
+ * doctor's `toolResults`, only `message/tool` records count. A model file read back is
+ * dropped too, because every URL in it would then vouch for itself, and so is any
+ * `pnpm run doctor` output, which quotes the files it checks.
+ */
+export function registryToolResults(transcript)
+{
+    const lines = transcript.split("\n");
+    const echoes = new Set();
+
+    for (const line of lines)
+    {
+        if (!line.includes("tool-call")) continue;
+
+        let record;
+        try { record = JSON.parse(line); } catch { continue; }
+
+        for (const part of Array.isArray(record?.message?.content) ? record.message.content : [])
+        {
+            const input = JSON.stringify(part?.input ?? "");
+
+            if (part?.type === "tool-call" && (/models\/[^"\s]*\.yaml/.test(input) || /pnpm run doctor/.test(input))) echoes.add(part.toolCallId);
+        }
+    }
+
+    const out = [];
+
+    for (const line of lines)
+    {
+        if (!line.includes("\"tool\"")) continue;
+
+        let record;
+        try { record = JSON.parse(line); } catch { continue; }
+
+        if (record?.type !== "message" || (record.message?.role ?? record.role) !== "tool") continue;
+
+        const content = Array.isArray(record.message?.content) ? record.message.content : [];
+        const kept = content.filter((part) => !echoes.has(part?.toolCallId));
+
+        if (kept.length > 0) out.push(JSON.stringify(kept));
+    }
+
+    return out.join("\n").toLowerCase();
+}
+
+/** The model ids a run wrote or patched, read from its own tool calls. */
+export function writtenModels(transcript)
+{
+    const ids = new Set();
+
+    for (const match of transcript.matchAll(/"toolName":"fs_(?:write|patch)","input":\{"path":"models\/([a-z0-9-]+)\.yaml"/g)) ids.add(match[1]);
+
+    return [...ids].sort();
+}
+
+/**
+ * URLs a registry run added to a model file that no tool result of that run accounts for.
+ * `added` maps an id to the URLs its file has now and did not have at `HEAD`. A URL passes
+ * whole, or when every distinguishing part of it (`urlTokens`) appears in a tool result.
+ */
+export function provenanceFindings(results, added)
+{
+    const out = new Map();
+
+    for (const [id, urls] of added)
+    {
+        const missing = urls.flatMap((url) =>
+        {
+            if (results.includes(url.toLowerCase())) return [];
+
+            const tokens = urlTokens(url).filter((token) => !results.includes(token.toLowerCase()));
+
+            return tokens.length === 0 ? [] : [finding("error", "provenance", `${url} — no tool result of this run mentions ${tokens.map((token) => `\`${token}\``).join(", ")}`)];
+        });
+
+        out.set(id, missing);
+    }
+
+    return out;
+}
+
+/** The web URLs a model file cites, skipping the snapshot paths a `catalogue` source uses. */
+function citedUrls(source)
+{
+    return [...new Set([...source.matchAll(/url:\s*(\S+)/g)].map((match) => match[1].replace(/^["']|["']$/g, "")).filter((url) => /^https?:/.test(url)))];
+}
+
+/** A model file as committed at `base`, or "" for a file that did not exist there. */
+function committedSource(id, base)
+{
+    try
+    {
+        return execFileSync("git", ["show", `${base}:models/${id}.yaml`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    }
+    catch
+    {
+        return "";
+    }
+}
+
+/** `--session=`: check one registry run's new citations against its transcript, then exit. */
+function checkSession(session, base = "HEAD")
+{
+    const file = fs.existsSync(session) ? session : path.join(SESSIONS, session.endsWith(".jsonl") ? session : `${session}.jsonl`);
+
+    if (!fs.existsSync(file))
+    {
+        console.error(`No transcript at ${file}.`);
+        process.exit(1);
+    }
+
+    const transcript = fs.readFileSync(file, "utf8");
+    const ids = writtenModels(transcript).filter((id) => fs.existsSync(path.join(SOURCE, `${id}.yaml`)));
+    const added = new Map(ids.map((id) =>
+    {
+        const before = new Set(citedUrls(committedSource(id, base)));
+
+        return [id, citedUrls(fs.readFileSync(path.join(SOURCE, `${id}.yaml`), "utf8")).filter((url) => !before.has(url))];
+    }));
+    const findings = provenanceFindings(registryToolResults(transcript), added);
+
+    for (const [id, list] of findings) report(`${id} (${added.get(id).length} new URL${added.get(id).length === 1 ? "" : "s"})`, list);
+
+    const errors = [...findings.values()].flat().length;
+
+    console.log(`\n${ids.length} file${ids.length === 1 ? "" : "s"} written by ${path.basename(file)}: ${errors} unevidenced URL${errors === 1 ? "" : "s"}.`);
+    process.exit(errors > 0 ? 1 : 0);
+}
+
 /** Print one group of findings the way `doctor:articles` does. */
 function report(label, findings)
 {
@@ -771,6 +904,9 @@ function report(label, findings)
 async function main(argv)
 {
     const args = parseArgv(argv);
+
+    if (typeof args.session === "string") checkSession(args.session, typeof args.base === "string" ? args.base : undefined);
+
     const files = fs.existsSync(SOURCE) ? fs.readdirSync(SOURCE).filter((entry) => entry.endsWith(".yaml")).sort() : [];
 
     if (files.length === 0)
