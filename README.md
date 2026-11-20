@@ -42,7 +42,9 @@ claimed once, every catalogue citation matched to a committed snapshot, and the 
 edition's model names, every benchmark run and every recent first-party models.dev entry
 resolved to an id. `--since=<date>` widens the name check; `--markdown` prints only those
 gaps, which `.github/workflows/registry-gaps.yml` keeps in one open issue, "Model registry
-gaps", refreshed after each snapshot and on every push to `models/` or `bulletins/`. `models/` is empty until the registry is seeded,
+gaps", refreshed after each snapshot and on every push to `models/` or `bulletins/`.
+`pnpm run registry:run` closes those gaps: an agent run (`tasks/update-model-registry.md`)
+that writes up to eight sourced model files and leaves them uncommitted for review. `models/` is empty until the registry is seeded,
 and the check passes on it.
 
 `snapshot:models` and `snapshot:benchmarks` are the only scripts that touch the network,

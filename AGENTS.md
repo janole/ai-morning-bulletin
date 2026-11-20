@@ -399,6 +399,10 @@ shell wraps it, not which design they use.
   **from `newsroom/`**: from the repository root you get the bulletin's config instead.
   Experimental; the file's header says how to run it.
 - `tasks/update-ai-morning-bulletin.md` — what that agent is told to do.
+- `tasks/update-model-registry.md` — `pnpm run registry:run`, by hand after the bulletin: the
+  same agent files models from `doctor:models`' gap list into `models/`, at most eight a run,
+  uncommitted, with a log in `reviews/models/`. `pnpm run catalogue` is its read-only view of a
+  maker's own entry in the models.dev snapshot.
 - `site.config.ts` — name, description, repository, footer, `noindex`. Edit this,
   not the layouts.
 - `site-base-path.mjs` — deployment URL derivation. Covered by tests; change with care.

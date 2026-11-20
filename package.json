@@ -14,6 +14,8 @@
         "build": "next build",
         "bulletin:proofread": "node scripts/run-task.mjs tasks/proofread-ai-morning-bulletin.md",
         "bulletin:run": "node scripts/run-task.mjs tasks/update-ai-morning-bulletin.md",
+        "catalogue": "node scripts/catalogue-entry.mjs",
+        "registry:run": "node scripts/run-task.mjs tasks/update-model-registry.md",
         "clean": "node scripts/clean.mjs",
         "dev": "next dev",
         "doctor": "node scripts/doctor.mjs",

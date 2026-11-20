@@ -38,7 +38,10 @@ because a reader of this repository cannot see the vault.
 - **Benchmarks:** coding and agent benchmarks, from the set the extract proposed. See
   **Benchmarks**.
 - **Maintenance:** a separate registry task after each bulletin, but run by hand for now,
-  as the bulletin currently is. The bulletin task gains no `models:` field.
+  as the bulletin currently is. The bulletin task gains no `models:` field. That task is
+  `tasks/update-model-registry.md`, run with `pnpm run registry:run` (added 2026-11-20). It
+  files up to eight models from the `doctor:models` gap list per run, adds aliases, and
+  leaves its files uncommitted with a log in `reviews/models/`.
 - **Release forecast grain:** a per-maker overview with a per-line drill-down. That is
   what `maker` and `line` are for.
 - **Rumours:** a later phase, if at all. Nothing in a model file is a rumour.

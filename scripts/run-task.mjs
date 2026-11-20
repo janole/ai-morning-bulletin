@@ -4,6 +4,7 @@
  *
  * Run: pnpm run bulletin:run      (tasks/update-ai-morning-bulletin.md)
  *      pnpm run bulletin:proofread
+ *      pnpm run registry:run        (tasks/update-model-registry.md)
  *      node scripts/run-task.mjs tasks/<task>.md
  *
  * botbandit normally loads `./botbandit.config.yaml` from the working directory, but

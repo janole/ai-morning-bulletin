@@ -1,4 +1,5 @@
-# botbandit.config.yaml — the agent configuration for writing a bulletin (and, by hand, an article).
+# botbandit.config.yaml — the agent configuration for writing a bulletin (and, by hand, an
+# article or a model-registry update).
 #
 # READ THIS BEFORE RUNNING `boba` IN THIS DIRECTORY.
 #
@@ -175,6 +176,14 @@ extensions:
             - { match: fs_write(articles/*), action: allow }
             - { match: fs_patch(articles/*), action: allow }
             - { match: fs_patch(reviews/*), action: allow }
+
+            # The model registry. tasks/update-model-registry.md writes new files under
+            # `models/` and patches aliases onto existing ones; its run log goes under
+            # `reviews/`, which the rules above already allow. `catalogue` only reads the
+            # committed models.dev snapshot.
+            - { match: fs_write(models/*), action: allow }
+            - { match: fs_patch(models/*), action: allow }
+            - { match: bash(pnpm run catalogue*), action: allow }
 
             # Prove it. These are the whole difference between a run that can check its
             # own output and one that can only hope. `doctor` is the important one: it
