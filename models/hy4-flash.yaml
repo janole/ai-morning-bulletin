@@ -1,0 +1,31 @@
+name: Hy4 Flash
+aliases: [hy4-flash, Hy4 flash]
+maker: tencent
+line: hy
+# Distilled from Hy4 ("Self-distillation from Hy4") with a different architecture
+# (hybrid attention, LatentMoE, Engram; 224B total, 12B active), shipped after Hy4 as a
+# faster, cheaper specialisation of it. A variant, not a new release event on the hy line.
+variant_of: hy4
+tier: frontier-lab
+status: ga
+announced: 2026-11-16
+released: 2026-11-16
+open_weights: true
+context: 1000000
+max_output: unknown
+# The page says "natively multimodal" but does not enumerate input modalities; left
+# unsourced rather than guessed from Hy4 or the WorkIndex task list.
+modalities: unknown
+tool_use: true
+# Standard API price. A 50%-off TokenHub promotion runs through November 30.
+pricing: { in: 0.070, out: 0.281, cached: 0.003 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Hy4 flash — Ultimate cost-efficiency for everyday productivity
+    url: https://hy.tencent.ai/research/hy4-flash
+    publisher: Tencent
+    kind: primary
+    date: 2026-11-16
+    supports: [name, status, announced, released, open_weights, context, tool_use, pricing]
+    note: "Datelined November 16, 2026. \"Hy4 flash is now available across Tencent Cloud TokenHub, WorkBuddy, Yuanbao, WeCom, QQ, ima, Marvis, and more\" and \"is now open-weight on GitHub, Hugging Face, ModelScope, and AtomGit.\" 224B total parameters (including 64B Engram parameters), 12B active per token; \"like Hy4, natively multimodal with a 1M-token context window.\" Self-distillation from Hy4; architecture adds hybrid attention, LatentMoE and Engram. API price per 1M tokens: input $0.070, output $0.281, cached input $0.003 (a 50%-off TokenHub promotion runs through November 30). Tool calling is evidenced only by customer quotes on the page (WeCom: \"autonomously plans tool calls\"; QQ: \"reliably handles intent recognition and tool calling\"), not by a spec; the page does not enumerate input modalities or state a max output length."

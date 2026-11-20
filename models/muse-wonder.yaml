@@ -1,0 +1,43 @@
+name: Muse Wonder
+aliases: [muse-wonder-1.0]
+maker: meta
+# Muse Wonder is not in the Lines table; proposed line `muse-wonder` (maker meta, first
+# member Muse Wonder). The post also names a subscriber-gated "Muse Wonder Full" with no
+# catalogue entry and no gap-list mention, left for a later run. Filed with line: none
+# until the table is edited.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-10-12
+released: 2026-10-12
+open_weights: false
+context: 1048576
+max_output: 131072
+modalities: { in: [text, image, video, pdf, audio], out: [text] }
+tool_use: true
+# Standard mode. Contributor mode is not available for Muse Wonder.
+pricing: { in: 4, out: 20, cached: 0.2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Muse Wonder: A Frontier Model For Personal & Professional AI Agents"
+    url: https://research.meta.ai/blog/muse-wonder
+    publisher: Meta
+    kind: primary
+    date: 2026-10-12
+    supports: [name, status, announced, released]
+    note: "Datelined October 12, 2026. \"Muse Wonder is available today through the Meta Model API and Muse Code.\" A second model, Muse Wonder Full, is \"available today for Muse Code subscribers\". The post does not mention weights. The post describes a new Muse Wonder series, not a variant of Muse Spark."
+  - title: Meta Model API pricing and rate limits
+    url: https://dev.meta.ai/docs/pricing-rate-limits
+    publisher: Meta
+    kind: primary
+    date: 2026-11-20
+    supports: [status, pricing, open_weights]
+    note: "Read 2026-11-20. Muse Wonder (muse-wonder-1.0) is listed under API-hosted models, not under Open-weight models. Standard mode per 1M tokens: input $4.00, output $20.00, cached input $0.20. Contributor mode is not available for Muse Wonder."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, modalities, tool_use]

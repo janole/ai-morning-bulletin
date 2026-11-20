@@ -1,0 +1,45 @@
+name: Muse Spark Open
+aliases: [Muse-Spark-Open-816B-A42B]
+maker: meta
+# The blog and docs describe Muse Spark Open as "the open-weight release of Muse Spark"
+# without naming a version. The Muse Spark 1.3 launch post promised this open-weights
+# release, and 1.3 was the current generation when Open shipped, so it is filed as a
+# variant of muse-spark-1-3 rather than a new release event on the muse-spark line.
+line: muse-spark
+variant_of: muse-spark-1-3
+tier: frontier-lab
+status: ga
+announced: 2026-10-15
+released: 2026-10-15
+open_weights: true
+context: 1048576
+max_output: unknown
+modalities: { in: [text, image, audio, video], out: [text] }
+tool_use: true
+# Not offered on the Meta Model API; run self-hosted or through a hosted provider, so
+# Meta has no per-token list price.
+pricing: { in: none, out: none, cached: none }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Muse Spark Open, The Most Capable US Open-Weight Model to Date
+    url: https://research.meta.ai/blog/muse-spark-open
+    publisher: Meta
+    kind: primary
+    date: 2026-10-15
+    supports: [name, status, announced, released, open_weights]
+    note: "Datelined October 15, 2026. \"Today, we're releasing the weights for Muse Spark Open.\" 816B total parameters (42B active), a 1M-token context window, \"natively multimodal\". Weights under the Muse Model License with limited commercial terms, downloadable on Hugging Face. Described as \"the open-weight version of Muse Spark\" with additional safety post-training; no specific Muse Spark version is named."
+  - title: Muse Spark Open — Meta Model API docs
+    url: https://dev.meta.ai/docs/muse-spark-open
+    publisher: Meta
+    kind: primary
+    date: 2026-11-20
+    supports: [status, context, modalities, tool_use, pricing, open_weights]
+    note: "Read 2026-11-20. \"Muse Spark Open is the open-weight release of Muse Spark.\" 816B total, 42B active, sparse mixture of experts; context window 1,048,576 tokens; input text, image, audio and video, output text. Run self-hosted or through a hosted provider — not listed among the API-hosted models Meta bills per token, so there is no Meta list price. Prompting guide covers tool calling."
+  - title: Meta Model API pricing and rate limits
+    url: https://dev.meta.ai/docs/pricing-rate-limits
+    publisher: Meta
+    kind: primary
+    date: 2026-11-20
+    supports: [pricing]
+    note: "Read 2026-11-20. The per-token model-pricing table lists Muse Wonder, Muse Spark and Muse Ember only; Muse Spark Open is an open-weight model with no Meta per-token price."

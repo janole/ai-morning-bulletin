@@ -1,0 +1,47 @@
+name: Qwen3.8-Flash
+# The production, API-served version of the architecture whose open-weight preview is
+# Qwen3.8-Flash-Next. qwen3-8-flash-next.yaml notes Flash "is not in this registry"; filed
+# here because it is a distinct general-purpose production model from an included maker
+# with complete specs. A human should confirm the filing.
+aliases: [qwen3.8-flash, Qwen3.8 Flash]
+maker: alibaba
+# Like Qwen3.8-Flash-Next, not a step on any tracked line (no qwen-flash line; qwen-max is
+# the only tracked Qwen line).
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-08-26
+released: 2026-08-26
+# The Flash-Next blog opens weights for the preview only; the production Flash is served
+# on QwenCloud, with no weights offered.
+open_weights: false
+context: 1000000
+max_output: 131072
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+pricing: { in: 0.15, out: 0.47, cached: 0.016 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Qwen3.8-Flash-Next: A New Architecture, Towards Ultimate Cost-Efficiency"
+    url: https://qwen.ai/blog?id=qwen3.8-flash-next
+    publisher: Qwen
+    kind: primary
+    date: 2026-08-26
+    supports: [name, status, announced, released, open_weights, pricing, tool_use]
+    note: "Datelined 2026/08/26. \"In this release we are opening the weights of Qwen3.8-Flash-Next\" (the open preview), while \"The production version, with 1M context by default and official built-in tools, is served as Qwen3.8-Flash on QwenCloud, priced at 0.15 USD per million input tokens and 0.47 USD per million output tokens\" — a closed, API-served production model. On QwenCloud it is served under the name qwen3.8-flash. The blog does not state a cache-read price or max output length; its client-config examples list qwen3.8-flash input as text and image only."
+  - title: QwenCloud — Text generation and visual understanding (choose a model)
+    url: https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models
+    publisher: Qwen
+    kind: primary
+    date: 2026-11-20
+    supports: [status, tool_use, context, modalities]
+    note: "Read 2026-11-20. Lists qwen3.8-flash as a current production model (the lowest-cost option). Model table: context 1M, thinking supported, function calling yes, built-in tools yes, structured output yes. Accepts text, image and video input (up to 2h / 2GB video, 16M pixels per image); text output. Confirms generally available."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, modalities, tool_use, pricing]
+    note: "Alibaba first-party entry: context 1000000, output 131072, input $0.15, output $0.47, cache read $0.016 per 1M tokens; tool calling listed; open_weights false. Modalities text, image, video in, text out."
