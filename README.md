@@ -39,7 +39,10 @@ whether one piece stands up alone.
 `doctor:models` checks `models/*.yaml` against `docs/model-registry-contract.md`: every
 field written out, every claim backed by a source of a kind that field accepts, aliases
 claimed once, every catalogue citation matched to a committed snapshot, and the newest
-edition's model names and every benchmark run resolved to an id. `models/` is empty until the registry is seeded,
+edition's model names, every benchmark run and every recent first-party models.dev entry
+resolved to an id. `--since=<date>` widens the name check; `--markdown` prints only those
+gaps, which `.github/workflows/registry-gaps.yml` keeps in one open issue, "Model registry
+gaps", refreshed after each snapshot and on every push to `models/` or `bulletins/`. `models/` is empty until the registry is seeded,
 and the check passes on it.
 
 `snapshot:models` and `snapshot:benchmarks` are the only scripts that touch the network,

@@ -141,7 +141,7 @@ export function snapshotBoards(terminalBench, epoch)
 }
 
 /** `2026-10-29` moved by a number of days, as a date string. */
-function shiftDays(date, days)
+export function shiftDays(date, days)
 {
     const day = new Date(`${date}T00:00:00Z`);
 

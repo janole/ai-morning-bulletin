@@ -616,7 +616,10 @@ for the checker, and its tests follow it in order.
 **Warnings:**
 
 - a model named in the newest edition's table that resolves to no id (every edition's with
-  `--all`);
+  `--all`, every one from a date on with `--since=<date>`), when its maker cell names a
+  maker in **Makers**;
+- a first-party models.dev entry from a maker in **Makers**, released in the 90 days before
+  the snapshot, that resolves to no id: the feed that sees a launch no edition's table named;
 - a run in a benchmark snapshot that resolves to no id, which the ranking would
   otherwise drop without a word; on Epoch's boards, only for a model released in the 90
   days before the snapshot;
@@ -643,7 +646,20 @@ for the checker, and its tests follow it in order.
   model's release date, not the run's. Like the unresolved-name warning, it runs only on a
   full sweep.
 - The **unresolved-name** warning skips the archive entries the extract classed as not a
-  model (chips, results, families), and runs only on a full sweep, not with `--only=`.
+  model (chips, results, families), and runs only on a full sweep, not with `--only=`. It
+  also skips a row whose maker cell matches none of **Makers**' archive strings, since a
+  file for that model would fail the `maker` check; a joint string such as
+  `OpenAI / Broadcom` matches.
+- The **catalogue** warning resolves an entry by its id, then its display name. It skips an
+  entry with no text output (image and video models) and a `-latest` id, which points at
+  another entry. A host listing another maker's model, as Mistral lists a DeepSeek build,
+  still warns: the fix is an alias on that model's file.
+- `--markdown` prints only these three gap warnings (catalogue, unresolved name,
+  leaderboard), grouped, and always exits 0. `.github/workflows/registry-gaps.yml` runs it
+  after each morning's snapshot and on every push that touches `models/` or `bulletins/`,
+  and keeps one open issue, "Model registry gaps", in step with it: created when a gap
+  appears, edited when the list changes, a comment naming any new model, closed when the
+  list is empty. It reports and never writes a model file.
   With `models/` empty the checker reports nothing to check and exits 0.
 - The **snapshot disagreement** warning finds the first-party models.dev entry by the
   model's id or any of its aliases, within its maker's provider. It compares only fields a

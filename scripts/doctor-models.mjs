@@ -5,6 +5,8 @@
  * Run: pnpm run doctor:models                     # every model, plus the registry-wide checks
  *      pnpm run doctor:models -- --only=<id>      # one model
  *      pnpm run doctor:models -- --all            # unresolved names across every edition, not just the newest
+ *      pnpm run doctor:models -- --since=<date>   # unresolved names in every edition from <date> on
+ *      pnpm run doctor:models -- --markdown       # only the registry gaps, as Markdown, for the daily issue
  *
  * The contract's own section "What `doctor:models` checks" is the specification, and the
  * rules below follow it in its order. Separate from the bulletin and article doctors
@@ -27,7 +29,7 @@ import { parse as parseYaml } from "yaml";
 
 import { finding, parseArgv } from "./doctor.mjs";
 import { keyOf, modelNames, normalize, NOT_A_MODEL, resolver, tableRows } from "./model-names.mjs";
-import { snapshotBoards, unmatchedRuns } from "./benchmark-runs.mjs";
+import { shiftDays, snapshotBoards, unmatchedRuns } from "./benchmark-runs.mjs";
 import { MAKERS } from "./snapshot-models.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -115,6 +117,31 @@ const ISO_PARTIAL = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
 /* This site's own editions, in any of the forms a citation could take: the authored
    source, the compiled page, or the published URL (`/<repo>/YYYY-MM-DD/`). */
 const EDITION = /(?:^|\/)(?:bulletins|content)\/[^/]*\d{4}-\d{2}-\d{2}|ai-morning-bulletin\/\d{4}-\d{2}-\d{2}(?:\/|$)/;
+
+/**
+ * The contract's **Makers** table, as the archive strings each maker absorbs. A table row
+ * whose maker cell matches none of them names a model the registry cannot hold, so the
+ * unresolved-name warning skips it. A joint string (`OpenAI / Broadcom`) matches its makers.
+ */
+export const MAKER_STRINGS = {
+    alibaba: /\b(?:alibaba|qwen)\b/i,
+    anthropic: /\banthropic\b/i,
+    deepseek: /\bdeepseek\b/i,
+    google: /\bgoogle\b/i,
+    meta: /\bmeta\b/i,
+    minimax: /\bminimax\b/i,
+    mistral: /\bmistral\b/i,
+    moonshot: /\bmoonshot\b/i,
+    openai: /\bopenai\b/i,
+    stepfun: /\bstepfun\b/i,
+    tencent: /\btencent\b/i,
+    xai: /\bxai\b/i,
+    xiaomi: /\bxiaomi\b/i,
+    zai: /\b(?:z\.ai|zhipu)(?:\b|$)/i,
+};
+
+/** How far back the catalogue warning looks, by the entry's release date — the window Epoch's boards use. */
+const CATALOGUE_DAYS = 90;
 
 const NAME_BUDGET = 40;
 const STRENGTH_BUDGET = 140;
@@ -532,13 +559,26 @@ export function requiresPrimaryRelease(model, id)
     return PRIMARY_RELEASE_LINES.has(model.line) || id === "gemini-4-argon";
 }
 
-/** Names in an edition's "Models on the move" table that resolve to no id. Non-models are skipped. */
+/** Whether a table row's maker cell names a maker in the contract's **Makers** table. */
+export function isRegistryMaker(cell)
+{
+    const plain = String(cell ?? "").replace(/\*\*/g, "");
+
+    return Object.values(MAKER_STRINGS).some((pattern) => pattern.test(plain));
+}
+
+/**
+ * Names in an edition's "Models on the move" table that resolve to no id. Non-models are
+ * skipped, and so are rows from makers outside the registry, which no model file can hold.
+ */
 export function unresolvedNames(text, resolve)
 {
     const missing = new Set();
 
     for (const { cells } of tableRows(text))
     {
+        if (!isRegistryMaker(cells[1])) continue;
+
         for (const name of modelNames(cells[0] ?? ""))
         {
             if (!resolve.has(normalize(name)) && !Object.hasOwn(NOT_A_MODEL, keyOf(name))) missing.add(name);
@@ -546,6 +586,34 @@ export function unresolvedNames(text, resolve)
     }
 
     return [...missing];
+}
+
+/**
+ * First-party models.dev entries that no model resolves to: a maker's own text model,
+ * released in the window before the snapshot, that the registry has not caught up with.
+ * This is the feed that sees a launch even when no edition's table named it. A `-latest`
+ * id is a pointer to another entry, not a model, and is skipped.
+ */
+export function catalogueFindings(snapshot, resolve)
+{
+    if (!snapshot?.date) return [];
+
+    const since = shiftDays(snapshot.date, -CATALOGUE_DAYS);
+    const out = [];
+
+    for (const maker of Object.values(MAKERS))
+    {
+        for (const entry of snapshot.providers?.[maker.modelsDev]?.models ?? [])
+        {
+            if ((entry.release_date ?? "") < since || entry.id.endsWith("-latest")) continue;
+            if (!(entry.modalities?.output ?? []).includes("text")) continue;
+            if (resolve.has(normalize(entry.id)) || resolve.has(normalize(entry.name ?? ""))) continue;
+
+            out.push(finding("warn", "catalogue", `models.dev lists "${entry.name ?? entry.id}" (${maker.modelsDev}/${entry.id}, released ${entry.release_date}) and no model resolves to it — add a model or an alias`));
+        }
+    }
+
+    return out;
 }
 
 /** The first-party models.dev entry a model matches: by id, or by any alias, within its maker's provider. */
@@ -674,6 +742,21 @@ export function leaderboardFindings(boards, resolve)
     });
 }
 
+/**
+ * The registry gaps as a Markdown list, grouped by the feed that saw them: the body of the
+ * issue the daily workflow keeps current. Empty when there is nothing to add.
+ */
+export function gapsMarkdown(findings)
+{
+    const heads = { catalogue: "In the models.dev catalogue", unresolved: "Named in a bulletin", leaderboard: "On a benchmark board" };
+    const sections = Object.entries(heads)
+        .map(([check, head]) => [head, findings.filter((entry) => entry.check === check)])
+        .filter(([, list]) => list.length > 0)
+        .map(([head, list]) => [`### ${head}`, "", ...list.map((entry) => `- ${entry.message}`)].join("\n"));
+
+    return sections.join("\n\n");
+}
+
 /** Print one group of findings the way `doctor:articles` does. */
 function report(label, findings)
 {
@@ -706,6 +789,29 @@ async function main(argv)
 
         findings.set(id, error ? [finding("error", "yaml", `${file} ${error}`)] : []);
         if (model) models.set(id, model);
+    }
+
+    // The registry-wide checks read the archive and the snapshots, not one file.
+    const registryFindings = () =>
+    {
+        const dated = editions();
+        const read = (file) => fs.existsSync(path.join(ROOT, file)) ? JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")) : null;
+        const boards = snapshotBoards(read(LEADERBOARD_SNAPSHOTS.terminalBench), read(LEADERBOARD_SNAPSHOTS.epoch));
+        const scope = args.all ? dated : typeof args.since === "string" ? dated.filter(([date]) => date >= args.since) : dated.slice(-1);
+        const resolve = resolver(models);
+
+        return [
+            ...catalogueFindings(read(SNAPSHOTS[0]), resolve),
+            ...unresolvedFindings(scope, resolve),
+            ...leaderboardFindings(boards, resolve),
+        ];
+    };
+
+    // Only the gaps, for the daily issue: no per-model checks, and never a failing exit.
+    if (args.markdown)
+    {
+        console.log(gapsMarkdown(registryFindings()));
+        process.exit(0);
     }
 
     const cache = new Map();
@@ -746,16 +852,10 @@ async function main(argv)
 
     const all = chosen.flatMap(([, list]) => list);
 
-    // The registry-wide check reads the archive, not one file, so it runs only on a full sweep.
+    // The registry-wide checks run only on a full sweep, not with `--only=`.
     if (!args.only)
     {
-        const dated = editions();
-        const snapshot = (file) => fs.existsSync(path.join(ROOT, file)) ? JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")) : null;
-        const boards = snapshotBoards(snapshot(LEADERBOARD_SNAPSHOTS.terminalBench), snapshot(LEADERBOARD_SNAPSHOTS.epoch));
-        const registry = [
-            ...unresolvedFindings(args.all ? dated : dated.slice(-1), resolver(models)),
-            ...leaderboardFindings(boards, resolver(models)),
-        ];
+        const registry = registryFindings();
 
         report("registry", registry);
         all.push(...registry);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, readModel, requiresPrimaryRelease, unresolvedFindings, unresolvedNames } from "./doctor-models.mjs";
+import { catalogueFindings, checkBenchmarks, checkDrift, checkFields, checkRegistry, checkSources, checkStrengths, committedSnapshot, gapsMarkdown, isRegistryMaker, readModel, requiresPrimaryRelease, unresolvedFindings, unresolvedNames } from "./doctor-models.mjs";
 import { resolver } from "./model-names.mjs";
 
 type Finding = { check: string; level: string; message: string };
@@ -286,6 +286,7 @@ describe("unresolvedNames", () =>
         "| **Sonnet 5.5** | Anthropic | GA | [x](https://example.com) |",
         "| **Gemini 3.8 Flash** | Google | preview | [x](https://example.com) |",
         "| **M5 Ultra** | Apple | chip | [x](https://example.com) |",
+        "| **Jev** | TypeSafe | GA | [x](https://example.com) |",
         "",
         "## Next",
     ].join("\n");
@@ -295,12 +296,60 @@ describe("unresolvedNames", () =>
         expect(unresolvedNames(edition, resolver(new Map([["claude-sonnet-5-5", valid()]])))).toEqual(["Gemini 3.8 Flash"]);
     });
 
+    it("skips rows from makers the registry cannot hold, and keeps joint strings that name one", () =>
+    {
+        expect(isRegistryMaker("TypeSafe")).toBe(false);
+        expect(isRegistryMaker("**OpenAI / Broadcom**")).toBe(true);
+        expect(isRegistryMaker("Zhipu / z.ai")).toBe(true);
+        expect(isRegistryMaker("Metaculus")).toBe(false);
+    });
+
     it("folds a name seen in several editions into one warning with its date range", () =>
     {
         const findings = unresolvedFindings([["2026-07-29", edition], ["2026-07-30", edition]], resolver(new Map([["claude-sonnet-5-5", valid()]])));
 
         expect(findings).toHaveLength(1);
         expect(findings[0]!.message).toContain("in 2 editions' tables (2026-07-29 to 2026-07-30)");
+    });
+});
+
+describe("catalogueFindings", () =>
+{
+    const entry = (id: string, release_date: string, output = ["text"]) => ({ id, name: id, release_date, modalities: { input: ["text"], output } });
+    const snapshot = {
+        date: "2026-11-20",
+        providers: {
+            anthropic: { models: [entry("claude-sonnet-5-5", "2026-09-28"), entry("claude-haiku-5-5", "2026-10-07"), entry("claude-old", "2026-07-01")] },
+            xai: { models: [entry("grok-imagine-video", "2026-10-01", ["video"]), entry("grok-latest", "2026-11-01")] },
+            opencode: { models: [entry("gateway-only", "2026-11-01")] },
+        },
+    };
+
+    it("names a recent first-party text model no file resolves to, and nothing else", () =>
+    {
+        const messages = catalogueFindings(snapshot, resolver(new Map([["claude-sonnet-5-5", valid()]]))).map((found: Finding) => found.message);
+
+        expect(messages).toEqual(["models.dev lists \"claude-haiku-5-5\" (anthropic/claude-haiku-5-5, released 2026-10-07) and no model resolves to it — add a model or an alias"]);
+    });
+
+    it("reports nothing without a snapshot", () =>
+    {
+        expect(catalogueFindings(null, resolver(new Map()))).toEqual([]);
+    });
+});
+
+describe("gapsMarkdown", () =>
+{
+    it("groups the gaps by the feed that saw them and leaves other checks out", () =>
+    {
+        const markdown = gapsMarkdown([
+            { check: "unresolved", level: "warn", message: "b" },
+            { check: "catalogue", level: "warn", message: "a" },
+            { check: "stale", level: "warn", message: "ignored" },
+        ]);
+
+        expect(markdown).toBe("### In the models.dev catalogue\n\n- a\n\n### Named in a bulletin\n\n- b");
+        expect(gapsMarkdown([])).toBe("");
     });
 });
 
