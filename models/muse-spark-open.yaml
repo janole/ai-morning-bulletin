@@ -1,12 +1,12 @@
 name: Muse Spark Open
 aliases: [Muse-Spark-Open-816B-A42B]
 maker: meta
-# The blog and docs describe Muse Spark Open as "the open-weight release of Muse Spark"
-# without naming a version. The Muse Spark 1.3 launch post promised this open-weights
-# release, and 1.3 was the current generation when Open shipped, so it is filed as a
-# variant of muse-spark-1-3 rather than a new release event on the muse-spark line.
-line: muse-spark
-variant_of: muse-spark-1-3
+# Meta calls it "the open-weight version of Muse Spark", with additional safety
+# post-training, and names no Muse Spark version, so it is not filed as a variant of one.
+# Nor is it a step on the muse-spark line: an 816B open model beside the hosted series,
+# like Qwen3.8-Flash-Next beside the hosted Qwen models.
+line: none
+variant_of: none
 tier: frontier-lab
 status: ga
 announced: 2026-10-15

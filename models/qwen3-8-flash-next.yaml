@@ -2,7 +2,7 @@ name: Qwen3.8-Flash-Next
 aliases: [qwen3.8-flash-next, Qwen 3.8 Flash Next]
 maker: alibaba
 # An open preview of the architecture for Qwen4, not a step on any tracked line. The closed
-# Qwen3.8-Flash that QwenCloud serves is built on it and is not in this registry.
+# Qwen3.8-Flash that QwenCloud serves is built on it and has its own file, qwen3-8-flash.yaml.
 line: none
 variant_of: none
 tier: frontier-lab

@@ -1,8 +1,7 @@
 name: Qwen3.8-Flash
 # The production, API-served version of the architecture whose open-weight preview is
-# Qwen3.8-Flash-Next. qwen3-8-flash-next.yaml notes Flash "is not in this registry"; filed
-# here because it is a distinct general-purpose production model from an included maker
-# with complete specs. A human should confirm the filing.
+# Qwen3.8-Flash-Next. It has no announcement of its own: the Flash-Next post names it, and
+# QwenCloud's model guide lists it as the lowest-cost production model.
 aliases: [qwen3.8-flash, Qwen3.8 Flash]
 maker: alibaba
 # Like Qwen3.8-Flash-Next, not a step on any tracked line (no qwen-flash line; qwen-max is
