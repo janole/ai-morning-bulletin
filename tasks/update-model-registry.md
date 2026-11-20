@@ -102,6 +102,10 @@ appears in all three under slightly different spellings. Fold those into one can
 - **Unclear**: you cannot tell from the maker's own pages which group it is in. It gets no
   file. List it in the run log with what you found.
 
+**An existing file's note outranks your guess.** If a source note already says a question
+is open ("whether it is the same weights is not stated"), do not settle it without a new
+page that answers it. Put the name under **Unclear** instead.
+
 When a short name would become ambiguous (the contract's `Astra` example under `aliases`),
 follow the contract and name the case in the run log.
 
@@ -131,10 +135,14 @@ For each one:
    (`gpt-astra`, `gpt-sol`, `claude-*`, `gemini-pro`, `glm`, `grok`, `kimi`, `muse-spark`,
    `qwen-max`). Where the maker's page and the catalogue disagree on a spec or a price, the
    maker's page wins; say so in the source's `note`.
-4. **Write `unknown` for anything you could not source.** The contract says a blank cell is
+4. **A number must be the number its source prints.** When the maker writes "1M tokens" and
+   the catalogue gives `1048576`, either write `1000000` and cite the maker, or write
+   `1048576` and put `context` in the catalogue source's `supports`. Never write one source's
+   number under the other's name. (Muse Ember's first file did exactly that.)
+5. **Write `unknown` for anything you could not source.** The contract says a blank cell is
    better than a guessed one, and a field nobody sourced must never look like one somebody
    checked. A date known only to the month is `unknown`.
-5. **The taxonomy fields need no source, but follow the contract:**
+6. **The taxonomy fields need no source, but follow the contract:**
    - `line`: an id from the **Lines** table. If the model's family is not there (a first
      Claude Haiku, a new Gemini 4 tier), write `line: none` and propose the line in the run
      log.
@@ -143,9 +151,9 @@ For each one:
    - `tier`: `frontier-lab` for a general-purpose model from an included maker, `other`
      for a specialised one.
    - `aliases`: the API id, the catalogue id, and every spelling the gap list used for it.
-6. **Leave `benchmarks: []` and `strengths: []`.** The independent rankings are computed
+7. **Leave `benchmarks: []` and `strengths: []`.** The independent rankings are computed
    from the snapshots, and a vendor score needs its harness, which is a separate pass.
-7. **Check the file:** `pnpm run doctor:models -- --only=<id>`. Fix every error before you
+8. **Check the file:** `pnpm run doctor:models -- --only=<id>`. Fix every error before you
    move on. An error means a field claims something its sources do not back. Fix it by
    adding the missing source or by writing `unknown`, never by removing a source.
 
