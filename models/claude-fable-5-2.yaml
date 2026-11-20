@@ -1,0 +1,39 @@
+name: Claude Fable 5.2
+# "Fable 5.2" is the benchmark board's short name (Epoch, Terminal-Bench). "Fast mode" is
+# an optional speed tier ($16/$80), not separate weights: the launch post says it "speeds
+# up token generation by up to 2.5 times". Fable and Mythos 5.2 are the same underlying
+# model with different safeguards; Mythos is gated, Fable is public.
+# "claude-fable-5-2-fallback" is a serving variant (Fable 5.2 used as a fallback),
+# not separate weights; it appears on GPQA Diamond.
+aliases: [claude-fable-5-2, Fable 5.2, claude-fable-5-2-fallback]
+maker: anthropic
+line: claude-fable
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-09
+released: 2026-11-09
+open_weights: false
+context: 1000000
+max_output: 128000
+# models.dev also lists pdf input; Anthropic's model page says "Text and images → text".
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 8, out: 40, cached: 0.2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Fable 5.2 and Claude Mythos 5.2
+    url: https://www.anthropic.com/claude-fable-and-mythos-5-2
+    publisher: Anthropic
+    kind: primary
+    date: 2026-11-09
+    supports: [name, status, announced, pricing]
+    note: "\"Claude Fable 5.2 is available today on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.\" $8 per million input, $40 per million output. Fast mode $16/$80 is a speed tier, not a separate model."
+  - title: Claude Fable 5.2 model overview
+    url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-11-20
+    supports: [name, status, released, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "Status \"Active (latest)\". \"Released November 9, 2026.\" Context 1M, max output 128K. Input $8, output $40, cache read $0.20, 5m cache write $10 per MTok. \"Text and images → text.\" API-only; no weights offered."

@@ -1,5 +1,7 @@
 name: Claude Opus 5.5
-aliases: [Opus 5.5, claude-opus-5-5]
+# "claude-opus-5-5-fallback" is a serving variant (Opus 5.5 used as a fallback when
+# another model's safeguards trigger a refusal), not separate weights.
+aliases: [Opus 5.5, claude-opus-5-5, claude-opus-5-5-fallback]
 maker: anthropic
 line: claude-opus
 variant_of: none

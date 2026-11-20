@@ -1,0 +1,36 @@
+name: GPT-6.1 Terra
+# "GPT-6 Terra" is the archive's spelling in the 2026-10-26 edition (no ".1"); the
+# catalogue and changelog name it "GPT-6.1 Terra" on the same day, so the shorter spelling
+# is an alias, not a separate model. "Terra" alone would be ambiguous with GPT-5.6 Terra and
+# is not added.
+aliases: [gpt-6.1-terra, GPT-6 Terra]
+maker: openai
+line: gpt-terra
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-10-26
+released: 2026-10-26
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 1, out: 5, cached: 0.05 }
+benchmarks: []
+strengths: []
+sources:
+  - title: GPT-6.1 Terra model page
+    url: https://developers.openai.com/api/docs/models/gpt-6.1-terra
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-20
+    supports: [name, status, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "1,050,000 context window, 128,000 max output. Input $1, cached $0.05, cache write $1.25, output $5 per 1M. Function calling supported (Responses API only). Fine-tuning not supported; API-only, no weights offered. Requests over 272K input tokens bill 2x input and 1.5x output."
+  - title: API changelog
+    url: https://developers.openai.com/api/docs/changelog
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-20
+    supports: [announced, released]
+    note: "Oct 26: \"Released GPT-6.1 Terra, a fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.\""

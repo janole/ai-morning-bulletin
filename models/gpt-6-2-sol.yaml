@@ -1,0 +1,51 @@
+name: GPT-6.2 Sol
+# "Pro" is a reasoning mode of this model, not other weights: OpenAI's reasoning guide
+# shows gpt-6.2-sol called with reasoning.mode "pro" and says pro mode "is not a separate
+# model". "Ultrafast" is a service tier: the changelog's Nov 17 entry lists Ultrafast for
+# both GPT-6.2 models, and the launch post says "Pro 200 subscribers" get Ultrafast with
+# GPT-6.2 Sol.
+aliases: [gpt-6.2-sol, GPT-6.2 Sol Pro, GPT-6.2 Sol Ultrafast]
+maker: openai
+line: gpt-sol
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-17
+released: 2026-11-17
+open_weights: false
+context: 1050000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 10, cached: 0.1 }
+benchmarks: []
+strengths: []
+sources:
+  - title: GPT-6.2 Sol model page
+    url: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-20
+    supports: [name, status, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "1,050,000 context window, 922,000 max input, 128,000 max output. Input $2, cached $0.10, cache write $2.50, output $10 per 1M. Function calling supported (Responses API only). Fine-tuning not supported; API-only, no weights offered. Requests over 272K input tokens bill 2x input and 1.5x output."
+  - title: Introducing GPT-6.2 Astra and Sol
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-17
+    supports: [name, status, pricing]
+    note: "Launch post. \"GPT-6.2 Sol carries forward GPT-6.1 Sol's rates of $2 for input, $0.10 for cached input, and $10 for output per million tokens.\" Available to all Plus, Pro, Enterprise, and Edu users and via API. Ultrafast available at launch."
+  - title: API changelog
+    url: https://developers.openai.com/api/docs/changelog
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-20
+    supports: [announced, released]
+    note: "Nov 17: released GPT-6.2 Astra and GPT-6.2 Sol. \"Tool calling requires the Responses API.\""
+  - title: Reasoning models guide
+    url: https://developers.openai.com/api/docs/guides/reasoning
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-20
+    supports: []
+    note: "\"GPT-5.6 and GPT-6 models support standard and pro reasoning modes\"; pro mode \"bills those tokens at the selected model's standard token rates\". The example uses gpt-6.2-sol with reasoning.mode \"pro\". Backs the Pro alias, which needs no source."

@@ -1,5 +1,7 @@
 name: Claude Opus 4.8
-aliases: [Opus 4.8, claude-opus-4-8]
+# "Opus 4.8 fast mode" is a speed tier ($10/$50 per MTok), not separate weights: the
+# launch post's pricing note distinguishes it from the standard tier.
+aliases: [Opus 4.8, claude-opus-4-8, Opus 4.8 fast mode]
 maker: anthropic
 line: claude-opus
 variant_of: none

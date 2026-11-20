@@ -1,7 +1,9 @@
 name: DeepSeek-V4.1-Flash
 # The API id is `deepseek-flash`, which normalises to the same key as the archive's
 # "DeepSeek Flash" (2026-07-08, meaning V4-Flash). That alias stays with V4-Flash.
-aliases: [DeepSeek V4.1 Flash]
+# "DeepSeek V4.1 Flash 1017" is a dated snapshot (-1017 = Oct 17) listed by Mistral
+# as a host of this maker's model; a dated snapshot is an alias, not a new model.
+aliases: [DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, deepseek-v4-1-flash-1017]
 maker: deepseek
 line: deepseek-flash
 variant_of: none

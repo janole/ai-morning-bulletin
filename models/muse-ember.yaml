@@ -1,0 +1,37 @@
+name: Muse Ember
+# The catalogue id is muse-ember-1.0 (a dated build name), an alias here. "Ember-1" is the
+# Terminal-Bench spelling. Meta's post says "Muse Ember is the first trained using Muse
+# Wonder Full"; variant_of is none because Muse Wonder has no file yet.
+aliases: [muse-ember-1.0, Ember-1]
+maker: meta
+# No line in the contract: Muse Spark is muse-spark, and Ember is a separate model the post
+# positions as "repeatable coding and agentic tasks at scale". Propose muse-ember; see the
+# run log.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-09
+released: 2026-11-09
+open_weights: false
+context: 1048576
+max_output: 524288
+modalities: { in: [text, image, video, pdf, audio], out: [text] }
+tool_use: true
+pricing: { in: 0.1, out: 0.5, cached: 0.004 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Our Smallest, Most Efficient Model — Muse Ember
+    url: https://research.meta.ai/blog/muse-ember
+    publisher: Meta
+    kind: primary
+    date: 2026-11-09
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Nov 9, 2026. \"Muse Ember is available today on Muse Code and Meta Model API as muse-ember-1.0.\" $0.10 per million input, $0.004 cached, $0.50 per million output. 1M-token context window, up to 512K output tokens. Prompts over 200K tokens cost $0.30 in, $1.50 out. API-only; no weights offered."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, modalities, tool_use]

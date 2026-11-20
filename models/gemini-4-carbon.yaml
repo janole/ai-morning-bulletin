@@ -1,0 +1,40 @@
+name: Gemini 4 Carbon
+aliases: [gemini-4-carbon]
+maker: google
+# Left open by the contract, as for Argon: a new line or a continuation of gemini-pro.
+# Google's post does not say. Set to none until the cycle panel picks it up.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-10-28
+released: 2026-11-10
+open_weights: false
+context: 1048576
+max_output: 32768
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 10, cached: 0.1 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Gemini 4 Carbon is now available
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/
+    publisher: Google
+    kind: primary
+    date: 2026-11-10
+    supports: [name, status, released, open_weights, pricing]
+    note: "Nov 10, 2026. \"Today, we're making Gemini 4 Carbon available to developers, enterprises, scientists, and consumers.\" $2 per million input, $10 per million output (same introductory price as Argon). API-only; no weights offered."
+  - title: Gemini 4 Carbon — our next frontier model
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/
+    publisher: Google
+    kind: primary
+    date: 2026-10-28
+    supports: [announced]
+    note: "Oct 28, 2026. Names the model publicly; available only to a subset of cyber defenders via the Fairwind Program, not yet to the public."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, modalities, tool_use]

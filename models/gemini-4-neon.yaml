@@ -1,0 +1,33 @@
+name: Gemini 4 Neon
+aliases: [gemini-4-neon]
+maker: google
+# Left open by the contract, as for Argon: a new line or a continuation of gemini-pro.
+# Google's post does not say. Set to none until the cycle panel picks it up.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-18
+released: 2026-11-18
+open_weights: false
+context: 1048576
+max_output: 65536
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+pricing: { in: 3, out: 15, cached: 0.15 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Gemini 4 Neon
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+    publisher: Google
+    kind: primary
+    date: 2026-11-18
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Nov 18, 2026. \"Gemini 4 Neon begins rolling out today\" in the Gemini API, AI Studio, Gemini for business, and the Gemini app. $3 per million input, $0.15 cached, $15 per million output, 1M-token context window. API-only; no weights offered."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, modalities, tool_use]

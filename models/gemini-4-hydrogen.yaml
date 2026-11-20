@@ -1,0 +1,33 @@
+name: Gemini 4 Hydrogen
+aliases: [gemini-4-hydrogen]
+maker: google
+# Left open by the contract, as for Argon: a new line or a continuation of gemini-flash.
+# Google's post does not say. Set to none until the cycle panel picks it up.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-12
+released: 2026-11-12
+open_weights: false
+context: 1048576
+max_output: 65536
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+pricing: { in: 1.5, out: 7.5, cached: 0.075 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Gemini 4 Hydrogen
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
+    publisher: Google
+    kind: primary
+    date: 2026-11-12
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Nov 12, 2026. \"Gemini 4 Hydrogen, available to everyone today\" across the Gemini API, AI Studio, Gemini for business, the Gemini app, and Google Search. $1.50 per million input, $7.50 per million output, priced flat across the 1M-token context window. API-only; no weights offered."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-19
+    supports: [context, max_output, modalities, tool_use, pricing]

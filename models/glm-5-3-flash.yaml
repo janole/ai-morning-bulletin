@@ -1,5 +1,7 @@
 name: GLM-5.3-Flash
-aliases: [glm-5.3-flash, GLM-5.3 Flash]
+# models.dev gives Flash and FlashX the same canonical_model_id (zhipuai/glm-5.3-flash),
+# and FlashX is priced at ~2.5x (a premium/speed tier, not different weights): an alias.
+aliases: [glm-5.3-flash, GLM-5.3 Flash, GLM-5.3-FlashX, glm-5.3-flashx]
 maker: zai
 # A cheaper tier with its own architecture (320B / 18B active, hybrid attention), so not
 # the `glm` line, and the Lines table has no GLM Flash line yet.
