@@ -23,7 +23,7 @@
 
 sessions:
     defaultProfile: bulletin
-    profiles: [bulletin]
+    profiles: [bulletin, registry]
 
 # Transcripts land in `.sessions/` beside the bulletin they produced, not in the
 # shared `~/.botbandit/sessions/`, so a run's reasoning is readable next to its
@@ -61,6 +61,15 @@ profiles:
         #                spend a turn on.
         #   supabaseBridge — no cloud sync for a run whose whole output is a file.
         extensions: [systemPrompt, context, baseTools, research, approval, compaction, sessionMeta, selfHeal]
+
+    # The model-registry run (tasks/update-model-registry.md): the bulletin profile plus a
+    # browser. A registry field is backed by one maker's page, and `web_search` returns a
+    # snippet of it at best, so without a browser the run could cite a model page only for
+    # what a search summary happened to quote. The bulletin keeps its own tool list: it reads
+    # dozens of stories, not one page per field, and every tool is a turn it can spend.
+    registry:
+        provider: ollama
+        extensions: [systemPrompt, context, baseTools, research, browser, approval, compaction, sessionMeta, selfHeal]
 
 # ------------------------------------------------------------------------------
 # Providers
@@ -127,6 +136,9 @@ extensions:
     compaction:
         provider: compact-agent
 
+    # Only the registry profile lists it. Headless; nothing here signs it in to anything.
+    browser:
+
     # Deny by default. An unattended run has no approver, so anything not listed here
     # is refused the moment it is asked for — which fails the run rather than stalling
     # it. Keep the list matched to the task's Procedure section, and keep it short.
@@ -184,6 +196,15 @@ extensions:
             - { match: fs_write(models/*), action: allow }
             - { match: fs_patch(models/*), action: allow }
             - { match: bash(pnpm run catalogue*), action: allow }
+
+            # The registry profile's browser, read-only: open a page, read it, scroll, close.
+            # Not `browser_eval`, which runs arbitrary JavaScript in the page; not click or
+            # type, which submit forms; not `browser_ask_human`, since nobody is watching.
+            - { match: browser_navigate, action: allow }
+            - { match: browser_scrape, action: allow }
+            - { match: browser_snapshot, action: allow }
+            - { match: browser_scroll, action: allow }
+            - { match: browser_close, action: allow }
 
             # Prove it. These are the whole difference between a run that can check its
             # own output and one that can only hope. `doctor` is the important one: it

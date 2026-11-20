@@ -1,7 +1,7 @@
 ---
 title: Update the model registry — file the models it has not caught up with
 type: task
-profile: bulletin
+profile: registry
 model: glm-5.2:cloud
 scheduled:
     cwd: .
@@ -48,14 +48,28 @@ reads them before they are committed.
   the file lists most models twice, and the second copy is a reseller's.
 - `web_search`, to find the maker's own pages: announcement, model page, API changelog,
   pricing page.
+- `browser_navigate` then `browser_scrape`, to read one of those pages in full. Use
+  `browser_scroll` when a long page is cut off, `browser_snapshot` when the scrape comes back
+  empty, and `browser_close` when you are done with the model. Some makers' sites refuse a
+  headless browser; fall back to what `web_search` said and note it in the run log.
 - `fs_read`, `fs_ls`, `grep`, `cat`, to read the contract, the existing model files and the
   bulletins.
 
-There is no tool that downloads a web page. A source's `url` must be a URL that a
-`web_search` result returned, and a field may cite it only for what that result actually
-said. **Never write a URL you built yourself or remember.** A bulletin edition can point you
-to the right page, but it is never a source itself (the contract says why), and its link
-only counts once a `web_search` result shows that page.
+**A field may cite a page only for what you read on it**, in a `browser_scrape` result or a
+`web_search` result. A source's `url` is a page you opened or a search returned. **Never
+write a URL you built yourself or remember.** A bulletin edition can point you to the right
+page, but it is never a source itself (the contract says why), and its link counts only
+once you have opened it. Prefer the page to the snippet: a snippet can be stale or cut off
+mid-number, so when the two disagree, the page wins.
+
+Two things the browser does that a reader would not expect:
+
+- **It may land on a translated page.** openai.com redirects this machine to `/de-DE/`.
+  Read the translation, but cite the URL you navigated to, not the one it redirected to.
+- **An announcement often has no date in its text.** OpenAI's GPT-6.2 page says only "from
+  today" ("Ab heute"). **"Today" is the page's publication day, never the day you read it.**
+  Take the date from a dateline the page shows, or from the maker's API changelog or release
+  notes, which list dates. If neither gives one, the field is `unknown`.
 
 ## Procedure
 
