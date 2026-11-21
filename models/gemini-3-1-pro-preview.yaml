@@ -1,0 +1,45 @@
+name: Gemini 3.1 Pro Preview
+# The gemini-pro line's 3.1 generation, released in public preview between 2.5 Pro and 3.5
+# Pro. Google Cloud's model page still lists it at launch stage "Public preview" (last updated
+# 2026-11-20), so it is not deprecated. "Gemini 3.1 Pro" (the Cloud page's H1, without the
+# Preview badge) is an alias so an edition that drops "Preview" still resolves. The
+# "-customtools" endpoint is the same model behind an agentic-tools API surface, priced
+# identically — an alias, not a variant.
+aliases: [gemini-3.1-pro-preview, Gemini 3.1 Pro, gemini-3.1-pro-preview-customtools]
+maker: google
+line: gemini-pro
+variant_of: none
+tier: frontier-lab
+status: preview
+announced: 2026-02-19
+released: 2026-02-19
+open_weights: false
+context: 1048576
+max_output: 65536
+modalities: { in: [text, image, audio, video, pdf], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 12, cached: 0.2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Gemini 3.1 Pro model page
+    url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-pro
+    publisher: Google
+    kind: primary
+    date: 2026-11-21
+    supports: [name, status, announced, released, open_weights, context, max_output, modalities, tool_use]
+    note: "Model ID gemini-3.1-pro-preview, launch stage Public preview, release date February 19, 2026 (named and made available in public preview the same day). 1,048,576 context window, 65,536 max output. Modalities: text in/out, image/audio/video input; PDFs accepted as input (billed as image tokens) per the page description. Function calling supported. Tuning not supported; hosted API model, no weights offered."
+  - title: Gemini Developer API pricing
+    url: https://ai.google.dev/gemini-api/docs/pricing
+    publisher: Google
+    kind: primary
+    date: 2026-11-21
+    supports: [pricing]
+    note: "Standard paid tier: $2.00 input, $12.00 output (including thinking tokens), $0.20 context caching per 1M tokens for prompts up to 200k. Prompts over 200k bill $4.00 input, $18.00 output, $0.40 cached. Cache storage billed separately."
+  - title: models.dev
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-20
+    supports: [context, max_output, modalities, tool_use, pricing]
+    note: "First-party google entry gemini-3.1-pro-preview: context 1048576, output 65536, input text/image/video/audio/pdf, tool_call true, $2 input / $12 output / $0.20 cache_read. Agrees with Google's own pages."

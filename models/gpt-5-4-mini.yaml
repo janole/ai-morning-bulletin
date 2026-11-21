@@ -1,0 +1,36 @@
+name: GPT-5.4 mini
+# A smaller model in OpenAI's "mini" line, its own weights — not a variant of GPT-5.4 (the
+# announcement calls it and nano "our most capable small models yet" and contrasts them with
+# the larger GPT-5.4). The "gpt-mini" family is not yet a line in the contract's Lines table;
+# proposed there this run. "gpt-5.4-mini-2026-03-17" is the dated snapshot alias.
+aliases: [gpt-5.4-mini, GPT-5.4 Mini, gpt-5.4-mini-2026-03-17]
+maker: openai
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-03-17
+released: 2026-03-17
+open_weights: false
+context: 400000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 0.75, out: 4.5, cached: 0.075 }
+benchmarks: []
+strengths: []
+sources:
+  - title: GPT-5.4 mini model page
+    url: https://developers.openai.com/api/docs/models/gpt-5.4-mini
+    publisher: OpenAI
+    kind: primary
+    date: 2026-11-21
+    supports: [name, status, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "400,000 context window, 128,000 max output. Input text and image, output text. Function calling supported (Responses API and Chat Completions). Fine-tuning not supported; API-only, no weights offered. $0.75 input, $0.075 cached input, $4.50 output per 1M. Regional processing endpoints charged a 10% uplift."
+  - title: Introducing GPT-5.4 mini and nano
+    url: https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
+    publisher: OpenAI
+    kind: primary
+    date: 2026-03-17
+    supports: [name, status, announced, released, pricing]
+    note: "Dateline March 17, 2026. \"Today we're releasing GPT-5.4 mini and nano.\" \"GPT-5.4 mini is available today in the API, Codex, and ChatGPT.\" 400k context window, $0.75 per 1M input, $4.50 per 1M output."
