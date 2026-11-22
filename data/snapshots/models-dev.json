@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-21",
-  "fetched": "2026-11-21T12:35:22.292Z",
+  "date": "2026-11-22",
+  "fetched": "2026-11-22T12:32:03.371Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -8374,9 +8374,9 @@
             "output": 384000
           },
           "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
+            "input": 0.12,
+            "output": 0.48,
+            "cache_read": 0.0024
           }
         },
         {
@@ -9162,9 +9162,9 @@
             "output": 131072
           },
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cache_read": 0.26
+            "input": 0.56,
+            "output": 1.76,
+            "cache_read": 0.104
           }
         },
         {
