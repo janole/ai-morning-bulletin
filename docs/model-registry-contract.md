@@ -187,9 +187,11 @@ future scope filter. This is an editorial browsing category, not a benchmark cla
   from included makers. Gemini Flash Cyber, a purpose-trained security variant, belongs
   here even though Google is an included maker.
 
-The initial included makers are all fourteen in **Makers**: Alibaba, Anthropic,
-DeepSeek, Google, Meta, MiniMax, Mistral, Moonshot AI, OpenAI, StepFun, Tencent, xAI,
-Xiaomi and Z.ai. This list is editorial and can be revised explicitly; membership is
+The included makers are all fifteen in **Makers**: Alibaba, Anthropic, DeepSeek,
+Google, Meta, MiniMax, Mistral, Moonshot AI, OpenAI, StepFun, Tencent, Thinking Machines,
+xAI, Xiaomi and Z.ai. Thinking Machines was added on 2026-11-24: it trains its own
+general-purpose models from scratch (Inkling, 975B parameters, was its first), which is
+the same footing as Mistral, StepFun or Xiaomi. This list is editorial and can be revised explicitly; membership is
 not a claim that every maker or model leads the same benchmarks. The checker records
 the explicit list in `FRONTIER_MAKERS`. Adding a catalogue maker does not automatically
 include that maker here; revise this list and the checker representation together.
@@ -370,6 +372,7 @@ to `MAKERS` in `scripts/snapshot-models.mjs`, which fetches that maker's catalog
 | `openai` | OpenAI | OpenAI |
 | `stepfun` | StepFun | StepFun |
 | `tencent` | Tencent | Tencent |
+| `thinkingmachines` | Thinking Machines | Thinking Machines, Thinking Machines Lab |
 | `xai` | xAI | xAI |
 | `xiaomi` | Xiaomi | Xiaomi |
 | `zai` | Z.ai | z.ai, Z.ai, Z.AI, Zhipu, Zhipu / z.ai, Z.ai / Zhipu |

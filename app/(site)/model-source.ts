@@ -114,6 +114,7 @@ export const MAKER_NAMES: Record<string, string> = {
     openai: "OpenAI",
     stepfun: "StepFun",
     tencent: "Tencent",
+    thinkingmachines: "Thinking Machines",
     xai: "xAI",
     xiaomi: "Xiaomi",
     zai: "Z.ai",

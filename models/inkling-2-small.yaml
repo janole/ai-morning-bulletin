@@ -1,0 +1,49 @@
+name: Inkling 2 Small
+aliases: [thinkingmachines/Inkling-2-Small, thinkingmachines/inkling-2-small, thinkingmachines/inkling-2-small-20261107, inkling-2-small, Inkling-2-Small, Inkling Small 2]
+maker: thinkingmachines
+# The contract's Lines table has no Inkling line yet.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-05
+# Usable on Tinker and the Tinker Playground from the launch day, with weights closed; the
+# open weights followed on November 12.
+released: 2026-11-05
+open_weights: true
+context: 1000000
+max_output: unknown
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 0.3, out: 1, cached: 0.03 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Inkling 2 Small
+    url: https://thinkingmachines.ai/news/inkling-2-small/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-05
+    supports: [announced, released, open_weights]
+    note: "Dated Nov 5, 2026. MoE, 594B total, 17B active. \"Inkling 2 Small will initially be available through Tinker, with closed weights\"; \"You can try Inkling 2 Small on Tinker Playground today.\" Update of Nov 12, 2026 on the same page: \"Inkling 2 Small's weights are now available for download on HuggingFace.\""
+  - title: Inkling 2 Small Model Card
+    url: https://thinkingmachines.ai/model-card/inkling-2-small/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [name, status, open_weights, context, modalities]
+    note: "Undated page, read 2026-11-24. Date of release Nov 5, 2026; licence Apache 2.0; weights on Hugging Face (NVFP4 and MXFP8). Text and image in, text out; \"a context window of up to 1M tokens\"."
+  - title: Models & Pricing — Tinker Documentation
+    url: https://tinker-docs.thinkingmachines.ai/tinker/models/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [pricing]
+    note: "Undated page, read 2026-11-24. thinkingmachines/Inkling-2-Small: prefill $0.30, cached prefill $0.03, sample $1.00 per million tokens on both the 64K and 256K training options; training is priced separately ($1.50 and $3.00)."
+  - title: Anthropic API Compatible Inference (Beta) — Tinker Documentation
+    url: https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [tool_use]
+    note: "Undated page, read 2026-11-24. Lets \"any model in Tinker\" be called through an Anthropic Messages-compatible endpoint that \"round-trips Anthropic tool use\". The endpoint is labelled beta."

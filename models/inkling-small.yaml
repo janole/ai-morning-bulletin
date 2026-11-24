@@ -1,0 +1,55 @@
+name: Inkling-Small
+aliases: [thinkingmachines/Inkling-Small, thinkingmachines/inkling-small, thinkingmachines/inkling-small-20260730, inkling-small, Inkling Small]
+maker: thinkingmachines
+# The contract's Lines table has no Inkling line yet.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+# Previewed in the Inkling launch post (benchmarks only), launched two weeks later.
+announced: 2026-07-15
+released: 2026-07-30
+open_weights: true
+context: 1000000
+max_output: unknown
+modalities: { in: [text, image, audio], out: [text] }
+tool_use: true
+pricing: { in: 0.58, out: 1.44, cached: 0.116 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Inkling: Our Open-Weights Model"
+    url: https://thinkingmachines.ai/news/introducing-inkling/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-07-15
+    supports: [announced]
+    note: "Dated Jul 15, 2026: \"alongside it we are sharing a preview of Inkling-Small, a lighter-weight model with 12B active parameters\". A later update on the page: \"Two weeks after this post was published, we launched Inkling-Small.\""
+  - title: Introducing Inkling-Small
+    url: https://thinkingmachines.ai/news/inkling-small/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-07-30
+    supports: [released]
+    note: "Dated Jul 30, 2026: \"Today, we are releasing Inkling-Small, an efficient open-weights model\". MoE, 276B total, 12B active, \"a context window of up to 1M tokens\"."
+  - title: Inkling-Small Model Card
+    url: https://thinkingmachines.ai/model-card/inkling-small/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [name, status, open_weights, context, modalities]
+    note: "Undated page, read 2026-11-24. Model name Inkling-Small; date of release July 30, 2026; licence Apache 2.0; weights on Hugging Face (BF16 and NVFP4). Text, image and audio in, text out; \"a context window of up to 1M tokens\"."
+  - title: Models & Pricing — Tinker Documentation
+    url: https://tinker-docs.thinkingmachines.ai/tinker/models/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [pricing]
+    note: "Undated page, read 2026-11-24. thinkingmachines/Inkling-Small: prefill $0.58, cached prefill $0.116, sample $1.44 per million tokens; training is priced separately. The beta serverless tier serves an NVFP4 sampling build at $0.30 in, $0.06 cached, $1.20 out, behind a waitlist for production use, so it is not recorded here."
+  - title: Anthropic API Compatible Inference (Beta) — Tinker Documentation
+    url: https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [tool_use]
+    note: "Undated page, read 2026-11-24. Lets \"any model in Tinker\" be called through an Anthropic Messages-compatible endpoint that \"round-trips Anthropic tool use\". The endpoint is labelled beta."

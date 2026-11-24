@@ -96,7 +96,7 @@ const TIERS = ["frontier-lab", "other"];
 /** Included makers are an editorial list, independent of model scores and open weights. */
 export const FRONTIER_MAKERS = new Set([
     "alibaba", "anthropic", "deepseek", "google", "meta", "minimax", "mistral",
-    "moonshot", "openai", "stepfun", "tencent", "xai", "xiaomi", "zai",
+    "moonshot", "openai", "stepfun", "tencent", "thinkingmachines", "xai", "xiaomi", "zai",
 ]);
 
 /** Primary release dates remain required on the lines covered before the category migration. */

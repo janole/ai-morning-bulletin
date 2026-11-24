@@ -1,0 +1,47 @@
+name: Inkling
+aliases: [thinkingmachines/Inkling, thinkingmachines/inkling, thinkingmachines/inkling-20260715]
+maker: thinkingmachines
+# The contract's Lines table has no Inkling line yet.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-07-15
+released: 2026-07-15
+open_weights: true
+context: 1000000
+max_output: unknown
+modalities: { in: [text, image, audio], out: [text] }
+tool_use: true
+pricing: { in: 1.87, out: 4.68, cached: 0.374 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Inkling: Our Open-Weights Model"
+    url: https://thinkingmachines.ai/news/introducing-inkling/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-07-15
+    supports: [announced, released]
+    note: "Dated Jul 15, 2026. MoE, 975B total, 41B active, \"a context window of up to 1M tokens\". \"Inkling is available on Tinker today\", at a limited-time 50% discount at launch; \"Inkling's full weights are on Hugging Face\"."
+  - title: Inkling Model Card
+    url: https://thinkingmachines.ai/model-card/inkling/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [name, status, open_weights, context, modalities]
+    note: "Undated page, read 2026-11-24. Date of release July 15, 2026; licence Apache 2.0; weights on Hugging Face (BF16 and NVFP4). Text, image and audio in, text out; \"a context window of up to 1M tokens\"."
+  - title: Models & Pricing — Tinker Documentation
+    url: https://tinker-docs.thinkingmachines.ai/tinker/models/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [pricing]
+    note: "Undated page, read 2026-11-24. thinkingmachines/Inkling: prefill $1.87, cached prefill $0.374, sample $4.68 per million tokens; training is priced separately. The beta serverless tier serves an NVFP4 sampling build (thinkingmachines/Inkling:peft:262144:sampling-nvfp4) at $1.00 in, $0.17 cached, $4.05 out, behind a waitlist for production use, so it is not recorded here."
+  - title: Anthropic API Compatible Inference (Beta) — Tinker Documentation
+    url: https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-11-24
+    supports: [tool_use]
+    note: "Undated page, read 2026-11-24. Names \"Trying Inkling\" as a use and \"round-trips Anthropic tool use\". The endpoint is labelled beta."

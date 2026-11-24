@@ -36,6 +36,11 @@ const TIMEOUT_MS = 30_000;
  * models.dev and its slug prefixes on OpenRouter. This table is the snapshot's scope:
  * endpoints are fetched only for these prefixes, and models.dev keeps only these
  * providers. A maker added to the contract is added here too.
+ *
+ * `ownPrefix`, where set, keeps only the provider's models whose id starts with it. The
+ * `thinkingmachines` provider is Tinker, which hosts mostly other makers' models under
+ * their own ids (`Qwen/…`, `moonshotai/…`); without the filter those would be filed under
+ * Thinking Machines and surface as its catalogue gaps.
  */
 export const MAKERS = {
     alibaba: { modelsDev: "alibaba", openrouter: ["qwen"] },
@@ -49,6 +54,7 @@ export const MAKERS = {
     openai: { modelsDev: "openai", openrouter: ["openai"] },
     stepfun: { modelsDev: "stepfun", openrouter: ["stepfun"] },
     tencent: { modelsDev: "tencent-tokenhub", openrouter: ["tencent"] },
+    thinkingmachines: { modelsDev: "thinkingmachines", openrouter: ["thinkingmachines"], ownPrefix: "thinkingmachines/" },
     xai: { modelsDev: "xai", openrouter: ["x-ai"] },
     xiaomi: { modelsDev: "xiaomi", openrouter: ["xiaomi"] },
     zai: { modelsDev: "zai", openrouter: ["z-ai"] },
@@ -123,18 +129,20 @@ function byKey(list, key = "id")
 export function trimModelsDev(api)
 {
     const providers = {};
-    const wanted = [...Object.entries(MAKERS).map(([maker, m]) => [m.modelsDev, maker]), [ZEN, null]];
+    const wanted = [...Object.entries(MAKERS).map(([maker, m]) => [m.modelsDev, maker, m.ownPrefix ?? ""]), [ZEN, null, ""]];
 
-    for (const [id, maker] of wanted.sort((a, b) => a[0].localeCompare(b[0])))
+    for (const [id, maker, ownPrefix] of wanted.sort((a, b) => a[0].localeCompare(b[0])))
     {
         const provider = api[id];
 
         if (!provider) throw new Error(`models.dev has no provider "${id}" — update MAKERS`);
 
+        const models = Object.values(provider.models ?? {}).filter((model) => String(model.id).startsWith(ownPrefix));
+
         providers[id] = {
             ...pick(provider, ["id", "name", "doc"]),
             maker,
-            models: byKey(Object.values(provider.models ?? {}).map(trimModelsDevModel)),
+            models: byKey(models.map(trimModelsDevModel)),
         };
     }
 

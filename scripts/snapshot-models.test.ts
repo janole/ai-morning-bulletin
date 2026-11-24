@@ -108,6 +108,22 @@ describe("trimModelsDev", () =>
         ]);
     });
 
+    it("keeps only a maker's own ids when the provider hosts other makers' models", () =>
+    {
+        const out = trim({
+            ...api,
+            thinkingmachines: {
+                ...provider("thinkingmachines"),
+                models: {
+                    own: { id: "thinkingmachines/Inkling", name: "Inkling" },
+                    hosted: { id: "Qwen/Qwen3.8-27B", name: "Qwen3.8 27B" },
+                },
+            },
+        });
+
+        expect(out.thinkingmachines?.models).toEqual([{ id: "thinkingmachines/Inkling", name: "Inkling" }]);
+    });
+
     it("fails loudly when models.dev renames a provider", () =>
     {
         const { anthropic: _, ...rest } = api;

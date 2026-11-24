@@ -93,7 +93,7 @@ appears in all three under slightly different spellings. Fold those into one can
 
 ### 2. Sort every candidate into exactly one group
 
-- **New model**: a model from one of the 14 makers in the contract's **Makers** table,
+- **New model**: a model from one of the 15 makers in the contract's **Makers** table,
   different weights from every existing file. It gets a file.
 - **Alias**: another name for a model that already has a file. A dated snapshot
   (`-1017`), a speed or service tier (`Ultrafast`, `Highspeed`, "fast mode"), a reasoning
