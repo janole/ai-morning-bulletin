@@ -1,0 +1,39 @@
+name: GLM-5.4
+aliases: [glm-5.4]
+maker: zai
+line: glm
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-11-23
+# The blog is dated 2026-11-23 and says the model is available; the docs page confirms
+# "GLM-5.4 is now available to all GLM Coding Plan users", a paid public plan — the same
+# availability that set GLM-5.3 to ga on its launch day.
+released: 2026-11-23
+# "We plan to open-source the model weights responsibly after completing necessary safety
+# hardening." A promise, not a release.
+open_weights: false
+context: 1000000
+# The docs say "128K"; no models.dev entry exists yet to give the exact figure.
+max_output: 128000
+# The docs list "Video / Image / Text / File" input; File is read as pdf, per GLM-5.3-Flash.
+modalities: { in: [text, image, video, pdf], out: [text] }
+tool_use: true
+pricing: { in: unknown, out: unknown, cached: unknown }
+benchmarks: []
+strengths: []
+sources:
+  - title: "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer"
+    url: https://z.ai/blog/glm-5.4
+    publisher: Z.ai
+    kind: primary
+    date: 2026-11-23
+    supports: [name, announced, released, open_weights]
+    note: "Client-rendered; read from the page's script bundle. Dateline 2026-11-23. \"We plan to open-source the model weights responsibly after completing necessary safety hardening.\" API listed as \"Coming Soon\"; available through the GLM Coding Plan, ZCode and chat."
+  - title: GLM-5.4 overview
+    url: https://docs.z.ai/guides/llm/glm-5.4
+    publisher: Z.ai
+    kind: primary
+    date: 2026-11-24
+    supports: [status, context, max_output, modalities, tool_use]
+    note: "\"GLM-5.4 is now available to all GLM Coding Plan users.\" Input Video / Image / Text / File, output Text; context 1M; max output 128K; function calling. \"The Model API will be made available upon completion of the security assessment.\" Not listed on the pricing page."
