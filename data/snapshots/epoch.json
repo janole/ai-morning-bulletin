@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-11-23",
-  "fetched": "2026-11-23T14:31:18.427Z",
+  "date": "2026-11-24",
+  "fetched": "2026-11-24T14:48:45.968Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -3884,6 +3884,16 @@
           "listed": "2026-09-02",
           "released": "2026-09-01",
           "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
+          "model_name": "qwen4-max",
+          "effort": "xhigh",
+          "model_label": null,
+          "accuracy": 78.6,
+          "margin": 4.77,
+          "listed": "2026-11-20",
+          "released": "2026-11-16",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
         }
       ]
     },
@@ -7245,6 +7255,16 @@
           "listed": "2026-09-02",
           "released": "2026-09-01",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVzeQXKBH9maR2nDcZJ8b7S.eval"
+        },
+        {
+          "model_name": "qwen4-max",
+          "effort": "xhigh",
+          "model_label": null,
+          "accuracy": 94,
+          "margin": 3.09,
+          "listed": "2026-11-20",
+          "released": "2026-11-16",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJymHNEjNLezBkB7xketUQW.eval"
         },
         {
           "model_name": "QwQ-32B",
