@@ -13,6 +13,7 @@ import { sharedMetadata, site } from "../../site.config";
 import bands from "../../theme/swiss/bands.module.css";
 import { fontVariables } from "../../theme/swiss/fonts";
 import primitives from "../../theme/swiss/primitives.module.css";
+import { slimPageMap } from "./slim-page-map";
 
 export const metadata: Metadata = {
     ...sharedMetadata,
@@ -49,7 +50,10 @@ export default async function ContentLayout({ children }: { children: ReactNode 
 {
     // `/models/` stays out of the bulletin's navigation until it is announced: every route
     // in `app/` lands in this page map, and from there in every bulletin page.
-    const pageMap = (await getPageMap()).filter((item) => !("route" in item && item.route.startsWith("/models")));
+    //
+    // `slimPageMap` keeps only the frontmatter the theme reads: the page map is serialized
+    // into every page, and each edition's `coverage` and `finds` made that 2.6 MB a page.
+    const pageMap = slimPageMap((await getPageMap()).filter((item) => !("route" in item && item.route.startsWith("/models"))));
 
     // The theme validates these as URLs: an empty `site.repository` fails the build
     // with a digest-only "error in the Server Components render".
