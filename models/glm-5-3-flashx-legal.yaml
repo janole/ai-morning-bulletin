@@ -1,0 +1,54 @@
+name: GLM-5.3-FlashX-Legal
+# The announcement blog calls it "GLM-Legal"; the API id and the AutoClaw listing use
+# "GLM-5.3-FlashX-Legal". Both are Z.ai's own pages, so the more specific API-facing name
+# is the display name and the blog's short name is an alias.
+aliases: [glm-5.3-flashx-legal, GLM-Legal, glm-legal]
+maker: zai
+# A domain-specialised legal model, not the `glm` generation line. The Lines table has no
+# GLM Flash Legal line.
+line: none
+# "Built on the lightweight GLM-5.3-Flash foundation" (the launch blog), then further
+# trained with legal-domain mid-training and RL — a specialisation, not a new generation.
+variant_of: glm-5-3-flash
+tier: other
+status: preview
+# The launch blog is dated 2026-10-12 and invites organisations to "Apply for API access"
+# (a gated beta at announcement). The public pricing page lists it now (read 2026-11-26),
+# but no Z.ai page prints the day it opened: models.dev says 2026-11-02, and Z.ai's
+# release-notes page (docs.z.ai/release-notes/new-released, read 2026-11-26) has no entry
+# for it. A catalogue date is not recorded here until a maker page backs it.
+announced: 2026-10-12
+released: unknown
+# The blog does not mention weight release; unlike GLM-5.3-Flash (MIT on Hugging Face), no
+# GLM-Legal weights page was found. The catalogue says open_weights: false, but a
+# catalogue is not an accepted source for open_weights, so the field stays unknown.
+open_weights: unknown
+context: 1000000
+max_output: 131072
+modalities: { in: [text, image, video, pdf], out: [text] }
+tool_use: true
+pricing: { in: 0.37, out: 1.25, cached: 0.075 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "GLM-Legal: Advancing Agentic Legal Intelligence"
+    url: https://z.ai/blog/glm-legal
+    publisher: Z.ai
+    kind: primary
+    date: 2026-10-12
+    supports: [name, announced]
+    note: "Dated 2026-10-12. \"Built on the lightweight GLM-5.3-Flash foundation\" with legal-domain mid-training and RL — the basis for variant_of: glm-5-3-flash, which is taxonomy and needs no source entry. \"Join the GLM-Legal Beta\"; \"Apply for API access\". The blog names it \"GLM-Legal\"; the API id (below) is \"glm-5.3-flashx-legal\". No weight release mentioned. Read 2026-11-26."
+  - title: Pricing
+    url: https://docs.z.ai/guides/overview/pricing
+    publisher: Z.ai
+    kind: primary
+    date: 2026-11-26
+    supports: [status, pricing]
+    note: "GLM-5.3-FlashX-Legal listed under Text Models: input $0.37, cached input $0.075, output $1.25 per 1M tokens — the same price as GLM-5.3-FlashX. Listed publicly, so the model is available (preview), not gated. Read 2026-11-26."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-25
+    supports: [context, max_output, modalities, tool_use]
+    note: "Z.ai's first-party entry: release_date 2026-11-02 (not recorded; no Z.ai page prints it), context 1000000, output 131072, input text/image/video/pdf, output text, tool calling listed. Pricing input $0.37, output $1.25, cache_read $0.075 — matches the Z.ai pricing page."

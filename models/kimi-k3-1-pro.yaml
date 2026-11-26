@@ -2,7 +2,10 @@ name: Kimi K3.1 Pro
 # "Highspeed" is a speed tier, not other weights: the launch post says it "delivers 2-3x the speed of
 # K3.1 Pro", and models.dev gives the highspeed entry the same canonical_model_id (moonshotai/kimi-k3.1-pro).
 # "kimi-k3.1-pro-together" is the Together AI host listing of the same model.
-aliases: [kimi-k3.1-pro, Kimi K3.1 Pro Highspeed, Kimi K3.1 Highspeed, kimi-k3.1-pro-highspeed, kimi-k3.1-pro-together]
+# "Prime" is another service tier of K3.1 Pro, like Highspeed: models.dev gives the
+# alibaba/kimi-k3.1-pro-prime entry the same canonical_model_id (moonshotai/kimi-k3.1-pro)
+# and prices it at 2x the base ($4/$20). Not separate weights — an alias.
+aliases: [kimi-k3.1-pro, Kimi K3.1 Pro Highspeed, Kimi K3.1 Highspeed, kimi-k3.1-pro-highspeed, kimi-k3.1-pro-together, Kimi K3.1 Pro Prime, kimi-k3.1-pro-prime]
 maker: moonshot
 line: kimi
 # "the first model in our new K3.1 series" (launch post) — a new generation in the kimi line, not a

@@ -1,0 +1,50 @@
+name: Kimi K2.8 Preview
+# The models.dev id is "kimi-k2.8-preview" under the tencent-tokenhub provider (a reseller);
+# Moonshot's own models.dev provider entry does not list K2.8 Preview. The Kimi Code
+# changelog — Moonshot's own page — confirms it is a Moonshot model and dates the release.
+aliases: [kimi-k2.8-preview, Kimi K2.8]
+maker: moonshot
+# Not the next step of the kimi line: it shipped 2026-09-11, after Kimi K3 (2026-07-16), and
+# the line's next step after K3 is K3.1 Pro. The changelog says "Performance close to K3,
+# with more efficient thinking than K2.7 Code" and names no model it was trained from.
+line: none
+variant_of: none
+tier: frontier-lab
+status: preview
+# The Kimi Code changelog (Moonshot's own page) says "K2.8 Preview is now fully rolled out
+# in Kimi Code" on September 11, 2026 (dated entry, re-read 2026-11-26).
+announced: 2026-09-11
+released: 2026-09-11
+# The changelog does not mention weight release; no HuggingFace page for K2.8 Preview was
+# found (unlike K2.6 and K3.1 Pro, which have model cards). The catalogue says
+# open_weights: false, but a catalogue is not an accepted source for open_weights.
+open_weights: unknown
+# The changelog says "A context window of up to 1M is available across all membership
+# tiers"; the catalogue gives the exact figure 1048576.
+context: 1048576
+# No Moonshot page states a max-output limit; the catalogue lists 1048576 (same as context),
+# but as for K3.1 Pro and K2.6, no maker page confirms it, so it stays unknown.
+max_output: unknown
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+# The only models.dev entry is under tencent-tokenhub (a reseller), not Moonshot's own
+# provider. A reseller's per-token price is a gateway price, not the maker's own list
+# price, so pricing stays unknown.
+pricing: { in: unknown, out: unknown, cached: unknown }
+benchmarks: []
+strengths: []
+sources:
+  - title: Kimi Code — What's New (changelog)
+    url: https://www.kimi.com/code/docs/en/kimi-code/whats-new.html
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-09-11
+    supports: [name, announced, released, status]
+    note: "\"K2.8 Preview is now fully rolled out in Kimi Code!\" dated September 11, 2026. \"Performance close to K3, with more efficient thinking than K2.7 Code.\" \"A context window of up to 1M is available across all membership tiers.\" The Model ID is unchanged (kimi-for-coding), a shared service ID not recorded as an alias. Read 2026-11-26."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-11-25
+    supports: [context, modalities, tool_use]
+    note: "tencent-tokenhub entry (a reseller listing): context 1048576, output 1048576, input text/image/video, output text, tool calling listed. Pricing input $1, output $4, cache_read $0.25 — a reseller price, not recorded. Moonshot's own models.dev provider entry does not list K2.8 Preview."
