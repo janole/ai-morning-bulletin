@@ -145,6 +145,8 @@ export function parseArgv(argv)
 
     for (const entry of argv)
     {
+        // `pnpm run bulletin:pipeline -- --status` passes the separator through.
+        if (entry === "--") continue;
         if (entry === "--no-push") args.push = false;
         else if (entry === "--status") args.status = true;
         else if (entry === "--help" || entry === "-h") args.help = true;

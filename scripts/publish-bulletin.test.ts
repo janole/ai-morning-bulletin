@@ -136,6 +136,11 @@ describe("parseArgv", () =>
         expect(parseArgv(["--status"])).toEqual({ push: true, status: true });
     });
 
+    it("skips the -- that pnpm passes through", () =>
+    {
+        expect(parseArgv(["--", "--status"])).toEqual({ push: true, status: true });
+    });
+
     it("flags an unknown argument", () =>
     {
         expect(parseArgv(["--force"]).unknown).toBe("--force");
