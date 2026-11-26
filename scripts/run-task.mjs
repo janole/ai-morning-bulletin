@@ -149,4 +149,7 @@ function main(argv)
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
 {
     process.exitCode = main(process.argv.slice(2));
+    /* Always the last line: a caller that started this detached (`boba proc start`) has only
+       the log to learn how it ended, and `boba proc list` reports no exit code. */
+    console.error(`run-task: exit ${process.exitCode}`);
 }
