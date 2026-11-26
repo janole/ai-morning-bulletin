@@ -4,8 +4,14 @@
  *
  * Run: pnpm run bulletin:run      (tasks/update-ai-morning-bulletin.md)
  *      pnpm run bulletin:proofread
+ *      pnpm run bulletin:publish    (tasks/publish-ai-morning-bulletin.md, which runs both)
  *      pnpm run registry:run        (tasks/update-model-registry.md)
- *      node scripts/run-task.mjs tasks/<task>.md
+ *      node scripts/run-task.mjs [--report] tasks/<task>.md
+ *
+ * `--report` is for a caller that is itself an agent. boba streams every event of the session
+ * to stdout, which in a terminal is the progress display and in a tool result is a whole
+ * session's transcript in one reply. With it, the stream goes to `.sessions/<id>.log` and only
+ * the run's final answer is printed.
  *
  * botbandit normally loads `./botbandit.config.yaml` from the working directory, but
  * `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` override that. A session of the Newsroom agent
@@ -49,6 +55,32 @@ export function newTranscripts(before, after)
     return after.filter((name) => name.endsWith(".jsonl") && !seen.has(name));
 }
 
+/** The text of the last assistant message in a transcript, or undefined if it has none. */
+export function finalReply(transcript)
+{
+    let reply;
+
+    for (const line of transcript.split("\n"))
+    {
+        if (!line.includes("\"assistant\"")) continue;
+
+        let record;
+        try { record = JSON.parse(line); } catch { continue; }
+
+        if (record?.type !== "message" || record.message?.role !== "assistant") continue;
+
+        const text = (Array.isArray(record.message.content) ? record.message.content : [])
+            .filter((part) => part?.type === "text")
+            .map((part) => part.text)
+            .join("\n")
+            .trim();
+
+        if (text.length > 0) reply = text;
+    }
+
+    return reply;
+}
+
 /** The transcript file names currently in `.sessions/`, or none if it does not exist yet. */
 function listTranscripts()
 {
@@ -58,11 +90,12 @@ function listTranscripts()
 /** Run one task file and return the process exit code. */
 function main(argv)
 {
-    const task = argv[0];
+    const report = argv.includes("--report");
+    const task = argv.find((arg) => arg !== "--report");
 
     if (!task || !fs.existsSync(path.join(ROOT, task)))
     {
-        console.error(`usage: node scripts/run-task.mjs tasks/<task>.md (got ${task ?? "nothing"})`);
+        console.error(`usage: node scripts/run-task.mjs [--report] tasks/<task>.md (got ${task ?? "nothing"})`);
 
         return 2;
     }
@@ -73,7 +106,14 @@ function main(argv)
 
     const before = listTranscripts();
     /* Plain `boba` from PATH: the Newsroom also sets BOBA_BIN to a wrapper in its own home. */
-    const run = spawnSync("boba", ["run-task", task], { cwd: ROOT, env: taskEnv(process.env), stdio: "inherit" });
+    const logPath = path.join(SESSIONS, `run-task-${Date.now()}.log`);
+
+    if (report) fs.mkdirSync(SESSIONS, { recursive: true });
+
+    const logFd = report ? fs.openSync(logPath, "w") : undefined;
+    const run = spawnSync("boba", ["run-task", task], { cwd: ROOT, env: taskEnv(process.env), stdio: report ? ["ignore", logFd, logFd] : "inherit" });
+
+    if (logFd !== undefined) fs.closeSync(logFd);
 
     if (run.error)
     {
@@ -89,6 +129,16 @@ function main(argv)
         console.error("run-task: no new transcript in .sessions/ — the run did not use this repository's botbandit config");
 
         return 1;
+    }
+
+    if (report)
+    {
+        const id = written[0].replace(/\.jsonl$/, "");
+        const kept = path.join(SESSIONS, `${id}.log`);
+
+        fs.renameSync(logPath, kept);
+        console.log(finalReply(fs.readFileSync(path.join(SESSIONS, written[0]), "utf8")) ?? "(the run gave no final answer)");
+        console.error(`run-task: output .sessions/${id}.log`);
     }
 
     console.error(`run-task: transcript .sessions/${written.join(", .sessions/")}`);

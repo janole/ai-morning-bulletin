@@ -23,7 +23,7 @@
 
 sessions:
     defaultProfile: bulletin
-    profiles: [bulletin, registry]
+    profiles: [bulletin, registry, publisher]
 
 # Transcripts land in `.sessions/` beside the bulletin they produced, not in the
 # shared `~/.botbandit/sessions/`, so a run's reasoning is readable next to its
@@ -70,6 +70,63 @@ profiles:
     registry:
         provider: ollama
         extensions: [systemPrompt, context, baseTools, research, browser, approval, compaction, sessionMeta, selfHeal]
+
+    # The morning run (tasks/publish-ai-morning-bulletin.md, `pnpm run bulletin:publish`). It
+    # drives `pnpm run bulletin:pipeline`, which runs the two profiles above as separate
+    # sessions, and fixes the writer's draft when the pipeline says it may. Its approval policy
+    # is its own, inline, so nothing here widens what the writer or the registry run may do.
+    #
+    # It may not `git commit` or `git push`, any more than the writer may. The pipeline script
+    # does both, and only after its checks pass; allowing the script is not allowing git. No
+    # research tools: it fixes a draft by removing what is unsupported, never by finding new
+    # sources. It does still see `web_search`, because an inline extension block is merged
+    # into the shared one below and cannot take a key away; a link it found that way fails
+    # the transcript check anyway, since doctor reads no publisher transcript as evidence.
+    #
+    # The inline `approval` block, by contrast, REPLACES the shared rules (tested 2026-11-26:
+    # `pnpm run catalogue`, allowed below, was refused here). So this list is the whole policy.
+    publisher:
+        provider: ollama
+        extensions:
+            - systemPrompt
+            - context
+            # One pipeline call can run the whole writer, and botbandit's `bash` caps a call at
+            # five minutes unless told otherwise. A call cut off mid-run kills the writer with it.
+            - baseTools:
+                  filesystem: {}
+                  shell: { maxTimeoutMs: 3600000 }
+            - compaction
+            - sessionMeta
+            - selfHeal
+            - approval:
+                  default: deny
+                  pipelines: true
+                  rules:
+                      - { match: fs_read, action: allow }
+                      - { match: fs_ls, action: allow }
+                      - { match: bash(grep *), action: allow }
+                      - { match: bash(wc *), action: allow }
+                      - { match: bash(date*), action: allow }
+                      - { match: bash(ls *), action: allow }
+                      - { match: bash(cat *), action: allow }
+                      - { match: bash(git status*), action: allow }
+                      - { match: bash(git diff*), action: allow }
+                      - { match: bash(git log*), action: allow }
+                      - { match: bash(git show*), action: allow }
+
+                      # The pipeline: the only path to a commit or a push.
+                      - { match: bash(pnpm run bulletin:pipeline*), action: allow }
+
+                      # Fixing a draft: the edition, and the log of every fix.
+                      - { match: fs_patch(bulletins/*), action: allow }
+                      - { match: fs_write(reviews/publish/*), action: allow }
+                      - { match: fs_patch(reviews/publish/*), action: allow }
+                      - { match: bash(pnpm run doctor*), action: allow }
+                      - { match: bash(pnpm run ledger*), action: allow }
+                      - { match: bash(pnpm run evidence*), action: allow }
+                      - { match: bash(pnpm run proofread*), action: allow }
+                      - { match: bash(pnpm run import*), action: allow }
+                      - { match: bash(pnpm run build), action: allow }
 
 # ------------------------------------------------------------------------------
 # Providers

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { newTranscripts, OVERRIDES, taskEnv } from "./run-task.mjs";
+import { finalReply, newTranscripts, OVERRIDES, taskEnv } from "./run-task.mjs";
 
 describe("taskEnv", () =>
 {
@@ -32,5 +32,27 @@ describe("newTranscripts", () =>
     it("returns nothing when the run wrote no transcript here", () =>
     {
         expect(newTranscripts(["a.jsonl"], ["a.jsonl"])).toEqual([]);
+    });
+});
+
+describe("finalReply", () =>
+{
+    const message = (role: string, content: unknown[]) => JSON.stringify({ message: { content, role }, type: "message" });
+
+    it("returns the text of the last assistant message, skipping its reasoning", () =>
+    {
+        const transcript = [
+            message("assistant", [{ text: "first", type: "text" }]),
+            message("tool", [{ type: "tool-result" }]),
+            message("assistant", [{ text: "thinking", type: "reasoning" }, { text: "pipeline: DONE", type: "text" }]),
+            message("assistant", [{ input: {}, type: "tool-call" }]),
+        ].join("\n");
+
+        expect(finalReply(transcript)).toBe("pipeline: DONE");
+    });
+
+    it("is undefined when the run never answered", () =>
+    {
+        expect(finalReply(message("user", [{ text: "hi", type: "text" }]))).toBeUndefined();
     });
 });

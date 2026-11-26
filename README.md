@@ -126,7 +126,9 @@ The two scripts (`scripts/run-task.mjs`) run the task from the repository root w
 `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` cleared, so the root `botbandit.config.yaml`
 is the one that loads even when they are started from inside another botbandit agent, and
 they fail if the run left no transcript in `.sessions/`. A bare `boba run-task` from the
-root still works in a plain shell.
+root still works in a plain shell. With `--report`, for a caller that is itself an agent,
+the session's event stream goes to `.sessions/<id>.log` and only the run's final answer is
+printed.
 
 The second task reads the edition cold, corrects what a writer cannot see in its own prose
 (a claim about a named party that no tool returned, a summary the body contradicts, a
@@ -135,6 +137,18 @@ edition in between is what turns the proofreader's work into a readable diff, an
 required: the proofread is safe to run again after an interruption because
 `pnpm run proofread:state` compares the committed edition, the edited one and the
 journal, and tells the run to start, resume or stop.
+
+`pnpm run bulletin:publish` is that whole morning, and what the scheduled run calls. It is a
+third task, `tasks/publish-ai-morning-bulletin.md`, run by the same model under a profile of
+its own (`publisher`), and it works by calling `pnpm run bulletin:pipeline`
+(`scripts/publish-bulletin.mjs`) until that says it is done. Each pipeline call reads from
+git where the day stands and runs one step: the writer; the checks on its draft (doctor, a
+green build) and a commit of it as written; the proofread; the final checks (`pnpm run ok`),
+a commit of the proofread, the push and the deploy. When the writer's draft fails a check,
+the pipeline stops with `fix` and the agent corrects the draft, logging every fix in
+`reviews/publish/<date>.md`; any later failure stops with `human` and leaves the day local.
+The script is the only thing that commits or pushes; the agent's allowlist has neither.
+`pnpm run bulletin:pipeline -- --status` names the next step without running it.
 
 Articles have the same two-step shape, run by hand rather than every morning:
 

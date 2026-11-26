@@ -1342,7 +1342,39 @@ export function urlTokens(url)
     return [...new Set(parts.map((part) => part.trim()).filter((part) => part.length >= 4))];
 }
 
-/** Every transcript in `.sessions/` that touched an edition's source file. */
+/**
+ * Profiles whose sessions touch an edition but can never evidence a URL in it.
+ *
+ * `publisher` (tasks/publish-ai-morning-bulletin.md) has no search tools, so everything it
+ * was told is the edition, this script's output or the pipeline's, which relays both. Read
+ * as evidence, one pipeline call that stopped on an unevidenced URL would put that URL in a
+ * tool result and pass it on the next check.
+ */
+export const NO_EVIDENCE_PROFILES = ["publisher"];
+
+/** The profile a transcript ran under, from its `config` record. */
+export function transcriptProfile(transcript)
+{
+    for (const line of transcript.split("\n", 20))
+    {
+        if (!line.includes("\"config\"")) continue;
+
+        try
+        {
+            const record = JSON.parse(line);
+
+            if (record?.type === "config") return record.config?.profile;
+        }
+        catch
+        {
+            continue;
+        }
+    }
+
+    return undefined;
+}
+
+/** Every transcript in `.sessions/` that touched an edition's source file and may evidence it. */
 export function transcriptsFor(date)
 {
     if (!fs.existsSync(SESSIONS))
@@ -1355,7 +1387,7 @@ export function transcriptsFor(date)
     return fs.readdirSync(SESSIONS)
         .filter((entry) => entry.endsWith(".jsonl"))
         .map((entry) => fs.readFileSync(path.join(SESSIONS, entry), "utf8"))
-        .filter((text) => text.includes(marker));
+        .filter((text) => text.includes(marker) && !NO_EVIDENCE_PROFILES.includes(transcriptProfile(text)));
 }
 
 /**

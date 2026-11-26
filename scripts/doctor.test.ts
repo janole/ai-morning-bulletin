@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -1024,5 +1024,23 @@ describe("checkFinds", () =>
     it("warns outside three to six", () =>
     {
         expect(at(check(trio.slice(0, 2)), "warn", "finds")[0]).toMatch(/2 finds/);
+    });
+});
+
+describe("transcriptProfile", () =>
+{
+    it("reads the profile from the config record", () =>
+    {
+        const transcript = [
+            JSON.stringify({ id: "x", type: "session_init" }),
+            JSON.stringify({ config: { model: "glm-5.2:cloud", profile: "publisher", provider: "ollama" }, type: "config" }),
+        ].join("\n");
+
+        expect(transcriptProfile(transcript)).toBe("publisher");
+    });
+
+    it("is undefined without one", () =>
+    {
+        expect(transcriptProfile(JSON.stringify({ type: "session_init" }))).toBeUndefined();
     });
 });

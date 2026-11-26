@@ -90,9 +90,29 @@ push and the live URL. So the gate is not a formality here — it is the only th
 between a commit and a broken public site. `noindex` in `site.config.ts` keeps the result
 out of search engines, but it does not keep it off the internet: see **Known traps**.
 
-That makes the *bulletin's* working tree the exception to all of this. A run ends dirty on
-purpose — the edition it wrote is not committed, because a human reads it before it becomes
-a deploy. Committing a bulletin is a separate, deliberate act, never a tidy-up.
+That makes the *bulletin's* working tree the exception to all of this. A writer or
+proofread run ends dirty on purpose: neither agent commits, and neither may. Committing a
+bulletin is a separate, deliberate act, never a tidy-up.
+
+**`pnpm run bulletin:publish` is that act, automated, and it publishes before a human
+reads.** It is what the scheduled morning run calls: a task (`tasks/publish-ai-morning-bulletin.md`,
+profile `publisher`) that drives `pnpm run bulletin:pipeline` (`scripts/publish-bulletin.mjs`)
+one step at a time — writer, checks, a commit of the edition as written, proofread, checks, a
+commit of the proofread, push, deploy — and fixes the writer's draft when the pipeline says it
+may. The split is the point: the agent can make a draft pass doctor, but only the script
+commits or pushes, and only after its checks agree. Neither `git commit` nor `git push` is on
+any agent's allowlist; do not add them. That ordering is the operator's decision, and its
+price is that the checks are the only thing between a draft and the public site. None may be
+relaxed to get a push through. The human read happens afterwards, on the commits:
+`git show HEAD` is exactly what the proofread changed, and a correction lands as a `fix:`
+commit. A `human` stop leaves the day's work local, and the pipeline refuses to go on until
+a person has dealt with it.
+
+**A `publisher` session can never evidence a URL.** `doctor` checks an edition's links
+against every transcript that touched it, and a publisher session touches it while relaying
+doctor's own list of unevidenced URLs. `transcriptsFor` therefore skips that profile
+(`NO_EVIDENCE_PROFILES`); a new profile that edits editions without search tools belongs on
+the same list.
 
 **One automated commit lands on `main` every day, and it is data.**
 `.github/workflows/snapshot.yml` takes the models catalogue snapshot each morning and
@@ -355,6 +375,10 @@ shell wraps it, not which design they use.
   lists only what it covered. Until 2026-11-03 every ledger carried every story ever covered,
   copied forward by hand each morning, and at 333 entries the run began to truncate it. Do not
   bring the copy back. See `docs/bulletin-task.md`.
+- `scripts/publish-bulletin.mjs` — `pnpm run bulletin:pipeline`: one step of the morning per
+  call (write, draft, proofread, publish), resumed from git, and the only code that commits
+  or pushes an edition. `tasks/publish-ai-morning-bulletin.md` (`pnpm run bulletin:publish`)
+  drives it. See **Committing**.
 - `scripts/run-task.mjs` — `pnpm run bulletin:run` / `bulletin:proofread`: runs a task under
   the root `botbandit.config.yaml` whatever the caller's environment, and fails unless the
   run's transcript landed in `.sessions/`. See **Known traps**.
