@@ -2,7 +2,10 @@ name: GPT-6.1 Sol
 # "Pro" is a reasoning mode of this model, not other weights: OpenAI's reasoning guide shows
 # gpt-6.1-sol called with reasoning.mode "pro" and says pro mode "is not a separate model".
 # Ultrafast is announced as a speed tier ("coming soon" for Sol), so it is an alias too.
-aliases: [gpt-6.1-sol, GPT-6.1 Sol Pro, GPT-6.1 Sol Ultrafast]
+# "GPT-6.1 Sol Healthcare" is a configuration, not other weights: OpenAI's help page calls
+# the healthcare entries "model configurations" that "combine healthcare-specific instructions
+# with trusted clinical search".
+aliases: [gpt-6.1-sol, GPT-6.1 Sol Pro, GPT-6.1 Sol Ultrafast, gpt-6.1-sol-healthcare, GPT-6.1 Sol Healthcare]
 maker: openai
 line: gpt-sol
 variant_of: none

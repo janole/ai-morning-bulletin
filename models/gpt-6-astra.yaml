@@ -5,8 +5,11 @@ name: GPT-6 Astra
 # OpenAI's reasoning guide says pro mode "is not a separate model". "Astra for Law" is the
 # same model "configured" for legal work: OpenAI's Sep 17 post says it combines GPT-6 Astra
 # with settings, tools and context, and its model index lists no such model. An alias, not
-# a variant.
-aliases: [Astra, gpt-6-astra, GPT-6 Astra Pro, GPT-6 Astra Ultrafast, GPT-6 Astra for Law, Astra for Law]
+# a variant. "GPT-6 Astra Healthcare" is the same pattern: OpenAI's help page calls the
+# healthcare entries "model configurations" that "combine healthcare-specific instructions
+# with trusted clinical search" — a system-prompt and search-index configuration, not other
+# weights.
+aliases: [Astra, gpt-6-astra, GPT-6 Astra Pro, GPT-6 Astra Ultrafast, GPT-6 Astra for Law, Astra for Law, gpt-6-astra-healthcare, GPT-6 Astra Healthcare]
 maker: openai
 line: gpt-astra
 variant_of: none

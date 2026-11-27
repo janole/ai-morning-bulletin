@@ -3,8 +3,10 @@ name: GPT-6.2 Sol
 # shows gpt-6.2-sol called with reasoning.mode "pro" and says pro mode "is not a separate
 # model". "Ultrafast" is a service tier: the changelog's Nov 17 entry lists Ultrafast for
 # both GPT-6.2 models, and the launch post says "Pro 200 subscribers" get Ultrafast with
-# GPT-6.2 Sol.
-aliases: [gpt-6.2-sol, GPT-6.2 Sol Pro, GPT-6.2 Sol Ultrafast]
+# GPT-6.2 Sol. "GPT-6.2 Sol Healthcare" is a configuration, not other weights: OpenAI's help
+# page calls the healthcare entries "model configurations" that "combine healthcare-specific
+# instructions with trusted clinical search".
+aliases: [gpt-6.2-sol, GPT-6.2 Sol Pro, GPT-6.2 Sol Ultrafast, gpt-6.2-sol-healthcare, GPT-6.2 Sol Healthcare]
 maker: openai
 line: gpt-sol
 variant_of: none

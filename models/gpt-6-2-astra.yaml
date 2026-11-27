@@ -5,8 +5,11 @@ name: GPT-6.2 Astra
 # shows gpt-6.2-sol called with reasoning.mode "pro" and says pro mode "is not a separate
 # model", and the changelog's Nov 17 entry lists Ultrafast for both GPT-6.2 models.
 # "Astra for Law" is the same model configured for legal work (the launch post calls it
-# "our configuration of GPT-6.2 Astra for lawyers"): an alias, not a variant.
-aliases: [gpt-6.2-astra, GPT-6.2 Astra Pro, GPT-6.2 Astra Ultrafast, GPT-6.2 Astra for Law]
+# "our configuration of GPT-6.2 Astra for lawyers"): an alias, not a variant. "GPT-6.2 Astra
+# Healthcare" is the same pattern: OpenAI's help page calls the healthcare entries "model
+# configurations" that "combine healthcare-specific instructions with trusted clinical search"
+# — a system-prompt and search-index configuration, not other weights.
+aliases: [gpt-6.2-astra, GPT-6.2 Astra Pro, GPT-6.2 Astra Ultrafast, GPT-6.2 Astra for Law, gpt-6.2-astra-healthcare, GPT-6.2 Astra Healthcare]
 maker: openai
 line: gpt-astra
 variant_of: none
