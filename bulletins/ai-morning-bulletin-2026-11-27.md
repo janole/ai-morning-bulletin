@@ -2,8 +2,8 @@
 title: "AI Morning Bulletin — 2026-11-27"
 headline: Google Walls Off Workspace Agents as China's GLM-5.5 Slips Toward 2027
 teaser: >-
-  Google, z.ai and Canada each drew a line around AI access on the same day, the day
-  after Thanksgiving: a platform gated its own agents, chip curbs pressed a frontier back, and
+  Google, z.ai and Canada each drew a line around AI access on the same day,
+  Thanksgiving: a platform gated its own agents, chip curbs pressed a frontier back, and
   a country backed its own compute. The perimeter closed at every layer this week, and the
   question the week settled is who controls the route from a user to a capability.
 description: >-
@@ -148,7 +148,7 @@ Reuters reported November 26, citing two people familiar with the matter, that z
 
 The Reuters story framed the pressure broadly: US chip curbs on overseas compute and a crackdown on distillation are threatening the next wave of Chinese frontier models, with Moonshot's release cadence also flagged. The 3-trillion-parameter figure and the alleged causes remain source-based claims rather than a confirmed explanation from z.ai.
 
-> 💡 **Insider take — the curb on distillation may matter more than the chip limits.** GLM-5.4's Loop Transformer already squeezes more intelligence per parameter by reusing a shared block of layers across passes, and a 3-trillion-parameter successor is exactly the kind of model chip limits are meant to slow. The distillation crackdown cuts the other pipeline: Chinese labs have climbed by training on frontier outputs, and closing that route forces them to spend more original compute for the same gain. Cross-reference the House report two days ago that Cursor's Composer 2 was built on Moonshot's Kimi K2.5: the Chinese-model dependency the committees flagged is the same supply these curbs are now pressing.
+> 💡 **Insider take — the curb on distillation may matter more than the chip limits.** GLM-5.4's Loop Transformer already squeezes more intelligence per parameter by reusing a shared block of layers across passes, and a 3-trillion-parameter successor is exactly the kind of model chip limits are meant to slow. The distillation crackdown cuts the other pipeline: Chinese labs have climbed by training on frontier outputs, and closing that route forces them to spend more original compute for the same gain. Cross-reference the House report earlier this week that Cursor's Composer 2 was built on Moonshot's Kimi K2.5: the Chinese-model dependency the committees flagged is the same supply these curbs are now pressing.
 
 ### Gemini 3.8 Flash matches GPT-6 Astra on a robotics harness
 
@@ -203,7 +203,7 @@ The Government of Canada announced a C$700 million expansion of the AI Compute A
 
 ## 👀 What to watch this week
 
-1. **GLM-5.5 timing.** Does z.ai ship in December as it says, or slip toward 2027 per Reuters? Watch for a z.ai statement and whether Moonshot's Kimi K4 also moves.
+1. **GLM-5.5 timing.** Does z.ai ship in December as it says, or slip toward 2027 per Reuters? Watch for a z.ai statement and whether Moonshot's next model also moves.
 2. **Gemini 4 Carbon pricing cliff, November 30.** The introductory API pricing ends; does Google hold the date or extend?
 3. **Claude Code Opus 4.8 fast mode removal, November 30.** The migration window to Opus 5.5 closes the same day as the Carbon cliff.
 4. **Google's MCP gate.** The OAuth agent-flagging change is already live; watch whether Google widens the Gmail fallback endpoint's tool set before the February 2027 deadline, and how agent builders respond.
