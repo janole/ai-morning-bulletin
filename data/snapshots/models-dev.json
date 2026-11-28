@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-11-27",
-  "fetched": "2026-11-27T13:47:41.567Z",
+  "date": "2026-11-28",
+  "fetched": "2026-11-28T12:55:59.351Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -180,6 +180,124 @@
             "input": 4,
             "output": 20,
             "cache_read": 0.2
+          }
+        },
+        {
+          "id": "mindlab/macaron-v1-tall",
+          "name": "Macaron V1 Tall",
+          "family": "macaron-tall",
+          "canonical_model_id": "mindlab/macaron-v1-tall",
+          "release_date": "2026-07-21",
+          "last_updated": "2026-07-21",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.45,
+            "output": 2.6,
+            "cache_read": 0.08,
+            "cache_write": 0.08
+          }
+        },
+        {
+          "id": "mindlab/macaron-v1.1-coding-venti",
+          "name": "Macaron V1.1 Coding Venti",
+          "family": "macaron-venti",
+          "canonical_model_id": "mindlab/macaron-v1.1-venti",
+          "release_date": "2026-09-22",
+          "last_updated": "2026-09-22",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 1.19,
+            "output": 3.74,
+            "cache_read": 0.22,
+            "cache_write": 0.22
+          }
+        },
+        {
+          "id": "mindlab/macaron-v1.1-venti",
+          "name": "Macaron V1.1 Venti",
+          "family": "macaron-venti",
+          "canonical_model_id": "mindlab/macaron-v1.1-venti",
+          "release_date": "2026-09-22",
+          "last_updated": "2026-09-22",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 1.19,
+            "output": 3.74,
+            "cache_read": 0.22,
+            "cache_write": 0.22
+          }
+        },
+        {
+          "id": "mindlab/macaron-v1.1-venti-pro",
+          "name": "Macaron V1.1 Venti Pro",
+          "family": "macaron-venti",
+          "canonical_model_id": "mindlab/macaron-v1.1-venti",
+          "release_date": "2026-09-22",
+          "last_updated": "2026-09-22",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.1,
+            "cache_write": 0.1
           }
         },
         {
