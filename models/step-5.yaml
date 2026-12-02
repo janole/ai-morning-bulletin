@@ -1,0 +1,73 @@
+name: Step 5
+# "HungerG" is the codename Step 5 was tested under on Qoder before launch (the launch
+# page: "Step 5 was made available anonymously on Qoder under the codename HungerG").
+# Step 5 is the GA release of the Step line, not a variant of Step 5 Preview: the launch
+# page calls it "an upgraded version of our flagship model" with improved performance and
+# token efficiency, a new generation rather than a specialisation.
+aliases: [step-5, HungerG]
+maker: stepfun
+line: step
+variant_of: none
+tier: frontier-lab
+status: ga
+# The launch page (stepfun.com/step-5) is undated; it says "Today, we're releasing Step 5".
+# The date comes from a same-day press report (TSN, 1 Dec 2026) relaying @StepFun_ai's X
+# post of 02:40 GMT on 1 December 2026 ("Step 5 is now available"). announced and released
+# are the same day: a launch with immediate API availability.
+announced: 2026-12-01
+# The `step` line is outside the primary-source release policy, so a catalogue date is
+# accepted. models.dev (snapshot 2026-12-01) lists step-5 with release_date 2026-12-01.
+released: 2026-12-01
+# The launch page and docs do not mention weights. TSN (press, not an accepted kind for
+# open_weights) reports @StepFun_ai saying "Open weights are coming" and that no public
+# weight files exist, but no primary page read states this. Left unknown until a primary
+# or independent source does.
+open_weights: unknown
+context: 1000000
+# StepFun's docs page says "64K tokens" for maximum output; models.dev gives the exact
+# figure 65536. Per the contract, one source's number is not written under the other's
+# name, so max_output is backed by the catalogue.
+max_output: 65536
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+# StepFun's own price list; step-5 and step-5-preview carry the same headline rates.
+# models.dev lists $1.05043 / $3.00124 / $0.10504, a gateway price, not the list price.
+pricing: { in: 1, out: 2.7, cached: 0.1 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Introducing Step 5: Bringing Frontier Intelligence into Everyday Work"
+    url: https://www.stepfun.com/step-5
+    publisher: StepFun
+    kind: primary
+    date: 2026-12-02
+    supports: [name, status]
+    note: "Client-rendered launch page, read without a dateline. \"Today, we're releasing Step 5, an upgraded version of our flagship model for agentic work.\" \"Step 5 is available today through the StepFun API.\" Scores 40 on the Artificial Analysis Intelligence Index vs. 29 for Step 5 Preview. \"Step 5 was made available anonymously on Qoder under the codename HungerG.\" No weights mentioned."
+  - title: Step 5 model page
+    url: https://platform.stepfun.ai/docs/en/guides/models/step-5
+    publisher: StepFun
+    kind: primary
+    date: 2026-12-02
+    supports: [status, context, modalities, tool_use]
+    note: "API model ID step-5. \"1M-token context window\"; input Text, image, video; output Text; maximum output 64K tokens. Tool calling: Yes. Streaming, JSON Mode, reasoning effort, prompt caching supported. Read without a dateline."
+  - title: Pricing and Rate Limits
+    url: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    publisher: StepFun
+    kind: primary
+    date: 2026-12-02
+    supports: [pricing]
+    note: "step-5 per 1M tokens: input (cache miss) $1.00, input (cache hit) $0.10, output $2.70. Same rates as step-5-preview. Read without a dateline."
+  - title: StepFun Releases Step 5 as an API With Closed Weights
+    url: https://tsnmedia.org/stepfun-step-5/
+    publisher: TSN
+    kind: press
+    date: 2026-12-01
+    supports: [announced]
+    note: "Dateline 1 Dec 2026, 12:15. Relays @StepFun_ai's X post of 02:40 GMT on 1 December 2026: \"Step 5 is now available.\" Model ID step-5; 1M context; text/image/video in, text out; 64K max output. Weights closed; @StepFun_ai: \"Open weights are coming.\" Described as a Sparse MoE, 600B total / 27B active (vendor description)."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-12-01
+    supports: [released, max_output]
+    note: "stepfun/step-5, release_date 2026-12-01. Context 1,000,000; max output 65,536; input $1.05043, output $3.00124, cache read $0.10504 (gateway price, not the list price)."
