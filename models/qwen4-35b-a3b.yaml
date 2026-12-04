@@ -1,0 +1,42 @@
+name: Qwen4-35B-A3B
+aliases: [qwen4-35b-a3b]
+maker: alibaba
+# The contract leaves sized Qwen releases unplaced (see the "Left open on purpose" note under
+# Lines), and the existing qwen3-8-27b / qwen3-8-2-4t-a95b files follow that with line: none.
+# This is not qwen-max (the flagship API line); it is the first open-weights release of the
+# Qwen4 series.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+# The model card, QwenCloud and Alibaba Cloud docs all say "released in December 2026"
+# without a day; the Alibaba Cloud page was updated 2026-12-04. No maker dateline prints a
+# day, so both dates stay unknown rather than rounding the month to the first.
+announced: unknown
+released: unknown
+open_weights: true
+# 1,048,576 natively per the model card; QwenCloud and Alibaba Cloud serve it at "1M".
+context: 1048576
+# QwenCloud lists Max Output 128K (non-thinking) and Max Output (Thinking) 256K; the model
+# card recommends 262,144 tokens of reasoning output. 256K = 262144 is the model's max output.
+max_output: 262144
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+pricing: { in: 0.06, out: 0.36, cached: 0.003 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Qwen4-35B-A3B"
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B
+    publisher: Qwen
+    kind: primary
+    date: 2026-12-04
+    supports: [name, open_weights, context, modalities, tool_use]
+    note: "Read 2026-12-04. Apache-2.0; weights publicly downloadable as Safetensors (BF16, ~57B including 20B n-gram embedding and 2B MTP). \"35B with 3B activated.\" Image-Text-to-Text (vision encoder; text, image and video input, text output). \"Context Length: 1,048,576 natively.\" The card points to Qwen Cloud for the served API (\"official built-in tools\") and a Chat Completions API with function calling. The bibtex citation carries only month December, year 2026."
+  - title: Qwen4-35B-A3B model page
+    url: https://www.qwencloud.com/models/qwen4-35b-a3b
+    publisher: Alibaba Cloud (QwenCloud)
+    kind: primary
+    date: 2026-12-04
+    supports: [status, pricing, max_output, modalities, tool_use]
+    note: "Read 2026-12-04. \"released in December 2026.\" Input Text, Image, Video; output Text. Function Calling supported. Rate Limits & Context: Max Output 128K, Max Output (Thinking) 256K, Context 1M. (The page prints \"256K\"; 262144 is that figure in tokens, and the model card recommends the same 262,144 for reasoning output.) Pricing (USD, standard tier): input $0.06, output $0.36, implicit-cache input $0.003 per 1M tokens; explicit cache read $0.003. (Alibaba Cloud Model Studio lists the same model in CNY: 0.4 in / 2.4 out / 0.02 cache per 1M.)"

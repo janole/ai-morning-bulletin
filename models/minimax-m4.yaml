@@ -1,0 +1,47 @@
+name: MiniMax-M4
+# The blog writes "MiniMax M4" in prose; the hyphenated form matches the API/catalogue id
+# and the existing MiniMax-M3 / MiniMax-M3.1-Flash files.
+aliases: [MiniMax M4, minimax-m4]
+maker: minimax
+# The minimax line lists "MiniMax H3" as its member, but the models MiniMax ships are the
+# M series (M3, M3.1-Flash, M4); the H3 member should be revisited. M4 is a new generation,
+# not a variant of M3.
+line: minimax
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-04
+released: 2026-12-04
+# "Following the completion of internal and third-party safety evaluations, we will
+# continue to open-source the model weights. We hope to complete this within the next few
+# weeks." A promise at launch, not yet weights.
+open_weights: false
+context: 1000000
+max_output: 262144
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 0.80, out: 3.10, cached: 0.05 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "MiniMax M4: The Intelligence Frontier Under Compute Constraints"
+    url: https://www.minimax.io/blog/m4
+    publisher: MiniMax
+    kind: primary
+    date: 2026-12-04
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Datelined 2026-12-04 in MiniMax's release listing (see next source). \"Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window.\" Available now via the API, M Plan and MiniMax Code (ga). \"Following the completion of internal and third-party safety evaluations, we will continue to open-source the model weights\" — a promise, not a release. API pricing $0.80 per million input tokens, $3.10 per million output tokens, $0.05 per million cached input tokens."
+  - title: MiniMax Investor Relations — New Releases
+    url: https://ir.minimax.io/news-events/new-releases
+    publisher: MiniMax
+    kind: primary
+    date: 2026-12-04
+    supports: [announced, released]
+    note: "The release listing dates the M4 blog \"Dec 04, 2026\". The models.dev snapshot lists release_date 2026-12-03; the maker's own dated listing (2026-12-04) wins."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-12-04
+    supports: [context, max_output, modalities, tool_use]
+    note: "MiniMax first-party entry: context 1000000, output 262144, input [text, image], output [text]; tool calling listed. Cost input $0.80, output $3.10, cache read $0.05 per 1M tokens, matching the blog."
