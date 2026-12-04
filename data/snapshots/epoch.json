@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-12-03",
-  "fetched": "2026-12-03T03:44:28.242Z",
+  "date": "2026-12-04",
+  "fetched": "2026-12-04T05:09:43.712Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -2856,6 +2856,16 @@
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
+          "model_name": "Ergo",
+          "effort": null,
+          "model_label": null,
+          "accuracy": 69.82,
+          "margin": 5.34,
+          "listed": "2026-12-02",
+          "released": "2026-12-01",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
           "model_name": "gemini-2.5-pro",
           "effort": null,
           "model_label": null,
@@ -4815,6 +4825,16 @@
           "listed": "2026-11-02",
           "released": "2026-11-02",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKWK3fWVchTtVXd4kAEhwK5.eval"
+        },
+        {
+          "model_name": "Ergo",
+          "effort": null,
+          "model_label": null,
+          "accuracy": 91.54,
+          "margin": 3.28,
+          "listed": "2026-12-02",
+          "released": "2026-12-01",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKnePW5CKfnPUogPwmptYFa.eval"
         },
         {
           "model_name": "Eurus-2-7B-PRIME",
@@ -7345,6 +7365,16 @@
           "listed": "2026-08-07",
           "released": "2026-06-02",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FURoWjw9Htc6QPwABVcrybw.eval"
+        },
+        {
+          "model_name": "qwen3.8-27b",
+          "effort": "xhigh",
+          "model_label": null,
+          "accuracy": 89.2,
+          "margin": 3.84,
+          "listed": "2026-12-01",
+          "released": "2026-08-14",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDaHSiK6jEVJXKi5zRoyUfg.eval"
         },
         {
           "model_name": "qwen3.8-max",
