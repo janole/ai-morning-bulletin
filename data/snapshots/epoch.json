@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-12-04",
-  "fetched": "2026-12-04T05:09:43.712Z",
+  "date": "2026-12-05",
+  "fetched": "2026-12-05T13:15:51.995Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -3086,6 +3086,16 @@
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
+          "model_name": "glm-5.4",
+          "effort": "max",
+          "model_label": null,
+          "accuracy": 67.37,
+          "margin": 5.45,
+          "listed": "2026-12-03",
+          "released": "2026-11-23",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
           "model_name": "gpt-3.5-turbo-0125",
           "effort": null,
           "model_label": null,
@@ -5395,6 +5405,16 @@
           "listed": "2026-08-26",
           "released": "2026-08-20",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvt5BNr4ERbE9QGgMcEbmT.eval"
+        },
+        {
+          "model_name": "glm-5.4",
+          "effort": "max",
+          "model_label": null,
+          "accuracy": 90.53,
+          "margin": 3.44,
+          "listed": "2026-12-03",
+          "released": "2026-11-23",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiX99FekibijLF69a6xSPvf.eval"
         },
         {
           "model_name": "gpt-3.5-turbo-0125",

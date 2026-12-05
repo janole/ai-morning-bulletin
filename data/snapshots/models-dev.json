@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-04",
-  "fetched": "2026-12-04T05:09:39.430Z",
+  "date": "2026-12-05",
+  "fetched": "2026-12-05T13:15:50.301Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -1482,6 +1482,38 @@
             "input": 0.15,
             "output": 0.47,
             "cache_read": 0.016
+          }
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B-A3B",
+          "family": "qwen",
+          "canonical_model_id": "alibaba/qwen4-35b-a3b",
+          "release_date": "2026-12-04",
+          "last_updated": "2026-12-04",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1000000,
+            "input": 991808,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.36,
+            "cache_read": 0.003,
+            "cache_write": 0.075
           }
         },
         {
@@ -11396,6 +11428,37 @@
           }
         },
         {
+          "id": "subq-savant-1.4-free",
+          "name": "SubQ Savant 1.4 Free",
+          "family": "subq-savant",
+          "canonical_model_id": "subquadratic/subq-savant-1.4",
+          "status": "beta",
+          "release_date": "2026-12-04",
+          "last_updated": "2026-12-04",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 4194304,
+            "output": 4194304
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
           "id": "tidepool-alpha-free",
           "name": "Tidepool Alpha Free",
           "release_date": "2026-11-18",
@@ -11414,6 +11477,36 @@
           "limit": {
             "context": 1048576,
             "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
+          "id": "tinsel-alpha-free",
+          "name": "Tinsel Alpha Free",
+          "release_date": "2026-12-04",
+          "last_updated": "2026-12-04",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 524288
           },
           "cost": {
             "input": 0,
@@ -12736,9 +12829,9 @@
             "output": 65536
           },
           "cost": {
-            "input": 0.98883,
-            "output": 2.66985,
-            "cache_read": 0.09888
+            "input": 1,
+            "output": 2.7,
+            "cache_read": 0.1
           }
         },
         {
