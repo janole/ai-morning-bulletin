@@ -2,7 +2,7 @@
 title: "AI Morning Bulletin — 2026-12-06"
 headline: Anthropic and OpenAI Disclose AI Cryptanalysis Findings, Withhold the Method
 teaser: >-
-  The cryptography week that began with an NSA migration advisory ended with the
+  The cryptography week that brought an NSA migration advisory ended with the
   disclosure at its center: Anthropic and OpenAI confirmed AI found weaknesses in
   internet cryptography and are withholding the method. A UK assessment called the
   result significant but impractical, and the gap between confirmation and detail
@@ -119,7 +119,7 @@ The statement says both companies are accelerating their own migration to post-q
 
 The UK NCSC issued a separate assessment saying the theoretical result is significant but a practical attack would require resources far beyond any realistic future computer, and that deployed post-quantum algorithms ML-KEM and ML-DSA are not undermined ([NCSC](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research)). The NCSC's guidance is to continue the migration, prioritise critical systems by January 2031, and build cryptographic agility so algorithms can be swapped without disrupting operations.
 
-The HN thread's most-upvoted technical comment, from the elliptic-curve expert Alfred Menezes, offered the leading hypothesis: an algorithm proportional to the cube root of 2^N that makes 256-bit curves breakable by rich states while 384-bit curves stay safe. The thread's sharpest tension was between the statement's call for openness, citing Goldwasser, and its simultaneous withholding of methods and timelines. Cryptographer djb noted that elliptic-curve breaks can be proven without revealing the attack, by exhibiting a known relationship that only someone with the algorithm could produce.
+A technical comment in the HN thread, from the elliptic-curve expert Alfred Menezes, offered the leading hypothesis: an algorithm proportional to the cube root of 2^N that makes 256-bit curves breakable by rich states while 384-bit curves stay safe. The thread's sharpest tension was between the statement's call for openness, citing Goldwasser, and its simultaneous withholding of methods and timelines. Cryptographer djb noted that elliptic-curve breaks can be proven without revealing the attack, by exhibiting a known relationship that only someone with the algorithm could produce.
 
 > 💡 **Insider take — the disclosure confirms the break but hoards the method, and the infrastructure is moving on trust.** The labs know what broke, the government knows, and everyone else is reading the infrastructure's reaction. Cloudflare committing to post-quantum by 2027 and the labs moving their own migration to H1 2027 are organizations acting on knowledge the public does not have. The Goldwasser quote inside the statement is the tell: she argues against restricting research, and the statement cites her while doing exactly that. Cross-reference the ECC debate: the leading hypothesis is an n^{1/3} algorithm for discrete logs that makes 256-bit curves feasible for nation-states to break. The infrastructure is moving at the speed of that estimate, not at the speed of the disclosure.
 
@@ -127,7 +127,7 @@ The HN thread's most-upvoted technical comment, from the elliptic-curve expert A
 
 ## 🏛️ The Big Picture: the cryptography week closes
 
-The week that began with an NSA migration advisory ended with its central disclosure. The timeline:
+The week that brought an NSA migration advisory ended with its central disclosure. The timeline:
 
 - **December 1 — Anthropic paces and the lattice result lands.** Dario Amodei's essay proposed independent evaluators with the power to block risky models. The Cryptography Industry Research Group assessed Anthropic's quantum algorithm for structured lattice problems as theoretically significant but impractical.
 - **December 2 — the open-weight wave.** Amazon shipped Ergo as open weights alongside its Trainium3SR inference chip. Nvidia announced the Nemotron 4 open-model family.
