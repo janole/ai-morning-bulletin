@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-06",
-  "fetched": "2026-12-06T13:23:06.338Z",
+  "date": "2026-12-07",
+  "fetched": "2026-12-07T15:09:25.489Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -1571,10 +1571,10 @@
             "output": 262144
           },
           "cost": {
-            "input": 1.5,
-            "output": 4.5,
-            "cache_read": 0.075,
-            "cache_write": 1.875
+            "input": 1.413,
+            "output": 4.24,
+            "cache_read": 0.071,
+            "cache_write": 1.767
           }
         },
         {
@@ -5226,7 +5226,7 @@
           "status": "deprecated",
           "release_date": "2025-08-07",
           "last_updated": "2025-08-07",
-          "knowledge": "2024-05-30",
+          "knowledge": "2024-05-31",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -5257,7 +5257,7 @@
           "status": "deprecated",
           "release_date": "2025-08-07",
           "last_updated": "2025-08-07",
-          "knowledge": "2024-05-30",
+          "knowledge": "2024-05-31",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -7618,6 +7618,36 @@
           }
         },
         {
+          "id": "deepseek-v4.1-flash-ultra-fast",
+          "name": "DeepSeek V4.1 Flash Ultra Fast",
+          "family": "deepseek-flash",
+          "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "release_date": "2026-12-07",
+          "last_updated": "2026-12-07",
+          "knowledge": "2025-05",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "cost": {
+            "input": 1.2,
+            "output": 4.8,
+            "cache_read": 0.024
+          }
+        },
+        {
           "id": "exo-free",
           "name": "Exo Free",
           "status": "deprecated",
@@ -8505,7 +8535,7 @@
           "canonical_model_id": "openai/gpt-5-nano",
           "release_date": "2025-08-07",
           "last_updated": "2025-08-07",
-          "knowledge": "2024-05-30",
+          "knowledge": "2024-05-31",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -12141,8 +12171,7 @@
             "input": [
               "text",
               "image",
-              "video",
-              "pdf"
+              "video"
             ],
             "output": [
               "text"
