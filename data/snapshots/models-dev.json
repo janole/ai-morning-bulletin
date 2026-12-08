@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-07",
-  "fetched": "2026-12-07T15:09:25.489Z",
+  "date": "2026-12-08",
+  "fetched": "2026-12-08T15:27:01.561Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -177,9 +177,9 @@
             "output": 1048576
           },
           "cost": {
-            "input": 2,
-            "output": 10,
-            "cache_read": 0.2
+            "input": 1.837,
+            "output": 9.611,
+            "cache_read": 0.184
           }
         },
         {
@@ -1395,16 +1395,16 @@
             "output": 131072
           },
           "cost": {
-            "input": 0.4,
-            "output": 1.6,
-            "cache_read": 0.08,
-            "cache_write": 0.5,
+            "input": 0.276,
+            "output": 1.101,
+            "cache_read": 0.056,
+            "cache_write": 0.344,
             "tiers": [
               {
-                "input": 1.2,
-                "output": 4.8,
-                "cache_read": 0.24,
-                "cache_write": 1.5,
+                "input": 0.826,
+                "output": 3.301,
+                "cache_read": 0.166,
+                "cache_write": 1.032,
                 "tier": {
                   "type": "context",
                   "size": 256000
@@ -1412,10 +1412,10 @@
               }
             ],
             "context_over_200k": {
-              "input": 1.2,
-              "output": 4.8,
-              "cache_read": 0.24,
-              "cache_write": 1.5
+              "input": 0.826,
+              "output": 3.301,
+              "cache_read": 0.166,
+              "cache_write": 1.032
             }
           }
         },
@@ -1444,10 +1444,10 @@
             "output": 131072
           },
           "cost": {
-            "input": 0.15,
-            "output": 0.47,
-            "cache_read": 0.016,
-            "cache_write": 0.2
+            "input": 0.113,
+            "output": 0.382,
+            "cache_read": 0.014,
+            "cache_write": 0.177
           }
         },
         {
@@ -6695,6 +6695,36 @@
       "maker": null,
       "models": [
         {
+          "id": "amazon-ergo-1.0",
+          "name": "Amazon Ergo 1.0",
+          "family": "ergo",
+          "canonical_model_id": "amazon/ergo-1.0",
+          "release_date": "2026-12-01",
+          "last_updated": "2026-12-01",
+          "knowledge": "2026-05",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 1.1,
+            "output": 3.3,
+            "cache_read": 0.033,
+            "cache_write": 1.375
+          }
+        },
+        {
           "id": "beam-free",
           "name": "Beam Free",
           "family": "beam-free",
@@ -7267,6 +7297,7 @@
           "name": "Claude Sonnet 4.5",
           "family": "claude-sonnet",
           "canonical_model_id": "anthropic/claude-sonnet-4-5",
+          "status": "deprecated",
           "release_date": "2025-09-29",
           "last_updated": "2025-09-29",
           "knowledge": "2025-01-31",
