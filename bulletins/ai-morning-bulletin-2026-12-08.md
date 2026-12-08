@@ -29,7 +29,7 @@ coverage:
     url: https://cohere.com/blog/transcribe-2
     status: new
   - id: alpoge-abc-conjecture-claim
-    line: Mathematician Levent Alpoge claimed a Claude-assisted proof of the abc conjecture, releasing Lean theorem statements without the proof code, leaving the result an extraordinary claim awaiting verification.
+    line: Mathematician Levent Alpöge claimed a Claude-assisted proof of the abc conjecture, releasing Lean theorem statements without the proof code, leaving the result an extraordinary claim awaiting verification.
     url: https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026
     status: new
   - id: anthropic-claude-code-rct
@@ -53,7 +53,7 @@ coverage:
     url: https://github.blog/changelog/2026-10-15-upcoming-deprecation-of-selected-github-copilot-models-in-mid-november/
     status: carryover
   - id: openai-math-results
-    line: Nature covered OpenAI's Poincare conjecture preprint, reporting it as another maths breakthrough, though the claim remains unverified.
+    line: Nature covered OpenAI's Poincaré conjecture preprint, reporting it as another maths breakthrough, though the claim remains unverified.
     url: https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026
     status: carryover
 finds:
@@ -117,7 +117,7 @@ The week's dominant arc ran from voluntary lab commitments to a legislative prop
 
 The synthesis: each step narrowed who acts on the knowledge. The lab essays were voluntary; the disclosure withheld the method; the NSA proposal would restrict who may look for the next break; and the Senate proposal would pause the development that produces it. The "stopping point" argument traveled from a lab essay to a named executive's framing to a senator's bill in seven days.
 
-> 💡 **Insider take — the pause case now has a vehicle, and it bundles three controls.** Slotkin's proposal is the first to tie a frontier-model pause to data-center construction and chip exports in one framework, which is the same bundle the export-control saga has been assembling piece by piece since June. Cross-reference the Lutnick hearing on December 17: the chip-export enforcement story and the pause proposal are now on the same Senate calendar, and a committee that hears both will hear the case for control from its enforcement failure and its legislative alternative at once.
+> 💡 **Insider take — the pause case now has a vehicle, and it bundles three controls.** Slotkin's proposal ties a frontier-model pause to data-center construction and chip exports in one framework, which is the same bundle the export-control saga has been assembling piece by piece since June. Cross-reference the Lutnick hearing on December 17: the chip-export enforcement story and the pause proposal are now on the same Senate calendar, and a committee that hears both will hear the case for control from its enforcement failure and its legislative alternative at once.
 
 ---
 
@@ -168,7 +168,7 @@ Anthropic ran a randomized trial offering Claude Code to 400 social scientists w
 
 ### More coding news
 
-- **OpenRouter silently routes its GPT-4 and GPT-4.5 endpoints to GPT-4.1 mini and 4o**, as flagged by Ethan Mollick on Bluesky ([Bluesky](https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d)). A transparency question for the routing layer many agents call through.
+- **OpenRouter silently routes its GPT-4 and GPT-3.5 endpoints to GPT-4.1 mini and 4o**, as flagged by Ethan Mollick on Bluesky ([Bluesky](https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d)). A transparency question for the routing layer many agents call through.
 - **A surge of Claude Code tooling hit Show HN**, from session finders and memory vaults to context inspectors and plan managers, a sign the tooling around the harness is becoming its own product category.
 
 ---
