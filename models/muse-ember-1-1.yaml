@@ -1,0 +1,44 @@
+name: Muse Ember 1.1
+# muse-ember-1.1 is the API id; the catalogue (2026-12-08 snapshot) still lists only
+# muse-ember-1.0, so no catalogue id yet.
+aliases: [muse-ember-1.1]
+maker: meta
+# No line in the contract: Muse Spark is muse-spark, and Ember is a separate model. The
+# 1.0 file proposed a muse-ember line; this run re-proposes it. See the run log.
+line: none
+# A new generation, not a specialisation: "Muse Ember 1.1 builds on its predecessor" with
+# improved agent, coding and multimodal benchmarks.
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-08
+# "Muse Ember 1.1 is available today on Muse Code and the Meta Model API as muse-ember-1.1."
+released: 2026-12-08
+# API-only: available on Muse Code, Meta Model API and cloud partners. The docs site lists
+# Muse Spark Open and Muse Glimmer under "Open-weight models"; Muse Ember is not there.
+open_weights: false
+context: 1048576
+max_output: 524288
+# "Input: Text, image, video, audio, and PDF / Output: Text" (docs At-a-glance).
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+# After December 15: $0.07/M in, $0.35/M out, $0.002/M cached. Same rate at any context
+# length — the 200K long-context premium on 1.0 is removed. Free through December 15.
+pricing: { in: 0.07, out: 0.35, cached: 0.002 }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier"
+    url: https://research.meta.ai/blog/muse-ember-1-1
+    publisher: Meta
+    kind: primary
+    date: 2026-12-08
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Dateline December 8, 2026. \"Muse Ember 1.1 is available today on Muse Code and the Meta Model API as muse-ember-1.1. After a week, it's priced at $0.07 per million input tokens and $0.35 per million output tokens, 30% below Muse Ember 1.0, with no premium for long prompts.\" Footnote 2: cached input $0.002 per million, 1M-token context window, up to 512K output tokens. No weights offered; available through Muse Code, Meta Model API, Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel and Box."
+  - title: Muse Ember — Meta Model API documentation
+    url: https://dev.meta.ai/docs/muse-ember
+    publisher: Meta
+    kind: primary
+    date: 2026-12-09
+    supports: [status, context, max_output, modalities, tool_use]
+    note: "At a glance: Input Text, image, video, audio, and PDF; Output Text; context 1,048,576; max output 524,288. Tool calling listed under Capabilities. Available on Model API and Muse Code. The docs site's \"Open-weight models\" section lists Muse Spark Open and Muse Glimmer only; Muse Ember is absent. Read 2026-12-09."
