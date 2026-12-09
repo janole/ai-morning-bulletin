@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-12-08",
-  "fetched": "2026-12-08T15:27:04.045Z",
+  "date": "2026-12-09",
+  "fetched": "2026-12-09T17:52:45.330Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -4867,6 +4867,26 @@
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFmqGUq87N4JcuSbo6Uu3U5.eval"
         },
         {
+          "model_name": "flint",
+          "effort": null,
+          "model_label": null,
+          "accuracy": 73.99,
+          "margin": 5.18,
+          "listed": "2026-12-03",
+          "released": "2026-10-21",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3D3yEPVWsJ6NW6BChRHTbx.eval"
+        },
+        {
+          "model_name": "flint-int4-gguf",
+          "effort": null,
+          "model_label": null,
+          "accuracy": 70.9,
+          "margin": 5.39,
+          "listed": "2026-12-03",
+          "released": "2026-10-21",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3fW8YxrH2qQ3ffEE3usEtA.eval"
+        },
+        {
           "model_name": "gemini-1.0-pro-001",
           "effort": null,
           "model_label": null,
@@ -6270,11 +6290,11 @@
           "model_name": "inkling-2-mini",
           "effort": "xhigh",
           "model_label": null,
-          "accuracy": 86.81,
-          "margin": 3.92,
+          "accuracy": 86.93,
+          "margin": 3.85,
           "listed": "2026-11-25",
           "released": "2026-11-20",
-          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBprTp4gfi2vmANoqed5g9C.eval"
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbFSuJiUU6rwsG37vAHDJrj.eval"
         },
         {
           "model_name": "inkling-small",

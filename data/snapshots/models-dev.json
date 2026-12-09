@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-08",
-  "fetched": "2026-12-08T15:27:01.561Z",
+  "date": "2026-12-09",
+  "fetched": "2026-12-09T17:52:41.958Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -3580,6 +3580,38 @@
               "output": 1.5,
               "cache_read": 0.012
             }
+          }
+        },
+        {
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1",
+          "family": "muse-ember",
+          "canonical_model_id": "meta/muse-ember-1.1",
+          "release_date": "2026-12-08",
+          "last_updated": "2026-12-08",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 524288
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.35,
+            "cache_read": 0.002
           }
         },
         {
@@ -10849,6 +10881,37 @@
           }
         },
         {
+          "id": "muse-ember-1.1-free",
+          "name": "Muse Ember 1.1 Free",
+          "family": "muse-ember-free",
+          "canonical_model_id": "meta/muse-ember-1.1",
+          "release_date": "2026-12-08",
+          "last_updated": "2026-12-08",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 270000
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
           "id": "muse-spark-1.2",
           "name": "Muse Spark 1.2",
           "family": "muse-spark",
@@ -11366,6 +11429,38 @@
             "output": 6,
             "cache_read": 0.25,
             "cache_write": 2.5
+          }
+        },
+        {
+          "id": "qwen3.8-omni-flash",
+          "name": "Qwen3.8 Omni Flash",
+          "family": "qwen-omni-flash",
+          "canonical_model_id": "alibaba/qwen3.8-omni-flash",
+          "release_date": "2026-09-17",
+          "last_updated": "2026-09-17",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.113,
+            "output": 0.382,
+            "cache_read": 0.014,
+            "cache_write": 0.113
           }
         },
         {
@@ -12928,6 +13023,7 @@
           "name": "Step 5 Preview",
           "family": "step",
           "canonical_model_id": "stepfun/step-5-preview",
+          "status": "deprecated",
           "release_date": "2026-09-16",
           "last_updated": "2026-09-20",
           "open_weights": true,
@@ -13258,7 +13354,7 @@
     },
     "xai": {
       "id": "xai",
-      "name": "xAI",
+      "name": "SpaceXSI",
       "doc": "https://docs.x.ai/docs/models",
       "maker": "xai",
       "models": [
