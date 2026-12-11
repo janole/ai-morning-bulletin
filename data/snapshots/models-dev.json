@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-10",
-  "fetched": "2026-12-10T19:36:09.389Z",
+  "date": "2026-12-11",
+  "fetched": "2026-12-11T20:47:19.588Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -6467,6 +6467,59 @@
           }
         },
         {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "family": "gpt-astra",
+          "canonical_model_id": "openai/gpt-6.3-astra",
+          "release_date": "2026-12-11",
+          "last_updated": "2026-12-11",
+          "knowledge": "2026-05-18",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cache_read": 0.4,
+            "cache_write": 10,
+            "input_audio": 8,
+            "tiers": [
+              {
+                "input": 16,
+                "output": 60,
+                "cache_read": 0.8,
+                "cache_write": 20,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 16,
+              "output": 60,
+              "cache_read": 0.8,
+              "cache_write": 20
+            }
+          }
+        },
+        {
           "id": "gpt-daybreak-blue-latest",
           "name": "Daybreak Blue",
           "family": "gpt-sol",
@@ -9585,6 +9638,59 @@
           }
         },
         {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "family": "gpt-astra",
+          "canonical_model_id": "openai/gpt-6.3-astra",
+          "release_date": "2026-12-11",
+          "last_updated": "2026-12-11",
+          "knowledge": "2026-05-18",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cache_read": 0.4,
+            "cache_write": 10,
+            "input_audio": 8,
+            "tiers": [
+              {
+                "input": 16,
+                "output": 60,
+                "cache_read": 0.8,
+                "cache_write": 20,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 16,
+              "output": 60,
+              "cache_read": 0.8,
+              "cache_write": 20
+            }
+          }
+        },
+        {
           "id": "grok-4.5",
           "name": "Grok 4.5",
           "family": "grok",
@@ -12648,6 +12754,7 @@
           "name": "Kimi K2.6",
           "family": "kimi",
           "canonical_model_id": "moonshotai/kimi-k2.6",
+          "status": "deprecated",
           "release_date": "2026-04-20",
           "last_updated": "2026-04-20",
           "knowledge": "2025-01",
@@ -12679,6 +12786,7 @@
           "name": "Kimi K2.7 Code",
           "family": "kimi-code",
           "canonical_model_id": "moonshotai/kimi-k2.7-code",
+          "status": "deprecated",
           "release_date": "2026-06-12",
           "last_updated": "2026-06-12",
           "knowledge": "2025-01",
@@ -12710,6 +12818,7 @@
           "name": "Kimi K2.7 Code Highspeed",
           "family": "kimi-code",
           "canonical_model_id": "moonshotai/kimi-k2.7-code-highspeed",
+          "status": "deprecated",
           "release_date": "2026-06-12",
           "last_updated": "2026-06-12",
           "knowledge": "2025-01",
