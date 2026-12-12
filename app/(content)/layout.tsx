@@ -15,6 +15,8 @@ import { fontVariables } from "../../theme/swiss/fonts";
 import primitives from "../../theme/swiss/primitives.module.css";
 import { slimPageMap } from "./slim-page-map";
 
+const HIDDEN_ROUTES = ["/models", "/articles"];
+
 export const metadata: Metadata = {
     ...sharedMetadata,
     title: {
@@ -48,12 +50,13 @@ export const metadata: Metadata = {
  */
 export default async function ContentLayout({ children }: { children: ReactNode })
 {
-    // `/models/` stays out of the bulletin's navigation until it is announced: every route
-    // in `app/` lands in this page map, and from there in every bulletin page.
+    // `/models/` stays out of the bulletin's navigation until it is announced, and
+    // `/articles/` since Plan 011 hid it: every route in `app/` lands in this page map, and
+    // from there in every bulletin page.
     //
     // `slimPageMap` keeps only the frontmatter the theme reads: the page map is serialized
     // into every page, and each edition's `coverage` and `finds` made that 2.6 MB a page.
-    const pageMap = slimPageMap((await getPageMap()).filter((item) => !("route" in item && item.route.startsWith("/models"))));
+    const pageMap = slimPageMap((await getPageMap()).filter((item) => !("route" in item && HIDDEN_ROUTES.some((route) => item.route.startsWith(route)))));
 
     // The theme validates these as URLs: an empty `site.repository` fails the build
     // with a digest-only "error in the Server Components render".
@@ -84,7 +87,6 @@ export default async function ContentLayout({ children }: { children: ReactNode 
                                 class is hashed and a global stylesheet cannot name it. */}
                             <span className={`${bands.metaLabel} ${bands.mastheadLinks}`} data-nav-links="">
                                 <Link data-nav-link="" href="/archive/">Archive</Link>
-                                <Link data-nav-link="" href="/articles/">Articles</Link>
                                 <Link data-nav-link="" href="/finds/">Finds</Link>
                             </span>
                             <ThemeSwitch lite />

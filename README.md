@@ -72,11 +72,11 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 
 | URL | What it is |
 | --- | --- |
-| `/` | The front page: the latest bulletin, then recent articles beside recent editions |
+| `/` | The front page: the latest bulletin, then the six editions before it |
 | `/archive/` | Every edition, newest first |
 | `/finds/` | Every edition's 🔗 Finds: posts, repos and tools worth a reader's time, newest first. Read from each edition's `finds` frontmatter, which starts with 2026-10-10 |
 | `/YYYY-MM-DD/` | One morning's bulletin |
-| `/articles/` | The articles front: the newest piece, then the rest with their standfirsts |
+| `/articles/` | The articles front: the newest piece, then the rest with their standfirsts — **unlinked since Plan 011**: no masthead or menu entry, off the front page and out of the bulletin navigation; see `docs/articles-plan.md` |
 | `/articles/<slug>` | One article |
 | `/articles/<slug>/article.md` | That article's markdown, verbatim from `articles/` |
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
