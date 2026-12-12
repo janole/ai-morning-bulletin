@@ -275,25 +275,34 @@ These cost real time to rediscover. Do not "clean them up".
   `.md` and `.mdx` through the same pipeline, where a bare `<` or `{` in prose is a
   JSX opener — "priced at &lt;half the cost" fails the build. The escape deliberately
   skips code spans and fences, where those characters are meant literally.
-- **The `zod` overrides in `package.json` are load-bearing.** `nextra@4.6.1`
-  declares `zod: ^4.1.12`, and on a newer zod every page fails to render with
-  `Invalid input: expected nonoptional, received undefined → at children` — an
-  error that names no source file. The theme's `<Layout>` destructures `children`
-  out of its props and then parses the remainder against a `z.strictObject` that
-  still requires `children`. Removing the overrides breaks the whole site.
+- **The `zod` override in `package.json` was load-bearing, and has not been proven
+  idle.** `nextra@4.6.1` declares `zod: ^4.1.12`, and on a newer zod every bulletin
+  failed to render with `Invalid input: expected nonoptional, received undefined → at
+  children` — an error that names no source file. The cause was `nextra-theme-docs`'
+  `<Layout>`, which destructured `children` and then parsed the rest against a
+  `z.strictObject` that still required it. That theme left with the docs shell (Plan
+  011), and its override with it; `nextra>zod` stays, because `nextra` still compiles
+  every page and nobody has checked it against a newer zod. Drop it only with a build
+  that proves it idle.
 - **`basePath` is derived, never hardcoded** (`site-base-path.mjs`). GitHub Pages
   serves a project site under `/<repo>` but a user site and a custom domain at the
   root. A wrong `basePath` fails *silently*: the HTML loads and every asset 404s,
   and under `output: "export"` nothing corrects it at runtime. Set `SITE_BASE_PATH`
   to override; do not edit `next.config.mjs`.
-- **The catch-all route is `[...mdxPath]`, not `[[...mdxPath]]`.** Nextra's own
-  starter uses the optional form, which also matches `/` and would collide with
-  the archive index's root layout.
-- **There is no `app/layout.tsx`.** `app/(site)` and `app/(content)` are separate
-  root layouts, which is what keeps the docs theme's stylesheet off the archive
-  index. Adding a shared root layout defeats that.
-- **`fetch-depth: 0` in the workflows** feeds Nextra's "Last updated" line. At the
-  default depth of 1 every page claims the deploy commit's date.
+- **An edition is `app/(site)/[date]/page.tsx`, not a Nextra catch-all.** It still
+  loads the page with `importPage` from `nextra/pages`, so `content/` is compiled
+  exactly as before; only the docs theme around it is gone. `dynamicParams = false`
+  and `generateStaticParams` from the page map are what make it one static page per
+  edition, and the static routes beside it (`archive`, `finds`, `search`, …) win over
+  the dynamic segment, so a new top-level route needs no exception here.
+- **There is no `app/layout.tsx`.** `app/(site)` and `app/(article)` are separate
+  root layouts. They wrap the same masthead and colophon today; the split is what
+  lets a design competition run as its own group (see **The design competition is
+  over**). Adding a shared root layout ends that.
+- **`fetch-depth: 0` in the workflows** fed Nextra's "Last updated" line, which went
+  with the docs shell. Nothing the site renders reads git history now; the setting is
+  harmless and kept so a returning "last updated" date does not silently claim the
+  deploy commit's.
 - **`botbandit.config.yaml` at the root shadows the global one for any agent session
   started here.** botbandit loads the *first* config it finds — cwd, then
   `~/.botbandit/` — and does not merge them, so a session started in this directory
@@ -324,10 +333,6 @@ These cost real time to rediscover. Do not "clean them up".
   that does not notice writes the edition into the scratch directory and reports
   success. That is why `tasks/update-ai-morning-bulletin.md` carries a `scheduled:`
   block whose only key is `cwd: .`.
-- **An empty `site.repository` used to fail the whole build** with nothing but
-  `An error occurred in the Server Components render` and a digest — the theme
-  validates `projectLink` and `docsRepositoryBase` as URLs. `app/(content)/layout.tsx`
-  now passes `undefined` instead of an empty string; keep that guard.
 - **The social card is a route handler at `app/og.png/route.tsx`,** not the
   `app/opengraph-image` file convention. The convention emits no `og:image` at all
   for pages inside a route group when there is no root `app/layout.tsx`, and the
@@ -338,21 +343,25 @@ These cost real time to rediscover. Do not "clean them up".
 
 ## Layout
 
-Every surface renders the Swiss theme. What separates the three route groups is which
-shell wraps it, not which design they use.
+Every surface renders the Swiss theme, inside two route groups that wrap it the same way.
+There were three until Plan 011 moved the bulletins out of the Nextra docs theme.
 
 - `app/(site)/` — the front page at `/`, the archive at `/archive/`, the link list at `/finds/`
   (every edition's `finds`, the one list on the site that is not news), and the model registry at
-  `/models/` and `/models/<id>/`, which is unlinked for now: `app/(content)/layout.tsx` filters it
-  out of the bulletin page map, and nothing else points at it. Story threads live at `/stories/`
-  and `/stories/<id>/`, unlinked and filtered the same way: one page per `coverage` id, its
-  timeline folded by `storyThreads` in `scripts/story-index.mjs`. Its layout owns the
-  colophon and renders the shared masthead; both pages wanted the same ones.
-- `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs` dressed in Swiss.
-  **These carry Nextra's own navbar, not `app/masthead.tsx`** — a change to the site's
-  header does not reach them. Its links borrow the masthead's classes so the two match,
-  which is the whole of the sharing: the component is not shared and a structural change
-  to one still has to be made twice.
+  `/models/` and `/models/<id>/`, which is unlinked for now: nothing points at it. Story
+  threads live at `/stories/` and `/stories/<id>/`: one page per `coverage` id, its timeline
+  folded by `storyThreads` in `scripts/story-index.mjs`, reached from the story cards and from
+  nowhere else yet. Its layout owns the colophon and renders the shared masthead; every page
+  in the group wants the same ones.
+- `app/(site)/[date]/` — one edition at `/YYYY-MM-DD/`, since Plan 011's `new-shell` outside
+  the Nextra docs theme (no sidebar, TOC or theme switch; the scheme follows the system, as
+  every other page's does). An edition that carries `cards` opens with concept A's deck
+  (`app/(site)/deck.tsx`) and prints the written edition under it; one without is the page it
+  always was. `/` leads with the same deck when the newest edition has one, and with the hero
+  otherwise. Previous and next edition close the page.
+- `app/(site)/search/` — `/search/`, the Pagefind search the docs shell's box used to be. The
+  index is written by `postbuild` and only covers what sits inside `data-pagefind-body`: an
+  edition's `<article>` and an article's.
 - `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the colophon
   and renders the shared masthead; both pages wanted the same ones. `/articles/` is a
   **front, not an archive**: it leads with the newest piece and lists the rest with their
@@ -360,7 +369,7 @@ shell wraps it, not which design they use.
 - `theme/swiss/` — the theme, in four layers. See `docs/theme-contract.md`.
 - `app/furniture.module.css` — what this site adds on top of the theme: the sources
   index, the tag row, the dated listing, the masthead's narrow-width menu. It sits at the
-  root of `app/` because three surfaces in three route groups use it; a route group owns
+  root of `app/` because surfaces in both route groups use it; a route group owns
   its layout, not its vocabulary.
 - `app/masthead.tsx` — the wordmark and navigation band, shared by `(site)` and
   `(article)`. A server component, because it counts the editions. It lives at the root of
@@ -460,18 +469,14 @@ To run a fresh competition, build the candidate in its own `app/(design-<name>)/
 with its own root layout — Next permits one per route group only while no
 `app/layout.tsx` exists — and delete the group when it is decided.
 
-### Deleting a route changes other pages
+### Changing a route changes other pages
 
-Nextra builds its navigation from the page map, which spans the whole `app/` tree, not
-just `(content)`. The `/design` routes were being listed in the sidebar of **every
-bulletin**, so removing them changed 72 pages that nobody edited. Expect a route deletion
-to show up far from the route, and check with `compare-layout.mjs` rather than assuming.
-
-The same thing happens in reverse when a route is **added**: `/archive/` appears in every
-bulletin's sidebar, labelled with the page's raw `metadata.title`. That is why `(site)`'s
-layout sets a title *template* and the archive page sets a bare `"Archive"` — spelling out
-`Archive — AI Morning Bulletin` for the browser would have put that whole string in the
-sidebar of 72 pages.
+While the bulletins lived in `nextra-theme-docs`, its navigation was built from the page
+map, which spans the whole `app/` tree: the `/design` routes were listed in the sidebar of
+**every bulletin**, and removing them changed 72 pages nobody edited. That shell is gone,
+but the lesson holds in a smaller form: the masthead is on every page, so a link added to
+it changes every route at once. Expect a route change to show up far from the route, and
+check with `compare-layout.mjs` rather than assuming.
 
 That also makes positional diffs misleading: removing ten DOM nodes near the top offsets
 every index after them, and the report reads as hundreds of differences in pages that are

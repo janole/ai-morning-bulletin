@@ -154,7 +154,7 @@
    open it is a cross, and the two halves of that are deliberately not simultaneous: opening,
    the outer bars converge onto the middle one and only then rotate; closing, they unrotate
    and only then move apart. That is `nextra-theme-docs`' hamburger, whose timing this
-   copies so the two menus on this site move alike — a swapped `transition-delay` between
+   copied so the two menus the site then had moved alike — a swapped `transition-delay` between
    the travel and the rotation, nothing more. Both on one element would be one transition
    and one timing, so the arm owns the travel and the rule inside it owns the rotation.
  *
@@ -335,7 +335,7 @@
 
 /* The gap between the dateline row and the hed it introduces. `primitives.headline` is
    type only — the surface places it — so this is the article saying where its own bands
-   sit, and `(content)/bulletin.module.css` states the same 2rem on the bulletin's
+   sit, and `(site)/bulletin.module.css` states the same 2rem on the bulletin's
    dateline. The value is duplicated because the placement decision is, genuinely, each
    surface's own; the HED ITSELF is shared, through the `--headline-*` tokens. */
 .articleDateline

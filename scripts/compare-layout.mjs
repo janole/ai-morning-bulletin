@@ -25,7 +25,8 @@
  * a `<link>`, which is a real and harmless difference that would otherwise offset every
  * index and drown the report.
  *
- * Two expected reports that are not regressions:
+ * Two expected reports that are not regressions, both only against a baseline built
+ * before the bulletins left `nextra-theme-docs` (Plan 011, `new-shell`):
  *
  * - Every bulletin route differs when the baseline came from a `git worktree` checkout:
  *   Nextra's git-derived "Last updated on ..." line renders empty there. Build the

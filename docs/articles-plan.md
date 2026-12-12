@@ -27,8 +27,8 @@ links, which explain rather than claim a finding and are easier to get right.
 
 What would undo it: an explainer surface that wants the space, or a decision to resume
 argued articles. Restoring the links is the three `href="/articles/"` entries in
-`app/masthead.tsx`, `app/nav-menu.tsx` and `app/(content)/layout.tsx`, the `/articles`
-entry in that layout's `HIDDEN_ROUTES`, and a front-page column, whose old layout
+`app/masthead.tsx`, `app/nav-menu.tsx` and the bulletin navbar (gone since Plan 011 took
+the bulletins out of the docs shell, so now only the first two), and a front-page column, whose old layout
 (`frontColumns`, `previewList`) git holds. The tasks in `tasks/write-article.md` and
 `tasks/review-article.md` are unchanged and still run by hand; nothing new is linked when
 they do.

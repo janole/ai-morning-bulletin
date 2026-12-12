@@ -1,5 +1,7 @@
 import { getPageMap } from "nextra/page-map";
 
+import { type StoryCard, storyCards } from "./deck-data";
+
 type PageMapEntry = Awaited<ReturnType<typeof getPageMap>>[number];
 
 const DATE_ROUTE = /^\/(\d{4}-\d{2}-\d{2})$/;
@@ -10,6 +12,8 @@ export type Bulletin = {
     date: string;
     headline: string;
     summary?: string;
+    /** Concept A's story cards; empty for every edition before 2026-12-13. */
+    cards: StoryCard[];
 };
 
 /** One entry of an edition's `finds` list: a post, repo or tool worth a reader's time. */
@@ -65,6 +69,7 @@ function toBulletin(item: PageMapEntry): Bulletin | undefined
         // in only for the editions written before `teaser` existed, whose `description`
         // was carrying both jobs and reads as an inventory because of it.
         summary: frontMatter.teaser ?? frontMatter.description,
+        cards: storyCards(item.frontMatter),
     };
 }
 

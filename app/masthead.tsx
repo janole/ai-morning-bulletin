@@ -27,6 +27,7 @@ export async function Masthead()
             <span className={`${bands.metaLabel} ${bands.mastheadLinks} ${styles.wideNav}`}>
                 <Link href="/archive/">Archive</Link>
                 <Link href="/finds/">Finds</Link>
+                <Link href="/search/">Search</Link>
             </span>
             <NavMenu editions={editions} />
         </nav>

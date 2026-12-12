@@ -23,8 +23,9 @@
     white-space: nowrap;
 }
 
-/* THE HAIRLINE RUNS THE WIDTH OF THE WINDOW, not the measure. The bulletins' docs shell draws
-   its bar edge to edge and the two headers are meant to be one header, so this one does too.
+/* THE HAIRLINE RUNS THE WIDTH OF THE WINDOW, not the measure. It matched the edge-to-edge
+   bar of the docs shell the bulletins used to live in, and stayed when that shell went: a
+   masthead is a band across the page, and the rule says so.
 
    The border stays on the box and the image paints it 100vmax past either side: a
    `border-image-outset` is ink overflow, like a shadow, so it never creates a horizontal
