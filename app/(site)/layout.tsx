@@ -1,13 +1,16 @@
 import "../../theme/swiss/tokens.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
-import { sharedMetadata, site } from "../../site.config";
+import { sharedMetadata, sharedViewport, site } from "../../site.config";
 import bands from "../../theme/swiss/bands.module.css";
 import { fontVariables } from "../../theme/swiss/fonts";
 import primitives from "../../theme/swiss/primitives.module.css";
 import { Masthead } from "../masthead";
+
+/** The toolbar tint, per scheme; see `sharedViewport`. */
+export const viewport: Viewport = sharedViewport;
 
 export const metadata: Metadata = {
     ...sharedMetadata,
