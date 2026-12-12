@@ -90,6 +90,27 @@ The same doctrine now appears at two levels, and both arrived by breaking it fir
 When adding anything, name its single consumer. If it has two, it will be written for the
 machine and the reader will get the leftovers.
 
+## Items, not only a document
+
+From 2026-12-13 an edition also carries `cards`: the day's top stories as structured items
+(a `story` id, a `kind`, a `headline`, a `why`) for the card surface Plan 011 chose over the
+long page. Three decisions in it are worth keeping:
+
+- **A card points at the ledger; it does not copy it.** Its link and its NEW / ESCALATING
+  status come from the `coverage` entry named by `story`, so a card can never disagree with
+  the ledger about either. That is the next section's rule applied before the fact.
+- **`why` is the strategic read, cut to one line per story.** The reading audit measured
+  the strategic read and the Big Picture synthesis at about 750 words a day of
+  restatement. A `why` that repeats its `headline` with a figure added is the TL;DR again,
+  which **Say it once** already forbids.
+- **The field ships before its surface.** That breaks "a new field and the surface that
+  renders it land in one commit", deliberately: the surface is to be designed against real
+  editions, and an unrendered field leaves no hole on any page. Until the surface lands,
+  `doctor` is its only reader. Once it lands, the surface is the field's one consumer.
+
+The TL;DR stays in the body for now. When the card surface replaces the page, whether the
+TL;DR is then generated from `cards` or dropped is that surface's decision, not this one's.
+
 ## Derive what can be derived
 
 **A model should never be asked to copy what a script can compute.** The `coverage` ledger

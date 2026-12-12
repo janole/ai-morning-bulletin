@@ -57,6 +57,16 @@ const FINDS_SINCE = "2026-10-10";
 const TLDR_DIET_SINCE = "2026-12-13";
 const TLDR_BUDGET = { bullets: 5, words: 20, wordsCap: 25 };
 
+/* The story cards of Plan 011's card surface. A card opens into a `coverage` entry, which
+   carries its link and status, so a card holds only what the entry does not: a kind, a
+   headline and a why-it-matters line. Six story cards leave room for the models and finds
+   cards in a deck of five to eight. The headline budget is three lines of a phone card; the
+   why's is the TL;DR's twenty words with the same 25-word cap. */
+const CARDS_SINCE = "2026-12-13";
+const CARD_KINDS = ["launch", "coding", "research", "policy", "business", "security"];
+const CARD_KEYS = ["story", "kind", "headline", "why"];
+const CARDS_BUDGET = { min: 3, max: 6, headline: 75, headlineCap: 90, why: 20, whyCap: 25 };
+
 /* Sections the format calls for on any morning. The conditional ones — Breaking today,
    The Big Picture, Big-lab launch, Still developing — are absent on a slow day by design
    and are not checked for. */
@@ -787,6 +797,129 @@ export function printedIds(coverage, body)
     return printed;
 }
 
+/**
+ * The story cards against the edition's own ledger and TL;DR.
+ *
+ * Before `CARDS_SINCE` the field did not exist, so its absence is the archive's age. The
+ * TL;DR cross-check is a warning: the cards are the TL;DR's stories plus at most one, so a
+ * bullet whose story has no card is usually a card forgotten, but the deck is the editor's.
+ */
+export function checkCards(meta, body, date)
+{
+    if (date < CARDS_SINCE)
+    {
+        return [];
+    }
+
+    const cards = meta.cards;
+
+    if (cards === undefined || cards === null)
+    {
+        return [finding("error", "cards", `missing \`cards\` — the story cards are part of the format from ${CARDS_SINCE}`)];
+    }
+
+    if (!Array.isArray(cards))
+    {
+        return [finding("error", "cards", "`cards` is not a list")];
+    }
+
+    const out = [];
+    const ledger = new Map((Array.isArray(meta.coverage) ? meta.coverage : []).filter((entry) => entry?.id).map((entry) => [entry.id, entry]));
+    const seen = new Set();
+
+    if (cards.length > CARDS_BUDGET.max)
+    {
+        out.push(finding("error", "cards", `${cards.length} cards, over the cap of ${CARDS_BUDGET.max} — the deck also carries a models and a finds card`));
+    }
+    else if (cards.length < CARDS_BUDGET.min)
+    {
+        out.push(finding("warn", "cards", `${cards.length} card${cards.length === 1 ? "" : "s"}, under the ${CARDS_BUDGET.min} a deck usually leads with`));
+    }
+
+    for (const [index, card] of cards.entries())
+    {
+        const where = `card ${index + 1}${card?.story ? ` (\`${card.story}\`)` : ""}`;
+
+        for (const key of CARD_KEYS)
+        {
+            if (!card?.[key])
+            {
+                out.push(finding("error", "cards", `${where} is missing \`${key}\``));
+            }
+        }
+
+        if (card?.kind && !CARD_KINDS.includes(card.kind))
+        {
+            out.push(finding("error", "cards", `${where}: kind \`${card.kind}\` is not one of ${CARD_KINDS.join(", ")}`));
+        }
+
+        if (card?.story)
+        {
+            const entry = ledger.get(card.story);
+
+            if (!entry)
+            {
+                out.push(finding("error", "cards", `${where}: no \`coverage\` entry has this id, so the card opens into nothing`));
+            }
+            else if (entry.status === "carryover")
+            {
+                out.push(finding("error", "cards", `${where}: the story is a carryover — it belongs in 🔁 Still developing, not on a card`));
+            }
+
+            if (seen.has(card.story))
+            {
+                out.push(finding("error", "cards", `${where}: a second card for the same story`));
+            }
+
+            seen.add(card.story);
+        }
+
+        for (const key of ["headline", "why"])
+        {
+            if (typeof card?.[key] === "string" && /\[[^\]]*\]\(|https?:\/\//.test(card[key]))
+            {
+                out.push(finding("error", "cards", `${where}: \`${key}\` carries a link; the story's \`coverage\` entry holds it`));
+            }
+        }
+
+        const headline = measure(card?.headline);
+
+        if (headline > CARDS_BUDGET.headlineCap)
+        {
+            out.push(finding("error", "cards", `${where}: headline is ${headline} chars, over the hard cap of ${CARDS_BUDGET.headlineCap}`));
+        }
+        else if (headline > CARDS_BUDGET.headline)
+        {
+            out.push(finding("warn", "cards", `${where}: headline is ${headline} chars, over the ${CARDS_BUDGET.headline} budget — a phone card sets it at four lines`));
+        }
+
+        const why = typeof card?.why === "string" ? bulletWords(card.why) : 0;
+
+        if (why > CARDS_BUDGET.whyCap)
+        {
+            out.push(finding("error", "cards", `${where}: why runs ${why} words, over the hard cap of ${CARDS_BUDGET.whyCap}`));
+        }
+        else if (why > CARDS_BUDGET.why)
+        {
+            out.push(finding("warn", "cards", `${where}: why runs ${why} words, over the ${CARDS_BUDGET.why} budget`));
+        }
+    }
+
+    const byUrl = new Map([...ledger.values()].filter((entry) => entry.url).map((entry) => [urlKey(entry.url), entry.id]));
+
+    for (const bullet of sectionBullets(body, "TL;DR"))
+    {
+        const story = collectUrls(bullet).map((url) => byUrl.get(urlKey(url))).find(Boolean);
+
+        if (story && !seen.has(story))
+        {
+            out.push(finding("warn", "cards", `the TL;DR links \`${story}\` and the deck has no card for it`));
+        }
+    }
+
+    return out;
+}
+
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec";
 const DATED = new RegExp(`\\b(${MONTHS})\\.?\\s+(\\d{1,2})\\b`, "i");
 const HORIZON_DAYS = 30;
@@ -963,6 +1096,7 @@ export function checkEngagement(meta, body)
         ["teaser", meta.teaser],
         ["description", meta.description],
         ...(Array.isArray(meta.coverage) ? meta.coverage : []).map((entry) => [`coverage \`${entry?.id}\``, entry?.line]),
+        ...(Array.isArray(meta.cards) ? meta.cards : []).flatMap((card) => [[`card \`${card?.story}\``, card?.headline], [`card \`${card?.story}\``, card?.why]]),
     ];
 
     for (const [field, text] of fields)
@@ -1769,6 +1903,7 @@ function checkEdition(date, file, history)
         ...checkEngagement(meta, body),
         ...checkArtifactLinks(meta, body),
         ...checkFinds(meta, body, date, history.filter((entry) => entry.date < date)),
+        ...checkCards(meta, body, date),
         ...checkEmDashes(body),
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),
