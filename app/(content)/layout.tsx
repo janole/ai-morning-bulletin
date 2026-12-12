@@ -15,7 +15,7 @@ import { fontVariables } from "../../theme/swiss/fonts";
 import primitives from "../../theme/swiss/primitives.module.css";
 import { slimPageMap } from "./slim-page-map";
 
-const HIDDEN_ROUTES = ["/models", "/articles"];
+const HIDDEN_ROUTES = ["/models", "/articles", "/stories"];
 
 export const metadata: Metadata = {
     ...sharedMetadata,
@@ -50,8 +50,8 @@ export const metadata: Metadata = {
  */
 export default async function ContentLayout({ children }: { children: ReactNode })
 {
-    // `/models/` stays out of the bulletin's navigation until it is announced, and
-    // `/articles/` since Plan 011 hid it: every route in `app/` lands in this page map, and
+    // `/models/` and `/stories/` stay out of the bulletin's navigation until they are
+    // announced, and `/articles/` since Plan 011 hid it: every route in `app/` lands in this page map, and
     // from there in every bulletin page.
     //
     // `slimPageMap` keeps only the frontmatter the theme reads: the page map is serialized

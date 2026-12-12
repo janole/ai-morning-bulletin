@@ -344,7 +344,9 @@ shell wraps it, not which design they use.
 - `app/(site)/` — the front page at `/`, the archive at `/archive/`, the link list at `/finds/`
   (every edition's `finds`, the one list on the site that is not news), and the model registry at
   `/models/` and `/models/<id>/`, which is unlinked for now: `app/(content)/layout.tsx` filters it
-  out of the bulletin page map, and nothing else points at it. Its layout owns the
+  out of the bulletin page map, and nothing else points at it. Story threads live at `/stories/`
+  and `/stories/<id>/`, unlinked and filtered the same way: one page per `coverage` id, its
+  timeline folded by `storyThreads` in `scripts/story-index.mjs`. Its layout owns the
   colophon and renders the shared masthead; both pages wanted the same ones.
 - `app/(content)/` — bulletin pages, rendered by `nextra-theme-docs` dressed in Swiss.
   **These carry Nextra's own navbar, not `app/masthead.tsx`** — a change to the site's
