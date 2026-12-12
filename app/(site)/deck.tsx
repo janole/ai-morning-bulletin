@@ -4,21 +4,8 @@ import bands from "../../theme/swiss/bands.module.css";
 import primitives from "../../theme/swiss/primitives.module.css";
 import { type Find, hostOf, splitBulletinDate } from "./bulletin-list";
 import styles from "./deck.module.css";
-import type { StoryCard } from "./deck-data";
+import { CARD_KIND_LABELS, CARD_STATUS_LABELS, type StoryCard } from "./deck-data";
 import { DeckReader } from "./deck-reader";
-
-const KIND_LABELS: Record<StoryCard["kind"], string> = {
-    launch: "Launch",
-    coding: "Coding",
-    research: "Research",
-    policy: "Policy",
-    business: "Business",
-    security: "Security",
-};
-
-/* The chip says whether the story is new today or moving again. "Developing" rather than the
-   ledger's "Escalating", which is the pipeline's word for it, not a reader's. */
-const STATUS_LABELS: Record<StoryCard["status"], string> = { new: "New", escalating: "Developing" };
 
 /** The finds card shows the first few; the rest are one tap away on `/finds/`. */
 const FINDS_ON_CARD = 3;
@@ -75,8 +62,8 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                     {cards.map((card, index) => (
                         <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-story={card.story} key={card.story}>
                             <p className={styles.kicker}>
-                                <span className={styles.kind}>{KIND_LABELS[card.kind]}</span>
-                                <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{STATUS_LABELS[card.status]}</span>
+                                <span className={styles.kind}>{CARD_KIND_LABELS[card.kind]}</span>
+                                <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{CARD_STATUS_LABELS[card.status]}</span>
                                 <SeenMark />
                             </p>
                             <h3 className={styles.cardHeadline}>

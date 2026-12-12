@@ -63,14 +63,6 @@ export function shortDate(date: string)
     return `${day} ${month} ${year}`;
 }
 
-/** A span of editions, the year printed once when both ends share it: "05 Nov – 15 Nov 2026". */
-export function dateRange(from: string, to: string)
-{
-    const start = splitBulletinDate(from);
-
-    return start.year === splitBulletinDate(to).year ? `${start.day} ${start.month} – ${shortDate(to)}` : `${shortDate(from)} – ${shortDate(to)}`;
-}
-
 /**
  * The beat a story last moved on: its latest `new` or `escalating`.
  *
@@ -80,4 +72,24 @@ export function dateRange(from: string, to: string)
 export function lastMove(story: Thread)
 {
     return [...story.beats].reverse().find((beat) => beat.status !== "carryover") ?? story.beats[0];
+}
+
+/** How many other stories a story page offers in its rail. */
+const RELATED_COUNT = 4;
+
+/**
+ * The other stories in the edition a story last appeared in: the story page's way onward.
+ *
+ * The archive records no links between stories, so the honest neighbourhood is the edition
+ * itself. Stories that edition carded lead, because a reader who came from the deck reads
+ * on in it; the rest of what moved that day follows. Carried stories are left out, because
+ * nothing about them moved that day.
+ */
+export function relatedStories(story: Thread, all: Thread[]): Thread[]
+{
+    const date = story.last;
+    const others = all.filter((other) => other.id !== story.id && other.beats.some((beat) => beat.date === date && beat.status !== "carryover"));
+    const carded = others.filter((other) => other.card?.date === date);
+
+    return [...carded, ...others.filter((other) => other.card?.date !== date)].slice(0, RELATED_COUNT);
 }

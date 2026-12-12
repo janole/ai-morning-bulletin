@@ -4,10 +4,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { readEdition } from "./doctor.mjs";
-import { foldTimeline, STORY_TITLES_FILE, storyIndex, storyThreads } from "./story-index.mjs";
+import { STORY_TITLES_FILE, storyIndex, storyThreads } from "./story-index.mjs";
 
 const entry = (id: string, status: string, line = `${id} line.`, url = `https://example.com/${id}`) => ({ id, line, status, url });
-const beat = (date: string, status: string, line = `${date} line.`) => ({ date, line, status, url: `https://example.com/${date}` });
 
 describe("storyThreads", () =>
 {
@@ -36,35 +35,16 @@ describe("storyThreads", () =>
         expect(inherited?.beats.map((b) => b.date)).toEqual(["2026-10-01", "2026-11-04"]);
     });
 
-    it("orders threads by their latest movement and takes the headline from the latest card", () =>
+    it("orders threads by their latest movement and keeps the latest card", () =>
     {
         const threads = storyThreads([
             { coverage: [entry("older", "new"), entry("newer", "new")], date: "2026-12-13", cards: [{ headline: "First take", story: "newer" }] },
-            { coverage: [entry("newer", "escalating"), entry("older", "carryover")], date: "2026-12-14", cards: [{ headline: "Second take", story: "newer" }] },
+            { coverage: [entry("newer", "escalating"), entry("older", "carryover")], date: "2026-12-14", cards: [{ headline: "Second take", kind: "launch", story: "newer", why: "Because." }] },
         ]);
 
         expect(threads.map((t) => t.id)).toEqual(["newer", "older"]);
-        expect(threads[0]?.headline).toBe("Second take");
-        expect(threads[1]).not.toHaveProperty("headline");
-    });
-});
-
-describe("foldTimeline", () =>
-{
-    it("folds a run of carryovers into one row and leaves a lone carryover alone", () =>
-    {
-        const timeline = foldTimeline([
-            beat("2026-11-04", "new"),
-            beat("2026-11-05", "carryover"),
-            beat("2026-11-06", "carryover"),
-            beat("2026-11-07", "carryover", "Latest held."),
-            beat("2026-11-08", "escalating"),
-            beat("2026-11-09", "carryover"),
-        ]);
-
-        expect(timeline.map((row) => row.kind)).toEqual(["beat", "carried", "beat", "beat"]);
-        expect(timeline[1]).toEqual({ count: 3, from: "2026-11-05", kind: "carried", line: "Latest held.", to: "2026-11-07", url: "https://example.com/2026-11-07" });
-        expect(timeline[3]).toMatchObject({ date: "2026-11-09", kind: "beat", status: "carryover" });
+        expect(threads[0]?.card).toEqual({ date: "2026-12-14", headline: "Second take", kind: "launch", why: "Because." });
+        expect(threads[1]).not.toHaveProperty("card");
     });
 });
 
