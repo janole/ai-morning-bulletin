@@ -395,7 +395,8 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   **The index is the memory, not the frontmatter:** from 2026-11-04 an edition's `coverage`
   lists only what it covered. Until 2026-11-03 every ledger carried every story ever covered,
   copied forward by hand each morning, and at 333 entries the run began to truncate it. Do not
-  bring the copy back. See `docs/bulletin-task.md`.
+  bring the copy back. Each story's `title` rides in the index too; the threads that ran before
+  titles existed take theirs from `data/story-titles.json`. See `docs/bulletin-task.md`.
 - `scripts/publish-bulletin.mjs` — `pnpm run bulletin:pipeline`: one step of the morning per
   call (write, draft, proofread, publish), resumed from git, and the only code that commits
   or pushes an edition. `tasks/publish-ai-morning-bulletin.md` (`pnpm run bulletin:publish`)

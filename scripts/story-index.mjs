@@ -12,6 +12,15 @@
  * Pure, so `doctor` and `pnpm run ledger` share one definition of what the archive remembers.
  */
 
+/**
+ * Titles for stories that moved more than once before `coverage[].title` existed, keyed by id.
+ *
+ * Written once by an agent pass rather than edited into the editions, because a published
+ * edition is never changed: that would alter a live page and break the recompile check.
+ * Stories reported once before the field keep their ledger line.
+ */
+export const STORY_TITLES_FILE = "data/story-titles.json";
+
 /** The first edition whose `coverage` lists only what it covered, with the index as the memory. */
 export const LEDGER_INDEX_SINCE = "2026-11-04";
 
@@ -24,15 +33,22 @@ export const LEDGER_INDEX_SINCE = "2026-11-04";
  * @property {string} status its status in the latest edition that recorded it
  * @property {string} line its latest ledger line
  * @property {string} url its latest ledger URL
+ * @property {string} [title] its short stable name: the latest `title` any entry gave it, else the backfill's
  */
 
 /**
  * Fold editions' ledgers into one entry per id, the latest edition winning.
  *
+ * A `title` is sticky where the other fields are not: from 2026-12-14 a `carryover` entry
+ * may leave it out, and leaving it out keeps the name the story already has rather than
+ * erasing it. Stories that moved before titles existed take theirs from `backfill`
+ * (`data/story-titles.json`), which a title in any edition overrides.
+ *
  * @param {{ date: string, coverage: unknown }[]} ledgers in any order
+ * @param {Record<string, string>} [backfill] titles for stories recorded before the field existed
  * @returns {Map<string, Story>}
  */
-export function storyIndex(ledgers)
+export function storyIndex(ledgers, backfill = {})
 {
     const index = new Map();
 
@@ -47,6 +63,7 @@ export function storyIndex(ledgers)
 
             const before = index.get(entry.id);
             const first = before?.first ?? date;
+            const title = typeof entry.title === "string" && entry.title.trim() !== "" ? entry.title.trim() : before?.title;
 
             index.set(entry.id, {
                 id: entry.id,
@@ -58,7 +75,18 @@ export function storyIndex(ledgers)
                 status: String(entry.status ?? ""),
                 line: String(entry.line ?? ""),
                 url: String(entry.url ?? ""),
+                ...title ? { title } : {},
             });
+        }
+    }
+
+    for (const story of index.values())
+    {
+        const title = Object.hasOwn(backfill, story.id) ? backfill[story.id] : undefined;
+
+        if (story.title === undefined && typeof title === "string" && title !== "")
+        {
+            story.title = title;
         }
     }
 
@@ -83,6 +111,7 @@ export function storyIndex(ledgers)
  * @property {string} status its status in the latest edition that recorded it
  * @property {string} line its latest ledger line
  * @property {string} url its latest ledger URL
+ * @property {string} [title] its short stable name, as `storyIndex` resolves it
  * @property {string} [headline] the headline of the latest story card that opened into it
  */
 
@@ -97,13 +126,14 @@ export function storyIndex(ledgers)
  * first recorded it, the rule `storyIndex` follows. From the cut-over a carryover is a story
  * the edition really printed again, and stays.
  *
- * `headline` comes from `cards`, the only place an edition gives a story a title; the
- * ledger's `line` is a sentence of fact. Editions before cards have none.
+ * `headline` comes from `cards`: the day's angle on the story, where `title` is its stable
+ * name and the ledger's `line` a sentence of fact. Editions before cards have none.
  *
  * @param {{ date: string, coverage: unknown, cards?: unknown }[]} ledgers in any order
+ * @param {Record<string, string>} [backfill] passed to `storyIndex`
  * @returns {Thread[]} newest movement first, then by id
  */
-export function storyThreads(ledgers)
+export function storyThreads(ledgers, backfill = {})
 {
     /** @type {Map<string, Beat[]>} */
     const beats = new Map();
@@ -140,7 +170,7 @@ export function storyThreads(ledgers)
         }
     }
 
-    const index = storyIndex(ledgers);
+    const index = storyIndex(ledgers, backfill);
     const threads = [];
 
     for (const [id, story] of index)

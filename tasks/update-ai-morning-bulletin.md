@@ -117,7 +117,8 @@ only when it is ESCALATING.
 with its latest `line` and `url`. Match candidates by `id`: an id you do not find is NEW; an
 id you find with a new primary fact is ESCALATING; an id you find with nothing new is
 CARRYOVER. That is a set comparison, not a reading-comprehension exercise, and it is the
-reason the field exists.
+reason the field exists. Each entry also prints the story's `title`: **reuse it as printed**
+(see `coverage` below).
 
 The index prints two tiers. Stories that moved in the last week, sit in yesterday's ledger,
 or hold a date inside the 30-day window come in full. The rest of the archive is one row
@@ -591,14 +592,17 @@ tags: ["ai", "bulletin", "news", "morning-briefing"]
 topics: ["anthropic", "openai", "coding-agents", "regulation"]
 coverage:
   - id: anthropic-cowork-claude
+    title: Anthropic folds Cowork into Claude
     line: Anthropic merged Cowork into Claude with Docs, Slides and Design, competing directly with Microsoft 365.
     url: https://www.anthropic.com/news/...
     status: new
   - id: openai-astra-law
+    title: OpenAI's Astra for Law
     line: OpenAI launched Astra for Law with a dedicated US legal search index.
     url: https://openai.com/index/...
     status: new
   - id: safety-coalition-exits
+    title: Labs leave the voluntary safety coalition
     line: A third lab left the voluntary safety coalition, the second exit this month.
     url: https://www.reuters.com/...
     status: escalating
@@ -745,12 +749,32 @@ quirk.
 | key | meaning |
 | --- | ------- |
 | `id` | Stable kebab-case slug for the *story*, not the article — `openai-astra-law`, not `openai-launches-astra-for-law-today`. **Reuse the id the index holds** when continuing a story; that match is the whole mechanism. |
+| `title` | The story's short, stable name, **≤ 60 characters, hard cap 80**. Required on `new` and `escalating`, optional on `carryover`. See below. |
 | `line` | One factual sentence. No opinion, no hedging prose, no links, no engagement counts (Sourcing rule 8). |
 | `url` | The primary source, copied verbatim from a tool result: the artifact, not its HN item. |
 | `status` | `new`, `escalating`, or `carryover` — as classified for *this* edition. |
 
 Ids are the part to get right. `anthropic-cowork-claude` covered today and continued next
 week must carry the same id both times, or the serial silently restarts.
+
+**`title` names the story, not the day.** It is what the story's page leads with, what
+`/stories/` lists it under and what the story index prints beside the id, so it has to stay
+true for as long as the story runs: "GitHub retires models from Copilot", not "GitHub
+confirms Nov 16 retirements". No date, no figure that will change, no link, no engagement
+count. It is not the card's `headline` either: the card says what happened today, the title
+says which story it happened to, and both appear on the story's page.
+
+- **Reuse the title the index prints**, character for character. Change it only when an
+  escalation changes what the story *is* (a rumour became a launch, a probe became a
+  lawsuit), not because today's development is more interesting than the name.
+- **A story the index shows with `title: (none yet)`** gets one the first time it is NEW or
+  ESCALATING. A carryover may leave the key out; the index keeps the title it already has.
+
+Before 2026-12-14 no edition gave a story one, so a story with no card had only its ledger
+`line`, 20 to 45 words of the day's fact, as the headline of its own page. Titles for the threads that ran
+before the field exist in `data/story-titles.json` and reach you through the index, so a
+returning story already has its name. `doctor` errors from 2026-12-14 on a `new` or
+`escalating` entry with no title and on a title over 80 characters, and warns over 60.
 
 ### `finds` — the link list
 
@@ -803,7 +827,9 @@ and when a TL;DR bullet links a story that has no card.
 
 The 73 editions written before this contract have no `teaser`, no `topics` and no
 `coverage`, nothing before 2026-10-10 has `finds` — `/finds/` simply starts there — and
-nothing before 2026-12-13 has `cards`, where the card surface falls back to the TL;DR. The site degrades rather than breaking: it falls back to `description` where a
+nothing before 2026-12-13 has `cards`, where the card surface falls back to the TL;DR, and
+no `coverage` entry before 2026-12-14 has a `title`, where a story page falls back to the
+backfill in `data/story-titles.json` and then to the ledger `line`. The site degrades rather than breaking: it falls back to `description` where a
 `teaser` is missing, and to `tags` minus the four base tags where `topics` is missing. Those
 editions will keep showing their long descriptions until they are backfilled, which is a
 separate job and not this task's.
@@ -876,6 +902,10 @@ one.
    - **Every TL;DR bullet against its section.** Doctor counts the twenty words, not what
      was cut to reach them. A bullet that dropped "reportedly", "in a preview" or "per a
      leaked memo" now states as fact what the section below only alleges.
+   - **Every title against the index.** Does each `title` repeat the one `pnpm run ledger`
+     printed for that id? A changed one needs an escalation that changed what the story is.
+     A new one names the story, not today's development, and would still be true in a
+     month.
    - **Every card against its story.** Does each `headline` describe what the section
      says happened, and does each `why` say what it changes rather than repeat the
      headline with a figure? A `why` is the most compressed claim in the edition and the

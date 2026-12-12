@@ -71,6 +71,8 @@ The approval policy is the writer's: see **Approval / unattended execution** in
 **Never touch in `coverage`:** `id`, `status`, `url`. Those are what tomorrow's run
 classifies against, and changing one breaks a serial. You may correct a `line`, but only
 when the same fact is corrected in the body, or to fix a typo or grammar slip under item 6.
+A `title` is the story's stable name, which the next run reuses as printed: fix a typo in
+one, never rename a story.
 
 ## What you are looking for
 

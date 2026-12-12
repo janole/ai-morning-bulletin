@@ -20,7 +20,7 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
     const { id } = await props.params;
     const story = (await listStories()).find((entry) => entry.id === id);
 
-    return story ? { title: story.headline ?? story.id, description: story.line } : {};
+    return story ? { title: story.headline ?? story.title ?? story.id, description: story.line } : {};
 }
 
 /** The source a beat cites, labelled by where it goes. */
@@ -37,9 +37,10 @@ function Source({ url }: { url: string })
  * (`foldTimeline` says why), and every single beat's date opens the edition that recorded
  * it. A folded run's dates are plain text: its two ends are not the editions that matter.
  *
- * The hed is the latest card's headline when the story has had a card. Before that the
- * ledger's line is all the archive holds, a full sentence, so it is set a size down rather
- * than at a headline's weight, and a beat whose line is the hed prints only its source.
+ * The hed is the latest card's headline when the story has had a card, else its `title`,
+ * the story's short stable name. A story with neither has only the ledger's line, a full
+ * sentence, so it is set a size down rather than at a headline's weight, and a beat whose
+ * line is the hed prints only its source.
  */
 export default async function StoryPage(props: { params: Promise<{ id: string }> })
 {
@@ -52,7 +53,8 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
     }
 
     const timeline = foldTimeline(story.beats);
-    const hed = story.headline ?? story.line;
+    const named = story.headline ?? story.title;
+    const hed = named ?? story.line;
     const editions = story.beats.length;
 
     return (
@@ -69,7 +71,7 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
                     </p>
                 </div>
 
-                <h1 className={story.headline ? primitives.headline : `${primitives.headline} ${styles.storyHed}`}>{hed}</h1>
+                <h1 className={named ? primitives.headline : `${primitives.headline} ${styles.storyHed}`}>{hed}</h1>
                 <hr className={bands.headerRule} />
             </header>
 

@@ -113,6 +113,25 @@ long page. Three decisions in it are worth keeping:
 The TL;DR stays in the body for now. When the card surface replaces the page, whether the
 TL;DR is then generated from `cards` or dropped is that surface's decision, not this one's.
 
+## A story's name
+
+From 2026-12-14 every `coverage` entry the edition moves carries a `title`: the story's
+short, stable name, for its page, `/stories/` and the story index. It exists because a story
+page had nothing to lead with. A story no edition carded, which is every carryover and every
+story before 2026-12-13, had only its ledger `line`, 20 to 45 words of one day's fact.
+
+- **A title is not a card headline.** The card says what happened today and changes daily;
+  the title says which story it happened to and changes only when an escalation changes what
+  the story is. On a story page the latest card headline still leads, then the title, then
+  the line set a size down.
+- **It is state, so it lives in the index.** `storyIndex` keeps the latest title through
+  entries that leave it out, and `pnpm run ledger` prints it beside the id, so the run reuses
+  it by copying, not by remembering. That is the next section's rule applied before the fact.
+- **The archive was not edited.** A published edition stays as it was written, because
+  changing one alters a live page and breaks the recompile check. The 97 stories with more
+  than one entry before the field got their titles once, in `data/story-titles.json`, and an
+  edition's own title overrides them. Stories reported once before the field keep their line.
+
 ## Derive what can be derived
 
 **A model should never be asked to copy what a script can compute.** The `coverage` ledger

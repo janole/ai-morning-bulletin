@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkCards, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkCards, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, checkTitles, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -934,6 +934,15 @@ describe("checkEngagement", () =>
         expect(at(checkEngagement(meta, ""), "error", "engagement")).toEqual([expect.stringContaining("story-a")]);
     });
 
+    it("errors on a count in a story title", () =>
+    {
+        const meta = valid();
+
+        meta.coverage = meta.coverage.map((entry, index) => index === 0 ? { ...entry, title: "FLUX 3 Image hits 306 points on HN" } : entry);
+
+        expect(at(checkEngagement(meta, ""), "error", "engagement")).toEqual([expect.stringContaining("story-a` title")]);
+    });
+
     it("errors on a count in a public field", () =>
     {
         expect(at(checkEngagement(valid({ description: "A thread (488 pts) said so." }), ""), "error", "engagement")).toHaveLength(1);
@@ -1092,6 +1101,37 @@ describe("transcriptProfile", () =>
     it("is undefined without one", () =>
     {
         expect(transcriptProfile(JSON.stringify({ type: "session_init" }))).toBeUndefined();
+    });
+});
+
+describe("checkTitles", () =>
+{
+    const ledger = (title: unknown, status = "new") => [{ id: "story-a", line: "A fact.", status, title, url: "https://example.com/a" }];
+
+    it("skips the editions before the field existed", () =>
+    {
+        expect(checkTitles(ledger(undefined), "2026-12-13")).toEqual([]);
+        expect(at(checkTitles(ledger(undefined), "2026-12-14"), "error", "titles")).toHaveLength(1);
+    });
+
+    it("requires a title where the edition moved a story, not on a carryover", () =>
+    {
+        expect(at(checkTitles(ledger("", "escalating"), "2026-12-14"), "error", "titles")).toHaveLength(1);
+        expect(checkTitles(ledger(undefined, "carryover"), "2026-12-14")).toEqual([]);
+        expect(checkTitles(ledger("GitHub retires models from Copilot"), "2026-12-14")).toEqual([]);
+    });
+
+    it("warns over 60 characters and errors over 80", () =>
+    {
+        expect(at(checkTitles(ledger("x".repeat(61)), "2026-12-14"), "warn", "titles")).toHaveLength(1);
+        expect(at(checkTitles(ledger("x".repeat(80)), "2026-12-14"), "error", "titles")).toEqual([]);
+        expect(at(checkTitles(ledger("x".repeat(81)), "2026-12-14"), "error", "titles")).toHaveLength(1);
+    });
+
+    it("errors on a link or a title that is not text", () =>
+    {
+        expect(at(checkTitles(ledger("[Copilot](https://github.blog)"), "2026-12-14"), "error", "titles")).toHaveLength(1);
+        expect(at(checkTitles(ledger(42), "2026-12-14"), "error", "titles")).toHaveLength(1);
     });
 });
 

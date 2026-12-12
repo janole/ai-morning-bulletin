@@ -67,6 +67,13 @@ const CARD_KINDS = ["launch", "coding", "research", "policy", "business", "secur
 const CARD_KEYS = ["story", "kind", "headline", "why"];
 const CARDS_BUDGET = { min: 3, max: 6, headline: 75, headlineCap: 90, why: 20, whyCap: 25 };
 
+/* Story titles: a short stable name per story, for the story pages' headline, `/stories/` and
+   the story index, where a story with no card had only its 20-45-word ledger line. 60 is the
+   budget, which a story-page hed sets in two lines on a phone; 80 is the cap. Required on what
+   an edition moved, optional on a carryover, which keeps the title the index already holds. */
+const TITLES_SINCE = "2026-12-14";
+const TITLE_BUDGET = { chars: 60, charsCap: 80 };
+
 /* Sections the format calls for on any morning. The conditional ones — Breaking today,
    The Big Picture, Big-lab launch, Still developing — are absent on a slow day by design
    and are not checked for. */
@@ -920,6 +927,64 @@ export function checkCards(meta, body, date)
     return out;
 }
 
+/**
+ * Every `coverage` entry's `title`: present where the edition moved a story, short, no link.
+ *
+ * Before `TITLES_SINCE` the field did not exist, so a missing title is the archive's age, and
+ * those stories take theirs from `data/story-titles.json`. Whether a title names the story
+ * rather than the day's development, and whether it reuses the index's, is left to the run's
+ * step 9: a changed title is right when an escalation changed what the story is.
+ */
+export function checkTitles(coverage, date)
+{
+    if (date < TITLES_SINCE || !Array.isArray(coverage))
+    {
+        return [];
+    }
+
+    const out = [];
+
+    for (const [index, entry] of coverage.entries())
+    {
+        const where = `entry ${index + 1}${entry?.id ? ` (\`${entry.id}\`)` : ""}`;
+        const title = entry?.title;
+
+        if (title === undefined || title === null || (typeof title === "string" && title.trim() === ""))
+        {
+            if (entry?.status === "new" || entry?.status === "escalating")
+            {
+                out.push(finding("error", "titles", `${where} is ${entry.status} and has no \`title\` — every story the edition moves carries its short name`));
+            }
+
+            continue;
+        }
+
+        if (typeof title !== "string")
+        {
+            out.push(finding("error", "titles", `${where}: title is not a string`));
+            continue;
+        }
+
+        if (/\[[^\]]*\]\(|https?:\/\//.test(title))
+        {
+            out.push(finding("error", "titles", `${where}: title carries a link; the url has its own field`));
+        }
+
+        const length = measure(title);
+
+        if (length > TITLE_BUDGET.charsCap)
+        {
+            out.push(finding("error", "titles", `${where}: title is ${length} chars, over the hard cap of ${TITLE_BUDGET.charsCap}`));
+        }
+        else if (length > TITLE_BUDGET.chars)
+        {
+            out.push(finding("warn", "titles", `${where}: title is ${length} chars, over the ${TITLE_BUDGET.chars} budget — name the story, not the day's development`));
+        }
+    }
+
+    return out;
+}
+
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec";
 const DATED = new RegExp(`\\b(${MONTHS})\\.?\\s+(\\d{1,2})\\b`, "i");
 const HORIZON_DAYS = 30;
@@ -1095,7 +1160,7 @@ export function checkEngagement(meta, body)
         ["headline", meta.headline],
         ["teaser", meta.teaser],
         ["description", meta.description],
-        ...(Array.isArray(meta.coverage) ? meta.coverage : []).map((entry) => [`coverage \`${entry?.id}\``, entry?.line]),
+        ...(Array.isArray(meta.coverage) ? meta.coverage : []).flatMap((entry) => [[`coverage \`${entry?.id}\``, entry?.line], [`coverage \`${entry?.id}\` title`, entry?.title]]),
         ...(Array.isArray(meta.cards) ? meta.cards : []).flatMap((card) => [[`card \`${card?.story}\``, card?.headline], [`card \`${card?.story}\``, card?.why]]),
     ];
 
@@ -1904,6 +1969,7 @@ function checkEdition(date, file, history)
         ...checkArtifactLinks(meta, body),
         ...checkFinds(meta, body, date, history.filter((entry) => entry.date < date)),
         ...checkCards(meta, body, date),
+        ...checkTitles(meta.coverage, date),
         ...checkEmDashes(body),
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),
         ...checkRestatement(meta, body),
