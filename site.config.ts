@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 /**
  * Everything a new site should edit in one place.
@@ -45,6 +45,20 @@ export function assetPath(assetUrl: string): string
 }
 
 /**
+ * The page ground, light and dark: the theme's `--paper`, restated for the places CSS
+ * cannot reach — the browser's toolbar tint and an installed app's splash screen.
+ */
+export const PAPER = { light: "#ffffff", dark: "#0b0b0c" } as const;
+
+/** The viewport both root layouts export: the toolbar follows the reader's scheme. */
+export const sharedViewport: Viewport = {
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: PAPER.light },
+        { media: "(prefers-color-scheme: dark)", color: PAPER.dark },
+    ],
+};
+
+/**
  * Metadata shared by both root layouts.
  *
  * The card is drawn at build time by `app/og.png/route.tsx` and referenced by an
@@ -65,4 +79,14 @@ export const sharedMetadata: Metadata = {
         card: "summary_large_image",
         images: [`${siteUrl}/og.png`],
     },
+    // Installable (Plan 011). Written with the base path for the reason the card is
+    // absolute: Next does not prefix a hand-written metadata URL.
+    manifest: assetPath("/manifest.webmanifest"),
+    // Setting `icons` at all replaces the link the `app/icon.svg` convention emits, so the
+    // favicon is listed again here beside the home-screen icon.
+    icons: {
+        icon: { url: assetPath("/icon.svg"), type: "image/svg+xml", sizes: "any" },
+        apple: { url: assetPath("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" },
+    },
+    appleWebApp: { capable: true, title: "Bulletin", statusBarStyle: "default" },
 };

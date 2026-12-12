@@ -5,6 +5,7 @@ import primitives from "../../theme/swiss/primitives.module.css";
 import { type Find, hostOf, splitBulletinDate } from "./bulletin-list";
 import styles from "./deck.module.css";
 import type { StoryCard } from "./deck-data";
+import { DeckReader } from "./deck-reader";
 
 const KIND_LABELS: Record<StoryCard["kind"], string> = {
     launch: "Launch",
@@ -21,6 +22,9 @@ const STATUS_LABELS: Record<StoryCard["status"], string> = { new: "New", escalat
 
 /** The finds card shows the first few; the rest are one tap away on `/finds/`. */
 const FINDS_ON_CARD = 3;
+
+/** The finds card's `data-story`: it is counted and marked like a story card. */
+const FINDS_ID = "finds";
 
 /** What the morning front needs from an edition. */
 export type EditionFrontProps = {
@@ -43,13 +47,16 @@ export type EditionFrontProps = {
  * Rendered only for an edition that carries `cards` (from 2026-12-13); an older edition
  * keeps the page it was written as. Each story card opens its story page, where the thread
  * and its links live; the source link sits in the card's foot so a reader can go straight
- * to it. On a phone the deck is a row that snaps card by card, from 44rem up a grid with
- * the lead across two columns. It needs no JavaScript: scroll snapping is the browser's.
+ * to it. On a phone the deck is a row that snaps card by card and ends on a card that hands
+ * over to the full edition; from 44rem up it is a grid with the lead across two columns.
+ * It needs no JavaScript: scroll snapping is the browser's. `DeckReader` adds the seen
+ * marks, the meter and the phone row's dots and arrows on top.
  */
 export function EditionFront({ cards, date, finds, fullEdition, headline, kicker, level = "h1", teaser }: EditionFrontProps)
 {
     const Headline = level;
-    const count = cards.length + (finds.length > 0 ? 1 : 0);
+    const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
+    const count = ids.length;
 
     return (
         <section className={styles.front}>
@@ -63,53 +70,73 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                 {teaser && <p className={styles.dek}>{teaser}</p>}
             </header>
 
-            <ol className={styles.deck}>
-                {cards.map((card, index) => (
-                    <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} key={card.story}>
-                        <p className={styles.kicker}>
-                            <span className={styles.kind}>{KIND_LABELS[card.kind]}</span>
-                            <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{STATUS_LABELS[card.status]}</span>
-                        </p>
-                        <h3 className={styles.cardHeadline}>
-                            {/* The headline's link covers the whole card (see `.open` in the
+            <DeckReader date={date} ids={ids}>
+                <ol className={styles.deck}>
+                    {cards.map((card, index) => (
+                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-story={card.story} key={card.story}>
+                            <p className={styles.kicker}>
+                                <span className={styles.kind}>{KIND_LABELS[card.kind]}</span>
+                                <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{STATUS_LABELS[card.status]}</span>
+                                <SeenMark />
+                            </p>
+                            <h3 className={styles.cardHeadline}>
+                                {/* The headline's link covers the whole card (see `.open` in the
                                 stylesheet), so the card is one target without nesting the
                                 source link inside another link. */}
-                            <Link className={styles.open} href={`/stories/${card.story}/`}>{card.headline}</Link>
-                        </h3>
-                        <p className={styles.why}>{card.why}</p>
-                        <p className={styles.foot}>
-                            {card.url ? <a className={styles.source} href={card.url}>{hostOf(card.url) ?? "Source"} ↗</a> : <span />}
-                            <span aria-hidden="true" className={styles.more}>Story ›</span>
-                        </p>
-                    </li>
-                ))}
+                                <Link className={styles.open} href={`/stories/${card.story}/`}>{card.headline}</Link>
+                            </h3>
+                            <p className={styles.why}>{card.why}</p>
+                            <p className={styles.foot}>
+                                {card.url ? <a className={styles.source} href={card.url}>{hostOf(card.url) ?? "Source"} ↗</a> : <span />}
+                                <span aria-hidden="true" className={styles.more}>Story ›</span>
+                            </p>
+                        </li>
+                    ))}
 
-                {finds.length > 0 && (
-                    <li className={`${styles.card} ${styles.findsCard}`}>
-                        <p className={styles.kicker}><span className={styles.kind}>Finds</span></p>
-                        <h3 className={styles.cardHeadline}>Worth a look</h3>
-                        <ul className={styles.findList}>
-                            {finds.slice(0, FINDS_ON_CARD).map((find) => (
-                                <li key={find.id}>
-                                    <a className={styles.findTitle} href={find.url}>
-                                        <span className={styles.findKind}>{find.kind}</span>
-                                        {find.title}
-                                    </a>
-                                    <span className={styles.findLine}>{find.line}</span>
-                                </li>
-                            ))}
-                        </ul>
+                    {finds.length > 0 && (
+                        <li className={`${styles.card} ${styles.findsCard}`} data-story={FINDS_ID}>
+                            <p className={styles.kicker}><span className={styles.kind}>Finds</span><SeenMark /></p>
+                            <h3 className={styles.cardHeadline}>Worth a look</h3>
+                            <ul className={styles.findList}>
+                                {finds.slice(0, FINDS_ON_CARD).map((find) => (
+                                    <li key={find.id}>
+                                        <a className={styles.findTitle} href={find.url}>
+                                            <span className={styles.findKind}>{find.kind}</span>
+                                            {find.title}
+                                        </a>
+                                        <span className={styles.findLine}>{find.line}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className={styles.foot}>
+                                <span>Not news</span>
+                                <Link className={styles.source} href="/finds/">All finds ›</Link>
+                            </p>
+                        </li>
+                    )}
+
+                    {/* The phone row's last stop, so a swipe ends somewhere rather than on the
+                    last card's edge. The grid has the link below it instead. */}
+                    <li className={`${styles.card} ${styles.endCard}`}>
+                        <p className={styles.kicker}><span className={styles.kind}>End of the briefing</span></p>
+                        <p className={styles.endHeadline}>That was the morning in {count} cards.</p>
+                        <p className={styles.why}>The full edition has every section and every source.</p>
                         <p className={styles.foot}>
-                            <span>Not news</span>
-                            <Link className={styles.source} href="/finds/">All finds ›</Link>
+                            <Link className={styles.endLink} href={fullEdition}>The full edition ›</Link>
                         </p>
                     </li>
-                )}
-            </ol>
+                </ol>
+            </DeckReader>
 
             <p className={`${bands.metaLabel} ${styles.fullLink}`}>
                 <Link href={fullEdition}>The full edition ›</Link>
             </p>
         </section>
     );
+}
+
+/** The tick a seen card shows; hidden until `DeckReader` marks the card. */
+function SeenMark()
+{
+    return <span className={styles.seenMark}>✓ Seen</span>;
 }
