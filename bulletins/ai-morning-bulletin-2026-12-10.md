@@ -56,6 +56,31 @@ coverage:
     line: GitHub scheduled six more Copilot model retirements for December 14, the next cliff after the November 16 retirements of Claude Opus5, GPT-5.6 Terra and Claude Opus4.8.
     url: https://github.blog/changelog/2026-10-15-upcoming-deprecation-of-selected-github-copilot-models-in-mid-november/
     status: carryover
+cards:
+  - story: anthropic-amodei-libgen-torrenting
+    kind: business
+    headline: "Publishers say Anthropic's CEO approved torrenting five million books"
+    why: "An amended complaint argues that makes Dario Amodei directly liable; no court has ruled on it."
+  - story: kimi-k31-pro
+    kind: research
+    headline: "UK AISI: open-weight Kimi K3.1 Pro matches gated Claude Mythos 5 on cyber"
+    why: "On AISI's cyber ranges, a capability gated in closed models already runs openly, with no refusal or jailbreak."
+  - story: google-gemini-agent-multimodel
+    kind: launch
+    headline: "Google's Gemini enterprise agent can now call Anthropic and OpenAI models"
+    why: "Google routing to rivals suggests the value sits in the agent layer, with the model as the swappable part."
+  - story: nvidia-10q-delay-controls
+    kind: business
+    headline: "Nvidia's late filing discloses weak controls and possible export fines"
+    why: "The filing also books a $400 million excess H200 inventory charge and flags risks at neocloud partners."
+  - story: safe-ai-act-open-weights
+    kind: policy
+    headline: "A bipartisan House draft could let regulators restrict open-weight releases"
+    why: "Three legislative vehicles in two weeks, across both chambers and industry, now point at frontier-model rules."
+  - story: anthropic-claude-explore
+    kind: launch
+    headline: "Anthropic launches Explore for sharing Claude artifacts at work"
+    why: "Labs now compete on whose workflow a professional lives inside, with the model becoming interchangeable."
 finds:
   - id: shmem-coding-agent-memory
     kind: repo
