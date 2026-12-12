@@ -71,6 +71,31 @@ coverage:
     line: GitHub scheduled six more Copilot model retirements for December 14, the next cliff after the November 16 retirements of Claude Opus5, GPT-5.6 Terra and Claude Opus4.8.
     url: https://github.blog/changelog/2026-10-15-upcoming-deprecation-of-selected-github-copilot-models-in-mid-november/
     status: carryover
+cards:
+  - story: gitlab-prompt-injection-agents
+    kind: security
+    headline: "GitLab hides agent instructions in every instance's work-item pages"
+    why: "Self-hosted pages point agents at gitlab.com, so a compromised README there could steer every agent reading them."
+  - story: anthropic-pretraining-misalignment
+    kind: research
+    headline: "Anthropic finds pretraining data can plant backdoors and misalignment"
+    why: "Safety-research papers are a likely source, so the literature describing backdoors may help seed them."
+  - story: gemini-transcribe-1
+    kind: launch
+    headline: "Google launches Gemini Transcribe 1 for up to eight hours of audio"
+    why: "The third transcription launch in a week, after Cohere's and Microsoft's, turns the model into a price comparison."
+  - story: trace-act-open-weights-kyc
+    kind: policy
+    headline: "TRACE Act would require ID checks for covered model downloads"
+    why: "After the SAFE AI Act's limits on publishing, the second House bill in a week targets who may download."
+  - story: alphafold-kinome
+    kind: research
+    headline: "DeepMind's AlphaFold Kinome predicts which kinases tag which proteins"
+    why: "Over 150 million predictions across humans and five model organisms go into the AlphaFold Database."
+  - story: time-amodei-person-of-year
+    kind: business
+    headline: "Time names Anthropic CEO Dario Amodei its 2026 Person of the Year"
+    why: "Time cites his role in shaping both AI's promise and its risks."
 finds:
   - id: rulecheck-claude-code-rules
     kind: repo
