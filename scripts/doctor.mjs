@@ -49,6 +49,14 @@ const FINDS_BUDGET = { min: 3, max: 6 };
    age, not a defect — the same reason the contract checks skip pre-contract editions. */
 const FINDS_SINCE = "2026-10-10";
 
+/* The TL;DR diet. Over November and December 2026 the TL;DR ran a median of 8 bullets of
+   29 words, and 305 of its 331 bullets were over 20 words: a skim layer the reader stopped
+   at rather than skimmed. From this edition on it is at most five bullets, each about 20
+   words with its link on the words that name the story rather than a source in brackets.
+   20 is the budget and 25 the hard cap, the same budget-then-cap shape as the headline. */
+const TLDR_DIET_SINCE = "2026-12-13";
+const TLDR_BUDGET = { bullets: 5, words: 20, wordsCap: 25 };
+
 /* Sections the format calls for on any morning. The conditional ones — Breaking today,
    The Big Picture, Big-lab launch, Still developing — are absent on a slow day by design
    and are not checked for. */
@@ -400,7 +408,7 @@ export function checkBody(body, date, strict)
         out.push(finding("error", "markdown", `${doubled.length} line${doubled.length === 1 ? " starts" : "s start"} with two list markers, which renders as a list nested inside an empty item: ${doubled[0].trim().slice(0, 60)}…`));
     }
 
-    return strict ? [...out, ...checkTldr(body), ...checkStillDeveloping(body)] : out;
+    return strict ? [...out, ...checkTldr(body, date), ...checkStillDeveloping(body)] : out;
 }
 
 /**
@@ -581,22 +589,64 @@ export function checkRestatement(meta, body)
         finding("warn", "restatement", `"${phrase}" is told again in ${names.length} layers (${names.join(", ")}) — state it once, where the detail is`));
 }
 
-/** Every TL;DR bullet carries exactly one link — the skim layer's whole contract. */
-function checkTldr(body)
+/**
+ * Every TL;DR bullet carries exactly one link — the skim layer's whole contract — and from
+ * the diet on, the section keeps to its budget of bullets and words.
+ */
+function checkTldr(body, date)
 {
     const out = [];
+    const bullets = sectionBullets(body, "TL;DR");
 
-    for (const bullet of sectionBullets(body, "TL;DR"))
+    for (const bullet of bullets)
     {
         const links = bullet.match(/\]\(https?:\/\/[^)]+\)/g) ?? [];
+        const excerpt = `${bullet.slice(0, 70).replace(/\n/g, " ")}…`;
 
         if (links.length !== 1)
         {
-            out.push(finding("error", "tldr", `a bullet carries ${links.length} links, not 1: ${bullet.slice(0, 70).replace(/\n/g, " ")}…`));
+            out.push(finding("error", "tldr", `a bullet carries ${links.length} links, not 1: ${excerpt}`));
+        }
+
+        if (date < TLDR_DIET_SINCE)
+        {
+            continue;
+        }
+
+        const words = bulletWords(bullet);
+
+        if (words > TLDR_BUDGET.wordsCap)
+        {
+            out.push(finding("error", "tldr", `a bullet runs ${words} words, over the hard cap of ${TLDR_BUDGET.wordsCap}: ${excerpt}`));
+        }
+        else if (words > TLDR_BUDGET.words)
+        {
+            out.push(finding("warn", "tldr", `a bullet runs ${words} words, over the ${TLDR_BUDGET.words} budget: ${excerpt}`));
+        }
+
+        if (/\(\s*\[[^\]]*\]\(https?:\/\/[^)]+\)\s*\)\W*$/.test(bullet.trim()))
+        {
+            out.push(finding("warn", "tldr", `a bullet ends on its source in brackets — put the link on the words that name the story: ${excerpt}`));
         }
     }
 
+    if (date >= TLDR_DIET_SINCE && bullets.length > TLDR_BUDGET.bullets)
+    {
+        out.push(finding("error", "tldr", `${bullets.length} bullets, over the budget of ${TLDR_BUDGET.bullets}`));
+    }
+
     return out;
+}
+
+/** Words in a list item as a reader sees them: link text kept, URLs and markup dropped. */
+export function bulletWords(bullet)
+{
+    return bullet
+        .replace(/^-\s+/, "")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .split(/\s+/)
+        .filter((token) => /[\p{L}\p{N}]/u.test(token))
+        .length;
 }
 
 /**

@@ -294,9 +294,12 @@ took. HN discussion is the lead; web search is the catcher.
   three TL;DR bullets on HN links alone, OpenAI's Dots launch among them, and 2026-10-03
   sent Greg Kroah-Hartman's talk to the thread instead of the video.
 - **Models table:** put the links in the Source column.
-- **TL;DR:** **exactly one link per bullet** — the primary source, on the source mention.
-  Zero links in a TL;DR bullet is a violation, not a style choice; one is the cap so the
-  skim layer stays skimmable.
+- **TL;DR:** **exactly one link per bullet** — the primary source, set on the words that
+  name the story: `- [OpenAI shipped GPT-6.3 Astra](https://…) with native audio and video.`
+  No source in brackets after it; who published the link is on the story's own section
+  below, and a "([OpenAI](https://…))" tail costs a skim line its last few words. Zero
+  links in a TL;DR bullet is a violation, not a style choice; one is the cap so the skim
+  layer stays skimmable.
 - **First mention carries the link.** A story's first appearance in the bulletin (usually
   TL;DR or 🚨) is where its link lives — never defer a story's only link to the models
   table or a lower section. Later mentions of the same story may stay plain, or link a
@@ -393,10 +396,17 @@ Write these sections, in order. Match the voice of the previous bulletins (like
 
 1. **Header** (see below) — the masthead line + the day's themed quote block. No
    `Sources this edition:` line.
-2. **TL;DR — the 60-second version:** ~7-9 bullet points, the highest-signal items, bold
-   lead-ins. This is the skim layer. Every bullet carries **exactly one link** (see Linking
+2. **TL;DR — the 60-second version:** **at most 5 bullets of about 20 words each**, the
+   highest-signal items, one plain sentence apiece: who did what, and the one number that
+   makes it news. No bold, because at twenty words the whole bullet is the lead-in. This
+   is the skim layer, and it is the part the reader finishes: over November and December
+   2026 it ran a median of 8 bullets of 29 words, 305 of 331 bullets were over 20 words,
+   and the reader read it and stopped. Everything a bullet drops (the second figure, the
+   roster, the qualifier) belongs in the story's section below, which is where a fact lives
+   anyway. Every bullet carries **exactly one link**, on the story's name (see Linking
    rules). **Delta-first:** a story from a previous edition appears here only when
-   ESCALATING.
+   ESCALATING. Five is a cap, not a quota; a slow day has fewer. `doctor` errors on a
+   sixth bullet or a bullet over 25 words and warns over 20 or on a bracketed source.
 3. **🔮 The strategic read** — the section header is exactly `## 🔮 The strategic read`,
    with **no subtitle** (no "— three threads to hold in your head", no trailing count). 2-3
    numbered threads (Layer 1).
@@ -818,6 +828,9 @@ one.
    - **Every "X, not Y" in a summary layer:** does the section with the detail say not-Y?
      2026-09-23's TL;DR had the frontier getting "cheaper, not smarter" above a body
      reporting Opus 5.5 at Fable 5.1's level.
+   - **Every TL;DR bullet against its section.** Doctor counts the twenty words, not what
+     was cut to reach them. A bullet that dropped "reportedly", "in a preview" or "per a
+     leaked memo" now states as fact what the section below only alleges.
    - **Every find is new.** `grep` `bulletins/` for each find's URL and `id`. A hit in an
      earlier `finds:` list means pick another, unless this is a major new release (then
      reuse the id and set `release`); a hit anywhere else in an earlier edition is worth

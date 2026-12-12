@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -347,6 +347,56 @@ describe("checkBody", () =>
 
         expect(at(checkBody(unlinked, "2026-09-20", true), "error", "tldr")).toHaveLength(1);
         expect(at(checkBody(unlinked, "2026-09-20", false), "error", "tldr")).toEqual([]);
+    });
+
+    describe("the TL;DR diet", () =>
+    {
+        const dated = (bullets: string[]) => body
+            .replace("Sunday, 2026-09-20", "Sunday, 2026-12-13")
+            .replace("- **A story** — what happened — ([Source](https://example.com/a)).", bullets.join("\n"));
+        const short = "- [OpenAI shipped GPT-6.3 Astra](https://openai.com/x) with native audio and video understanding.";
+        const words = (n: number) => `- [Lead](https://example.com/a) ${Array.from({ length: n - 1 }, () => "word").join(" ")}.`;
+
+        it("passes five short bullets with the link on the story", () =>
+        {
+            expect(checkBody(dated(Array(5).fill(short)), "2026-12-13", true)).toEqual([]);
+        });
+
+        it("errors past five bullets", () =>
+        {
+            expect(at(checkBody(dated(Array(6).fill(short)), "2026-12-13", true), "error", "tldr")).toHaveLength(1);
+        });
+
+        it("warns over 20 words and errors over 25", () =>
+        {
+            expect(at(checkBody(dated([words(20)]), "2026-12-13", true), "warn", "tldr")).toEqual([]);
+            expect(at(checkBody(dated([words(21)]), "2026-12-13", true), "warn", "tldr")).toHaveLength(1);
+            expect(at(checkBody(dated([words(25)]), "2026-12-13", true), "error", "tldr")).toEqual([]);
+            expect(at(checkBody(dated([words(26)]), "2026-12-13", true), "error", "tldr")).toHaveLength(1);
+        });
+
+        it("warns on a source in brackets at the end of a bullet", () =>
+        {
+            const bracketed = "- **OpenAI shipped GPT-6.3 Astra** ([OpenAI](https://openai.com/x)).";
+
+            expect(at(checkBody(dated([bracketed]), "2026-12-13", true), "warn", "tldr")).toHaveLength(1);
+        });
+
+        it("leaves the editions before the diet alone", () =>
+        {
+            const long = body.replace("- **A story** — what happened — ([Source](https://example.com/a)).", Array(9).fill(words(40)).join("\n"));
+
+            expect(at(checkBody(long, "2026-09-20", true), "error", "tldr")).toEqual([]);
+            expect(at(checkBody(long, "2026-09-20", true), "warn", "tldr")).toEqual([]);
+        });
+    });
+});
+
+describe("bulletWords", () =>
+{
+    it("counts link text and drops URLs and markup", () =>
+    {
+        expect(bulletWords("- **[OpenAI shipped Astra](https://openai.com/x)** — with audio.")).toBe(5);
     });
 });
 
