@@ -9,6 +9,30 @@ proofreads it in a fresh session. **Nothing schedules them.**
 This records why, and what the tasks were built from, so a later reader can tell "decided
 against for now" from "nobody has thought about it".
 
+## Hidden since 2026-12-12
+
+**The articles are unlinked, not withdrawn.** On 2026-12-12 the operator took them out of
+the site's navigation: the masthead, the phone menu and the bulletin pages' navbar no longer
+link `/articles/`, the front page no longer gives them its left column, and `/articles` is
+filtered out of the bulletin page map alongside `/models`. Every article URL still resolves,
+`/articles/` still lists them, and `pnpm run doctor:articles` still guards them, so a link
+anyone already holds keeps working.
+
+Why: a rethink of the site (a vault plan, Plan 011) measured how the bulletin is actually
+read — the TL;DR, then a drill into one or two stories — and the argued long-form piece is
+not part of that habit. Five articles, none since 2026-09-28, each expensive to research and
+review, were taking half of the front page. What replaces them is planned as short
+*explainers*: about 300 words on one concept or story, with an illustration and a few
+links, which explain rather than claim a finding and are easier to get right.
+
+What would undo it: an explainer surface that wants the space, or a decision to resume
+argued articles. Restoring the links is the three `href="/articles/"` entries in
+`app/masthead.tsx`, `app/nav-menu.tsx` and `app/(content)/layout.tsx`, the `/articles`
+entry in that layout's `HIDDEN_ROUTES`, and a front-page column, whose old layout
+(`frontColumns`, `previewList`) git holds. The tasks in `tasks/write-article.md` and
+`tasks/review-article.md` are unchanged and still run by hand; nothing new is linked when
+they do.
+
 ## What already exists
 
 - `articles/` — authored in place, rendered by `app/(article)/` with no compile step.
@@ -117,7 +141,7 @@ is editorial rather than mechanical:
    becomes a deploy. An article needs more of that, not less, and no lighter process has
    been designed. Note that an article is *worse* placed than a bulletin here: a weak
    bulletin is superseded tomorrow, and a weak article stays on the front of `/articles/`
-   until another one displaces it.
+   until another one displaces it — linked or not; see **Hidden since 2026-12-12**.
 
 ## What was built, and what is still waiting
 

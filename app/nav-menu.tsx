@@ -8,7 +8,7 @@ import bands from "../theme/swiss/bands.module.css";
 import styles from "./furniture.module.css";
 
 /**
- * The masthead's narrow-width navigation: a disclosure holding the two section links.
+ * The masthead's narrow-width navigation: a disclosure holding the section links.
  *
  * A `<details>` rather than a button and a state flag, because the disclosure is then the
  * browser's and the menu still opens with no JavaScript at all — which for a static export
@@ -54,11 +54,7 @@ export function NavMenu({ editions }: { editions: number })
                 <span className={styles.navArm}><span className={styles.navRule} /></span>
             </summary>
 
-            {/* ARTICLES FIRST, matching the front page's columns: articles lead there on the
-                argument that a preview is a whole page in miniature and a bulletin is an
-                index entry. A menu that ordered them the other way would contradict it. */}
             <div className={styles.navPanel}>
-                <Link className={styles.navItem} href="/articles/">Articles</Link>
                 <Link className={styles.navItem} href="/archive/">
                     Archive
                     <span className={`${bands.metaLabel} ${styles.navCount}`}>{editions} editions</span>

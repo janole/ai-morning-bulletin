@@ -492,10 +492,10 @@
     border-top: 2px solid var(--rule-strong);
 }
 
-/* THE TRACKS HERE ARE A DEFAULT NO LIST TAKES. Each of the four — `previewList`,
-   `stampList`, `archiveList`, `articleList` — states its own, because what a row puts in a
-   rail is what separates them; this pair is what a fifth would start from. Everything else
-   in the rule is the row itself and is used by all four. */
+/* THE TRACKS HERE ARE A DEFAULT NO LIST TAKES. Each list — `archiveList`, `articleList` —
+   states its own, because what a row puts in a rail is what separates them; this pair is
+   what a third would start from. Everything else in the rule is the row itself and is used
+   by both. */
 .indexRow
 {
     display: grid;
@@ -613,39 +613,12 @@
     }
 }
 
-/* ---- front page columns -------------------------------------------------- */
+/* ---- section hed ---------------------------------------------------------- */
 
-/* Articles beside bulletins, both under a hed rather than a rail label. These sit OUTSIDE
-   the page's named grid — a two-column block cannot also spend 11rem on an empty rail — so
-   they start at the page's left edge, in line with the wordmark and the kicker above.
-
-   ARTICLES LEAD, ON AN EVEN SPLIT, though the site publishes seventy times more bulletins.
-   Weighting the columns by what there is more of would only say a fourth time what the page
-   has already said three times: the hero is a bulletin, the column under it is bulletins, and
-   the meta row prints the total. A preview here is a hed, a dek and a standfirst — an
-   article's own page in miniature — and it needs half the page to be that rather than a
-   headline with grey under it. Bulletins lose nothing; they still open the page. */
-.frontColumns
-{
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(2rem, 5vw, 4rem);
-    padding: clamp(2rem, 5vw, 3.5rem) 0 0;
-}
-
-@media (max-width: 52rem)
-{
-    .frontColumns
-    {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: clamp(2rem, 6vw, 3rem);
-    }
-}
-
-/* These ARE the front page's display type. Nothing above them holds that tier — the page
-   opens with a meta row and a story, not with a nameplate or a tagline — so the two section
-   heds take the nameplate's size and its 700 weight. The page still has one voice at the top;
-   it is saying "Articles" and "Bulletins" rather than a sentence.
+/* This IS the front page's display type. Nothing above it holds that tier — the page opens
+   with a meta row and a story, not with a nameplate or a tagline — so the section hed takes
+   the nameplate's size and its 700 weight. The page still has one voice at the top; it is
+   saying "Bulletins" rather than a sentence.
 
    Set through the `--headline-*` tokens alone, which is the theme's own seam: no rule is
    overridden, so there is no cascade tie to lose, and everything not named here still comes
@@ -665,7 +638,7 @@
  *     SEPT    the month and year, at the label tier
  *     2026
  *
- * Down the left edge of the bulletins column the numerals line up into a column a reader
+ * Down the left edge of a bulletin listing the numerals line up into a column a reader
  * can scan for a date rather than a headline, which is the whole point of the device.
  *
  * The day stays in title case — it is a numeral — and the three words under it are set as
@@ -675,7 +648,7 @@
  * these three lines wider than the numeral they hang under, which is the one edge the whole
  * device depends on.
  *
- * Deliberately NOT given to the articles column, whose rows are previews rather than index
+ * Deliberately NOT given to the article listing, whose rows are previews rather than index
  * entries and open with a wire dateline instead. Articles are occasional, so a large day
  * numeral would claim a rhythm that is not there. Nor to the hero, which is one story rather
  * than a listing and carries its date in the kicker; a rail for a single row is a table of one.
@@ -703,7 +676,7 @@
     color: var(--ink-muted);
     /* Two groups, not four lines, because the front page aligns them to two different things:
        the day meets the headline's first line and the year meets the summary's last. That
-       split is `stampList`'s to make, with a subgrid — see there. Here the four lines are one
+       split is `archiveList`'s to make below 64rem, with a subgrid — see there. Here the four lines are one
        block of the height they need.
 
        NEVER SIZE THIS AGAINST ITS ROW. `height: stretch` read as intended and shipped for a
@@ -776,7 +749,7 @@
 /* ---- hero ---------------------------------------------------------------- */
 
 /* The lead piece of a front, at the scale it carries on its own page: the newest bulletin
-   above the front page's two columns, the newest article above the article index. A page
+   above the front page's listing, the newest article above the article index. A page
    that opens with a section hed is an index; one that opens with a story is a front.
 
    The lead is therefore dropped from the listing below it on both — the lead repeating
@@ -791,10 +764,9 @@
 {
     display: block;
     /* NO RULES, above or below, and neither is an omission. A rule above fences the hero into
-       a box under the meta row. A rule below duplicates the column heds, which each carry a
-       2px rule a few inches further down and far more emphatic — the hairline reads as a third
-       edge in a stack that has two. Space does the separating: this padding plus
-       `frontColumns`'s own. */
+       a box under the meta row. A rule below duplicates the listing's, a 2px rule a few
+       inches further down and far more emphatic — the hairline reads as a third edge in a
+       stack that has two. Space does the separating: this padding plus `indexSection`'s. */
     padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(2rem, 4.5vw, 3rem);
     color: inherit;
     text-decoration: none;
@@ -918,168 +890,17 @@
     color: color-mix(in oklab, var(--ink) 82%, var(--paper));
 }
 
-/* The article previews on the front page: the listing, freed of the page grid it normally
-   spans, with the headline raised a step. Named for its one caller — the bulletins beside it
-   are a different list class, for the reason spelled out at `stampList` below.
-
-   THE HEADLINE IS LARGER HERE and nowhere else. Every other row in this vocabulary is an
-   index entry — a date and a line to click. These rows are a hed, a dek and a standfirst,
-   an article's own page in miniature, and a 22px hed over a 16px dek is not a hierarchy.
-   Supplied through `--index-headline-size`, which `indexHeadline` reads and nothing else
-   writes, so no rule is overridden and there is no cascade tie to lose. */
-.previewList
-{
-    composes: indexList;
-    --index-headline-size: 1.625rem;
-    grid-column: auto;
-    max-width: none;
-}
-
-/* Stacked unconditionally, because the constraint is the COLUMN's width and not the
-   viewport's: `.indexRow`'s 9.5rem date track leaves under 230px for a headline at 1280px,
-   and a media query cannot see that. */
-.previewList .indexRow
-{
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.25rem;
-    padding: 1.5rem 0;
-}
-
-/* `indexSummary` places itself in the second track, which this single-track row does not
-   have — left alone it would open an implicit column to hold it. */
-.previewList .indexSummary
-{
-    grid-column: 1;
-}
-
-/* The bulletins column: the same listing, but with the stamp back in a rail instead of a
-   dateline stacked over the headline. It earns the rail that `previewList` cannot afford
-   because the stamp is 4.75rem wide and a formatted date is 9.5rem.
-
-   A SEPARATE LIST CLASS rather than a modifier on the row, deliberately: `.previewList
-   .indexRow` and a `.stampRow` modifier would be specificity 0,2,0 against 0,1,0, so the
-   stacking rule would win and the fix would be to out-specify it — a cascade tie decided by
-   emission order, which is this repo's recurring bug. A row is in one list or the other and
-   only one of these selectors can ever match it.
-
-   The rail is `max-content`, which is the day numeral: it is the widest line in the stack
-   and, being two tabular digits, the same width in every row. A fixed rail would have left
-   a gap between the stamp's right edge and the headline that the stamp is not responsible
-   for. */
-.stampList
-{
-    composes: indexList;
-    grid-column: auto;
-    max-width: none;
-}
-
-.stampList .indexRow
-{
-    /* TODO: restates the stamp's own height as a round number, and does not move when the
-       three `--stamp-*` sizes do. It is a strut, needed because the upper group below is out
-       of flow and so contributes no height; deriving it means putting that group back in
-       flow, which shifts the lower one by 2-3px. Left asserted on purpose — see the TODO on
-       the rail width below, which is the same trade. */
-    --stamp-min-block-size: 6rem;
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 1.25rem;
-    align-items: start;
-    padding: 1.25rem 0;
-}
-
-/* The upper date group is positioned so it cannot size the headline's track. This strut
-   supplies the missing intrinsic constraint across both tracks: a short, one-line headline
-   may not collapse the row below the complete stamp, while taller text can still grow it. */
-.stampList .indexRow::before
-{
-    content: "";
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    min-block-size: var(--stamp-min-block-size);
-}
-
-/* The stamp spans the text's two rows but adopts their tracks as a subgrid. Its upper group
-   is taken out of track sizing so the headline still determines the first row, then pinned
-   to that row's top. The lower group remains in the second track and is bottom-aligned with
-   the summary. That gives the two alignments the row needs at once: day to headline at the
-   top, year to the summary's final visible line at the bottom.
-
-   TODO: `width` is asserted rather than measured, and clears two tabular digits by a fifth of
-   a pixel — it holds only for the tracking the numeral carries today, and a font that fails to
-   load would overflow it silently. It cannot be `max-content` while the group that sets the
-   width is out of flow. */
-.stampList .stamp
-{
-    display: grid;
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    grid-template-rows: subgrid;
-    position: relative;
-    align-self: stretch;
-    width: var(--stamp-size);
-}
-
-.stampList .stampLead
-{
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: 0;
-}
-
-/* BOTTOM-ALIGNED AND THEN NUDGED, rather than `align-self: last baseline` — which is what
-   this asked for until it was measured on iOS and found not to be what it got.
-   `indexSummary` is line-clamped with `display: -webkit-box` + `overflow: hidden`, and that
-   overflow makes it a scroll container. WebKit reports no text baseline for a scroll
-   container: it synthesizes one from the box's bottom edge, ignoring the half-leading under
-   the last line, so `last baseline` quietly degraded to `end` and the summary's text sat a
-   half-leading high. Blink uses the real last-line baseline and was exact. One rule, two
-   different alignments, and nothing in a local build says so.
-
-   Asking for `end` outright is therefore not a downgrade; it is what both engines were
-   already doing on one of the two. It also makes the geometry deterministic, which is what
-   lets a single optical correction hold everywhere.
-
-   THE CORRECTION. Under `end` the two BOXES meet, so each baseline sits its own slack above
-   that shared edge — slack being the half-leading plus the descender:
-
-       slack = (line-height - (ascent + descent)) / 2 + descent
-
-   Inter and Inter Tight share vertical metrics (ascent .9688em, descent .2422em), so at
-   15px/1.5 the summary's slack is 5.80px and at 11px/1.35 the year's is 3.43px. The year
-   therefore lands 2.37px below the summary's last baseline, and lifting it by that much puts
-   the two on one line. 0.15rem is 2.40px — within a twentieth of a pixel, and in rem because
-   the slack is a function of two type sizes that are themselves in rem.
-
-   Measured after the fact at 2.18px on iOS 18.1 and 2.66px in Blink; the spread is the
-   font-metric noise in the measurement, and 2.37 sits between them.
-
-   `position: relative` so the lift is optical only — the row's height and the stamp's box
-   are unchanged, and nothing below moves. */
-.stampList .stampTail
-{
-    grid-row: 2;
-    position: relative;
-    align-self: end;
-    inset-block-start: -0.15rem;
-}
-
-.stampList .indexSummary
-{
-    grid-column: 2;
-    align-self: end;
-}
-
 /* ---- archive ------------------------------------------------------------- */
 
-/* The same row at the page's full width, with the summary in a third track instead of under
-   the headline. THE WIDTH HAD TO GO SOMEWHERE: stretching the two-track row to 1100px gives
-   a headline a ninety-character line and leaves the right half of every row empty. Three
-   tracks spend it on the text and hold two more vertical edges down seventy-two rows, which
-   is what makes a long list scannable rather than merely long.
+/* The bulletin listing, on `/archive/` and under the front page's hero: the stamp in a rail,
+   then the headline, then the summary in a third track instead of under the headline. THE
+   WIDTH HAD TO GO SOMEWHERE: a two-track row at 1100px gives a headline a ninety-character
+   line and leaves the right half of every row empty. Three tracks spend it on the text and
+   hold two more vertical edges down seventy-two rows, which is what makes a long list
+   scannable rather than merely long.
 
-   A separate list class, not a modifier on `stampList`, for the reason spelled out there:
-   `.stampList .indexSummary` would out-specify a plain modifier and the fix would be a
-   cascade tie decided by emission order. A row belongs to one list.
+   The rail is `max-content`, which is the day numeral: it is the widest line in the stack
+   and, being two tabular digits, the same width in every row.
 
    The headline track is fixed rather than fractional so the summaries start on the same
    line in every row — the point of the third track. */
@@ -1106,29 +927,31 @@
     margin-top: 0;
 }
 
-/* Below the wide layout the third track has nothing left to be, so the row folds back to
-   the front page's shape: stamp in the rail, headline and summary stacked beside it. Two
-   rows of text is what the stamp's two groups align to, so the fold brings `stampList`'s
-   subgrid construction with it — day to the headline's first line, year to the summary's
-   last, the alignment the front page has always had.
+/* Below the wide layout the third track has nothing left to be, so the row folds to two:
+   stamp in the rail, headline and summary stacked beside it. Two rows of text is what the
+   stamp's two groups align to — day to the headline's first line, year to the summary's last.
 
-   WRITTEN OUT RATHER THAN SHARED BY A SELECTOR LIST, and the width is the whole reason:
-   `stampList` wants this at every width and the archive only wants it here. A shared
-   `.stampList .stamp, .archiveList .stamp` would have to be undone above 64rem, and an undo
-   at equal specificity is a cascade tie decided by emission order — the bug this file keeps
-   paying for, and the shape of the `height: stretch` override that hid a viewport-tall row
-   on iOS for as long as it did. Per-list blocks that only one selector can ever match is
-   how `previewList`, `stampList` and `archiveList` are all built; this follows them.
-
-   Keep the two in step: a change to the construction above is a change here. */
+   A SEPARATE LIST CLASS per listing rather than a modifier on the row, deliberately: a
+   modifier would lose a specificity contest to `.archiveList .indexRow`, and the fix would be
+   to out-specify it — a cascade tie decided by emission order, which is this repo's recurring
+   bug, and the shape of the `height: stretch` override that hid a viewport-tall row on iOS
+   for as long as it did. A row is in one list, and only one selector can ever match it. */
 @media (max-width: 64rem)
 {
     .archiveList .indexRow
     {
+        /* TODO: restates the stamp's own height as a round number, and does not move when the
+           three `--stamp-*` sizes do. It is a strut, needed because the upper group below is out
+           of flow and so contributes no height; deriving it means putting that group back in
+           flow, which shifts the lower one by 2-3px. Left asserted on purpose — see the TODO on
+           the rail width below, which is the same trade. */
         --stamp-min-block-size: 6rem;
         grid-template-columns: max-content minmax(0, 1fr);
     }
 
+    /* The upper date group is positioned so it cannot size the headline's track. This strut
+       supplies the missing intrinsic constraint across both tracks: a short, one-line headline
+       may not collapse the row below the complete stamp, while taller text can still grow it. */
     .archiveList .indexRow::before
     {
         content: "";
@@ -1137,6 +960,16 @@
         min-block-size: var(--stamp-min-block-size);
     }
 
+    /* The stamp spans the text's two rows but adopts their tracks as a subgrid. Its upper group
+       is taken out of track sizing so the headline still determines the first row, then pinned
+       to that row's top. The lower group remains in the second track and is bottom-aligned with
+       the summary. That gives the two alignments the row needs at once: day to headline at the
+       top, year to the summary's final visible line at the bottom.
+
+       TODO: `width` is asserted rather than measured, and clears two tabular digits by a fifth of
+       a pixel — it holds only for the tracking the numeral carries today, and a font that fails to
+       load would overflow it silently. It cannot be `max-content` while the group that sets the
+       width is out of flow. */
     .archiveList .stamp
     {
         display: grid;
@@ -1155,6 +988,35 @@
         inset-inline-end: 0;
     }
 
+    /* BOTTOM-ALIGNED AND THEN NUDGED, rather than `align-self: last baseline` — which is what
+       this asked for until it was measured on iOS and found not to be what it got.
+       `indexSummary` is line-clamped with `display: -webkit-box` + `overflow: hidden`, and that
+       overflow makes it a scroll container. WebKit reports no text baseline for a scroll
+       container: it synthesizes one from the box's bottom edge, ignoring the half-leading under
+       the last line, so `last baseline` quietly degraded to `end` and the summary's text sat a
+       half-leading high. Blink uses the real last-line baseline and was exact. One rule, two
+       different alignments, and nothing in a local build says so.
+
+       Asking for `end` outright is therefore not a downgrade; it is what both engines were
+       already doing on one of the two. It also makes the geometry deterministic, which is what
+       lets a single optical correction hold everywhere.
+
+       THE CORRECTION. Under `end` the two BOXES meet, so each baseline sits its own slack above
+       that shared edge — slack being the half-leading plus the descender:
+
+           slack = (line-height - (ascent + descent)) / 2 + descent
+
+       Inter and Inter Tight share vertical metrics (ascent .9688em, descent .2422em), so at
+       15px/1.5 the summary's slack is 5.80px and at 11px/1.35 the year's is 3.43px. The year
+       therefore lands 2.37px below the summary's last baseline, and lifting it by that much puts
+       the two on one line. 0.15rem is 2.40px — within a twentieth of a pixel, and in rem because
+       the slack is a function of two type sizes that are themselves in rem.
+
+       Measured after the fact at 2.18px on iOS 18.1 and 2.66px in Blink; the spread is the
+       font-metric noise in the measurement, and 2.37 sits between them.
+
+       `position: relative` so the lift is optical only — the row's height and the stamp's box
+       are unchanged, and nothing below moves. */
     .archiveList .stampTail
     {
         grid-row: 2;
@@ -1173,25 +1035,22 @@
 
 /* ---- article index ------------------------------------------------------- */
 
-/* The front page's article preview, given the width of a page: hed and dek in one track,
-   the standfirst beside them in another. Same rows, same three parts, same wire dateline
-   opening the standfirst — what changes is only where the third part sits, which is the
-   move `archiveList` makes for the bulletin listing one section up.
+/* The article preview at the width of a page: hed and dek in one track, the standfirst
+   beside them in another, a wire dateline opening the standfirst — the move `archiveList`
+   makes for the bulletin listing one section up.
 
    NO DATE RAIL, though this page had one before and the archive has one. A stamp is 4.75rem
-   and a spelled-out date is 9.5rem, which is the reason the front page's article column
-   cannot afford the rail; but the deeper one is that articles are occasional. A column of
+   and a spelled-out date is 9.5rem; but the deeper reason is that articles are occasional. A column of
    dates down the left edge promises a rhythm a reader can scan, and three pieces a quarter
    do not have one. The date stays inside the standfirst, where it is read rather than
    scanned.
 
-   A separate list class rather than a modifier on `previewList`, following `archiveList`: a
-   row belongs to one list, and only one of these selectors can ever match it. See the note
-   there for what a shared selector would cost.
+   A separate list class, following `archiveList`: a row belongs to one list, and only one
+   of these selectors can ever match it. See the note there for what a shared selector would
+   cost.
 
-   The headline is a step above the front page's preview, which is itself a step above the
-   index row — this is the widest the row ever gets and the only page where an article
-   headline is not competing with a bulletin's. */
+   The headline is two steps above the index row — this is the widest the row ever gets and
+   the only page where an article headline is not competing with a bulletin's. */
 .articleList
 {
     composes: indexList;
@@ -1231,14 +1090,8 @@
     margin-top: 0;
 }
 
-/* Below the wide layout the second track has nothing left to be, and the row folds back to
-   exactly the front page's preview: hed, dek, standfirst, stacked. The two are the same row
-   at two widths, which is the whole point of building it from the same parts.
-
-   Written out rather than shared with `previewList` by a selector list, for the reason
-   `archiveList` states: `previewList` wants the stacked form at every width and this wants
-   it only here, so a shared rule would need undoing above 64rem — an undo at equal
-   specificity is a cascade tie decided by emission order. */
+/* Below the wide layout the second track has nothing left to be, and the row folds to hed,
+   dek, standfirst, stacked. */
 @media (max-width: 64rem)
 {
     .articleList .indexRow
