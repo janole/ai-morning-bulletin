@@ -80,9 +80,19 @@ believing a word of it.
 
 ## Committing
 
-**Work lands on `main` directly.** No feature branch, no pull request — this is a
-single-author repository, and a PR raised and approved by the same person is ceremony
-that buys nothing. Commit to `main` once the gate is green.
+**Work lands on `main` through a self-merged pull request.** A change made for a work item
+goes on its own branch in its own worktree. Once the gate is green it goes up as a PR that
+its author squash-merges, with no reviewer and no wait for CI. Nobody approves the PR. It is
+there so each change lands as one squash commit with a description, which is what makes a
+reading after the fact possible. The vault's Dispatch template for this project
+(`projects/ai-bulletin/prompts/dispatch.md`) carries out the steps. Never push a work item
+to `main` directly and never force-push. The one exception is the bulletin pipeline below,
+which commits and pushes editions to `main` itself.
+
+**Keep out of the main checkout.** The morning pipeline runs in it and works out from git
+state where it left off, so a branch switch, a pull or a stray file there can derail a run.
+Work-item changes belong in a worktree. The pipeline pulls with `--rebase` before it pushes,
+so a PR merged overnight is picked up rather than overwritten.
 
 **Pushing `main` publishes.** `.github/workflows/deploy.yml` fires on every push to
 `main` and deploys to GitHub Pages; there is no staging step and no approval between the
