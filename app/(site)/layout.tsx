@@ -12,22 +12,17 @@ import { Masthead } from "../masthead";
 export const metadata: Metadata = {
     ...sharedMetadata,
     // A template, so a page in this group sets a bare `title` and still gets the site name
-    // in the browser. That matters twice over: NEXTRA'S PAGE MAP LABELS THE SIDEBAR ENTRY
-    // WITH THE RAW `metadata.title`, and the page map spans the whole `app/` tree, so
-    // `/archive/` is listed on every bulletin. Without the template it would have to spell
-    // out the site name and the sidebar would read "Archive — AI Morning Bulletin".
+    // in the browser. An edition opts out with an absolute title, which already names it.
     title: { default: site.title, template: `%s — ${site.name}` },
     description: site.description,
 };
 
 /**
- * Root layout for the front page and the archive — one of three.
+ * Root layout for the front page, the editions and every listing — one of two.
  *
- * `(content)` is the docs-themed bulletin and `(article)` is the reading surface; this
- * group is the front page and the bulletin archive. It used to be a bare shell, on the
- * argument that it wrapped exactly one page and that furniture with one caller is
- * indirection. The archive is the second caller, so the masthead and colophon moved here —
- * which is the same place `(article)` keeps its own, for the same reason.
+ * `(article)` is the other. The bulletins had a third, `nextra-theme-docs`' docs shell,
+ * until Plan 011 brought them here; they now share the masthead and colophon with the
+ * front page and the archive, which is the point of moving them.
  *
  * The font variables and `data-theme` sit on `<html>` rather than `<body>` so the tokens
  * are in scope for anything a portal renders outside the body subtree, and so the token

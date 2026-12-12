@@ -4,7 +4,8 @@ import bands from "../../theme/swiss/bands.module.css";
 import primitives from "../../theme/swiss/primitives.module.css";
 import styles from "../furniture.module.css";
 import { Hero } from "../hero";
-import { listBulletins, splitBulletinDate } from "./bulletin-list";
+import { listBulletins, listFinds, splitBulletinDate } from "./bulletin-list";
+import { EditionFront } from "./deck";
 import { Stamp } from "./stamp";
 
 /* How many editions follow the hero: with it, a week. Nothing is hidden by keeping it
@@ -29,6 +30,7 @@ export default async function HomePage()
 {
     const bulletins = await listBulletins();
     const latest = bulletins[0];
+    const finds = latest && latest.cards.length > 0 ? (await listFinds()).filter((find) => find.date === latest.date) : [];
 
     return (
         <>
@@ -46,7 +48,21 @@ export default async function HomePage()
                 </div>
             </header>
 
-            {latest && (
+            {/* An edition with cards leads with its deck, which is concept A as the front
+                page; one without leads with the hero, as every edition did before 2026-12-13. */}
+            {latest && latest.cards.length > 0 && (
+                <EditionFront
+                    cards={latest.cards}
+                    date={latest.date}
+                    finds={finds}
+                    fullEdition={latest.route}
+                    headline={latest.headline}
+                    kicker="Today"
+                    teaser={latest.summary}
+                />
+            )}
+
+            {latest && latest.cards.length === 0 && (
                 <Hero
                     date={latest.date}
                     dateLabel={splitBulletinDate(latest.date).line}

@@ -18,12 +18,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Root layout for long-form articles — one of three.
+ * Root layout for long-form articles — one of two.
  *
  * Next permits one root layout per route group as long as no `app/layout.tsx` exists:
- * `(site)` is the archive index, `(content)` is the docs-themed bulletin, and this one is
- * the reading surface. All three now render the Swiss theme; the separation that remains
- * is which shell wraps it, not which design it uses.
+ * `(site)` holds the front page, the editions and the listings, and this one is the
+ * long-form reading surface. Both render the Swiss theme in the same masthead and
+ * colophon; the separation is what lets the two be redesigned one at a time.
  *
  * The font variables and `data-theme` sit on `<html>` rather than `<body>` so the tokens
  * are in scope for anything a portal renders outside the body subtree, and so the token

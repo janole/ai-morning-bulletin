@@ -80,7 +80,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
     const words = countWords(article.body);
 
     return (
-        // Pagefind indexes only pages carrying this attribute, and the docs theme puts
+        // Pagefind indexes only pages carrying this attribute, and the edition page puts
         // it on bulletins; without it here an article is invisible to the site search.
         // It sits on `<article>` so the masthead and colophon the layout wraps this in
         // stay out of the index.

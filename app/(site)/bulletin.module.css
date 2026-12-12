@@ -1,4 +1,4 @@
-/* Bulletin furniture inside the Nextra shell. The MDX h1 keeps Swiss prose type;
+/* The edition page's furniture (`[date]/page.tsx`). The MDX h1 keeps Swiss prose type;
    its edition metadata is a separate band above it rather than part of the headline. */
 
 /* The header band is inside the prose wrapper here, because it is built from the MDX body;
@@ -143,11 +143,86 @@
 }
 
 /* The space the article's tag row gets from `bands.footer` wrapping it. This one has no
-   wrapper — the docs shell supplies the closing chrome below it — so the prose, which ends
+   wrapper — the edition pager follows it — so the prose, which ends
    tight on its end mark by design, would otherwise put that accent square directly on the
    hairline. Placement only: what the row LOOKS like is furniture's, shared with the article.
    The same clamp `bands.footer` uses, so both surfaces open their closing matter alike. */
 .tags
 {
     margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+/* Under a deck the edition's own h1 becomes this: the heading of the written edition that
+   follows the cards. It is an h2 inside the prose, so it undoes what `.prose > h2` gives a
+   numbered section — the counter, the rail numeral, the two-track grid — and spans the
+   page like the headline it replaces. Stated as `.body >` to outrank that rule. */
+.body > .fullHeading
+{
+    grid-column: rail-start / aside-end;
+    display: block;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+    counter-increment: none;
+    font-size: var(--section-size);
+    line-height: 1.05;
+}
+
+.body > .fullHeading::before
+{
+    content: none;
+}
+
+/* Previous and next edition: what the docs shell's prev/next links did, at the foot of the
+   edition rather than in a sidebar the site never showed. */
+.pager
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 1rem;
+    border-top: 2px solid var(--rule-strong);
+}
+
+.pagerLink
+{
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.pagerNext
+{
+    text-align: right;
+}
+
+.pagerHeadline
+{
+    font-family: var(--display);
+    font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.pagerLink:hover .pagerHeadline
+{
+    color: var(--accent);
+}
+
+@media (max-width: 44rem)
+{
+    .pager
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagerNext
+    {
+        text-align: left;
+    }
 }

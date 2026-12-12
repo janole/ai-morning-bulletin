@@ -60,6 +60,7 @@ export function NavMenu({ editions }: { editions: number })
                     <span className={`${bands.metaLabel} ${styles.navCount}`}>{editions} editions</span>
                 </Link>
                 <Link className={styles.navItem} href="/finds/">Finds</Link>
+                <Link className={styles.navItem} href="/search/">Search</Link>
             </div>
         </details>
     );

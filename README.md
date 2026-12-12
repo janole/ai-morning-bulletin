@@ -72,25 +72,26 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 
 | URL | What it is |
 | --- | --- |
-| `/` | The front page: the latest bulletin, then the six editions before it |
+| `/` | The front page: the latest bulletin (as its deck of story cards when it carries `cards`, from 2026-12-13), then the six editions before it |
 | `/archive/` | Every edition, newest first |
 | `/finds/` | Every edition's 🔗 Finds: posts, repos and tools worth a reader's time, newest first. Read from each edition's `finds` frontmatter, which starts with 2026-10-10 |
-| `/YYYY-MM-DD/` | One morning's bulletin |
-| `/articles/` | The articles front: the newest piece, then the rest with their standfirsts — **unlinked since Plan 011**: no masthead or menu entry, off the front page and out of the bulletin navigation; see `docs/articles-plan.md` |
+| `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, then the written edition, then the previous and next edition |
+| `/search/` | Full-text search over every edition and article (Pagefind, built after the export) |
+| `/articles/` | The articles front: the newest piece, then the rest with their standfirsts — **unlinked since Plan 011**: no masthead or menu entry and off the front page; see `docs/articles-plan.md` |
 | `/articles/<slug>` | One article |
 | `/articles/<slug>/article.md` | That article's markdown, verbatim from `articles/` |
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
-| `/models/` | The model registry as one table, sortable by price, context and five benchmark columns: the site's combined score, ECI, Terminal-Bench 4.0, FrontierMath and GPQA Diamond. `#sort=<board>` opens it ranked by one — **unlinked for now**: no masthead entry, kept out of the bulletin navigation and the search index |
+| `/models/` | The model registry as one table, sortable by price, context and five benchmark columns: the site's combined score, ECI, Terminal-Bench 4.0, FrontierMath and GPQA Diamond. `#sort=<board>` opens it ranked by one — **unlinked for now**: no masthead entry, and out of the search index |
 | `/models/<id>/` | One model's spec sheet, every value footnoted to its source in `models/<id>.yaml` |
-| `/stories/` | Every story in the ledger, newest movement first: threads that more than one edition touched, then the stories reported once — **unlinked for now**, like `/models/`, until the card surface opens into it |
+| `/stories/` | Every story in the ledger, newest movement first: threads that more than one edition touched, then the stories reported once — no masthead entry; reached from the story cards, each of which opens its story's page |
 | `/stories/<id>/` | One story thread: where it stands and a timeline of every edition that recorded its `coverage` id, with runs of carryovers folded into one row. Built by `storyThreads` in `scripts/story-index.mjs` |
 
-The ten HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
+The eleven HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.
 
-Nine of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
-into a disclosure menu. The bulletin pages are the exception: they carry Nextra's own
-navbar, so a change to the site header does not reach them.
+All of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
+into a disclosure menu. The bulletin pages used to be the exception, inside Nextra's docs
+theme with its own navbar; since Plan 011 they render in `app/(site)/` like the rest.
 
 `/` and `/articles/` also share the lead in `app/hero.tsx`: both are fronts, so both open
 with one piece at the size it carries on its own page. `/archive/` deliberately does not —

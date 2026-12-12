@@ -106,7 +106,9 @@ long page. Three decisions in it are worth keeping:
 - **The field ships before its surface.** That breaks "a new field and the surface that
   renders it land in one commit", deliberately: the surface is to be designed against real
   editions, and an unrendered field leaves no hole on any page. Until the surface lands,
-  `doctor` is its only reader. Once it lands, the surface is the field's one consumer.
+  `doctor` is its only reader. Once it lands, the surface is the field's one consumer. It
+  landed the day before the first edition with cards: `app/(site)/deck.tsx`, on the
+  edition's page and, for the newest edition, on the front page.
 
 The TL;DR stays in the body for now. When the card surface replaces the page, whether the
 TL;DR is then generated from `cards` or dropped is that surface's decision, not this one's.
