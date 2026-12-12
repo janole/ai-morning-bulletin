@@ -115,6 +115,19 @@ export async function listFinds(): Promise<Find[]>
     return finds.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** The host a link lives on, so a reader knows where a click goes before making it. */
+export function hostOf(url: string)
+{
+    try
+    {
+        return new URL(url).hostname.replace(/^www\./, "");
+    }
+    catch
+    {
+        return undefined;
+    }
+}
+
 /** The date in the four parts the stamp stacks: day, weekday, month, year.
  *
  * Every date on the front page now goes through here — the one-line `formatBulletinDate`

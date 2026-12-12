@@ -82,11 +82,13 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
 | `/models/` | The model registry as one table, sortable by price, context and five benchmark columns: the site's combined score, ECI, Terminal-Bench 4.0, FrontierMath and GPQA Diamond. `#sort=<board>` opens it ranked by one — **unlinked for now**: no masthead entry, kept out of the bulletin navigation and the search index |
 | `/models/<id>/` | One model's spec sheet, every value footnoted to its source in `models/<id>.yaml` |
+| `/stories/` | Every story in the ledger, newest movement first: threads that more than one edition touched, then the stories reported once — **unlinked for now**, like `/models/`, until the card surface opens into it |
+| `/stories/<id>/` | One story thread: where it stands and a timeline of every edition that recorded its `coverage` id, with runs of carryovers folded into one row. Built by `storyThreads` in `scripts/story-index.mjs` |
 
-The seven HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
+The ten HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.
 
-Six of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
+Nine of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
 into a disclosure menu. The bulletin pages are the exception: they carry Nextra's own
 navbar, so a change to the site header does not reach them.
 

@@ -5,7 +5,7 @@ import { site } from "../../../site.config";
 import bands from "../../../theme/swiss/bands.module.css";
 import primitives from "../../../theme/swiss/primitives.module.css";
 import styles from "../../furniture.module.css";
-import { listFinds, splitBulletinDate } from "../bulletin-list";
+import { hostOf, listFinds, splitBulletinDate } from "../bulletin-list";
 
 /* Bare, for the reason the archive's is: Nextra labels this route's sidebar entry in every
    bulletin with whatever is written here, and the layout's template adds the site name. */
@@ -15,19 +15,6 @@ export const metadata: Metadata = {
 };
 
 const KIND_LABELS = { post: "Post", repo: "Repo", tool: "Tool" } as const;
-
-/** The host a find lives on, so a reader knows where a click goes before making it. */
-function hostOf(url: string)
-{
-    try
-    {
-        return new URL(url).hostname.replace(/^www\./, "");
-    }
-    catch
-    {
-        return undefined;
-    }
-}
 
 /**
  * Every edition's 🔗 Finds, newest first: the one list on the site that is not news.
