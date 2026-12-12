@@ -564,7 +564,7 @@ priority order; pick exactly one:
 
 ## The frontmatter contract
 
-Eight fields carry meaning, and each has exactly one consumer — plus `type: note`, which is
+Nine fields carry meaning, and each has exactly one consumer — plus `type: note`, which is
 vault taxonomy that the site's import strips. That one-consumer rule is what the old
 version broke: `description` was asked to be a public summary *and* the machine-readable
 memory the next morning reads, the machine won because it was the reader with a spec, and
@@ -606,6 +606,19 @@ coverage:
     line: Huawei's million-processor Peerium architecture drew further analysis; no new specifications.
     url: https://www.huawei.com/...
     status: carryover
+cards:
+  - story: anthropic-cowork-claude
+    kind: launch
+    headline: Anthropic folds Cowork into Claude with Docs, Slides and Design
+    why: Claude now competes for the hours a professional spends in Microsoft 365.
+  - story: openai-astra-law
+    kind: launch
+    headline: OpenAI opens a legal vertical with its own US case-law index
+    why: OpenAI's first product built for one profession puts it in competition with the legal tools it supplies.
+  - story: safety-coalition-exits
+    kind: policy
+    headline: A third lab leaves the voluntary safety coalition in a month
+    why: No replacement signatory is named, and no regulator says what happens if the pact empties.
 finds:
   - id: whistle-speech-to-text
     kind: repo
@@ -755,10 +768,42 @@ not how it relates to today's news.
 | `url` | The thing itself, copied verbatim from a tool result, and the same URL the bullet links. Never an HN item. |
 | `release` | **Only on a returning find**: the major version that earned the return, e.g. `"2.0"`. Absent on a first appearance. |
 
+### `cards` — the deck
+
+**What the card surface prints, and nothing else reads it.** The site is moving from one
+long page per day to a deck of five to eight cards: a card per top story, then a models
+card and a finds card, each opening into the detail (Plan 011, concept A). The models and
+finds cards are built from the models table and `finds`; `cards` holds the story cards,
+**at most six, in deck order, the lead first.** They are the TL;DR's stories, in the
+TL;DR's order, plus at most one that did not make the TL;DR.
+
+This field ships ahead of the surface that renders it, on purpose: the surface is designed
+against real editions, so the run starts writing them first. Until it ships, `doctor` is
+the field's only reader, and a page that never prints a card shows no hole.
+
+| key | meaning |
+| --- | ------- |
+| `story` | The `id` of this edition's `coverage` entry the card opens into. The card's link and its NEW / ESCALATING chip come from that entry, so they are never written twice. A `carryover` story gets no card: it is a 🔁 line, not today's news. |
+| `kind` | One of `launch` (a model, product or feature shipped), `coding` (coding tools and agents), `research` (a paper, benchmark or measured finding), `policy` (law, regulation, a government act), `business` (money, deals, people, lawsuits) or `security` (an incident, a vulnerability, a misuse). The card's kicker. Pick the one a reader would file it under, not every one that applies. |
+| `headline` | What happened, as a headline: the actor and the act, present tense, sentence case. **≤ 75 characters, hard cap 90:** a phone card sets it at three lines. |
+| `why` | **Why it matters**: what it changes, for whom, or what it starts. The one line of the strategic read this story earns. **≤ 20 words, hard cap 25.** |
+
+`headline` and `why` are two layers with two jobs, and **Say it once** holds between them:
+a `why` that restates the headline with a number added is the TL;DR again. Neither carries
+a link, a source name in brackets or an engagement count; the link is the story's. Both are
+claims, held to the same hedges as the section the story sits in: a `why` built on
+"reportedly" keeps the "reportedly".
+
+`doctor` errors from 2026-12-13 on a missing `cards`, a seventh card, an unknown `kind`, a
+`story` that is not in this edition's `coverage` or is a `carryover`, a duplicate story, a
+link, and a `headline` or `why` over its cap. It warns over the budgets, under three cards,
+and when a TL;DR bullet links a story that has no card.
+
 ### What the site does with a missing field
 
 The 73 editions written before this contract have no `teaser`, no `topics` and no
-`coverage`, and nothing before 2026-10-10 has `finds` — `/finds/` simply starts there. The site degrades rather than breaking: it falls back to `description` where a
+`coverage`, nothing before 2026-10-10 has `finds` — `/finds/` simply starts there — and
+nothing before 2026-12-13 has `cards`, where the card surface falls back to the TL;DR. The site degrades rather than breaking: it falls back to `description` where a
 `teaser` is missing, and to `tags` minus the four base tags where `topics` is missing. Those
 editions will keep showing their long descriptions until they are backfilled, which is a
 separate job and not this task's.
@@ -831,6 +876,10 @@ one.
    - **Every TL;DR bullet against its section.** Doctor counts the twenty words, not what
      was cut to reach them. A bullet that dropped "reportedly", "in a preview" or "per a
      leaked memo" now states as fact what the section below only alleges.
+   - **Every card against its story.** Does each `headline` describe what the section
+     says happened, and does each `why` say what it changes rather than repeat the
+     headline with a figure? A `why` is the most compressed claim in the edition and the
+     likeliest to drop a qualifier.
    - **Every find is new.** `grep` `bulletins/` for each find's URL and `id`. A hit in an
      earlier `finds:` list means pick another, unless this is a major new release (then
      reuse the id and set `release`); a hit anywhere else in an earlier edition is worth

@@ -125,9 +125,9 @@ in 78 editions.
 
 ### 3. A summary layer the body contradicts
 
-The teaser, TL;DR, 🔮 and 🏛️ are written first and compressed hardest, so they are where a
-punchy line outruns the facts. Test every *"X, not Y"* and every *"the only…"* against the
-section that holds the detail.
+The teaser, the `cards`, TL;DR, 🔮 and 🏛️ are written first and compressed hardest, so
+they are where a punchy line outruns the facts. Test every *"X, not Y"* and every
+*"the only…"* against the section that holds the detail.
 
 *2026-09-23:* the TL;DR said the frontier "got cheaper, not smarter" while the body reported
 Opus 5.5 performing at Fable 5.1's level and GPT-6 improving on GPT-5.6.

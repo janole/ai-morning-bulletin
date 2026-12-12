@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkCards, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -1092,5 +1092,91 @@ describe("transcriptProfile", () =>
     it("is undefined without one", () =>
     {
         expect(transcriptProfile(JSON.stringify({ type: "session_init" }))).toBeUndefined();
+    });
+});
+
+describe("checkCards", () =>
+{
+    const card = (story: string, overrides: Record<string, unknown> = {}) => ({
+        headline: "OpenAI ships GPT-6.3 Astra and retires GPT-5 the same day",
+        kind: "launch",
+        story,
+        why: "A model that works a problem for a day now ships inside the coding agent.",
+        ...overrides,
+    });
+    const deck = (cards: unknown, overrides: Record<string, unknown> = {}) => valid({ cards, ...overrides });
+    const three = [card("story-a"), card("story-b"), card("story-c")];
+    const tldr = "## TL;DR — the 60-second version\n\n- [Story A happened](https://example.com/0) today.\n- [Story B happened](https://example.com/1) today.\n\n## 🔮 The strategic read\n";
+
+    it("passes a deck that opens into the ledger", () =>
+    {
+        expect(checkCards(deck(three), tldr, "2026-12-13")).toEqual([]);
+    });
+
+    it("skips the editions before the field existed", () =>
+    {
+        expect(checkCards(valid(), tldr, "2026-12-12")).toEqual([]);
+        expect(at(checkCards(valid(), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+    });
+
+    it("errors on a seventh card and warns under three", () =>
+    {
+        const seven = ["a", "b", "c", "d", "e", "f", "g"].map((letter) => card(`story-${letter}`));
+
+        expect(at(checkCards(deck(seven), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+        expect(at(checkCards(deck(seven.slice(0, 6)), tldr, "2026-12-13"), "error", "cards")).toEqual([]);
+        expect(at(checkCards(deck([card("story-a"), card("story-b")]), tldr, "2026-12-13"), "warn", "cards")).toHaveLength(1);
+    });
+
+    it("errors on a missing key and an unknown kind", () =>
+    {
+        expect(at(checkCards(deck([...three.slice(1), card("story-a", { why: undefined })]), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+        expect(at(checkCards(deck([...three.slice(1), card("story-a", { kind: "Launch" })]), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+    });
+
+    it("errors on a story the ledger does not hold, a carryover and a duplicate", () =>
+    {
+        const ledger = valid().coverage.map((entry, index) => index === 3 ? { ...entry, status: "carryover" } : entry);
+
+        expect(at(checkCards(deck([...three, card("story-z")]), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+        expect(at(checkCards(deck([...three, card("story-d")], { coverage: ledger }), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+        expect(at(checkCards(deck([...three, card("story-a")]), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+    });
+
+    it("errors on a link in a headline or a why", () =>
+    {
+        const linked = card("story-a", { why: "See [the post](https://example.com/0) for why it matters." });
+
+        expect(at(checkCards(deck([linked, ...three.slice(1)]), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+    });
+
+    it("budgets the headline at 75 characters and the why at 20 words", () =>
+    {
+        const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
+        const run = (overrides: Record<string, unknown>) => checkCards(deck([card("story-a", overrides), ...three.slice(1)]), tldr, "2026-12-13");
+
+        expect(run({ headline: "x".repeat(75) })).toEqual([]);
+        expect(at(run({ headline: "x".repeat(76) }), "warn", "cards")).toHaveLength(1);
+        expect(at(run({ headline: "x".repeat(91) }), "error", "cards")).toHaveLength(1);
+        expect(run({ why: words(20) })).toEqual([]);
+        expect(at(run({ why: words(21) }), "warn", "cards")).toHaveLength(1);
+        expect(at(run({ why: words(26) }), "error", "cards")).toHaveLength(1);
+    });
+
+    it("warns when a TL;DR story has no card", () =>
+    {
+        expect(at(checkCards(deck([card("story-b"), card("story-c"), card("story-d")]), tldr, "2026-12-13"), "warn", "cards")).toEqual([
+            "the TL;DR links `story-a` and the deck has no card for it",
+        ]);
+    });
+});
+
+describe("checkEngagement on cards", () =>
+{
+    it("errors on an HN count in a card", () =>
+    {
+        const meta = valid({ cards: [{ headline: "A launch draws 900 points on HN", kind: "launch", story: "story-a", why: "It matters." }] });
+
+        expect(at(checkEngagement(meta, ""), "error", "engagement")).toHaveLength(1);
     });
 });
