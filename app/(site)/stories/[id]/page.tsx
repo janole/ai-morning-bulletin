@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { foldTimeline } from "../../../../scripts/story-index.mjs";
-import bands from "../../../../theme/swiss/bands.module.css";
-import primitives from "../../../../theme/swiss/primitives.module.css";
-import styles from "../../../furniture.module.css";
-import { hostOf } from "../../bulletin-list";
-import { dateRange, listStories, shortDate, STATUS_LABELS } from "../../story-list";
+import { hostOf, listBulletins } from "../../bulletin-list";
+import deck from "../../deck.module.css";
+import { CARD_KIND_LABELS, type StoryCard } from "../../deck-data";
+import styles from "../../story.module.css";
+import { listStories, relatedStories, type Thread } from "../../story-list";
+import { dayMonth, storyFacts, storySources, storyState, storyStrip, storyTimeline, type Tick, type TimelineRow, weekday } from "../../story-view";
 
 /** Every story is a build-time page; the site is a static export. */
 export async function generateStaticParams()
@@ -20,91 +20,321 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
     const { id } = await props.params;
     const story = (await listStories()).find((entry) => entry.id === id);
 
-    return story ? { title: story.headline ?? story.title ?? story.id, description: story.line } : {};
+    return story ? { title: story.card?.headline ?? story.title ?? story.id, description: story.card?.why || story.line } : {};
 }
 
-/** The source a beat cites, labelled by where it goes. */
-function Source({ url }: { url: string })
+/** What the strip's legend calls each kind of tick. */
+const TICK_LABELS: Record<Tick["kind"], string> = {
+    first: "First report",
+    move: "New reporting",
+    carried: "Carried",
+    absent: "Not in the edition",
+    unrecorded: "Before 4 Nov: not recorded",
+};
+
+/** The kind label a story prints under: its latest card's, else plain "Story". */
+function kindOf(story: Thread)
 {
-    return url ? <a className={styles.storySource} href={url}>{hostOf(url) ?? url}</a> : null;
+    return CARD_KIND_LABELS[story.card?.kind as StoryCard["kind"]] ?? "Story";
+}
+
+/** A source as a pill, labelled by where it goes. */
+function SourcePill({ url }: { url: string })
+{
+    return url ? <a className={styles.pill} href={url}>{`${hostOf(url) ?? "Source"} ↗`}</a> : null;
+}
+
+/** A pill back into the edition that recorded a beat. */
+function EditionPill({ date, label }: { date: string; label?: string })
+{
+    return <Link className={`${styles.pill} ${styles.pillQuiet}`} href={`/${date}/`}>{label ?? `${dayMonth(date)} edition ›`}</Link>;
 }
 
 /**
- * One story thread: where it stands, and every edition that touched it.
+ * The strip: one tick per edition from the first report to the newest edition.
  *
- * The timeline runs oldest first, because it is read as the story's history; where it
- * stands now is the header's job. A run of carryovers is folded into one row
- * (`foldTimeline` says why), and every single beat's date opens the edition that recorded
- * it. A folded run's dates are plain text: its two ends are not the editions that matter.
+ * A 39-edition story that moved twice reads at a glance as two tall ticks in a row of short
+ * ones. The moves are links to their rows below; the rest are drawing, hidden from a screen
+ * reader, which gets the same facts from the timeline.
+ */
+function Strip({ ticks }: { ticks: Tick[] })
+{
+    const kinds = new Set(ticks.map((tick) => tick.kind));
+    const first = ticks[0];
+    const last = ticks.at(-1);
+
+    return (
+        <div className={styles.strip} style={{ maxWidth: `${Math.max(14, ticks.length * 1.375)}rem` }}>
+            <div className={styles.ticks}>
+                {ticks.map((tick) => tick.kind === "first" || tick.kind === "move"
+                    ? <a aria-label={`${dayMonth(tick.date)}: ${TICK_LABELS[tick.kind]}`} className={styles.tick} data-kind={tick.kind} href={`#beat-${tick.date}`} key={tick.date} title={`${dayMonth(tick.date)} · ${TICK_LABELS[tick.kind]}`} />
+                    : <span aria-hidden="true" className={styles.tick} data-kind={tick.kind} key={tick.date} title={`${dayMonth(tick.date)} · ${TICK_LABELS[tick.kind]}`} />)}
+            </div>
+            <p aria-hidden="true" className={styles.scale}>
+                <span>{first && dayMonth(first.date)}</span>
+                <span>{last && dayMonth(last.date)}</span>
+            </p>
+            <ul aria-hidden="true" className={styles.legend}>
+                {(Object.keys(TICK_LABELS) as Tick["kind"][]).filter((kind) => kinds.has(kind)).map((kind) => (
+                    <li key={kind}><i className={styles.tick} data-kind={kind} />{TICK_LABELS[kind]}</li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+/** A range of editions as a row prints it: one date, or both ends. */
+function span(from: string, to: string)
+{
+    return from === to ? dayMonth(from) : `${dayMonth(from)} – ${dayMonth(to)}`;
+}
+
+/** One row of "How it got here". */
+function Row({ hed, row }: { hed: string; row: TimelineRow })
+{
+    if (row.kind === "move")
+    {
+        return (
+            <li className={styles.event} data-kind={row.status === "escalating" ? "moving" : "first"} id={`beat-${row.date}`}>
+                <p className={styles.when}><b>{dayMonth(row.date)}</b><small>{weekday(row.date)}</small></p>
+                <span aria-hidden="true" className={styles.rail}><span className={styles.pip} /></span>
+                <div className={styles.what}>
+                    <span className={`${deck.chip} ${row.first ? "" : deck.chipMoving}`}>{row.first ? "First reported" : "New reporting"}</span>
+                    {row.line !== hed && <p className={styles.line}>{row.line}</p>}
+                    <p className={styles.pills}>
+                        <SourcePill url={row.url} />
+                        <EditionPill date={row.date} />
+                    </p>
+                </div>
+            </li>
+        );
+    }
+
+    if (row.kind === "carried")
+    {
+        const summary = (
+            <>
+                <b>{`Carried in ${row.count} ${row.count === 1 ? "edition" : "editions"}`}</b>
+                {` · ${span(row.from, row.to)} · no new reporting${row.rewordings.length > 0 ? `, reworded ${row.rewordings.length}×` : ""}`}
+            </>
+        );
+
+        return (
+            <li className={styles.event} data-kind="carried">
+                <p className={styles.when}>{`${row.count}×`}</p>
+                <span aria-hidden="true" className={styles.rail}><span className={styles.pip} /></span>
+                <div className={styles.what}>
+                    {row.rewordings.length === 0
+                        ? <p className={styles.fold}>{summary}</p>
+                        : (
+                            <details className={styles.run}>
+                                <summary className={styles.fold}>{summary}</summary>
+                                <ul className={styles.runBody}>
+                                    {row.rewordings.map((beat) => (
+                                        <li key={beat.date}>
+                                            <Link href={`/${beat.date}/`}>{dayMonth(beat.date)}</Link>
+                                            <span>{`Same story, reworded: “${beat.line}”`}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </details>
+                        )}
+                </div>
+            </li>
+        );
+    }
+
+    const text = {
+        absent: row.count === 1 ? `Not in the ${dayMonth(row.from)} edition` : `Not in ${row.count} editions · ${span(row.from, row.to)}`,
+        unrecorded: `${span(row.from, row.to)} · before 4 Nov the archive did not record what an edition carried`,
+        quiet: row.count === 1 ? `Quiet: not in the latest edition, ${dayMonth(row.from)}` : `Quiet: in none of the last ${row.count} editions · ${span(row.from, row.to)}`,
+    }[row.kind];
+
+    return (
+        <li className={styles.event} data-kind="gap">
+            <p className={styles.when}>{row.count}</p>
+            <span aria-hidden="true" className={styles.rail}><span className={styles.pip} /></span>
+            <p className={`${styles.what} ${styles.gapText}`}>{text}</p>
+        </li>
+    );
+}
+
+/** The rail beside the story from 64rem, and after it below: its sources and where to read on. */
+function Side({ related, sources, story }: { related: Thread[]; sources: { url: string; date: string }[]; story: Thread })
+{
+    return (
+        <aside className={styles.side}>
+            {sources.length > 0 && (
+                <section>
+                    <h2 className={styles.sectionHead}>{`Sources · ${sources.length}`}</h2>
+                    <ul className={styles.sources}>
+                        {sources.map((source) => (
+                            <li key={source.url}>
+                                <a href={source.url}>{`${hostOf(source.url) ?? source.url} ↗`}</a>
+                                <span>{dayMonth(source.date)}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
+            {related.length > 0 && (
+                <section>
+                    <h2 className={styles.sectionHead}>{`Also in the ${dayMonth(story.last)} edition`}</h2>
+                    <ul className={styles.more}>
+                        {related.map((other) => (
+                            <li key={other.id}>
+                                <Link className={styles.moreCard} href={`/stories/${other.id}/`}>
+                                    <span className={deck.kind}>{kindOf(other)}</span>
+                                    <b>{other.card?.headline ?? other.title ?? other.line}</b>
+                                    <span className={styles.moreNote}>{other.beats.length === 1 ? "Reported once" : `${other.beats.length} editions`}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+        </aside>
+    );
+}
+
+/**
+ * One story, in concept A's language: the card it was, opened up.
  *
- * The hed is the latest card's headline when the story has had a card, else its `title`,
- * the story's short stable name. A story with neither has only the ledger's line, a full
- * sentence, so it is set a size down rather than at a headline's weight, and a beat whose
- * line is the hed prints only its source.
+ * The hed follows Plan 011's order: the latest card's headline, else the story's `title`
+ * (from an edition, or the backfill in `data/story-titles.json`), else the ledger's line, a
+ * full sentence and so set a size down. Under it, the card's why-it-matters line when the
+ * story was carded.
+ *
+ * A story reported once, the common case, reads as an opened card: its line, its source
+ * and the way back into its edition, with no one-row timeline. A thread gets a fact row, a
+ * strip of one tick per edition, a dark "where it stands" block when the hed is not already
+ * the latest line, and "How it got here", oldest first, with carry runs folded. Everything is
+ * derived from the ledger and the cards; nothing on the page is written for it.
  */
 export default async function StoryPage(props: { params: Promise<{ id: string }> })
 {
     const { id } = await props.params;
-    const story = (await listStories()).find((entry) => entry.id === id);
+    const all = await listStories();
+    const story = all.find((entry) => entry.id === id);
 
     if (!story)
     {
         notFound();
     }
 
-    const timeline = foldTimeline(story.beats);
-    const named = story.headline ?? story.title;
+    const editions = (await listBulletins()).map((bulletin) => bulletin.date).sort();
+    const today = editions.at(-1) ?? story.last;
+    const named = story.card?.headline ?? story.title;
     const hed = named ?? story.line;
-    const editions = story.beats.length;
+    const state = storyState(story, today);
+    const related = relatedStories(story, all);
 
     return (
-        <article>
-            <header>
-                <div className={`${primitives.grid} ${bands.meta} ${styles.articleDateline}`}>
-                    <p className={`${bands.metaLabel} ${bands.kicker}`}>
-                        <Link className={styles.kickerLink} href="/stories/">Stories</Link>
-                    </p>
-                    <p className={bands.metaLabel}>{editions > 1 ? dateRange(story.first, story.last) : shortDate(story.first)}</p>
-                    <p className={`${bands.metaLabel} ${bands.metaRight}`}>
-                        <span className={styles.storyStatus} data-status={story.status}>{STATUS_LABELS[story.status] ?? story.status}</span>
-                        {` · ${editions} ${editions === 1 ? "edition" : "editions"}`}
-                    </p>
-                </div>
+        <article className={styles.story}>
+            <Back story={story} />
 
-                <h1 className={named ? primitives.headline : `${primitives.headline} ${styles.storyHed}`}>{hed}</h1>
-                <hr className={bands.headerRule} />
+            <header className={styles.head}>
+                <p className={deck.kicker}>
+                    <span className={deck.kind}>{kindOf(story)}</span>
+                    <span className={`${deck.chip} ${state.tone === "moving" ? deck.chipMoving : ""} ${state.tone === "quiet" ? styles.chipQuiet : ""}`}>{state.label}</span>
+                </p>
+                <h1 className={named ? styles.hed : `${styles.hed} ${styles.hedLine}`}>{hed}</h1>
+                {story.card?.why && <p className={styles.why}>{story.card.why}</p>}
             </header>
 
-            <section className={`${primitives.grid} ${styles.specSection}`}>
-                <p className={bands.metaLabel}>Timeline</p>
-                <ol className={styles.storyTimeline}>
-                    {timeline.map((row) => row.kind === "carried"
-                        ? (
-                            <li className={styles.storyBeat} key={row.from}>
-                                <span className={`${bands.metaLabel} ${styles.storyRail}`}>
-                                    <span className={styles.storyStatus} data-status="carryover">{`Carried · ${row.count} editions`}</span>
-                                    <span>{dateRange(row.from, row.to)}</span>
-                                </span>
-                                <span>
-                                    {row.line !== hed && <span className={styles.storyLine}>{row.line}</span>}
-                                    <Source url={row.url} />
-                                </span>
-                            </li>
-                        )
-                        : (
-                            <li className={styles.storyBeat} key={row.date}>
-                                <span className={`${bands.metaLabel} ${styles.storyRail}`}>
-                                    <span className={styles.storyStatus} data-status={row.status}>{STATUS_LABELS[row.status] ?? row.status}</span>
-                                    <Link className={styles.metaLink} href={`/${row.date}`}>{shortDate(row.date)}</Link>
-                                </span>
-                                <span>
-                                    {row.line !== hed && <span className={styles.storyLine}>{row.line}</span>}
-                                    <Source url={row.url} />
-                                </span>
-                            </li>
-                        ))}
-                </ol>
-            </section>
+            <div className={styles.layout}>
+                {story.beats.length <= 1 ? <Once hed={hed} story={story} /> : <ThreadBody editions={editions} hed={hed} story={story} today={today} />}
+                <Side related={related} sources={story.beats.length <= 1 ? [] : storySources(story)} story={story} />
+            </div>
         </article>
     );
+}
+
+/** The way back: to the deck that carded the story, else to the edition that last printed it. */
+function Back({ story }: { story: Thread })
+{
+    const date = story.card?.date ?? story.last;
+
+    return (
+        <p className={styles.back}>
+            <Link href={`/${date}/`}>{`‹ ${weekday(date)} ${dayMonth(date)} · ${story.card ? "the day's cards" : "the edition"}`}</Link>
+            <Link href="/stories/">All stories</Link>
+        </p>
+    );
+}
+
+/** A story reported once, the common case: an opened card rather than a one-row timeline. */
+function Once({ hed, story }: { hed: string; story: Thread })
+{
+    return (
+        <div className={styles.main}>
+            <div className={styles.once}>
+                <p className={styles.label}>{`${dayMonth(story.first)} · ${weekday(story.first)}`}</p>
+                {story.line !== hed && <p className={styles.onceLine}>{story.line}</p>}
+                <p className={styles.pills}>
+                    <SourcePill url={story.url} />
+                    <EditionPill date={story.first} label={`Read it in the ${dayMonth(story.first)} edition ›`} />
+                </p>
+            </div>
+            <p className={styles.onceFoot}>
+                <span aria-hidden="true" className={styles.tick} data-kind="first" />
+                <span>{`Reported once, in the ${weekday(story.first)} ${dayMonth(story.first)} edition. If the story moves again, its timeline starts here.`}</span>
+            </p>
+        </div>
+    );
+}
+
+/** A thread: the fact row, the strip, where it stands, and how it got there. */
+function ThreadBody({ editions, hed, story, today }: { editions: string[]; hed: string; story: Thread; today: string })
+{
+    const latest = story.beats.at(-1);
+
+    return (
+        <div className={styles.main}>
+            <Facts story={story} today={today} />
+            <Strip ticks={storyStrip(story, editions)} />
+
+            {latest && latest.line !== hed && (
+                <div className={styles.stands}>
+                    <p className={styles.label}>{standsLabel(story, today)}</p>
+                    <p className={styles.standsLine}>{latest.line}</p>
+                    {latest.url && <a href={latest.url}>{`${hostOf(latest.url) ?? "Source"} ↗`}</a>}
+                </div>
+            )}
+
+            <section>
+                <h2 className={styles.sectionHead}>How it got here</h2>
+                <ol className={styles.timeline}>
+                    {storyTimeline(story, editions).map((row) => <Row hed={hed} key={`${row.kind}-${"date" in row ? row.date : row.from}`} row={row} />)}
+                </ol>
+            </section>
+        </div>
+    );
+}
+
+/** The four numbers under a thread's headline. */
+function Facts({ story, today }: { story: Thread; today: string })
+{
+    const { editions, moves, sinceMove, spanDays } = storyFacts(story, today);
+
+    return (
+        <dl className={styles.facts}>
+            <div><dt>Editions</dt><dd>{editions}</dd></div>
+            <div><dt>Moves</dt><dd>{moves}</dd></div>
+            <div><dt>Span</dt><dd>{`${spanDays}d`}</dd></div>
+            <div><dt>{sinceMove === 0 ? "Last move" : "Since last move"}</dt><dd>{sinceMove === 0 ? "Today" : `${sinceMove}d`}</dd></div>
+        </dl>
+    );
+}
+
+/** What the dark block says it is: today's state, an unchanged carry, or the last word. */
+function standsLabel(story: Thread, today: string)
+{
+    if (story.last !== today)
+    {
+        return `Last reported · ${dayMonth(story.last)}`;
+    }
+
+    return story.moved === today ? "Where it stands · today" : `Where it stands · unchanged since ${dayMonth(story.moved)}`;
 }

@@ -12,6 +12,23 @@ export type StoryCard = {
     status: "new" | "escalating";
 };
 
+/** What a card's kind prints as, on a card and on the story page it opens. */
+export const CARD_KIND_LABELS: Record<StoryCard["kind"], string> = {
+    launch: "Launch",
+    coding: "Coding",
+    research: "Research",
+    policy: "Policy",
+    business: "Business",
+    security: "Security",
+};
+
+/**
+ * What a card's status prints as: whether the story is new today or moving again.
+ * "Developing" rather than the ledger's "Escalating", which is the pipeline's word for it,
+ * not a reader's.
+ */
+export const CARD_STATUS_LABELS: Record<StoryCard["status"], string> = { new: "New", escalating: "Developing" };
+
 type CoverageEntry = { id?: unknown; url?: unknown; status?: unknown };
 type CardEntry = { story?: unknown; kind?: unknown; headline?: unknown; why?: unknown };
 

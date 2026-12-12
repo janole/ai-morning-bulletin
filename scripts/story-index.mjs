@@ -112,7 +112,15 @@ export function storyIndex(ledgers, backfill = {})
  * @property {string} line its latest ledger line
  * @property {string} url its latest ledger URL
  * @property {string} [title] its short stable name, as `storyIndex` resolves it
- * @property {string} [headline] the headline of the latest story card that opened into it
+ * @property {StoryCardRecord} [card] the latest story card that opened into it
+ */
+
+/**
+ * @typedef {object} StoryCardRecord
+ * @property {string} date the edition that carried the card
+ * @property {string} kind its kind, as `docs/bulletin-task.md` lists them
+ * @property {string} headline the day's angle on the story
+ * @property {string} why its why-it-matters line
  */
 
 /**
@@ -126,8 +134,9 @@ export function storyIndex(ledgers, backfill = {})
  * first recorded it, the rule `storyIndex` follows. From the cut-over a carryover is a story
  * the edition really printed again, and stays.
  *
- * `headline` comes from `cards`: the day's angle on the story, where `title` is its stable
- * name and the ledger's `line` a sentence of fact. Editions before cards have none.
+ * `card` is the latest card that opened into the story: its headline is the day's angle,
+ * where `title` is the story's stable name and the ledger's `line` a sentence of fact, and
+ * its `why` is what the story page sets under the headline. Editions before cards have none.
  *
  * @param {{ date: string, coverage: unknown, cards?: unknown }[]} ledgers in any order
  * @param {Record<string, string>} [backfill] passed to `storyIndex`
@@ -137,8 +146,8 @@ export function storyThreads(ledgers, backfill = {})
 {
     /** @type {Map<string, Beat[]>} */
     const beats = new Map();
-    /** @type {Map<string, string>} */
-    const headlines = new Map();
+    /** @type {Map<string, StoryCardRecord>} */
+    const latestCards = new Map();
 
     for (const { cards, coverage, date } of [...ledgers].sort((a, b) => a.date.localeCompare(b.date)))
     {
@@ -165,7 +174,7 @@ export function storyThreads(ledgers, backfill = {})
         {
             if (typeof card?.story === "string" && typeof card.headline === "string" && card.headline !== "")
             {
-                headlines.set(card.story, card.headline);
+                latestCards.set(card.story, { date, kind: String(card.kind ?? ""), headline: card.headline, why: typeof card.why === "string" ? card.why : "" });
             }
         }
     }
@@ -175,68 +184,10 @@ export function storyThreads(ledgers, backfill = {})
 
     for (const [id, story] of index)
     {
-        const headline = headlines.get(id);
+        const card = latestCards.get(id);
 
-        threads.push({ ...story, beats: beats.get(id) ?? [], ...headline ? { headline } : {} });
+        threads.push({ ...story, beats: beats.get(id) ?? [], ...card ? { card } : {} });
     }
 
     return threads.sort((a, b) => b.moved.localeCompare(a.moved) || b.last.localeCompare(a.last) || a.id.localeCompare(b.id));
-}
-
-/**
- * @typedef {object} CarriedRun
- * @property {"carried"} kind
- * @property {string} from the first edition of the run
- * @property {string} to the last edition of the run
- * @property {number} count how many editions carried it
- * @property {string} line the run's latest ledger line
- * @property {string} url the run's latest ledger URL
- */
-
-/**
- * A thread's beats as a timeline: a run of two or more carryovers folds into one row.
- *
- * A carryover means the story was printed again with nothing new, so a run of them is one
- * fact, "it stayed open", and printing each would bury the beats where it moved. A lone
- * carryover stays a beat; folding one row into one row says nothing.
- *
- * @param {Beat[]} beats oldest first
- * @returns {((Beat & { kind: "beat" }) | CarriedRun)[]}
- */
-export function foldTimeline(beats)
-{
-    const out = [];
-    let run = [];
-
-    const flush = () =>
-    {
-        if (run.length === 1)
-        {
-            out.push({ kind: "beat", ...run[0] });
-        }
-        else if (run.length > 1)
-        {
-            const latest = run[run.length - 1];
-
-            out.push({ kind: "carried", from: run[0].date, to: latest.date, count: run.length, line: latest.line, url: latest.url });
-        }
-
-        run = [];
-    };
-
-    for (const beat of beats)
-    {
-        if (beat.status === "carryover")
-        {
-            run.push(beat);
-            continue;
-        }
-
-        flush();
-        out.push({ kind: "beat", ...beat });
-    }
-
-    flush();
-
-    return out;
 }

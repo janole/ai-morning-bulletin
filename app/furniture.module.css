@@ -1615,7 +1615,7 @@
 
 /* ---- stories ------------------------------------------------------------- */
 
-/* `/stories/` and `/stories/<id>/`: the finds' row with the anchor back on the whole row, as
+/* `/stories/`: the finds' row with the anchor back on the whole row, as
    the archive has it, because a story row points one way. The rail carries where the story
    stands and when it last appeared, two band labels as on a find. */
 .storyList
@@ -1697,66 +1697,9 @@
     color: var(--ink-muted);
 }
 
-/* A story page's hed when it is the ledger's line: a full sentence at the headline's size
-   would run to six lines, so it takes the column hed's step instead of the page's. */
-.storyHed
-{
-    --headline-size: clamp(1.5rem, 3vw, 2.25rem);
-    --headline-leading: 1.15;
-    max-width: 56rem;
-}
-
-.storyTimeline
-{
-    grid-column: text-start / aside-end;
-    max-width: 56rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.storyBeat
-{
-    display: grid;
-    grid-template-columns: 13rem minmax(0, 1fr);
-    column-gap: var(--gutter);
-    padding: 0.875rem 0;
-    border-bottom: var(--hairline) solid var(--rule);
-}
-
-.storyBeat:first-child
-{
-    padding-top: 0;
-}
-
-.storyBeat:last-child
-{
-    border-bottom: 0;
-}
-
-.storyBeat .storyLine
-{
-    margin-bottom: 0.25rem;
-    color: inherit;
-}
-
-.storySource
-{
-    display: inline-block;
-    font-size: 0.8125rem;
-    color: var(--ink-muted);
-    text-decoration: none;
-}
-
-.storySource:hover
-{
-    color: var(--accent);
-}
-
 @media (max-width: 44rem)
 {
-    .storyRow,
-    .storyBeat
+    .storyRow
     {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 0.375rem;

@@ -18,7 +18,7 @@ function StoryRow({ story }: { story: Thread })
 {
     const editions = story.beats.length;
     const move = lastMove(story);
-    const named = story.headline ?? story.title;
+    const named = story.card?.headline ?? story.title;
     const span = [`${editions} editions`, `since ${shortDate(story.first)}`, ...story.last === story.moved ? [] : [`last ${shortDate(story.last)}`]];
 
     return (
