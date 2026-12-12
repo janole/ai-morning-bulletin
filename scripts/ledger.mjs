@@ -22,7 +22,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { parseArgv, pendingCarryovers, readEdition } from "./doctor.mjs";
-import { LEDGER_INDEX_SINCE, storyIndex } from "./story-index.mjs";
+import { LEDGER_INDEX_SINCE, STORY_TITLES_FILE, storyIndex } from "./story-index.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "bulletins");
@@ -70,13 +70,19 @@ export function tiers(index, date, newest)
     return { dormant, recent, since };
 }
 
-/** One story in full: id, dates, line and URL. */
+/** A story's title as the index prints it, or nothing when it has none yet. */
+function titleOf(story)
+{
+    return story.title ? `title: ${story.title}` : "title: (none yet)";
+}
+
+/** One story in full: id, dates, title, line and URL. */
 export function formatStory(story)
 {
     const dates = story.first === story.moved ? `first ${story.first}` : `moved ${story.moved}, first ${story.first}`;
     const pending = story.pending ? `, ${story.pending.phrase} pending in ${story.pending.days} days` : "";
 
-    return `- \`${story.id}\` — ${story.status} on ${story.last}; ${dates}${pending}\n  ${story.line}\n  ${story.url}`;
+    return `- \`${story.id}\` — ${story.status} on ${story.last}; ${dates}${pending}\n  ${titleOf(story)}\n  ${story.line}\n  ${story.url}`;
 }
 
 /** The whole index as the run reads it. */
@@ -87,7 +93,7 @@ export function formatIndex(index, date, newest, editions)
     return [
         `# Story index before ${date}: ${index.size} stories from ${editions} editions`,
         "",
-        "Match each candidate story by `id`. Not here: NEW. Here with a new primary fact: ESCALATING, same `id`. Here with nothing new: CARRYOVER, same `id`, and its `url` is copied from this output.",
+        "Match each candidate story by `id`. Not here: NEW. Here with a new primary fact: ESCALATING, same `id`. Here with nothing new: CARRYOVER, same `id`, and its `url` is copied from this output. Reuse a story's `title` as printed; a NEW or ESCALATING story that has none gets one.",
         "",
         `## Recent (${recent.length}): moved since ${since}, in the latest ledger, or holding a date within 30 days`,
         "",
@@ -95,17 +101,17 @@ export function formatIndex(index, date, newest, editions)
         "",
         `## Dormant (${dormant.length}): \`pnpm run ledger -- --search=<word>\` prints one in full`,
         "",
-        ...dormant.map((story) => `- \`${story.id}\` (moved ${story.moved})`),
+        ...dormant.map((story) => `- \`${story.id}\` (moved ${story.moved})${story.title ? `: ${story.title}` : ""}`),
         "",
     ].join("\n");
 }
 
-/** Stories whose id, line or URL contains `term`, case-insensitively. */
+/** Stories whose id, title, line or URL contains `term`, case-insensitively. */
 export function search(index, term)
 {
     const needle = term.toLowerCase();
 
-    return [...index.values()].filter((story) => [story.id, story.line, story.url].some((field) => field.toLowerCase().includes(needle)));
+    return [...index.values()].filter((story) => [story.id, story.title ?? "", story.line, story.url].some((field) => field.toLowerCase().includes(needle)));
 }
 
 function main(argv)
@@ -117,7 +123,7 @@ function main(argv)
         .filter(([date]) => date !== undefined && date < before)
         .map(([date, file]) => ({ date, coverage: readEdition(fs.readFileSync(file, "utf8")).meta?.coverage }))
         .filter((edition) => Array.isArray(edition.coverage));
-    const index = storyIndex(editions);
+    const index = storyIndex(editions, JSON.parse(fs.readFileSync(path.join(ROOT, STORY_TITLES_FILE), "utf8")));
 
     if (typeof args.id === "string" || typeof args.search === "string")
     {

@@ -18,6 +18,7 @@ function StoryRow({ story }: { story: Thread })
 {
     const editions = story.beats.length;
     const move = lastMove(story);
+    const named = story.headline ?? story.title;
     const span = [`${editions} editions`, `since ${shortDate(story.first)}`, ...story.last === story.moved ? [] : [`last ${shortDate(story.last)}`]];
 
     return (
@@ -28,8 +29,8 @@ function StoryRow({ story }: { story: Thread })
                     <span>{shortDate(story.moved)}</span>
                 </span>
                 <span>
-                    {story.headline && <span className={`${styles.indexHeadline} ${styles.storyHeadline}`}>{story.headline}</span>}
-                    <span className={story.headline ? styles.storyLine : styles.storyLead}>{story.line}</span>
+                    {named && <span className={`${styles.indexHeadline} ${styles.storyHeadline}`}>{named}</span>}
+                    <span className={named ? styles.storyLine : styles.storyLead}>{story.line}</span>
                     {editions > 1 && <span className={`${bands.metaLabel} ${styles.storySpan}`}>{span.join(" · ")}</span>}
                 </span>
             </Link>
@@ -46,8 +47,9 @@ function StoryRow({ story }: { story: Thread })
  * a story last became `new` or `escalating` — so a long-carried story does not sit on top
  * merely for having been printed again.
  *
- * A row has no headline until the story has had a card (`cards`, from 2026-12-13); until
- * then the ledger's one-sentence line is the row.
+ * A row is headed by the story's latest card headline (`cards`, from 2026-12-13), else by
+ * its `title` (`coverage[].title` from 2026-12-14, backfilled for older threads). A story
+ * with neither, one reported once before titles, has only the ledger's one-sentence line.
  *
  * Unlinked for now, like `/models/`: Plan 011's card surface is what opens into it.
  */

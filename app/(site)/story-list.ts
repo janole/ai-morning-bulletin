@@ -1,6 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { getPageMap } from "nextra/page-map";
 
-import { storyThreads,type Thread } from "../../scripts/story-index.mjs";
+import { STORY_TITLES_FILE, storyThreads, type Thread } from "../../scripts/story-index.mjs";
 import { splitBulletinDate } from "./bulletin-list";
 
 export type { Thread };
@@ -15,7 +18,8 @@ export const STATUS_LABELS: Record<string, string> = { new: "New", escalating: "
  *
  * Read from the page map like the finds: `pnpm run import` passes `coverage` and `cards`
  * through, so what a story page prints is what the published editions say, not a second
- * reading of `bulletins/`. The folding itself is `storyThreads`, shared with the scripts.
+ * reading of `bulletins/`. The folding itself is `storyThreads`, shared with the scripts,
+ * and so is the backfill of titles for stories that moved before `coverage[].title` existed.
  */
 export function listStories(): Promise<Thread[]>
 {
@@ -46,7 +50,9 @@ async function readStories(): Promise<Thread[]>
         }
     }
 
-    return storyThreads(ledgers);
+    const backfill = JSON.parse(fs.readFileSync(path.join(process.cwd(), STORY_TITLES_FILE), "utf8")) as Record<string, string>;
+
+    return storyThreads(ledgers, backfill);
 }
 
 /** A date as a story's rails print it: "04 Nov 2026". */

@@ -84,6 +84,20 @@ describe("formatIndex", () =>
 
         expect(formatStory(story)).toContain("November 20 pending in 16 days");
     });
+
+    it("prints a story's title, in full and on a dormant row", () =>
+    {
+        const index = storyIndex([
+            { coverage: [{ ...entry("dormant-story", "new"), title: "A dormant story" }, entry("untitled-story", "new")], date: "2026-09-01" },
+            { coverage: [{ ...entry("fresh-story", "new", "A fact."), title: "A fresh story" }], date: "2026-11-03" },
+        ]);
+        const text = formatIndex(index, "2026-11-04", "2026-11-03", 2);
+
+        expect(text).toContain("  title: A fresh story\n  A fact.");
+        expect(text).toContain("- `dormant-story` (moved 2026-09-01): A dormant story");
+        expect(text).toContain("- `untitled-story` (moved 2026-09-01)\n");
+        expect(formatStory({ ...index.get("untitled-story")!, line: "x" })).toContain("title: (none yet)");
+    });
 });
 
 describe("search", () =>
@@ -94,5 +108,12 @@ describe("search", () =>
 
         expect(search(index, "PENTAGON").map((story) => story.id)).toEqual(["anthropic-pentagon-dispute"]);
         expect(search(index, "example.com/other").map((story) => story.id)).toEqual(["other"]);
+    });
+
+    it("matches a title", () =>
+    {
+        const index = storyIndex([{ coverage: [entry("copilot-retirements", "new")], date: "2026-10-01" }], { "copilot-retirements": "GitHub retires models from Copilot" });
+
+        expect(search(index, "retires models").map((story) => story.id)).toEqual(["copilot-retirements"]);
     });
 });
