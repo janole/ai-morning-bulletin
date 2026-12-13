@@ -1,4 +1,4 @@
-/* Concept A's morning front (Plan 011): a headline and standfirst over a deck of cards.
+/* Concept A's morning front (Plan 011): a one-line dek over a deck of cards.
  *
  * Phone first. Below 44rem the deck is one row that snaps a card at a time and bleeds to
  * the screen edge, so the next card peeks in and says "there is more this way" without a
@@ -11,21 +11,17 @@
     padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
-.headline
-{
-    margin: clamp(1.75rem, 4vw, 2.75rem) 0 0.875rem;
-    text-wrap: balance;
-}
-
-/* The standfirst at the hero's measure and size, so `/` reads the same with or without a
-   deck above the fold. */
+/* The mockup's dek: the day in one line, a size the lead card's headline clearly outranks. */
 .dek
 {
-    max-width: 48rem;
-    margin: 0 0 clamp(1.5rem, 3.5vw, 2.25rem);
-    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
-    line-height: 1.5;
-    color: var(--ink-soft);
+    max-width: 34rem;
+    margin: clamp(1.25rem, 3vw, 2rem) 0 clamp(0.875rem, 2vw, 1.25rem);
+    font-family: var(--display);
+    font-size: clamp(1.1875rem, 2.4vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
 .count

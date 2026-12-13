@@ -17,7 +17,6 @@ const FINDS_ID = "finds";
 export type EditionFrontProps = {
     date: string;
     headline: string;
-    teaser?: string;
     cards: StoryCard[];
     finds: Find[];
     /** `h1` where the front is the page's heading, on the day's page and on `/`. */
@@ -29,7 +28,12 @@ export type EditionFrontProps = {
 };
 
 /**
- * Concept A's morning front: the day's headline and standfirst over a deck of cards.
+ * Concept A's morning front: the day's headline, set as a one-line dek, over a deck of cards.
+ *
+ * The headline is deliberately small. Set in display type with the standfirst under it, it
+ * stated the lead story twice in a row, once above the lead card and once on it; the
+ * mockup had only a dek, and the cards are the edition's summary. The standfirst still
+ * leads an edition without cards, where the hero is the only summary there is.
  *
  * Rendered only for an edition that carries `cards` (from 2026-12-13); an older edition
  * keeps the page it was written as. Each story card opens its story page, where the thread
@@ -39,7 +43,7 @@ export type EditionFrontProps = {
  * It needs no JavaScript: scroll snapping is the browser's. `DeckReader` adds the seen
  * marks, the meter and the phone row's dots and arrows on top.
  */
-export function EditionFront({ cards, date, finds, fullEdition, headline, kicker, level = "h1", teaser }: EditionFrontProps)
+export function EditionFront({ cards, date, finds, fullEdition, headline, kicker, level = "h1" }: EditionFrontProps)
 {
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
@@ -53,8 +57,7 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                     <p className={bands.metaLabel}><time dateTime={date}>{splitBulletinDate(date).line}</time></p>
                     <p className={`${bands.metaLabel} ${bands.metaRight} ${styles.count}`}>{count} cards</p>
                 </div>
-                <Headline className={`${primitives.headline} ${styles.headline}`}>{headline}</Headline>
-                {teaser && <p className={styles.dek}>{teaser}</p>}
+                <Headline className={styles.dek}>{headline}</Headline>
             </header>
 
             <DeckReader date={date} ids={ids}>
