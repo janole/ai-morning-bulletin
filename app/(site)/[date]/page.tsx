@@ -82,7 +82,6 @@ export default async function EditionPage(props: { params: Promise<{ date: strin
                     fullEdition="#edition"
                     headline={headline}
                     kicker="Briefing"
-                    teaser={typeof frontMatter.teaser === "string" ? frontMatter.teaser : undefined}
                 />
             )}
 

@@ -58,7 +58,6 @@ export default async function HomePage()
                     fullEdition={latest.route}
                     headline={latest.headline}
                     kicker="Today"
-                    teaser={latest.summary}
                 />
             )}
 
