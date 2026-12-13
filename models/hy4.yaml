@@ -1,8 +1,10 @@
 name: Hy4
 # The GA release adds image input the preview lacked and is not open-weighted through TokenHub, so it is a
 # different model from hy4-preview, not an alias of it. "Hy4 Flash" is a separate cheaper tier Tencent had
-# not launched at the time of writing; left for a later run.
-aliases: [hy4, Tencent Hy4]
+# not launched at the time of writing; left for a later run. "hy4-fp8-modal" is Hy4 in FP8 quantization
+# served through a Modal deployment (a GPQA Diamond run on Epoch's board): the same weights, quantized
+# and hosted by a partner, not a separate model.
+aliases: [hy4, Tencent Hy4, hy4-fp8-modal]
 maker: tencent
 line: hy
 variant_of: none

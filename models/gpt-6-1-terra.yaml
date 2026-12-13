@@ -3,7 +3,12 @@ name: GPT-6.1 Terra
 # catalogue and changelog name it "GPT-6.1 Terra" on the same day, so the shorter spelling
 # is an alias, not a separate model. "Terra" alone would be ambiguous with GPT-5.6 Terra and
 # is not added.
-aliases: [gpt-6.1-terra, GPT-6 Terra]
+# "GPT-6.1 Terra Healthcare" is OpenAI's healthcare model configuration for GPT-6.1 Terra:
+# the help page calls the healthcare entries "model configurations" that "combine healthcare-
+# specific instructions with trusted clinical search" — a system-prompt and search-index
+# configuration, not other weights. Listed in the Dec 11 changelog alongside the GPT-6.3
+# Astra and GPT-6 Luna healthcare configurations.
+aliases: [gpt-6.1-terra, GPT-6 Terra, gpt-6.1-terra-healthcare, GPT-6.1 Terra Healthcare]
 maker: openai
 line: gpt-terra
 variant_of: none

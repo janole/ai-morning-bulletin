@@ -1,0 +1,55 @@
+name: Inkling 2 Mini Base
+# The base (pretrained) checkpoint from which Inkling 2 Mini was post-trained: a distinct
+# model, not an alias of the instruct version. "Inkling 2 Mini Base" is its own release with
+# its own announcement and model card. The second catalogue entry
+# (thinkingmachines/Inkling-2-Mini-Base:peft:262144) is the 256K-training PEFT variant of
+# the same model, not a separate one. The instruct version (inkling-2-mini) was filed first
+# with variant_of: none; the base is the original checkpoint, so it is also none.
+aliases: [thinkingmachines/Inkling-2-Mini-Base, thinkingmachines/inkling-2-mini-base, inkling-2-mini-base, Inkling-2-Mini-Base]
+maker: thinkingmachines
+# The contract's Lines table has no Inkling line yet.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-11
+released: 2026-12-11
+open_weights: true
+# The model card says "up to 512K tokens"; the catalogue gives the exact figure (524288).
+# Tinker samples up to 512K and trains at 64K or 256K.
+context: 524288
+max_output: 65536
+modalities: { in: [text, image], out: [text] }
+tool_use: false
+pricing: { in: 0.15, out: 0.5, cached: 0.015 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Inkling 2 Mini Base
+    url: https://thinkingmachines.ai/news/inkling-2-mini-base/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-12-11
+    supports: [name, announced, released]
+    note: "Dated Dec 11, 2026: \"Today we are releasing Inkling 2 Mini Base\". \"This model is the base checkpoint from which Inkling 2 Mini was post-trained.\" Released with open weights on Hugging Face and Tinker. Same 26.4B looped MoE architecture as Inkling 2 Mini."
+  - title: Inkling 2 Mini Base Model Card
+    url: https://thinkingmachines.ai/model-card/inkling-2-mini-base/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-12-13
+    supports: [name, status, open_weights, context, modalities]
+    note: "Undated page, read 2026-12-13. Date of release Dec 11, 2026; licence Apache 2.0; weights downloadable on Hugging Face. \"A pretrained multimodal base model (text and image inputs, text outputs) released prior to post-training.\" \"Trained with a context window of up to 512K tokens.\" \"No instruction following or chat behavior out of the box\" — a base model with no tool use."
+  - title: Models & Pricing — Tinker Documentation
+    url: https://tinker-docs.thinkingmachines.ai/tinker/models/
+    publisher: Thinking Machines Lab
+    kind: primary
+    date: 2026-12-13
+    supports: [pricing]
+    note: "Undated page, read 2026-12-13. thinkingmachines/Inkling-2-Mini-Base (64K train / 512K sample): prefill $0.15, cached prefill $0.015, sample $0.50 per million tokens; the 256K-train option (thinkingmachines/Inkling-2-Mini-Base:peft:262144) is the same prefill and sample prices. Listed as type Base, MoE, 26B, 5.4B active."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-12-12
+    supports: [context, max_output, tool_use]
+    note: "thinkingmachines/Inkling-2-Mini-Base: context 524288, output 65536, tool_call false, open_weights true, text in and text out (the catalogue lists text-only input; the maker's model card says text and image, so the maker's page is followed for modalities)."

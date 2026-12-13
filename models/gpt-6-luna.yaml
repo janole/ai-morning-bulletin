@@ -1,5 +1,10 @@
 name: "GPT-6 Luna"
-aliases: ["gpt-6-luna"]
+# "GPT-6 Luna Healthcare" is OpenAI's healthcare model configuration for GPT-6 Luna: the
+# help page calls the healthcare entries "model configurations" that "combine healthcare-
+# specific instructions with trusted clinical search" — a system-prompt and search-index
+# configuration, not other weights. Listed in the Dec 11 changelog alongside the GPT-6.3
+# Astra and GPT-6.1 Terra healthcare configurations.
+aliases: ["gpt-6-luna", "gpt-6-luna-healthcare", "GPT-6 Luna Healthcare"]
 maker: "openai"
 line: "gpt-luna"
 variant_of: "none"
