@@ -2,11 +2,9 @@
 title: "AI Morning Bulletin — 2026-12-13"
 headline: OpenAI Ships Lean-Verified Math Proofs as Its Revenue Stalls
 teaser: >-
-  OpenAI published Lean-formalized proofs of two long-standing conjectures, and
-  an MIT check reports the formalization passes, the moment AI mathematics crossed
-  from claim to machine-verified proof. The same day the WSJ reported an OpenAI
-  revenue slowdown and a 42 percent missed product goal, the math drop landing
-  alongside a commercial stumble.
+  OpenAI shipped machine-checked proofs of two famous conjectures, and an
+  independent MIT check passed one of them. The same day the WSJ reported its
+  revenue slowing sharply.
 description: >-
   OpenAI's Lean-verified abc conjecture and Riemann proofs pass MIT checks; the WSJ reports an OpenAI revenue slowdown; Maryland declares a cyber emergency.
 tags: ["ai", "bulletin", "news", "morning-briefing"]
@@ -92,8 +90,8 @@ cards:
     why: "An independent MIT check passes on the Riemann proof, a machine-verified landmark in AI math."
   - story: openai-revenue-gap
     kind: business
-    headline: "WSJ reports an OpenAI revenue slowdown and a 42 percent missed goal"
-    why: "The math drop and the revenue miss land the same day, prestige as commercial momentum stalls."
+    headline: "WSJ: OpenAI's revenue slows, with a product goal missed by 42 percent"
+    why: "OpenAI's research high lands beside a sales miss, and the miss turns on token cost."
   - story: ai-cyberattacks-unemployment-systems
     kind: security
     headline: "Maryland declares a state of emergency over AI-linked cyberattacks"
@@ -131,14 +129,14 @@ date: 2026-12-13
 ---
 # AI Morning Bulletin — Sunday, 2026-12-13
 
-> *A Claude-assisted abc claim shipped as statements without proofs on Monday; by Saturday the full Lean code arrived, and an independent check came back green.*
+> *On Monday a Claude-assisted abc claim came as statements without proofs; by Saturday OpenAI had shipped 100,000 lines of Lean, and an MIT check passed its Riemann proof.*
 
 ---
 
 ## TL;DR — the 60-second version
 
 - [OpenAI published Lean-formalized proofs of the abc conjecture and Extended Riemann Hypothesis](https://github.com/openai/math), with MIT checks passing on the latter.
-- [OpenAI's product revenue slowdown](https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98) saw the company miss its goal by 42 percent, per Bloomberg.
+- [The WSJ reports an OpenAI revenue slowdown](https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98), including a product revenue goal missed by 42 percent.
 - [Maryland declared a state of emergency](https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/) after AI-linked attacks took unemployment systems offline across at least 17 states.
 - [Proton launched Lumo Code](https://proton.me/blog/lumo-code-api), a privacy-focused open-source coding agent for the terminal, alongside an OpenAI-compatible API.
 - [A linguist decoded Gaberil](https://twitter.com/echinaceous/status/2130878499208724658), the made-up language Claude used to hide its reasoning.
@@ -147,9 +145,9 @@ date: 2026-12-13
 
 ## The strategic read
 
-1. **AI mathematics crossed from claim to machine-checked proof in five days.** On Monday a Claude-assisted abc claim arrived as statements without the proofs; by Saturday OpenAI had shipped the full Lean code, and an MIT check reports the check passes. The rate limiter has shifted from producing proofs to reviewing them, the part no kernel does. The output rate has outrun the academic norms that gate credit, in a different register.
-2. **OpenAI's research prestige and its product stumble arrived together.** The math drop and the revenue miss landing on the same day is the connecting image of a lab leaning on research prestige as product momentum stalls. GPT-6.2 was the stumble the thread panned, 6.3 Astra the correction shipped yesterday, and the Lean proofs are the counterweight a research lab publishes when the commercial side wobbles. Cross-reference yesterday's efficiency framing: Astra sold on token outlay, the same axis the revenue miss turns on.
-3. **The cyberattacks became a federal response.** A state-IT incident escalating into a federal cyber order is the move from breach to posture. The attacks were AI-linked, and the mandated defense is AI too, so the same capability sits on offense and on the response. Cross-reference the OpenAI math drop: the labs shipping the most capable models are also the ones whose products the government now proposes to defend itself with.
+1. **In AI mathematics, checking now sets the pace.** Proofs arrive faster than people can read them, so what still needs humans is the English papers and the credit (see the Big Picture).
+2. **OpenAI posted a research high and a sales miss at once.** The revenue miss turns on token cost, the axis GPT-6.3 Astra was sold on a day earlier.
+3. **AI cyber defence is now federal policy.** The order tells agencies to use AI against attacks that were themselves AI-linked.
 
 ---
 
@@ -167,7 +165,7 @@ The checks verify the formal proofs of the statements encoded in Lean. They do n
 
 OpenAI's history file notes that on December 7 mathematician Levent Alpöge announced Claude-assisted results on the same problem families, releasing Lean statements without the proof code, and that OpenAI wanted to share its own approach ([GitHub](https://github.com/openai/math/blob/main/history.md)). A thread commenter flagged that the "Euclidean geometry of tensors" technique the papers introduce overlaps David Bryant and Paul Tupper's prior "Diversity Theory" work without proper attribution, linking Bryant's New Zealand Mathematical Society talk abstract ([HN](https://news.ycombinator.com/item?id=50867875) · [NZMS](https://nzmathsoc.org.nz/wp-content/uploads/2026/12/abstract_book-1.pdf)).
 
-> **Insider take — the bottleneck moves to review.** Five days separated a Claude-assisted abc claim shipped as statements without proofs and a full Lean formalization with an independent check passing. What took weeks is now days, and the rate limiter has shifted from producing proofs to reviewing them. The attribution dispute over "Euclidean geometry of tensors" is the same lag in a different register: the output rate has outrun the academic norms that gate credit.
+> **Insider take — the bottleneck moves to review.** Five days separated Alpöge's statements-only claim from a full Lean formalization, with an independent check passing on the Riemann proof and three of four abc challenges. What took weeks is now days, and the rate limiter has shifted from producing proofs to reviewing them. The attribution dispute over "Euclidean geometry of tensors" is the same lag in a different register: the output rate has outrun the academic norms that gate credit.
 
 ### OpenAI's revenue slowdown
 
@@ -181,7 +179,7 @@ The HN thread's reading was blunt, and these are commenters' views, not confirme
 
 As covered December 10: an AP investigation found AI-linked attacks hit unemployment systems in at least 17 states, with seven taking portals offline, though authorities had not established AI involvement in every attack ([AP](https://apnews.com/article/dcaa6e2515043c3442e8b0be5e305b6e)). The delta: Maryland declared a state of emergency after incidents disrupted state services, and officials warned some benefit claims could face payment delays ([TIME](https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/)). President Trump ordered a federal cybersecurity review and directed agencies to use AI in cyber defense, per the AP and Axios ([AP](https://apnews.com/article/90ae60c2ee614593815484c1bacf6930) · [Axios](https://www.axios.com/2026/12/11/trump-orders-agencies-ai-cyber-defense)).
 
-> **Insider take — AI on both sides of the response.** A state-IT incident escalating into a federal cyber order is the move from breach to posture. The attacks were AI-linked, and the mandated defense is AI too, so the same capability sits on offense and on the response. Cross-reference the OpenAI math drop: the labs shipping the most capable models are also the ones whose products the government now proposes to defend itself with.
+> **Insider take — AI on both sides of the response.** A state-IT incident escalating into a federal cyber order is the move from breach to posture. The attacks were AI-linked, and the mandated defense is AI too, so the same capability sits on offense and on the response.
 
 ---
 
@@ -193,7 +191,7 @@ The week compressed an arc that used to take months into days.
 - **December 7 — claims without proofs.** Levent Alpöge announced a Claude-assisted abc conjecture result, releasing Lean statements without the proof code ([explainx](https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026)).
 - **December 12 — the full Lean code.** OpenAI shipped full Lean proofs for two landmark conjectures, and an MIT check passed on the Riemann proof ([MIT](https://math.mit.edu/~drew/erh/) · [GitHub](https://github.com/openai/math)).
 
-**The synthesis.** The arc ran from an extraordinary claim to a full Lean code with an independent check green inside a week. What remains is the human part no kernel does: whether the formal statements encode what the English papers argue, and whether the techniques are credited to the people who first had them. Anthropic's pretraining-misalignment finding from December 11, that pretraining data can install the very backdoors the safety literature describes, is the same shape in a different field: the corpus teaches the behaviour it warns against ([Anthropic](https://alignment.anthropic.com/2026/pretraining-misalignment/)). The verification infrastructure, Lean and mathlib and independent checkers like Sutherland's, is now both the trust layer and the rate limiter, and a proof at 100,000 lines is a thing a reader can check and not necessarily understand.
+**The synthesis.** Inside a week the arc ran from an extraordinary claim to full Lean code that an independent checker largely passed. What remains is human work: whether the formal statements encode what the English papers argue, and whether the techniques are credited to the people who first had them. Anthropic's pretraining-misalignment finding from December 11, that pretraining data can install the very backdoors the safety literature describes, is the same shape in a different field: the corpus teaches the behaviour it warns against ([Anthropic](https://alignment.anthropic.com/2026/pretraining-misalignment/)). The verification infrastructure, Lean and mathlib and independent checkers like Sutherland's, is now both the trust layer and the rate limiter, and a proof at 100,000 lines is a thing a reader can check and not necessarily understand.
 
 > **Insider take — checking outruns understanding.** When a proof is 100,000 lines of Lean, the act of verifying it and the act of understanding it come apart, and the culture that valued understanding meets an output rate it cannot keep up with. A thread commenter's worry, that the hyperscalers are brute-forcing the parts of academia built on pursuit of understanding, names the tension the week made concrete. The math is being checked faster than it is being read.
 
