@@ -155,5 +155,8 @@ export function splitBulletinDate(date: string)
         // rail and padded to two digits to hold the listing's edge, and neither is right in
         // running text — one line has room to say September.
         line: part({ weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+        // The deck's heading: large enough that the year would only add width; the meta
+        // line and the page title still carry it.
+        heading: part({ weekday: "long", day: "numeric", month: "long" }),
     };
 }

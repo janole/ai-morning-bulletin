@@ -32,25 +32,31 @@ export default async function HomePage()
     const latest = bulletins[0];
     const finds = latest && latest.cards.length > 0 ? (await listFinds()).filter((find) => find.date === latest.date) : [];
 
+    const deck = latest !== undefined && latest.cards.length > 0;
+
     return (
         <>
-            <header>
-                <div className={`${primitives.grid} ${bands.meta}`}>
-                    <p className={`${bands.metaLabel} ${bands.kicker}`}>Every morning</p>
-                    <p className={bands.metaLabel}>Machine-written</p>
-                    {/* The date the hero below already prints in 68px type is not repeated
-                        here; the count is the only thing this row still knows that it does
-                        not — and it is the one number on the page that names something the
-                        page does not show, so it is also the way to the archive. */}
-                    <p className={`${bands.metaLabel} ${bands.metaRight} ${styles.metaEditions}`}>
-                        <Link className={styles.metaLink} href="/archive/">{bulletins.length} editions</Link>
-                    </p>
-                </div>
-            </header>
+            {/* The deck brings its own kicker and date, and the archive is in the masthead; a
+                second band above it was two rows of labels saying little twice. */}
+            {!deck && (
+                <header>
+                    <div className={`${primitives.grid} ${bands.meta}`}>
+                        <p className={`${bands.metaLabel} ${bands.kicker}`}>Every morning</p>
+                        <p className={bands.metaLabel}>Machine-written</p>
+                        {/* The date the hero below already prints in 68px type is not repeated
+                            here; the count is the only thing this row still knows that it does
+                            not — and it is the one number on the page that names something the
+                            page does not show, so it is also the way to the archive. */}
+                        <p className={`${bands.metaLabel} ${bands.metaRight} ${styles.metaEditions}`}>
+                            <Link className={styles.metaLink} href="/archive/">{bulletins.length} editions</Link>
+                        </p>
+                    </div>
+                </header>
+            )}
 
             {/* An edition with cards leads with its deck, which is concept A as the front
                 page; one without leads with the hero, as every edition did before 2026-12-13. */}
-            {latest && latest.cards.length > 0 && (
+            {latest && deck && (
                 <EditionFront
                     cards={latest.cards}
                     date={latest.date}
@@ -61,7 +67,7 @@ export default async function HomePage()
                 />
             )}
 
-            {latest && latest.cards.length === 0 && (
+            {latest && !deck && (
                 <Hero
                     date={latest.date}
                     dateLabel={splitBulletinDate(latest.date).line}
