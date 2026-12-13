@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import bands from "../../theme/swiss/bands.module.css";
-import primitives from "../../theme/swiss/primitives.module.css";
 import { type Find, hostOf, splitBulletinDate } from "./bulletin-list";
 import styles from "./deck.module.css";
 import { CARD_KIND_LABELS, CARD_STATUS_LABELS, type StoryCard } from "./deck-data";
@@ -28,12 +27,13 @@ export type EditionFrontProps = {
 };
 
 /**
- * Concept A's morning front: the day's headline, set as a one-line dek, over a deck of cards.
+ * Concept A's morning front: a kicker and the date over a deck of cards.
  *
- * The headline is deliberately small. Set in display type with the standfirst under it, it
- * stated the lead story twice in a row, once above the lead card and once on it; the
- * mockup had only a dek, and the cards are the edition's summary. The standfirst still
- * leads an edition without cards, where the hero is the only summary there is.
+ * The date is the heading, not the edition's headline. The headline names the lead story,
+ * which the lead card names again right under it, so any size of it read as the same block
+ * twice; the date says something no card does. The headline still names the edition
+ * everywhere else: archive rows, the pager, the tab title. A standfirst still leads an
+ * edition without cards, where the hero is the only summary there is.
  *
  * Rendered only for an edition that carries `cards` (from 2026-12-13); an older edition
  * keeps the page it was written as. Each story card opens its story page, where the thread
@@ -48,19 +48,21 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
     const count = ids.length;
+    const tally = finds.length > 0 ? `${plural(cards.length, "story", "stories")} and ${plural(Math.min(finds.length, FINDS_ON_CARD), "find", "finds")}` : plural(cards.length, "story", "stories");
 
     return (
         <section className={styles.front}>
-            <header>
-                <div className={`${primitives.grid} ${bands.meta}`}>
-                    <p className={`${bands.metaLabel} ${bands.kicker}`}>{kicker}</p>
-                    <p className={bands.metaLabel}><time dateTime={date}>{splitBulletinDate(date).line}</time></p>
-                    <p className={`${bands.metaLabel} ${bands.metaRight} ${styles.count}`}>{count} cards</p>
-                </div>
-                <Headline className={styles.dek}>{headline}</Headline>
+            <header className={styles.top}>
+                <p className={`${bands.metaLabel} ${bands.kicker}`}>{kicker}</p>
+                {/* The headline rides along for search and screen readers, which announce the
+                    page by its h1; on screen the date is the whole heading. */}
+                <Headline className={styles.date}>
+                    <time dateTime={date}>{splitBulletinDate(date).heading}</time>
+                    <span className={styles.visuallyHidden}>: {headline}</span>
+                </Headline>
             </header>
 
-            <DeckReader date={date} ids={ids}>
+            <DeckReader date={date} ids={ids} tally={tally}>
                 <ol className={styles.deck}>
                     {cards.map((card, index) => (
                         <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-story={card.story} key={card.story}>
@@ -123,6 +125,12 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
             </p>
         </section>
     );
+}
+
+/** "1 story", "5 stories". */
+function plural(count: number, one: string, many: string): string
+{
+    return `${count} ${count === 1 ? one : many}`;
 }
 
 /** The tick a seen card shows; hidden until `DeckReader` marks the card. */

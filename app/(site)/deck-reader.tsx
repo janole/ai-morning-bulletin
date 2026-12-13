@@ -13,6 +13,8 @@ export type DeckReaderProps = {
     date: string;
     /** Every counted card's `data-story`, in deck order: the story ids, then `finds`. */
     ids: string[];
+    /** What the deck holds, "5 stories and 3 finds": the meter line's lead, shown without JavaScript too. */
+    tally: string;
     /** The server-rendered `<ol>` of cards. */
     children: ReactNode;
 };
@@ -22,7 +24,7 @@ export type DeckReaderProps = {
  * row they are.
  *
  * Progressive enhancement over a deck that works without it. The cards are server-rendered
- * and passed in as children; this adds a "3 of 7 seen" meter above them, a tick on each
+ * and passed in as children; this adds a "3 of 7 seen" meter to the tally line above them, a tick on each
  * seen card, and below 44rem the dots and arrows of a swipeable row. Without JavaScript
  * none of it renders, and the deck is the same snap row and grid.
  *
@@ -31,7 +33,7 @@ export type DeckReaderProps = {
  * stopping on it is. On the grid every card is in view at once, so only opening counts.
  * Marks are per edition, kept in localStorage; see `deck-seen.ts`.
  */
-export function DeckReader({ children, date, ids }: DeckReaderProps)
+export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
 {
     const box = useRef<HTMLDivElement>(null);
     const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false);
@@ -190,14 +192,14 @@ export function DeckReader({ children, date, ids }: DeckReaderProps)
 
     return (
         <>
-            {mounted && (
-                <p className={styles.meter}>
-                    <span className={styles.meterText}>{count === total ? `All ${total} seen` : `${count} of ${total} seen`}</span>
+            <p className={styles.meter}>
+                <span className={styles.meterText}>{mounted ? `${tally} · ${count === total ? `all ${total} seen` : `${count} of ${total} seen`}` : tally}</span>
+                {mounted && (
                     <span aria-hidden="true" className={styles.meterTrack}>
                         <span className={styles.meterFill} style={{ width: `${(count / Math.max(total, 1)) * 100}%` }} />
                     </span>
-                </p>
-            )}
+                )}
+            </p>
 
             <div ref={box}>{children}</div>
 

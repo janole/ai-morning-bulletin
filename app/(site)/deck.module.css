@@ -1,4 +1,4 @@
-/* Concept A's morning front (Plan 011): a one-line dek over a deck of cards.
+/* Concept A's morning front (Plan 011): a kicker and the date over a deck of cards.
  *
  * Phone first. Below 44rem the deck is one row that snaps a card at a time and bleeds to
  * the screen edge, so the next card peeks in and says "there is more this way" without a
@@ -11,22 +11,30 @@
     padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
-/* The mockup's dek: the day in one line, a size the lead card's headline clearly outranks. */
-.dek
+/* The front's whole header: the kicker, then the date as the page's heading. */
+.top
 {
-    max-width: 34rem;
-    margin: clamp(1.25rem, 3vw, 2rem) 0 clamp(0.875rem, 2vw, 1.25rem);
-    font-family: var(--display);
-    font-size: clamp(1.1875rem, 2.4vw, 1.625rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
+    padding-top: clamp(1.25rem, 3.5vw, 2.25rem);
 }
 
-.count
+.date
 {
-    color: var(--ink-muted);
+    margin: 0.375rem 0 0.75rem -0.03em;
+    font-family: var(--display);
+    font-size: clamp(2rem, 5.5vw, 3.5rem);
+    font-weight: var(--headline-weight);
+    line-height: 1;
+    letter-spacing: var(--headline-tracking);
+}
+
+.visuallyHidden
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .deck
@@ -117,14 +125,16 @@
     font-family: var(--display);
     font-size: 1.875rem;
     font-weight: 600;
-    line-height: 1.04;
+    line-height: 1.1;
     letter-spacing: -0.035em;
     text-wrap: balance;
 }
 
+/* Small card heds need air between three lines; the lead's display sizes read better set solid. */
 .lead .cardHeadline
 {
     font-size: 2.25rem;
+    line-height: 1.02;
 }
 
 .open
@@ -267,8 +277,8 @@
     display: flex;
     gap: 0.75rem;
     align-items: center;
-    margin: 0 0 0.875rem;
-    font-size: 0.75rem;
+    margin: 0 0 1rem;
+    font-size: 0.8125rem;
     color: var(--ink-muted);
 }
 
@@ -396,7 +406,7 @@
     font-family: var(--display);
     font-size: 1.875rem;
     font-weight: 600;
-    line-height: 1.04;
+    line-height: 1.1;
     letter-spacing: -0.035em;
     text-wrap: balance;
 }
