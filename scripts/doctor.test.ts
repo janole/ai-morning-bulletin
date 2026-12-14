@@ -1203,6 +1203,20 @@ describe("checkCards", () =>
         expect(at(run({ why: words(26) }), "error", "cards")).toHaveLength(1);
     });
 
+    it("requires an analysis from 2026-12-15, budgeted at 60 to 120 words with a cap of 150", () =>
+    {
+        const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
+        const run = (overrides: Record<string, unknown>, date = "2026-12-15") => checkCards(deck([card("story-a", { analysis: words(80), ...overrides }), ...three.slice(1).map((other) => ({ ...other, analysis: words(80) }))]), tldr, date);
+
+        expect(run({})).toEqual([]);
+        expect(at(run({ analysis: undefined }), "error", "cards")).toHaveLength(1);
+        expect(run({ analysis: words(80) })).toEqual([]);
+        expect(at(run({ analysis: words(59) }), "warn", "cards")).toHaveLength(1);
+        expect(at(run({ analysis: words(121) }), "warn", "cards")).toHaveLength(1);
+        expect(at(run({ analysis: words(151) }), "error", "cards")).toHaveLength(1);
+        expect(at(run({ analysis: `${words(80)} [source](https://example.com/0)` }), "error", "cards")).toHaveLength(1);
+    });
+
     it("warns when a TL;DR story has no card", () =>
     {
         expect(at(checkCards(deck([card("story-b"), card("story-c"), card("story-d")]), tldr, "2026-12-13"), "warn", "cards")).toEqual([
@@ -1216,6 +1230,13 @@ describe("checkEngagement on cards", () =>
     it("errors on an HN count in a card", () =>
     {
         const meta = valid({ cards: [{ headline: "A launch draws 900 points on HN", kind: "launch", story: "story-a", why: "It matters." }] });
+
+        expect(at(checkEngagement(meta, ""), "error", "engagement")).toHaveLength(1);
+    });
+
+    it("errors on an HN count in a card's analysis", () =>
+    {
+        const meta = valid({ cards: [{ analysis: "The thread drew 900 points on HN, which says demand is real.", headline: "A launch", kind: "launch", story: "story-a", why: "It matters." }] });
 
         expect(at(checkEngagement(meta, ""), "error", "engagement")).toHaveLength(1);
     });

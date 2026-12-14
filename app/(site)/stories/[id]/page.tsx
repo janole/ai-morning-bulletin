@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { hostOf, listBulletins } from "../../bulletin-list";
 import deck from "../../deck.module.css";
 import { CARD_KIND_LABELS, type StoryCard } from "../../deck-data";
+import { Inline } from "../../inline-markdown";
 import styles from "../../story.module.css";
-import { listStories, relatedStories, type Thread } from "../../story-list";
+import { listStories, type Passage, relatedStories, type Report, storyReports, type Thread } from "../../story-list";
 import { beatAnchor, dayMonth, editionCount, storyFacts, storySources, storyState, storyStrip, storyTimeline, type Tick, type TimelineRow, weekday } from "../../story-view";
 
 /** Every story is a build-time page; the site is a static export. */
@@ -90,7 +91,7 @@ function span(from: string, to: string)
 }
 
 /** One row of "How it got here". */
-function Row({ hed, row }: { hed: string; row: TimelineRow })
+function Row({ hed, report, row }: { hed: string; report?: Report; row: TimelineRow })
 {
     if (row.kind === "move")
     {
@@ -101,6 +102,12 @@ function Row({ hed, row }: { hed: string; row: TimelineRow })
                 <div className={styles.what}>
                     <span className={`${deck.chip} ${row.first ? "" : deck.chipMoving}`}>{row.first ? "First reported" : "New reporting"}</span>
                     {row.line !== hed && <p className={styles.line}>{row.line}</p>}
+                    {report && (
+                        <details className={styles.run}>
+                            <summary className={styles.fold}><b>What the edition wrote</b></summary>
+                            <div className={styles.runReport}><Passages passages={report.passages} /></div>
+                        </details>
+                    )}
                     <p className={styles.pills}>
                         <SourcePill url={row.url} />
                         <EditionPill date={row.date} time={row.time} />
@@ -209,8 +216,10 @@ function Side({ related, sources, story }: { related: Thread[]; sources: { url: 
  * A story reported once, the common case, reads as an opened card: its line, its source
  * and the way back into its edition, with no one-row timeline. A thread gets a fact row, a
  * strip of one tick per edition, a dark "where it stands" block when the hed is not already
- * the latest line, and "How it got here", oldest first, with carry runs folded. Everything is
- * derived from the ledger and the cards; nothing on the page is written for it.
+ * the latest line, and "How it got here", oldest first, with carry runs folded. Both kinds
+ * then carry the edition's own words on the story (`Depth`), and a thread's earlier reports
+ * fold into their rows. The card's `analysis` is the one thing on the page written for it;
+ * everything else is derived from the ledger, the cards and the editions' bodies.
  */
 export default async function StoryPage(props: { params: Promise<{ id: string }> })
 {
@@ -229,6 +238,7 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
     const hed = named ?? story.line;
     const state = storyState(story, today);
     const related = relatedStories(story, all);
+    const reports = await storyReports(story);
 
     return (
         <article className={styles.story}>
@@ -244,7 +254,7 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
             </header>
 
             <div className={styles.layout}>
-                {story.beats.length <= 1 ? <Once hed={hed} story={story} /> : <ThreadBody editions={editions} hed={hed} story={story} today={today} />}
+                {story.beats.length <= 1 ? <Once hed={hed} reports={reports} story={story} /> : <ThreadBody editions={editions} hed={hed} reports={reports} story={story} today={today} />}
                 <Side related={related} sources={story.beats.length <= 1 ? [] : storySources(story)} story={story} />
             </div>
         </article>
@@ -274,7 +284,7 @@ function Back({ story }: { story: Thread })
  * Reported once on the wire, it says so: the edition of that day does not have it, and the
  * next morning's may.
  */
-function Once({ hed, story }: { hed: string; story: Thread })
+function Once({ hed, reports, story }: { hed: string; reports: Report[]; story: Thread })
 {
     const time = story.beats[0]?.time;
     const where = time ? `on the wire at ${time}, ${weekday(story.first)} ${dayMonth(story.first)}` : `in the ${weekday(story.first)} ${dayMonth(story.first)} edition`;
@@ -293,6 +303,7 @@ function Once({ hed, story }: { hed: string; story: Thread })
                 <span aria-hidden="true" className={styles.tick} data-kind="first" />
                 <span>{`Reported once, ${where}. If the story moves again, its timeline starts here.`}</span>
             </p>
+            <Depth reports={reports} story={story} />
         </div>
     );
 }
@@ -304,9 +315,11 @@ function plural(count: number, one: string, many: string)
 }
 
 /** A thread: the fact row, the strip, where it stands, and how it got there. */
-function ThreadBody({ editions, hed, story, today }: { editions: string[]; hed: string; story: Thread; today: string })
+function ThreadBody({ editions, hed, reports, story, today }: { editions: string[]; hed: string; reports: Report[]; story: Thread; today: string })
 {
     const latest = story.beats.at(-1);
+    /* The latest report is printed in full above the timeline, so its row does not fold it again. */
+    const earlier = new Map(reports.slice(0, -1).map((report) => [report.date, report]));
 
     return (
         <div className={styles.main}>
@@ -321,10 +334,12 @@ function ThreadBody({ editions, hed, story, today }: { editions: string[]; hed: 
                 </div>
             )}
 
+            <Depth reports={reports} story={story} />
+
             <section>
                 <h2 className={styles.sectionHead}>How it got here</h2>
                 <ol className={styles.timeline}>
-                    {storyTimeline(story, editions).map((row) => <Row hed={hed} key={`${row.kind}-${"date" in row ? row.date : row.from}-${"time" in row ? row.time ?? "" : ""}`} row={row} />)}
+                    {storyTimeline(story, editions).map((row) => <Row hed={hed} report={row.kind === "move" && !row.time ? earlier.get(row.date) : undefined} key={`${row.kind}-${"date" in row ? row.date : row.from}-${"time" in row ? row.time ?? "" : ""}`} row={row} />)}
                 </ol>
             </section>
         </div>
@@ -355,4 +370,79 @@ function standsLabel(story: Thread, today: string)
     }
 
     return story.moved === today ? "Where it stands · today" : `Where it stands · unchanged since ${dayMonth(story.moved)}`;
+}
+
+/**
+ * The edition's own words on the story: the card's `analysis` when its edition wrote one, then
+ * the latest edition's report, the passages of its body that cite the story's link.
+ *
+ * The analysis leads because it is the one layer extraction cannot find: the strategic read
+ * and the Big Picture synthesis cite no link. It is the latest card's, so it is printed only
+ * when that card belongs to the edition whose report follows, or when no report does.
+ */
+function Depth({ reports, story }: { reports: Report[]; story: Thread })
+{
+    const latest = reports.at(-1);
+    const analysis = story.card?.analysis && (!latest || latest.date === story.card.date) ? story.card.analysis : undefined;
+
+    if (!analysis && !latest)
+    {
+        return null;
+    }
+
+    return (
+        <>
+            {analysis && (
+                <section>
+                    <h2 className={styles.sectionHead}>{`What it means · ${dayMonth(story.card?.date ?? story.last)}`}</h2>
+                    <p className={styles.analysis}><Inline text={analysis} /></p>
+                </section>
+            )}
+            {latest && (
+                <section>
+                    <h2 className={styles.sectionHead}>{`The ${dayMonth(latest.date)} edition’s report`}</h2>
+                    <Passages passages={latest.passages} />
+                    <p className={styles.pills}>
+                        <EditionPill date={latest.date} label={`Read the whole ${dayMonth(latest.date)} edition ›`} />
+                    </p>
+                </section>
+            )}
+        </>
+    );
+}
+
+/** A section name as a passage's label: a Big Picture's own title is dropped, the section it is in stays. */
+function sectionLabel(section: string)
+{
+    return section.replace(/^(The Big Picture):.*$/, "$1");
+}
+
+/** An insider take's own lead-in, "The law is late", with the "Insider take —" the label already says dropped. */
+function takeLead(label: string | undefined)
+{
+    const lead = (label ?? "").replace(/^Insider take\s*[—–-]?\s*/, "");
+
+    return lead.charAt(0).toUpperCase() + lead.slice(1);
+}
+
+/** Passages as the edition set them: their section, a subsection's heading, the reporting and its insider take. */
+function Passages({ passages }: { passages: Passage[] })
+{
+    return passages.map((passage, index) => (
+        <div className={styles.passage} key={`${passage.section}-${index}`}>
+            <p className={styles.label}>{sectionLabel(passage.section)}</p>
+            {passage.heading && <h3 className={styles.passageHed}><Inline text={passage.heading} /></h3>}
+            {passage.blocks.map((block, at) => block.kind === "take"
+                ? (
+                    <aside className={styles.take} key={at}>
+                        <p className={styles.label}>Insider take</p>
+                        <p>
+                            {takeLead(block.label) && <><strong><Inline text={`${takeLead(block.label)}.`} /></strong>{" "}</>}
+                            <Inline text={block.text} />
+                        </p>
+                    </aside>
+                )
+                : <p className={styles.passageText} key={at}><Inline text={block.text} /></p>)}
+        </div>
+    ));
 }

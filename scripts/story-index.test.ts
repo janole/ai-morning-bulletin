@@ -39,11 +39,11 @@ describe("storyThreads", () =>
     {
         const threads = storyThreads([
             { coverage: [entry("older", "new"), entry("newer", "new")], date: "2026-12-13", cards: [{ headline: "First take", story: "newer" }] },
-            { coverage: [entry("newer", "escalating"), entry("older", "carryover")], date: "2026-12-14", cards: [{ headline: "Second take", kind: "launch", story: "newer", why: "Because." }] },
+            { coverage: [entry("newer", "escalating"), entry("older", "carryover")], date: "2026-12-14", cards: [{ headline: "Second take", kind: "launch", story: "newer", why: "Because.", analysis: "  What it means.  " }] },
         ]);
 
         expect(threads.map((t) => t.id)).toEqual(["newer", "older"]);
-        expect(threads[0]?.card).toEqual({ date: "2026-12-14", headline: "Second take", kind: "launch", why: "Because." });
+        expect(threads[0]?.card).toEqual({ date: "2026-12-14", headline: "Second take", kind: "launch", why: "Because.", analysis: "What it means." });
         expect(threads[1]).not.toHaveProperty("card");
     });
 });

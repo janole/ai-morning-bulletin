@@ -122,6 +122,7 @@ export function storyIndex(ledgers, backfill = {})
  * @property {string} kind its kind, as `docs/bulletin-task.md` lists them
  * @property {string} headline the day's angle on the story
  * @property {string} why its why-it-matters line
+ * @property {string} [analysis] what the edition makes of the story, from 2026-12-15
  */
 
 /**
@@ -137,7 +138,9 @@ export function storyIndex(ledgers, backfill = {})
  *
  * `card` is the latest card that opened into the story: its headline is the day's angle,
  * where `title` is the story's stable name and the ledger's `line` a sentence of fact, and
- * its `why` is what the story page sets under the headline. Editions before cards have none.
+ * its `why` is what the story page sets under the headline, and its `analysis` the edition's
+ * reading of the story, which the page prints above the edition's own report of it. Editions
+ * before cards have none, and cards before 2026-12-15 no `analysis`.
  *
  * A wire update (`scripts/wire.mjs`) is one more ledger with a `time`: it follows its day's
  * edition, and its items become beats like any other, marked with that time.
@@ -178,7 +181,9 @@ export function storyThreads(ledgers, backfill = {})
         {
             if (typeof card?.story === "string" && typeof card.headline === "string" && card.headline !== "")
             {
-                latestCards.set(card.story, { date, kind: String(card.kind ?? ""), headline: card.headline, why: typeof card.why === "string" ? card.why : "" });
+                const analysis = typeof card.analysis === "string" ? card.analysis.trim() : "";
+
+                latestCards.set(card.story, { date, kind: String(card.kind ?? ""), headline: card.headline, why: typeof card.why === "string" ? card.why : "", ...analysis ? { analysis } : {} });
             }
         }
     }
