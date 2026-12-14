@@ -119,6 +119,17 @@
     color: var(--accent);
 }
 
+/* A story the day's wire moved: a link down to the band, above the card's stretched link. */
+.chipWire
+{
+    position: relative;
+    z-index: 1;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+    text-decoration: none;
+}
+
 .cardHeadline
 {
     margin: 0.875rem 0 0.75rem;
@@ -209,7 +220,7 @@
    ink on paper and the muted ones fall under contrast on ink. */
 .lead .why,
 .lead .foot,
-.lead .chip
+.lead .chip:not(.chipWire)
 {
     color: color-mix(in srgb, var(--paper) 74%, transparent);
 }

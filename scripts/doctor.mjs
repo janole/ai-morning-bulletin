@@ -1523,6 +1523,9 @@ export function toolResults(transcript, date)
     {
         const self = `ai-morning-bulletin-${date}`;
         const journal = `reviews/${date}.md`;
+        /* The day's wire file is the wire run's own output, read back exactly as the
+           edition is by the morning run. */
+        const wire = `wire/${date}.yaml`;
 
         for (const line of lines)
         {
@@ -1535,7 +1538,7 @@ export function toolResults(transcript, date)
             {
                 const input = JSON.stringify(part?.input ?? "");
 
-                if (part?.type === "tool-call" && (input.includes(self) || input.includes(journal) || /pnpm run (doctor|evidence|proofread)/.test(input)))
+                if (part?.type === "tool-call" && (input.includes(self) || input.includes(journal) || input.includes(wire) || /pnpm run (doctor|evidence|proofread)/.test(input)))
                 {
                     echoes.add(part.toolCallId);
                 }
@@ -1626,12 +1629,16 @@ export function transcriptProfile(transcript)
 /** Every transcript in `.sessions/` that touched an edition's source file and may evidence it. */
 export function transcriptsFor(date)
 {
+    return transcriptsTouching(`bulletins/ai-morning-bulletin-${date}.md`);
+}
+
+/** Every transcript in `.sessions/` that names a repository file and may evidence it. */
+export function transcriptsTouching(marker)
+{
     if (!fs.existsSync(SESSIONS))
     {
         return [];
     }
-
-    const marker = `bulletins/ai-morning-bulletin-${date}.md`;
 
     return fs.readdirSync(SESSIONS)
         .filter((entry) => entry.endsWith(".jsonl"))
@@ -1649,16 +1656,18 @@ export function transcriptsFor(date)
  * It must read the tool results alone. Searching the whole transcript passes any URL the
  * run wrote down, including one it mistyped and then quoted back to itself — which is how
  * a dead link reached the published 2026-09-22 sources index with this check green.
+ *
+ * `marker` names the file whose writers count, the day's edition by default; the wire's
+ * doctor passes the day's wire file.
  */
-function checkProvenance(urls, date)
+export function checkProvenance(urls, date, marker = `bulletins/ai-morning-bulletin-${date}.md`)
 {
     if (!fs.existsSync(SESSIONS))
     {
         return [finding("warn", "provenance", "no `.sessions/` directory — sourcing unverified")];
     }
 
-    const marker = `bulletins/ai-morning-bulletin-${date}.md`;
-    const transcripts = transcriptsFor(date).map((text) => toolResults(text, date).toLowerCase());
+    const transcripts = transcriptsTouching(marker).map((text) => toolResults(text, date).toLowerCase());
 
     if (transcripts.length === 0)
     {

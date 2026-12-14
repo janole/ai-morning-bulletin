@@ -5,6 +5,8 @@ import { type Find, hostOf, splitBulletinDate } from "./bulletin-list";
 import styles from "./deck.module.css";
 import { CARD_KIND_LABELS, CARD_STATUS_LABELS, type StoryCard } from "./deck-data";
 import { DeckReader } from "./deck-reader";
+import { WireBand, type WireBandProps, WireNote } from "./wire";
+import { wireTimes } from "./wire-source";
 
 /** The finds card shows the first few; the rest are one tap away on `/finds/`. */
 const FINDS_ON_CARD = 3;
@@ -24,6 +26,8 @@ export type EditionFrontProps = {
     fullEdition: string;
     /** The kicker: "Today" on `/`, "Briefing" on the day's page. */
     kicker: string;
+    /** The day's wire, when it has any: a band under the deck and a mark on each card it moved. */
+    wire?: Omit<WireBandProps, "date">;
 };
 
 /**
@@ -43,8 +47,9 @@ export type EditionFrontProps = {
  * It needs no JavaScript: scroll snapping is the browser's. `DeckReader` adds the seen
  * marks, the meter and the phone row's dots and arrows on top.
  */
-export function EditionFront({ cards, date, finds, fullEdition, headline, kicker, level = "h1" }: EditionFrontProps)
+export function EditionFront({ cards, date, finds, fullEdition, headline, kicker, level = "h1", wire }: EditionFrontProps)
 {
+    const moved = wireTimes(wire?.updates ?? []);
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
     const count = ids.length;
@@ -60,6 +65,7 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                     <time dateTime={date}>{splitBulletinDate(date).heading}</time>
                     <span className={styles.visuallyHidden}>: {headline}</span>
                 </Headline>
+                {wire && <WireNote updates={wire.updates} />}
             </header>
 
             <DeckReader date={date} ids={ids} tally={tally}>
@@ -69,6 +75,7 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                             <p className={styles.kicker}>
                                 <span className={styles.kind}>{CARD_KIND_LABELS[card.kind]}</span>
                                 <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{CARD_STATUS_LABELS[card.status]}</span>
+                                {moved.has(card.story) && <a className={`${styles.chip} ${styles.chipWire}`} href="#wire">{`Updated ${moved.get(card.story)}`}</a>}
                                 <SeenMark />
                             </p>
                             <h3 className={styles.cardHeadline}>
@@ -119,6 +126,8 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                     </li>
                 </ol>
             </DeckReader>
+
+            {wire && <WireBand date={date} names={wire.names} updates={wire.updates} />}
 
             <p className={`${bands.metaLabel} ${styles.fullLink}`}>
                 <Link href={fullEdition}>The full edition ›</Link>

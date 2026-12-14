@@ -7,7 +7,7 @@ import deck from "../../deck.module.css";
 import { CARD_KIND_LABELS, type StoryCard } from "../../deck-data";
 import styles from "../../story.module.css";
 import { listStories, relatedStories, type Thread } from "../../story-list";
-import { dayMonth, storyFacts, storySources, storyState, storyStrip, storyTimeline, type Tick, type TimelineRow, weekday } from "../../story-view";
+import { beatAnchor, dayMonth, editionCount, storyFacts, storySources, storyState, storyStrip, storyTimeline, type Tick, type TimelineRow, weekday } from "../../story-view";
 
 /** Every story is a build-time page; the site is a static export. */
 export async function generateStaticParams()
@@ -44,10 +44,10 @@ function SourcePill({ url }: { url: string })
     return url ? <a className={styles.pill} href={url}>{`${hostOf(url) ?? "Source"} ↗`}</a> : null;
 }
 
-/** A pill back into the edition that recorded a beat. */
-function EditionPill({ date, label }: { date: string; label?: string })
+/** A pill back into the edition that recorded a beat, or to its day's wire when the wire did. */
+function EditionPill({ date, label, time }: { date: string; label?: string; time?: string })
 {
-    return <Link className={`${styles.pill} ${styles.pillQuiet}`} href={`/${date}/`}>{label ?? `${dayMonth(date)} edition ›`}</Link>;
+    return <Link className={`${styles.pill} ${styles.pillQuiet}`} href={time ? `/${date}/#wire` : `/${date}/`}>{label ?? (time ? `${dayMonth(date)} wire, ${time} ›` : `${dayMonth(date)} edition ›`)}</Link>;
 }
 
 /**
@@ -67,7 +67,7 @@ function Strip({ ticks }: { ticks: Tick[] })
         <div className={styles.strip} style={{ maxWidth: `${Math.max(14, ticks.length * 1.375)}rem` }}>
             <div className={styles.ticks}>
                 {ticks.map((tick) => tick.kind === "first" || tick.kind === "move"
-                    ? <a aria-label={`${dayMonth(tick.date)}: ${TICK_LABELS[tick.kind]}`} className={styles.tick} data-kind={tick.kind} href={`#beat-${tick.date}`} key={tick.date} title={`${dayMonth(tick.date)} · ${TICK_LABELS[tick.kind]}`} />
+                    ? <a aria-label={`${dayMonth(tick.date)}: ${TICK_LABELS[tick.kind]}`} className={styles.tick} data-kind={tick.kind} href={`#${tick.anchor ?? `beat-${tick.date}`}`} key={tick.date} title={`${dayMonth(tick.date)} · ${TICK_LABELS[tick.kind]}`} />
                     : <span aria-hidden="true" className={styles.tick} data-kind={tick.kind} key={tick.date} title={`${dayMonth(tick.date)} · ${TICK_LABELS[tick.kind]}`} />)}
             </div>
             <p aria-hidden="true" className={styles.scale}>
@@ -95,15 +95,15 @@ function Row({ hed, row }: { hed: string; row: TimelineRow })
     if (row.kind === "move")
     {
         return (
-            <li className={styles.event} data-kind={row.status === "escalating" ? "moving" : "first"} id={`beat-${row.date}`}>
-                <p className={styles.when}><b>{dayMonth(row.date)}</b><small>{weekday(row.date)}</small></p>
+            <li className={styles.event} data-kind={row.status === "escalating" ? "moving" : "first"} id={beatAnchor(row)}>
+                <p className={styles.when}><b>{dayMonth(row.date)}</b><small>{row.time ? `Wire ${row.time}` : weekday(row.date)}</small></p>
                 <span aria-hidden="true" className={styles.rail}><span className={styles.pip} /></span>
                 <div className={styles.what}>
                     <span className={`${deck.chip} ${row.first ? "" : deck.chipMoving}`}>{row.first ? "First reported" : "New reporting"}</span>
                     {row.line !== hed && <p className={styles.line}>{row.line}</p>}
                     <p className={styles.pills}>
                         <SourcePill url={row.url} />
-                        <EditionPill date={row.date} />
+                        <EditionPill date={row.date} time={row.time} />
                     </p>
                 </div>
             </li>
@@ -187,7 +187,7 @@ function Side({ related, sources, story }: { related: Thread[]; sources: { url: 
                                 <Link className={styles.moreCard} href={`/stories/${other.id}/`}>
                                     <span className={deck.kind}>{kindOf(other)}</span>
                                     <b>{other.card?.headline ?? other.title ?? other.line}</b>
-                                    <span className={styles.moreNote}>{other.beats.length === 1 ? "Reported once" : `${other.beats.length} editions`}</span>
+                                    <span className={styles.moreNote}>{other.beats.length === 1 ? "Reported once" : plural(editionCount(other), "edition", "editions")}</span>
                                 </Link>
                             </li>
                         ))}
@@ -251,38 +251,56 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
     );
 }
 
-/** The way back: to the deck that carded the story, else to the edition that last printed it. */
+/** The way back: to the deck that carded the story, else to the edition that last printed it, else to the wire that did. */
 function Back({ story }: { story: Thread })
 {
     const date = story.card?.date ?? story.last;
+    /* Only the wire's when that day has beats and all are the wire's: before 2026-11-04 a
+       story's last ledger date can have no beat at all, which is still the edition. */
+    const day = story.beats.filter((beat) => beat.date === date);
+    const wire = !story.card && day.length > 0 && day.every((beat) => beat.time);
 
     return (
         <p className={styles.back}>
-            <Link href={`/${date}/`}>{`‹ ${weekday(date)} ${dayMonth(date)} · ${story.card ? "the day's cards" : "the edition"}`}</Link>
+            <Link href={wire ? `/${date}/#wire` : `/${date}/`}>{`‹ ${weekday(date)} ${dayMonth(date)} · ${story.card ? "the day's cards" : wire ? "the day's wire" : "the edition"}`}</Link>
             <Link href="/stories/">All stories</Link>
         </p>
     );
 }
 
-/** A story reported once, the common case: an opened card rather than a one-row timeline. */
+/**
+ * A story reported once, the common case: an opened card rather than a one-row timeline.
+ *
+ * Reported once on the wire, it says so: the edition of that day does not have it, and the
+ * next morning's may.
+ */
 function Once({ hed, story }: { hed: string; story: Thread })
 {
+    const time = story.beats[0]?.time;
+    const where = time ? `on the wire at ${time}, ${weekday(story.first)} ${dayMonth(story.first)}` : `in the ${weekday(story.first)} ${dayMonth(story.first)} edition`;
+
     return (
         <div className={styles.main}>
             <div className={styles.once}>
-                <p className={styles.label}>{`${dayMonth(story.first)} · ${weekday(story.first)}`}</p>
+                <p className={styles.label}>{`${dayMonth(story.first)} · ${time ? `Wire ${time}` : weekday(story.first)}`}</p>
                 {story.line !== hed && <p className={styles.onceLine}>{story.line}</p>}
                 <p className={styles.pills}>
                     <SourcePill url={story.url} />
-                    <EditionPill date={story.first} label={`Read it in the ${dayMonth(story.first)} edition ›`} />
+                    <EditionPill date={story.first} label={time ? `The ${dayMonth(story.first)} wire ›` : `Read it in the ${dayMonth(story.first)} edition ›`} time={time} />
                 </p>
             </div>
             <p className={styles.onceFoot}>
                 <span aria-hidden="true" className={styles.tick} data-kind="first" />
-                <span>{`Reported once, in the ${weekday(story.first)} ${dayMonth(story.first)} edition. If the story moves again, its timeline starts here.`}</span>
+                <span>{`Reported once, ${where}. If the story moves again, its timeline starts here.`}</span>
             </p>
         </div>
     );
+}
+
+/** "1 edition", "3 editions". */
+function plural(count: number, one: string, many: string)
+{
+    return `${count} ${count === 1 ? one : many}`;
 }
 
 /** A thread: the fact row, the strip, where it stands, and how it got there. */
@@ -306,7 +324,7 @@ function ThreadBody({ editions, hed, story, today }: { editions: string[]; hed: 
             <section>
                 <h2 className={styles.sectionHead}>How it got here</h2>
                 <ol className={styles.timeline}>
-                    {storyTimeline(story, editions).map((row) => <Row hed={hed} key={`${row.kind}-${"date" in row ? row.date : row.from}`} row={row} />)}
+                    {storyTimeline(story, editions).map((row) => <Row hed={hed} key={`${row.kind}-${"date" in row ? row.date : row.from}-${"time" in row ? row.time ?? "" : ""}`} row={row} />)}
                 </ol>
             </section>
         </div>

@@ -7,6 +7,8 @@ import { Hero } from "../hero";
 import { listBulletins, listFinds, splitBulletinDate } from "./bulletin-list";
 import { EditionFront } from "./deck";
 import { Stamp } from "./stamp";
+import { dayWire } from "./story-list";
+import { WireBand } from "./wire";
 
 /* How many editions follow the hero: with it, a week. Nothing is hidden by keeping it
    small; `/archive/` has the complete run. */
@@ -33,6 +35,7 @@ export default async function HomePage()
     const finds = latest && latest.cards.length > 0 ? (await listFinds()).filter((find) => find.date === latest.date) : [];
 
     const deck = latest !== undefined && latest.cards.length > 0;
+    const wire = latest && await dayWire(latest.date);
 
     return (
         <>
@@ -64,6 +67,7 @@ export default async function HomePage()
                     fullEdition={latest.route}
                     headline={latest.headline}
                     kicker="Today"
+                    wire={wire}
                 />
             )}
 
@@ -77,6 +81,8 @@ export default async function HomePage()
                     summary={latest.summary}
                 />
             )}
+
+            {latest && !deck && wire && <WireBand date={latest.date} {...wire} />}
 
             <section className={styles.indexSection}>
                 <h2 className={`${primitives.headline} ${styles.columnHead}`}>Bulletins</h2>

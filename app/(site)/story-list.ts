@@ -4,7 +4,9 @@ import path from "node:path";
 import { getPageMap } from "nextra/page-map";
 
 import { STORY_TITLES_FILE, storyThreads, type Thread } from "../../scripts/story-index.mjs";
+import { wireLedgers } from "../../scripts/wire.mjs";
 import { splitBulletinDate } from "./bulletin-list";
+import { listWire, type WireUpdate } from "./wire-source";
 
 export type { Thread };
 
@@ -20,6 +22,9 @@ export const STATUS_LABELS: Record<string, string> = { new: "New", escalating: "
  * through, so what a story page prints is what the published editions say, not a second
  * reading of `bulletins/`. The folding itself is `storyThreads`, shared with the scripts,
  * and so is the backfill of titles for stories that moved before `coverage[].title` existed.
+ *
+ * The day's wire (`wire/`) is folded in after its edition: each item is one more beat on its
+ * story, carrying the time it went out.
  */
 export function listStories(): Promise<Thread[]>
 {
@@ -50,9 +55,34 @@ async function readStories(): Promise<Thread[]>
         }
     }
 
+    for (const [date, updates] of listWire())
+    {
+        ledgers.push(...wireLedgers(date, updates));
+    }
+
     const backfill = JSON.parse(fs.readFileSync(path.join(process.cwd(), STORY_TITLES_FILE), "utf8")) as Record<string, string>;
 
     return storyThreads(ledgers, backfill);
+}
+
+/**
+ * One day's wire as the band prints it, or nothing when the day has none.
+ *
+ * Each story it moves is named by its `title`, else its latest card's headline, else its
+ * ledger line. The title leads here where the card headline leads on a story page, because
+ * the band sits under the deck: the card already printed the day's angle, and the band says
+ * which story moved.
+ */
+export async function dayWire(date: string): Promise<{ names: Map<string, string>; updates: WireUpdate[] } | undefined>
+{
+    const updates = listWire().get(date) ?? [];
+
+    if (updates.length === 0)
+    {
+        return undefined;
+    }
+
+    return { names: new Map((await listStories()).map((story) => [story.id, story.title ?? story.card?.headline ?? story.line])), updates };
 }
 
 /** A date as a story's rails print it: "04 Nov 2026". */
