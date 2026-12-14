@@ -40,8 +40,8 @@ const KINDS = [
 
 const KIND_NOUNS: Record<string, string> = Object.fromEntries(KINDS.map((kind) => [kind.id, kind.noun]));
 
-/** How many subjects show before "More subjects"; the rest are one tap away. */
-const TAGS_SHOWN = 14;
+/** How many subjects show before "All subjects"; the rest are one tap away. */
+const TAGS_SHOWN = 10;
 
 /**
  * `/finds/` as a directory: shelves, kinds, subjects and a search box over every find.
@@ -115,21 +115,33 @@ export function FindsDirectory({ categories, finds }: FindsDirectoryProps)
     return (
         <>
             <div className={styles.controls} hidden={!ready}>
-                <label className={styles.search}>
-                    <span className={styles.visuallyHidden}>Search the finds</span>
-                    <input
-                        className={styles.searchInput}
-                        onChange={(event) => update({ q: event.target.value })}
-                        placeholder="Search titles, subjects, sites"
-                        type="search"
-                        value={filter.q}
-                    />
-                </label>
+                <div className={styles.searchRow}>
+                    <label className={styles.search}>
+                        <span className={styles.visuallyHidden}>Search the finds</span>
+                        <SearchIcon />
+                        <input
+                            className={styles.searchInput}
+                            onChange={(event) => update({ q: event.target.value })}
+                            placeholder="Search titles, subjects, sites"
+                            type="search"
+                            value={filter.q}
+                        />
+                    </label>
+
+                    <div aria-label="Kind" className={styles.kinds} role="group">
+                        <button aria-pressed={!filter.kind} className={styles.kind} onClick={() => update({ kind: undefined })} type="button">All</button>
+                        {KINDS.map((kind) => (
+                            <button aria-pressed={filter.kind === kind.id} className={styles.kind} key={kind.id} onClick={() => toggle("kind", kind.id)} type="button">
+                                {kind.label} <span className={styles.kindCount}>{byKind.get(kind.id) ?? 0}</span>
+                            </button>
+                        ))}
+                    </div>
+                </div>
 
                 <div aria-label="Shelf" className={styles.shelves} role="group">
                     <button aria-pressed={!filter.category} className={styles.shelf} onClick={() => update({ category: undefined })} type="button">
-                        <span className={styles.shelfCount}>{sumOf(byCategory)}</span>
                         <span className={styles.shelfLabel}>Everything</span>
+                        <span className={styles.shelfCount}>{sumOf(byCategory)}</span>
                     </button>
                     {categories.map((category) => (
                         <button
@@ -140,34 +152,23 @@ export function FindsDirectory({ categories, finds }: FindsDirectoryProps)
                             onClick={() => toggle("category", category.id)}
                             type="button"
                         >
-                            <span className={styles.shelfCount}>{byCategory.get(category.id) ?? 0}</span>
                             <span className={styles.shelfLabel}>{category.label}</span>
+                            <span className={styles.shelfCount}>{byCategory.get(category.id) ?? 0}</span>
                         </button>
                     ))}
                 </div>
 
-                <div className={styles.filterRow}>
-                    <div aria-label="Kind" className={styles.kinds} role="group">
-                        <button aria-pressed={!filter.kind} className={styles.kind} onClick={() => update({ kind: undefined })} type="button">All</button>
-                        {KINDS.map((kind) => (
-                            <button aria-pressed={filter.kind === kind.id} className={styles.kind} key={kind.id} onClick={() => toggle("kind", kind.id)} type="button">
-                                {kind.label} <span className={styles.kindCount}>{byKind.get(kind.id) ?? 0}</span>
-                            </button>
-                        ))}
-                    </div>
-
-                    <div aria-label="Subject" className={`${styles.subjects} ${allTags ? styles.subjectsOpen : ""}`} role="group">
-                        {subjects.map(([tag, count]) => (
-                            <button aria-pressed={filter.tag === tag} className={styles.subject} key={tag} onClick={() => toggle("tag", tag)} type="button">
-                                #{tag}{count > 0 && <span className={styles.subjectCount}>{count}</span>}
-                            </button>
-                        ))}
-                        {rest.length > TAGS_SHOWN && (
-                            <button aria-expanded={allTags} className={styles.moreSubjects} onClick={() => setAllTags(!allTags)} type="button">
-                                {allTags ? "Fewer subjects" : `All ${rest.length + (picked ? 1 : 0)} subjects`}
-                            </button>
-                        )}
-                    </div>
+                <div aria-label="Subject" className={`${styles.subjects} ${allTags ? styles.subjectsOpen : ""}`} role="group">
+                    {subjects.map(([tag, count]) => (
+                        <button aria-pressed={filter.tag === tag} className={styles.subject} key={tag} onClick={() => toggle("tag", tag)} type="button">
+                            #{tag}{count > 0 && <span className={styles.subjectCount}>{count}</span>}
+                        </button>
+                    ))}
+                    {rest.length > TAGS_SHOWN && (
+                        <button aria-expanded={allTags} className={styles.moreSubjects} onClick={() => setAllTags(!allTags)} type="button">
+                            {allTags ? "Fewer subjects" : `All ${rest.length + (picked ? 1 : 0)} subjects`}
+                        </button>
+                    )}
                 </div>
 
                 <p aria-live="polite" className={styles.status}>
@@ -220,6 +221,17 @@ export function FindsDirectory({ categories, finds }: FindsDirectoryProps)
                     </section>
                 ))}
         </>
+    );
+}
+
+/** A magnifier drawn in the type's own stroke: `currentColor`, round caps, no fill. */
+function SearchIcon()
+{
+    return (
+        <svg aria-hidden="true" className={styles.searchIcon} fill="none" focusable="false" viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2.25" />
+            <path d="M15.5 15.5 20.5 20.5" stroke="currentColor" strokeLinecap="round" strokeWidth="2.25" />
+        </svg>
     );
 }
 
