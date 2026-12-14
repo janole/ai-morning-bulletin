@@ -66,15 +66,19 @@ around, build the previous commit too and compare against it —
 lay a page out, so it still serves both exports from one origin — but it now launches
 headless Chrome over the DevTools protocol, reads the verdict, and exits 0 on `PASS`,
 1 on `FAIL`, 2 if it could not find a browser (`CHROME_PATH` overrides the search; it
-needs no npm dependency). A full sweep is 80 routes × 4 widths × 2 schemes and takes about
-90 seconds; `--routes=`, `--widths=` and `--schemes=` cut it down, `--jobs=` and
-`--timeout=` tune it. Pass `--serve` to get the old behaviour and drive it yourself.
+needs no npm dependency). A full sweep is every exported route (908 on 2026-12-14, 625 of
+them story pages) × 5 widths × 2 schemes and takes about 8 minutes; `--routes=`,
+`--widths=` and `--schemes=` cut it down, `--jobs=` and `--timeout=` tune it. Each frame
+gets its own browser storage, so the deck's seen marks and row position cannot leak
+between the two sides. Pass `--serve` to get the old behaviour and drive it yourself.
 
 It is a **self-comparison oracle**: run it against a copy of the same export and anything
-other than `PASS 640/640` is a bug in the tool, not in the site. Three flake classes were
-fixed that way and all three are still latent — forced schemes being overwritten by
-next-themes' hydration, snapshots taken while the DOM is still settling, and colours caught
-mid-transition, which serialize as `oklab()` while animating and `lab()` once landed. If
+other than a `PASS` with every case identical is a bug in the tool, not in the site. Four flake classes were
+fixed that way and all four are still latent — forced schemes being overwritten by
+next-themes' hydration, snapshots taken while the DOM is still settling, colours caught
+mid-transition, which serialize as `oklab()` while animating and `lab()` once landed, and
+the phone deck's seen mark, which lands on a 1.2 s timer and reaches the other frame
+through shared storage. If
 the sweep starts reporting diffs it cannot explain, check it against itself before
 believing a word of it.
 
