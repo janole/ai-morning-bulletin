@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkCards, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, checkTitles, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkCards, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, checkTitles, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, knownFindTags, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -1083,6 +1083,49 @@ describe("checkFinds", () =>
     it("warns outside three to six", () =>
     {
         expect(at(check(trio.slice(0, 2)), "warn", "finds")[0]).toMatch(/2 finds/);
+    });
+
+    describe("category and tags", () =>
+    {
+        const filed = trio.map((entry) => ({ ...entry, category: "agents", tags: ["mcp"] }));
+        const on = (finds: object[], date: string, known?: Set<string>) => checkFinds({ finds }, bodyFor(trio), date, [], known);
+
+        it("asks for them from 2026-12-15 and not before", () =>
+        {
+            expect(on(trio, "2026-12-14")).toEqual([]);
+            expect(at(on(trio, "2026-12-15"), "error", "finds").join(" ")).toMatch(/no `category`.*no `tags`/);
+            expect(on(filed, "2026-12-15", new Set(["mcp"]))).toEqual([]);
+        });
+
+        it("refuses an unknown category, too many tags, a malformed tag and a repeated one", () =>
+        {
+            const bad = [
+                { ...filed[0], category: "misc" },
+                { ...filed[1], tags: ["a", "b", "c", "d", "e"] },
+                { ...filed[2], tags: ["Claude Code", "mcp", "mcp"] },
+            ];
+            const errors = at(on(bad, "2026-12-15"), "error", "finds").join(" ");
+
+            expect(errors).toMatch(/category `misc`/);
+            expect(errors).toMatch(/5 tags, over the cap of 4/);
+            expect(errors).toMatch(/tag `Claude Code` is not kebab-case/);
+            expect(errors).toMatch(/lists tag `mcp` twice/);
+        });
+
+        it("warns on a tag no find has used, and only when it knows the vocabulary", () =>
+        {
+            const fresh = [{ ...filed[0], tags: ["mcp", "quantum-vibes"] }, ...filed.slice(1)];
+
+            expect(at(on(fresh, "2026-12-15", new Set(["mcp"])), "warn", "finds")[0]).toMatch(/`quantum-vibes` is new/);
+            expect(on(fresh, "2026-12-15")).toEqual([]);
+        });
+
+        it("knows the backfill's tags and every earlier edition's", () =>
+        {
+            const known = knownFindTags([{ finds: [{ tags: ["rust"] }] }], { whistle: { category: "local", tags: ["speech"] } });
+
+            expect([...known].sort()).toEqual(["rust", "speech"]);
+        });
     });
 });
 

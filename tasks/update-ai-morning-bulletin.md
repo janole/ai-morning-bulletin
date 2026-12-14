@@ -527,6 +527,12 @@ The link is the thing itself — the post, the repo, the tool's site — never a
 line is a recommendation, so say what a reader gets out of it; it is not a `💡` take and
 needs none.
 
+**Filing.** `/finds/` is a directory a reader filters by shelf and by subject, so each find
+also takes a `category` and 1-4 `tags` in frontmatter (see **`finds` — the link list**). The
+end of `pnpm run ledger`'s output lists the categories and every tag already in use. File a
+find where a reader would look for it first; tag what it is about, reusing a listed tag
+wherever one fits, because a tag one find carries filters nothing.
+
 ## Header
 
 The document must start with:
@@ -638,6 +644,8 @@ finds:
     title: Whistle
     line: A 16.9 MB speech-to-text model that runs on a laptop CPU, with the training recipe in the README.
     url: https://github.com/...
+    category: local
+    tags: [speech, training]
 ```
 
 The last entry is the one to copy: `huawei-peerium` got a single 🔁 Still developing
@@ -800,6 +808,15 @@ not how it relates to today's news.
 | `line` | The bullet's sentence: what it is and why it is worth the time. No links, no engagement counts. |
 | `url` | The thing itself, copied verbatim from a tool result, and the same URL the bullet links. Never an HN item. |
 | `release` | **Only on a returning find**: the major version that earned the return, e.g. `"2.0"`. Absent on a first appearance. |
+| `category` | The one shelf it sits on: `agents` (harnesses, memory, orchestration, MCP servers), `local` (models on your own hardware, phone, browser or microcontroller), `inference` (serving engines, kernels, gateways, GPUs), `research` (papers, open weights, benchmarks, experiments), `math` (formal verification, Lean, AI doing mathematics), `security`, `learn` (courses, primers, interactive explainers), `essays` (arguments and practitioners' accounts) or `apps` (things to install and use). |
+| `tags` | 1-4 kebab-case subjects, the cross-filing a category cannot do: `[mcp, rust]`. Reuse the tags `pnpm run ledger` prints; coin one only for a subject none of them names. |
+
+`category` and `tags` are what `/finds/` filters on, and the page's only reader of them.
+There is no separate "why look" field: `line` is that sentence already. `doctor` errors from
+2026-12-15 on a missing or unknown `category`, on missing tags, more than four, a tag that
+is not kebab-case and a repeated tag, and warns on a tag no find has used before. Finds
+published before then are filed in `data/find-facets.json`, written once, because a
+published edition is never edited.
 
 ### `cards` — the deck
 
@@ -851,7 +868,8 @@ words, under three cards, and when a TL;DR bullet links a story that has no card
 ### What the site does with a missing field
 
 The 73 editions written before this contract have no `teaser`, no `topics` and no
-`coverage`, nothing before 2026-10-10 has `finds` — `/finds/` simply starts there — and
+`coverage`, nothing before 2026-10-10 has `finds` — `/finds/` simply starts there — no
+find before 2026-12-15 has a `category` or `tags`, where `/finds/` reads `data/find-facets.json`, and
 nothing before 2026-12-13 has `cards`, where the card surface falls back to the TL;DR, no
 card before 2026-12-15 has an `analysis`, where a story page prints the edition's report
 alone, and
@@ -941,7 +959,8 @@ one.
    - **Every find is new.** `grep` `bulletins/` for each find's URL and `id`. A hit in an
      earlier `finds:` list means pick another, unless this is a major new release (then
      reuse the id and set `release`); a hit anywhere else in an earlier edition is worth
-     reconsidering. And none of them may be in today's 🚀 New apps & services.
+     reconsidering. And none of them may be in today's 🚀 New apps & services. Each has a
+     `category` and tags from the ledger's list unless no listed tag names its subject.
    - **Ledger completeness:** does every id this edition prints — including every 🔁 Still
      developing bullet and every "(carryover)" table row — appear in `coverage`? Those
      entries sit *above* the 8-12, so there is never a reason to drop one. And the reverse:

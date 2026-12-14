@@ -29,6 +29,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 
+import { FIND_CATEGORIES, FIND_CATEGORY_IDS, FIND_FACETS_FILE, FIND_FACETS_SINCE, isFindTag, MAX_FIND_TAGS } from "./find-facets.mjs";
 import { LEDGER_INDEX_SINCE, storyIndex } from "./story-index.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1290,9 +1291,15 @@ function launchNames(text)
  * earlier edition only warns: a repo cited as the source of last week's story was not
  * recommended then, and only an editor can say whether recommending it now is news.
  *
- * `earlier` is the history before this edition, as `readHistory` builds it.
+ * From 2026-12-15 each find is also filed for `/finds/`: one known `category` and one to
+ * four kebab-case `tags`, errors when malformed. A tag that no earlier find and no backfill
+ * entry uses only warns, because a new tag is sometimes right and usually a synonym of one
+ * the directory already filters on.
+ *
+ * `earlier` is the history before this edition, as `readHistory` builds it. `knownTags` is
+ * every tag already in use; without it the new-tag warning is skipped.
  */
-export function checkFinds(meta, body, date, earlier)
+export function checkFinds(meta, body, date, earlier, knownTags)
 {
     const finds = meta.finds;
 
@@ -1410,9 +1417,90 @@ export function checkFinds(meta, body, date, earlier)
         {
             out.push(finding("warn", "finds", `find \`${id}\` was already linked in the ${linked.get(key)} edition — a find should be new to the reader`));
         }
+
+        if (date >= FIND_FACETS_SINCE)
+        {
+            out.push(...checkFindFacets(entry, id, knownTags));
+        }
     }
 
     return out;
+}
+
+/** A find's `category` and `tags`, which `/finds/` files and filters it by. */
+function checkFindFacets(entry, id, knownTags)
+{
+    const out = [];
+
+    if (entry.category === undefined || entry.category === null || entry.category === "")
+    {
+        out.push(finding("error", "finds", `find \`${id}\` has no \`category\` — one of ${FIND_CATEGORIES.map((category) => category.id).join(", ")}`));
+    }
+    else if (!FIND_CATEGORY_IDS.has(entry.category))
+    {
+        out.push(finding("error", "finds", `find \`${id}\` has category \`${entry.category}\` — one of ${FIND_CATEGORIES.map((category) => category.id).join(", ")}`));
+    }
+
+    if (!Array.isArray(entry.tags) || entry.tags.length === 0)
+    {
+        out.push(finding("error", "finds", `find \`${id}\` has no \`tags\` — a list of 1-${MAX_FIND_TAGS}`));
+
+        return out;
+    }
+
+    if (entry.tags.length > MAX_FIND_TAGS)
+    {
+        out.push(finding("error", "finds", `find \`${id}\` has ${entry.tags.length} tags, over the cap of ${MAX_FIND_TAGS}`));
+    }
+
+    const seen = new Set();
+
+    for (const tag of entry.tags)
+    {
+        if (!isFindTag(tag))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` tag \`${tag}\` is not kebab-case`));
+        }
+        else if (seen.has(tag))
+        {
+            out.push(finding("error", "finds", `find \`${id}\` lists tag \`${tag}\` twice`));
+        }
+        else if (knownTags && !knownTags.has(tag))
+        {
+            out.push(finding("warn", "finds", `find \`${id}\` tag \`${tag}\` is new to /finds/ — reuse one in \`pnpm run ledger\`'s find tags if one fits`));
+        }
+
+        seen.add(tag);
+    }
+
+    return out;
+}
+
+/** Every tag a find already carries: the backfill's and each earlier edition's own. */
+export function knownFindTags(earlier, backfill)
+{
+    const tags = new Set();
+
+    for (const entry of Object.values(backfill))
+    {
+        for (const tag of entry?.tags ?? [])
+        {
+            tags.add(tag);
+        }
+    }
+
+    for (const edition of earlier)
+    {
+        for (const find of edition.finds ?? [])
+        {
+            for (const tag of find.tags ?? [])
+            {
+                tags.add(tag);
+            }
+        }
+    }
+
+    return tags;
 }
 
 /* "It's not X, it's Y" and its relatives, which style guides call negative parallelism: deny
@@ -1858,6 +1946,16 @@ export function checkLedgerDrift(coverage, history, date, evidenced = () => fals
     return out;
 }
 
+/** The finds backfill, read once: the vocabulary a new tag is checked against. */
+function readFindFacets()
+{
+    findFacetsBackfill ??= JSON.parse(fs.readFileSync(path.join(ROOT, FIND_FACETS_FILE), "utf8"));
+
+    return findFacetsBackfill;
+}
+
+let findFacetsBackfill;
+
 /** Read every edition's ledger, so an edition can be checked against the ones before it. */
 function readHistory(entries)
 {
@@ -1876,7 +1974,7 @@ function readHistory(entries)
             ids: ledger.map((entry) => entry.id),
             statuses: new Map(ledger.map((entry) => [entry.id, entry.status])),
             urls: new Map(ledger.map((entry) => [entry.id, entry.url])),
-            finds: finds.map((entry) => ({ id: entry.id, url: String(entry.url ?? ""), release: entry.release })),
+            finds: finds.map((entry) => ({ id: entry.id, url: String(entry.url ?? ""), release: entry.release, tags: Array.isArray(entry.tags) ? entry.tags : [] })),
             links: new Set(collectUrls(source).map(urlKey)),
         });
     }
@@ -2004,7 +2102,7 @@ function checkEdition(date, file, history)
         ...checkBody(body, date, true),
         ...checkEngagement(meta, body),
         ...checkArtifactLinks(meta, body),
-        ...checkFinds(meta, body, date, history.filter((entry) => entry.date < date)),
+        ...checkFinds(meta, body, date, history.filter((entry) => entry.date < date), knownFindTags(history.filter((entry) => entry.date < date), readFindFacets())),
         ...checkCards(meta, body, date),
         ...checkTitles(meta.coverage, date),
         ...checkEmDashes(body),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatIndex, formatStory, search, tiers } from "./ledger.mjs";
+import { formatFindFacets, formatIndex, formatStory, search, tiers } from "./ledger.mjs";
 import { storyIndex } from "./story-index.mjs";
 
 const entry = (id: string, status: string, line = `${id} line.`, url = `https://example.com/${id}`) => ({ id, line, status, url });
@@ -115,5 +115,17 @@ describe("search", () =>
         const index = storyIndex([{ coverage: [entry("copilot-retirements", "new")], date: "2026-10-01" }], { "copilot-retirements": "GitHub retires models from Copilot" });
 
         expect(search(index, "retires models").map((story) => story.id)).toEqual(["copilot-retirements"]);
+    });
+});
+
+describe("formatFindFacets", () =>
+{
+    it("lists every category and the tags in use with their counts", () =>
+    {
+        const out = formatFindFacets([["mcp", 3], ["rust", 1]]);
+
+        expect(out).toMatch(/- `agents`: /);
+        expect(out).toMatch(/- `apps`: /);
+        expect(out).toMatch(/Tags: mcp \(3\), rust \(1\)/);
     });
 });

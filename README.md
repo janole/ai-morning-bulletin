@@ -75,7 +75,7 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | --- | --- |
 | `/` | The front page: the latest bulletin (as its deck of story cards when it carries `cards`, from 2026-12-13), then the six editions before it |
 | `/archive/` | Every edition, newest first |
-| `/finds/` | Every edition's 🔗 Finds: posts, repos and tools worth a reader's time, newest first. Read from each edition's `finds` frontmatter, which starts with 2026-10-10 |
+| `/finds/` | Every edition's 🔗 Finds as a directory: posts, repos and tools worth a reader's time, newest first, filtered by shelf (`category`), kind, subject (`tags`) and a search box, with the filter in the query string. Read from each edition's `finds` frontmatter, which starts with 2026-10-10; finds before 2026-12-15 take their shelf and subjects from `data/find-facets.json` |
 | `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, the day's wire when it has one (`wire/<date>.yaml`: "Since this morning", newest update first, and an "Updated" mark on each card it moved), then the written edition, then the previous and next edition. `/` shows the latest day's wire the same way |
 | `/search/` | Full-text search over every edition and article (Pagefind, built after the export) |
 | `/articles/` | The articles front: the newest piece, then the rest with their standfirsts — **unlinked since Plan 011**: no masthead or menu entry and off the front page; see `docs/articles-plan.md` |

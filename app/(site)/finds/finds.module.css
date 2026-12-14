@@ -1,0 +1,661 @@
+/* `/finds/` as a directory (Plan 011): concept A's cards and kicker, made louder than the
+ * edition's deck because this page is browsed, not read top to bottom.
+ *
+ * Phone first. The shelves are a row that scrolls sideways and bleeds to the screen edge,
+ * the cards one column. From 44rem the shelves wrap into a grid of tiles and the cards go two
+ * across, from 64rem three, from 80rem four. A picked shelf, kind or subject is inverted,
+ * ink on paper turned over, which is the deck's lead card and the loudest thing the theme
+ * has. */
+
+.page
+{
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.visuallyHidden
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* -- header --------------------------------------------------------------------------- */
+
+.top
+{
+    padding: clamp(1.25rem, 3.5vw, 2.25rem) 0 clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.heading
+{
+    margin: 0.375rem 0 0.75rem -0.04em;
+    font-family: var(--display);
+    font-size: clamp(2.75rem, 9vw, 6.5rem);
+    font-weight: var(--headline-weight);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.dek
+{
+    max-width: 38rem;
+    margin: 0;
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+}
+
+/* -- controls ------------------------------------------------------------------------- */
+
+.controls
+{
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.controls[hidden]
+{
+    display: none;
+}
+
+.search
+{
+    display: block;
+}
+
+.searchInput
+{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.75rem 0 0.625rem;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--display);
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    appearance: none;
+}
+
+.searchInput::placeholder
+{
+    color: var(--ink-muted);
+    opacity: 1;
+}
+
+.searchInput:focus-visible
+{
+    outline: none;
+    border-bottom-color: var(--accent);
+}
+
+.shelves
+{
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 calc(-1 * var(--page-gutter));
+    padding: 0.125rem var(--page-gutter) 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.shelves::-webkit-scrollbar
+{
+    display: none;
+}
+
+.shelf
+{
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: 7.5rem;
+    padding: 0.75rem 0.875rem 0.6875rem;
+    border: var(--hairline) solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.shelf:hover:not(:disabled)
+{
+    border-color: var(--ink);
+}
+
+.shelf:focus-visible,
+.kind:focus-visible,
+.subject:focus-visible,
+.tag:focus-visible,
+.clear:focus-visible,
+.moreSubjects:focus-visible
+{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.shelf[aria-pressed="true"]
+{
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.shelf:disabled
+{
+    opacity: 0.4;
+    cursor: default;
+}
+
+.shelfCount
+{
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.shelfLabel
+{
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.shelf:not([aria-pressed="true"]) .shelfLabel
+{
+    color: var(--ink-soft);
+}
+
+.filterRow
+{
+    display: grid;
+    gap: 0.75rem;
+}
+
+.kinds
+{
+    display: inline-flex;
+    justify-self: start;
+    border: var(--hairline) solid var(--ink);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.kind
+{
+    padding: 0.4375rem 0.875rem;
+    border: 0;
+    background: var(--paper);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.kind + .kind
+{
+    border-left: var(--hairline) solid var(--ink);
+}
+
+.kind[aria-pressed="true"]
+{
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.kindCount,
+.subjectCount
+{
+    margin-left: 0.25rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+}
+
+.subjects
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.subject,
+.moreSubjects
+{
+    padding: 0.25rem 0.625rem;
+    border: var(--hairline) solid var(--rule);
+    border-radius: 99px;
+    background: var(--paper);
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+}
+
+.subject:hover,
+.moreSubjects:hover
+{
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.subject[aria-pressed="true"]
+{
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+}
+
+.moreSubjects
+{
+    border-style: dashed;
+}
+
+.status
+{
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+}
+
+.clear
+{
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid var(--accent);
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.clear:hover
+{
+    color: var(--accent);
+}
+
+/* -- the list ------------------------------------------------------------------------- */
+
+.month + .month
+{
+    margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.monthHeading
+{
+    display: flex;
+    gap: 0.625rem;
+    align-items: baseline;
+    margin: 0 0 0.875rem;
+    font-family: var(--display);
+    font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.monthCount
+{
+    font-family: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+
+.grid
+{
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card
+{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.125rem;
+    border: var(--hairline) solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+}
+
+.card:has(.open:hover)
+{
+    border-color: var(--ink);
+}
+
+.card:has(.open:focus-visible)
+{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* The newest find, unfiltered: the deck's lead, ink and paper turned over. Every grey is
+   restated against the lead's own ground, as the deck does, because the muted tokens are
+   drawn for ink on paper. */
+.lead
+{
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.lead .title
+{
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    line-height: 1.02;
+}
+
+.lead .line
+{
+    max-width: 34rem;
+    font-size: 1.0625rem;
+}
+
+.lead .line,
+.lead .foot,
+.lead .chip,
+.lead .tag
+{
+    color: color-mix(in srgb, var(--paper) 74%, transparent);
+}
+
+.lead .foot
+{
+    border-color: color-mix(in srgb, var(--paper) 25%, transparent);
+}
+
+.lead .edition
+{
+    color: var(--paper);
+}
+
+.lead button.tag:hover,
+.lead .edition:hover
+{
+    color: var(--accent);
+}
+
+.kicker
+{
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.category
+{
+    color: var(--accent);
+}
+
+.chip
+{
+    padding: 0.0625rem 0.375rem;
+    border: var(--hairline) solid currentColor;
+    border-radius: 99px;
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+}
+
+.title
+{
+    margin: 0.625rem 0 0.5rem;
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.open
+{
+    color: inherit;
+    text-decoration: none;
+}
+
+/* The stretched link, as on the deck: the title's anchor covers the card, so the whole card
+   opens the find. The tags and the edition link sit above it. */
+.open::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.open:focus-visible
+{
+    outline: none;
+}
+
+.line
+{
+    margin: 0 0 0.875rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+}
+
+.tags
+{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.875rem;
+    margin: -0.75rem 0 0.125rem;
+}
+
+/* A tag and the edition link sit on top of a card that opens another site, so a near miss
+   leaves the page: each gets a finger's height of target, padded rather than drawn. */
+.tag
+{
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+button.tag
+{
+    cursor: pointer;
+}
+
+button.tag:hover,
+.tag[aria-pressed="true"]
+{
+    color: var(--accent);
+}
+
+.foot
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+}
+
+.host
+{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.edition
+{
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-block-size: 2.75rem;
+    margin: -0.75rem 0 -0.875rem;
+    padding-left: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.edition:hover
+{
+    color: var(--accent);
+}
+
+.empty
+{
+    padding: 2.5rem 0;
+    border-top: var(--hairline) solid var(--rule);
+}
+
+.emptyHeadline
+{
+    margin: 0 0 0.75rem;
+    font-family: var(--display);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+}
+
+/* On a phone the subjects are one sideways row, like the shelves: wrapped, fourteen of them
+   pushed the first find below the second screen. */
+@media (max-width: 44rem)
+{
+    .subjects
+    {
+        flex-wrap: nowrap;
+        margin: 0 calc(-1 * var(--page-gutter));
+        padding: 0 var(--page-gutter);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .subjects::-webkit-scrollbar
+    {
+        display: none;
+    }
+
+    .subject,
+    .moreSubjects
+    {
+        flex: none;
+    }
+
+    /* Opened, every subject is one wrapping picker; scrolled sideways, eighty of them hid
+       most of themselves. */
+    .subjectsOpen
+    {
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+}
+
+@media (min-width: 44rem)
+{
+    .shelves
+    {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .shelf
+    {
+        min-width: 0;
+    }
+
+    .shelfLabel
+    {
+        white-space: normal;
+    }
+
+    .grid
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.875rem;
+    }
+
+    .lead
+    {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 64rem)
+{
+    .filterRow
+    {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .grid
+    {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 80rem)
+{
+    .shelves
+    {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+
+    .grid
+    {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
