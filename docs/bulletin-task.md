@@ -113,6 +113,28 @@ long page. Three decisions in it are worth keeping:
 The TL;DR stays in the body for now. When the card surface replaces the page, whether the
 TL;DR is then generated from `cards` or dropped is that surface's decision, not this one's.
 
+## A story's depth
+
+A card opens a story page, and from 2026-12-14 that page carries what the edition wrote about
+the story, in two layers from two sources:
+
+- **The report is found, not written.** The body is not tagged by story, but it cites its
+  sources inline, and a `coverage` entry names the one link that identifies its story. So
+  `scripts/story-passages.mjs` takes every passage that cites it: a `###` subsection whole,
+  or a bullet or paragraph with the insider take that follows it, outside the TL;DR, 🔁, the
+  finds and What to watch. Measured over the 361 beats editions reported from 2026-11-04 to
+  2026-12-14, 339 find a passage, at a median of 181 words. It works back over the whole
+  archive, and it asks nothing of the run.
+- **The analysis is written, because it cannot be found.** The strategic read and the Big
+  Picture synthesis cite no link, so no story ever finds them, and they are where the
+  edition says what a story means. From 2026-12-15 each card carries an `analysis` of 60 to
+  120 words: that argument, per story. Its one consumer is the story page, which prints it
+  above the report. It must not retell the report, which sits right under it on the page;
+  that is **Say it once** across two layers of one page rather than four of one edition.
+
+The operator chose both over either alone: extraction alone would have left the analysis
+out, and tagging alone would have given depth only to editions from 2026-12-15 on.
+
 ## A story's name
 
 From 2026-12-14 every `coverage` entry the edition moves carries a `title`: the story's

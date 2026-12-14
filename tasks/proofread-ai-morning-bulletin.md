@@ -131,6 +131,14 @@ The teaser, the `cards`, TL;DR, 🔮 and 🏛️ are written first and compresse
 they are where a punchy line outruns the facts. Test every *"X, not Y"* and every
 *"the only…"* against the section that holds the detail.
 
+From 2026-12-15 each card also carries an `analysis`, the longest summary layer and the one
+furthest from a source: it argues what a story means, on a page where the story's own
+section and insider take are printed right under it. Check that it keeps the section's
+hedges, and that it argues rather than retells. One that retells the section or its take
+says the same thing twice on the story page; cut it back to the argument the section does
+not make. Correct an `analysis` like any other prose; never delete one, since `doctor`
+fails a card without it.
+
 *2026-09-23:* the TL;DR said the frontier "got cheaper, not smarter" while the body reported
 Opus 5.5 performing at Fable 5.1's level and GPT-6 improving on GPT-5.6.
 

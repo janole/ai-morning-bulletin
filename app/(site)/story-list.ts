@@ -4,11 +4,12 @@ import path from "node:path";
 import { getPageMap } from "nextra/page-map";
 
 import { STORY_TITLES_FILE, storyThreads, type Thread } from "../../scripts/story-index.mjs";
+import { editionPassages, type Passage } from "../../scripts/story-passages.mjs";
 import { wireLedgers } from "../../scripts/wire.mjs";
 import { splitBulletinDate } from "./bulletin-list";
 import { listWire, type WireUpdate } from "./wire-source";
 
-export type { Thread };
+export type { Passage, Thread };
 
 const DATE_ROUTE = /^\/(\d{4}-\d{2}-\d{2})$/;
 
@@ -122,4 +123,66 @@ export function relatedStories(story: Thread, all: Thread[]): Thread[]
     const carded = others.filter((other) => other.card?.date === date);
 
     return [...carded, ...others.filter((other) => other.card?.date !== date)].slice(0, RELATED_COUNT);
+}
+
+/** One edition's report of a story: the beat it moved on, and the passages that cite its link. */
+export type Report = { date: string; passages: Passage[] };
+
+/**
+ * What each edition that moved a story wrote about it, oldest first.
+ *
+ * Read from the edition's source in `bulletins/` rather than the compiled page, which is the
+ * same text escaped for MDX: `pnpm run import` reproduces `content/` from it byte for byte.
+ * A carried beat has no report, because a 🔁 line is a reminder rather than reporting, and
+ * neither has a wire beat, which is one line by design. An edition that never cites the
+ * story's link in its body (it sat only in the TL;DR) has none either.
+ */
+export async function storyReports(story: Thread): Promise<Report[]>
+{
+    reports ??= readReports();
+
+    const found = await reports;
+
+    return story.beats.flatMap((beat) =>
+    {
+        const passages = isReported(beat) ? found.get(beat.date)?.get(beat.url) ?? [] : [];
+
+        return passages.length > 0 ? [{ date: beat.date, passages }] : [];
+    });
+}
+
+let reports: Promise<Map<string, Map<string, Passage[]>>> | undefined;
+
+/** Whether a beat is one an edition reported, rather than carried or put out on the wire. */
+function isReported(beat: Thread["beats"][number])
+{
+    return beat.status !== "carryover" && !beat.time && beat.url !== "";
+}
+
+/** Every edition's passages for every story it reported, keyed by date and then by link: one parse per edition per build. */
+async function readReports()
+{
+    const urls = new Map<string, string[]>();
+
+    for (const story of await listStories())
+    {
+        for (const beat of story.beats.filter(isReported))
+        {
+            urls.set(beat.date, [...urls.get(beat.date) ?? [], beat.url]);
+        }
+    }
+
+    const out = new Map<string, Map<string, Passage[]>>();
+
+    for (const [date, wanted] of urls)
+    {
+        const file = path.join(process.cwd(), "bulletins", `ai-morning-bulletin-${date}.md`);
+
+        if (fs.existsSync(file))
+        {
+            out.set(date, editionPassages(fs.readFileSync(file, "utf8"), wanted));
+        }
+    }
+
+    return out;
 }

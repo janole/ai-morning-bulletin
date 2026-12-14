@@ -361,7 +361,9 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   `/models/` and `/models/<id>/`, which is unlinked for now: nothing points at it. Story
   threads live at `/stories/` and `/stories/<id>/`: one page per `coverage` id, its timeline
   folded by `storyThreads` in `scripts/story-index.mjs`, reached from the story cards and from
-  nowhere else yet. Its layout owns the colophon and renders the shared masthead; every page
+  nowhere else yet. A story page also prints what the editions wrote about it: the card's
+  `analysis`, and the passages of each edition's body in `bulletins/` that cite the story's
+  link, found by `scripts/story-passages.mjs` (`docs/bulletin-task.md`, **A story's depth**). Its layout owns the colophon and renders the shared masthead; every page
   in the group wants the same ones.
 - `app/(site)/[date]/` — one edition at `/YYYY-MM-DD/`, since Plan 011's `new-shell` outside
   the Nextra docs theme (no sidebar, TOC or theme switch; the scheme follows the system, as

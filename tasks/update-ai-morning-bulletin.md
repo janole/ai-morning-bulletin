@@ -622,6 +622,8 @@ cards:
     kind: launch
     headline: Anthropic folds Cowork into Claude with Docs, Slides and Design
     why: Claude now competes for the hours a professional spends in Microsoft 365.
+    analysis: >-
+      <60–120 words: what the edition makes of this story, the strategic read's argument for it>
   - story: openai-astra-law
     kind: launch
     headline: OpenAI opens a legal vertical with its own US case-law index
@@ -818,6 +820,7 @@ the field's only reader, and a page that never prints a card shows no hole.
 | `kind` | One of `launch` (a model, product or feature shipped), `coding` (coding tools and agents), `research` (a paper, benchmark or measured finding), `policy` (law, regulation, a government act), `business` (money, deals, people, lawsuits) or `security` (an incident, a vulnerability, a misuse). The card's kicker. Pick the one a reader would file it under, not every one that applies. |
 | `headline` | What happened, as a headline: the actor and the act, present tense, sentence case. **≤ 75 characters, hard cap 90:** a phone card sets it at three lines. |
 | `why` | **Why it matters**: what it changes, for whom, or what it starts. The one line of the strategic read this story earns. **≤ 20 words, hard cap 25.** |
+| `analysis` | **What it means**, for the story's own page: the edition's reading of this story, the argument the 🔮 strategic read and 🏛️ synthesis make about it. **60–120 words, hard cap 150**, one paragraph of plain prose. |
 
 `headline` and `why` are two layers with two jobs, and **Say it once** holds between them:
 a `why` that restates the headline with a number added is the TL;DR again. Neither carries
@@ -825,16 +828,33 @@ a link, a source name in brackets or an engagement count; the link is the story'
 claims, held to the same hedges as the section the story sits in: a `why` built on
 "reportedly" keeps the "reportedly".
 
+**`analysis` is the one layer the story page cannot find for itself.** A card opens
+`/stories/<id>/`, which already prints the edition's own report of the story: every passage
+of the body that cites the story's `coverage` URL, which is its section, its Big Picture
+bullet or its 📰 item, each with the insider take under it. The strategic read and the Big
+Picture synthesis cite no link, so the page never finds them, and on 2026-12-14 that left
+the lead story with about 50 of the edition's 400 words on it. So `analysis` says what the
+edition thinks the story means: where it leads, what it connects to in the archive, what
+would change the picture. It does **not** retell the facts or the insider take, which sit
+right under it on the page; an `analysis` that does is the section twice. It is prose, not a
+second `why`: under 60 words it is a `why` with padding. It holds to the hedges of the
+section it draws on, carries no link, no source name in brackets, no bold, and no
+engagement count, and it is written for one card at a time, so it names its subject rather
+than saying "the story". The 🔮 strategic read stays in the body as it is.
+
 `doctor` errors from 2026-12-13 on a missing `cards`, a seventh card, an unknown `kind`, a
 `story` that is not in this edition's `coverage` or is a `carryover`, a duplicate story, a
-link, and a `headline` or `why` over its cap. It warns over the budgets, under three cards,
-and when a TL;DR bullet links a story that has no card.
+link, and a `headline` or `why` over its cap; from 2026-12-15 on a card with no `analysis`,
+or one over 150 words or carrying a link. It warns over the budgets, an `analysis` under 60
+words, under three cards, and when a TL;DR bullet links a story that has no card.
 
 ### What the site does with a missing field
 
 The 73 editions written before this contract have no `teaser`, no `topics` and no
 `coverage`, nothing before 2026-10-10 has `finds` — `/finds/` simply starts there — and
-nothing before 2026-12-13 has `cards`, where the card surface falls back to the TL;DR, and
+nothing before 2026-12-13 has `cards`, where the card surface falls back to the TL;DR, no
+card before 2026-12-15 has an `analysis`, where a story page prints the edition's report
+alone, and
 no `coverage` entry before 2026-12-14 has a `title`, where a story page falls back to the
 backfill in `data/story-titles.json` and then to the ledger `line`. The site degrades rather than breaking: it falls back to `description` where a
 `teaser` is missing, and to `tags` minus the four base tags where `topics` is missing. Those
@@ -916,7 +936,8 @@ one.
    - **Every card against its story.** Does each `headline` describe what the section
      says happened, and does each `why` say what it changes rather than repeat the
      headline with a figure? A `why` is the most compressed claim in the edition and the
-     likeliest to drop a qualifier.
+     likeliest to drop a qualifier. Does each `analysis` argue what the story means rather
+     than retell its section or its insider take, and does it keep their hedges?
    - **Every find is new.** `grep` `bulletins/` for each find's URL and `id`. A hit in an
      earlier `finds:` list means pick another, unless this is a major new release (then
      reuse the id and set `release`); a hit anywhere else in an earlier edition is worth

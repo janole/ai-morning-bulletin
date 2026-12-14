@@ -67,6 +67,13 @@ const CARD_KINDS = ["launch", "coding", "research", "policy", "business", "secur
 const CARD_KEYS = ["story", "kind", "headline", "why"];
 const CARDS_BUDGET = { min: 3, max: 6, headline: 75, headlineCap: 90, why: 20, whyCap: 25 };
 
+/* A card's `analysis`: what the edition makes of the story, for its story page. The page finds
+   the story's own section by its link, but never the strategic read or the Big Picture
+   synthesis, which cite none; this is that layer, per story. 60 to 120 words is a paragraph a
+   phone shows without scrolling past it; 150 is the cap. */
+const ANALYSIS_SINCE = "2026-12-15";
+const ANALYSIS_BUDGET = { min: 60, words: 120, wordsCap: 150 };
+
 /* Story titles: a short stable name per story, for the story pages' headline, `/stories/` and
    the story index, where a story with no card had only its 20-45-word ledger line. 60 is the
    budget, which a story-page hed sets in two lines on a phone; 80 is the cap. Required on what
@@ -810,6 +817,7 @@ export function printedIds(coverage, body)
  * Before `CARDS_SINCE` the field did not exist, so its absence is the archive's age. The
  * TL;DR cross-check is a warning: the cards are the TL;DR's stories plus at most one, so a
  * bullet whose story has no card is usually a card forgotten, but the deck is the editor's.
+ * From `ANALYSIS_SINCE` each card also carries an `analysis`.
  */
 export function checkCards(meta, body, date)
 {
@@ -881,7 +889,12 @@ export function checkCards(meta, body, date)
             seen.add(card.story);
         }
 
-        for (const key of ["headline", "why"])
+        if (date >= ANALYSIS_SINCE && !card?.analysis)
+        {
+            out.push(finding("error", "cards", `${where} is missing \`analysis\` — the card's story page prints it, from ${ANALYSIS_SINCE}`));
+        }
+
+        for (const key of ["headline", "why", "analysis"])
         {
             if (typeof card?.[key] === "string" && /\[[^\]]*\]\(|https?:\/\//.test(card[key]))
             {
@@ -909,6 +922,21 @@ export function checkCards(meta, body, date)
         else if (why > CARDS_BUDGET.why)
         {
             out.push(finding("warn", "cards", `${where}: why runs ${why} words, over the ${CARDS_BUDGET.why} budget`));
+        }
+
+        const analysis = typeof card?.analysis === "string" ? bulletWords(card.analysis) : 0;
+
+        if (analysis > ANALYSIS_BUDGET.wordsCap)
+        {
+            out.push(finding("error", "cards", `${where}: analysis runs ${analysis} words, over the hard cap of ${ANALYSIS_BUDGET.wordsCap}`));
+        }
+        else if (analysis > ANALYSIS_BUDGET.words)
+        {
+            out.push(finding("warn", "cards", `${where}: analysis runs ${analysis} words, over the ${ANALYSIS_BUDGET.words} budget`));
+        }
+        else if (analysis > 0 && analysis < ANALYSIS_BUDGET.min)
+        {
+            out.push(finding("warn", "cards", `${where}: analysis runs ${analysis} words, under the ${ANALYSIS_BUDGET.min} that make it more than a second why`));
         }
     }
 
@@ -1161,7 +1189,7 @@ export function checkEngagement(meta, body)
         ["teaser", meta.teaser],
         ["description", meta.description],
         ...(Array.isArray(meta.coverage) ? meta.coverage : []).flatMap((entry) => [[`coverage \`${entry?.id}\``, entry?.line], [`coverage \`${entry?.id}\` title`, entry?.title]]),
-        ...(Array.isArray(meta.cards) ? meta.cards : []).flatMap((card) => [[`card \`${card?.story}\``, card?.headline], [`card \`${card?.story}\``, card?.why]]),
+        ...(Array.isArray(meta.cards) ? meta.cards : []).flatMap((card) => [[`card \`${card?.story}\``, card?.headline], [`card \`${card?.story}\``, card?.why], [`card \`${card?.story}\` analysis`, card?.analysis]]),
     ];
 
     for (const [field, text] of fields)
