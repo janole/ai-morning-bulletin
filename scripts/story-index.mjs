@@ -44,7 +44,7 @@ export const LEDGER_INDEX_SINCE = "2026-11-04";
  * erasing it. Stories that moved before titles existed take theirs from `backfill`
  * (`data/story-titles.json`), which a title in any edition overrides.
  *
- * @param {{ date: string, coverage: unknown }[]} ledgers in any order
+ * @param {{ date: string, time?: string, coverage: unknown }[]} ledgers in any order
  * @param {Record<string, string>} [backfill] titles for stories recorded before the field existed
  * @returns {Map<string, Story>}
  */
@@ -52,7 +52,7 @@ export function storyIndex(ledgers, backfill = {})
 {
     const index = new Map();
 
-    for (const { coverage, date } of [...ledgers].sort((a, b) => a.date.localeCompare(b.date)))
+    for (const { coverage, date } of chronological(ledgers))
     {
         for (const entry of Array.isArray(coverage) ? coverage : [])
         {
@@ -99,6 +99,7 @@ export function storyIndex(ledgers, backfill = {})
  * @property {string} status `new`, `escalating` or `carryover`
  * @property {string} line its ledger line in that edition
  * @property {string} url its ledger URL in that edition
+ * @property {string} [time] `HH:MM` when it came from the day's wire rather than its edition
  */
 
 /**
@@ -138,7 +139,10 @@ export function storyIndex(ledgers, backfill = {})
  * where `title` is the story's stable name and the ledger's `line` a sentence of fact, and
  * its `why` is what the story page sets under the headline. Editions before cards have none.
  *
- * @param {{ date: string, coverage: unknown, cards?: unknown }[]} ledgers in any order
+ * A wire update (`scripts/wire.mjs`) is one more ledger with a `time`: it follows its day's
+ * edition, and its items become beats like any other, marked with that time.
+ *
+ * @param {{ date: string, time?: string, coverage: unknown, cards?: unknown }[]} ledgers in any order
  * @param {Record<string, string>} [backfill] passed to `storyIndex`
  * @returns {Thread[]} newest movement first, then by id
  */
@@ -149,7 +153,7 @@ export function storyThreads(ledgers, backfill = {})
     /** @type {Map<string, StoryCardRecord>} */
     const latestCards = new Map();
 
-    for (const { cards, coverage, date } of [...ledgers].sort((a, b) => a.date.localeCompare(b.date)))
+    for (const { cards, coverage, date, time } of chronological(ledgers))
     {
         for (const entry of Array.isArray(coverage) ? coverage : [])
         {
@@ -166,7 +170,7 @@ export function storyThreads(ledgers, backfill = {})
                 continue;
             }
 
-            seen.push({ date, status, line: String(entry.line ?? ""), url: String(entry.url ?? "") });
+            seen.push({ date, status, line: String(entry.line ?? ""), url: String(entry.url ?? ""), ...time ? { time } : {} });
             beats.set(entry.id, seen);
         }
 
@@ -190,4 +194,10 @@ export function storyThreads(ledgers, backfill = {})
     }
 
     return threads.sort((a, b) => b.moved.localeCompare(a.moved) || b.last.localeCompare(a.last) || a.id.localeCompare(b.id));
+}
+
+/** Ledgers oldest first; within a day the edition (no `time`) before its wire updates, by time. */
+function chronological(ledgers)
+{
+    return [...ledgers].sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""));
 }

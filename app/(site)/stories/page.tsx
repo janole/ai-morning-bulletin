@@ -6,6 +6,7 @@ import bands from "../../../theme/swiss/bands.module.css";
 import primitives from "../../../theme/swiss/primitives.module.css";
 import styles from "../../furniture.module.css";
 import { lastMove, listStories, shortDate, STATUS_LABELS, type Thread } from "../story-list";
+import { editionCount } from "../story-view";
 
 /* Bare, for the reason the archive's is: the layout's template adds the site name. */
 export const metadata: Metadata = {
@@ -16,10 +17,10 @@ export const metadata: Metadata = {
 /** One story as a listing row: how and when it last moved in the rail, what it is beside it. */
 function StoryRow({ story }: { story: Thread })
 {
-    const editions = story.beats.length;
+    const editions = editionCount(story);
     const move = lastMove(story);
     const named = story.card?.headline ?? story.title;
-    const span = [`${editions} editions`, `since ${shortDate(story.first)}`, ...story.last === story.moved ? [] : [`last ${shortDate(story.last)}`]];
+    const span = [`${editions} ${editions === 1 ? "edition" : "editions"}`, `since ${shortDate(story.first)}`, ...story.last === story.moved ? [] : [`last ${shortDate(story.last)}`]];
 
     return (
         <li>
@@ -31,7 +32,7 @@ function StoryRow({ story }: { story: Thread })
                 <span>
                     {named && <span className={`${styles.indexHeadline} ${styles.storyHeadline}`}>{named}</span>}
                     <span className={named ? styles.storyLine : styles.storyLead}>{story.line}</span>
-                    {editions > 1 && <span className={`${bands.metaLabel} ${styles.storySpan}`}>{span.join(" · ")}</span>}
+                    {story.beats.length > 1 && <span className={`${bands.metaLabel} ${styles.storySpan}`}>{span.join(" · ")}</span>}
                 </span>
             </Link>
         </li>

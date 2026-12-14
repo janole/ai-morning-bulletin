@@ -20,6 +20,7 @@ pnpm run doctor  # check the newest edition (--only= / --since= / --all)
 pnpm run ledger -- --before=<date>  # the story index the bulletin run classifies against (--search= / --id=)
 pnpm run doctor:articles  # check every article (--only=<slug>)
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
+pnpm run doctor:wire  # check the newest intraday wire file in wire/ (--only=<date> / --all)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
 pnpm run snapshot:models  # refresh data/snapshots/ from OpenRouter + models.dev
 pnpm run snapshot:benchmarks  # refresh data/snapshots/terminal-bench.json
@@ -75,7 +76,7 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | `/` | The front page: the latest bulletin (as its deck of story cards when it carries `cards`, from 2026-12-13), then the six editions before it |
 | `/archive/` | Every edition, newest first |
 | `/finds/` | Every edition's 🔗 Finds: posts, repos and tools worth a reader's time, newest first. Read from each edition's `finds` frontmatter, which starts with 2026-10-10 |
-| `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, then the written edition, then the previous and next edition |
+| `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, the day's wire when it has one (`wire/<date>.yaml`: "Since this morning", newest update first, and an "Updated" mark on each card it moved), then the written edition, then the previous and next edition. `/` shows the latest day's wire the same way |
 | `/search/` | Full-text search over every edition and article (Pagefind, built after the export) |
 | `/articles/` | The articles front: the newest piece, then the rest with their standfirsts — **unlinked since Plan 011**: no masthead or menu entry and off the front page; see `docs/articles-plan.md` |
 | `/articles/<slug>` | One article |
@@ -157,6 +158,15 @@ the pipeline stops with `fix` and the agent corrects the draft, logging every fi
 `reviews/publish/<date>.md`; any later failure stops with `human` and leaves the day local.
 The script is the only thing that commits or pushes; the agent's allowlist has neither.
 `pnpm run bulletin:pipeline -- --status` names the next step without running it.
+
+`pnpm run wire:pipeline` (`scripts/publish-wire.mjs`) is the intraday wire, at most two short
+updates a day to an edition that is already published. One call is one update: it runs
+`tasks/update-ai-wire.md` once, which writes up to three one-line items to `wire/<date>.yaml`
+or nothing; then `doctor:wire` and the build; then it commits that one file, pushes it and
+watches the deploy. There is no fix step and no proofread. A draft that fails a check is
+copied to `.sessions/wire-rejected/` and the file goes back to its committed state, because
+an afternoon without an update loses nothing. `docs/bulletin-task.md` (**The wire**) has the
+contract and what it trades away.
 
 Articles have the same two-step shape, run by hand rather than every morning:
 

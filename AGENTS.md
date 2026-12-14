@@ -87,7 +87,8 @@ there so each change lands as one squash commit with a description, which is wha
 reading after the fact possible. The vault's Dispatch template for this project
 (`projects/ai-bulletin/prompts/dispatch.md`) carries out the steps. Never push a work item
 to `main` directly and never force-push. The one exception is the bulletin pipeline below,
-which commits and pushes editions to `main` itself.
+which commits and pushes editions to `main` itself, and so does its intraday sibling, the
+wire pipeline.
 
 **Keep out of the main checkout.** The morning pipeline runs in it and works out from git
 state where it left off, so a branch switch, a pull or a stray file there can derail a run.
@@ -117,6 +118,15 @@ relaxed to get a push through. The human read happens afterwards, on the commits
 `git show HEAD` is exactly what the proofread changed, and a correction lands as a `fix:`
 commit. A `human` stop leaves the day's work local, and the pipeline refuses to go on until
 a person has dealt with it.
+
+**`pnpm run wire:pipeline` is the same act for the intraday wire,** and runs with no agent
+in front of it. One call writes one update (`tasks/update-ai-wire.md`), checks it with
+`doctor:wire` and the build, and commits, pushes and deploys `wire/<date>.yaml` alone. It
+runs only on a day whose edition is already on `origin/main`, with a clean tree and nothing
+unpushed. A draft that fails is set aside to `.sessions/wire-rejected/` and the file is
+restored, so a failed update never blocks the next morning. `wire/` is one of the morning
+pipeline's guarded directories, so a wire run that died mid-write does stop it: that file is
+for a human. The schedule that calls it lives in the vault, like the morning's.
 
 **A `publisher` session can never evidence a URL.** `doctor` checks an edition's links
 against every transcript that touched it, and a publisher session touches it while relaying
@@ -389,6 +399,14 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
 - `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
+- `wire/<date>.yaml` — the day's intraday wire: at most two updates of at most three
+  one-line items, appended after the edition is published. Read as it sits, like
+  `articles/`. `scripts/wire.mjs` is its format and the site's reader, `scripts/doctor-wire.mjs`
+  (`pnpm run doctor:wire`) its checks, `scripts/publish-wire.mjs` (`pnpm run wire:pipeline`)
+  its pipeline, `tasks/update-ai-wire.md` its writer, and `app/(site)/wire.tsx` the band under
+  the deck. **It is not in the story index:** each item is a beat on its story's thread on the
+  site, and `pnpm run ledger` prints the latest day's wire after the index so that the next
+  morning reuses its ids. `docs/bulletin-task.md` (**The wire**) says why.
 - `scripts/ledger.mjs` — `pnpm run ledger -- --before=<date>`: prints the story index, every
   `coverage` id the archive has recorded folded into one entry per story, which the bulletin
   run classifies against. `scripts/story-index.mjs` is its pure half, shared with `doctor`.

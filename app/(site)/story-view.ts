@@ -34,6 +34,8 @@ export function storyState(story: Thread, today: string): { label: string; tone:
 /** One tick of a story's strip: one edition, and what the story did in it. */
 export type Tick = {
     date: string;
+    /** The row a `first` or `move` tick jumps to, as `beatAnchor` names it. */
+    anchor?: string;
     /**
      * `first` and `move` are the beats a reader can jump to; `absent` is an edition that did not
      * print the story; `unrecorded` is one from before 2026-11-04, whose ledger cannot say.
@@ -51,13 +53,14 @@ export type Tick = {
  */
 export function storyStrip(story: Thread, editions: string[]): Tick[]
 {
-    const beats = new Map(story.beats.map((beat) => [beat.date, beat]));
-
     return editions
         .filter((date) => date >= story.first)
         .map((date) =>
         {
-            const beat = beats.get(date);
+            /* A day can hold its edition's beat and the wire's after it; the tick is the day's
+               first move, or its carry when nothing moved. */
+            const day = story.beats.filter((beat) => beat.date === date);
+            const beat = day.find((entry) => entry.status !== "carryover") ?? day[0];
 
             if (!beat)
             {
@@ -66,11 +69,23 @@ export function storyStrip(story: Thread, editions: string[]): Tick[]
 
             if (date === story.first)
             {
-                return { date, kind: "first" };
+                return { date, kind: "first", anchor: beatAnchor(story.beats[0] ?? beat) };
             }
 
-            return { date, kind: beat.status === "carryover" ? "carried" : "move" };
+            return beat.status === "carryover" ? { date, kind: "carried" } : { date, kind: "move", anchor: beatAnchor(beat) };
         });
+}
+
+/** The id of a beat's timeline row: its date, and for a wire beat its time too. */
+export function beatAnchor(beat: Beat)
+{
+    return `beat-${beat.date}${beat.time ? `-${beat.time.replace(":", "")}` : ""}`;
+}
+
+/** How many editions printed a story; the wire's beats share their edition's day. */
+export function editionCount(story: Thread)
+{
+    return new Set(story.beats.map((beat) => beat.date)).size;
 }
 
 /** A row of the story page's timeline, "How it got here". */
@@ -163,7 +178,7 @@ function pushRange(rows: TimelineRow[], kind: "absent" | "unrecorded" | "quiet",
 export function storyFacts(story: Thread, today: string)
 {
     return {
-        editions: story.beats.length,
+        editions: editionCount(story),
         moves: story.beats.filter((beat) => beat.status !== "carryover").length,
         spanDays: daysBetween(story.first, story.last) + 1,
         sinceMove: daysBetween(story.moved, today),

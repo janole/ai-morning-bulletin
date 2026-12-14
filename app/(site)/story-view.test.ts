@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Thread } from "../../scripts/story-index.mjs";
-import { storyFacts, storySources, storyState, storyStrip, storyTimeline } from "./story-view";
+import { beatAnchor, editionCount, storyFacts, storySources, storyState, storyStrip, storyTimeline } from "./story-view";
 
 const beat = (date: string, status: string, line = "Same line.", url = `https://example.com/${date}`) => ({ date, line, status, url });
 
@@ -75,5 +75,25 @@ describe("storyFacts and storySources", () =>
 
         expect(storyFacts(story, "2026-11-26")).toEqual({ editions: 3, moves: 2, sinceMove: 3, spanDays: 4 });
         expect(storySources(story)).toEqual([{ date: "2026-11-20", url: "https://a.example" }, { date: "2026-11-23", url: "https://b.example" }]);
+    });
+});
+
+describe("wire beats", () =>
+{
+    it("share their edition's tick and count, and get an anchor of their own", () =>
+    {
+        const story = thread([beat("2026-11-20", "new"), { ...beat("2026-11-20", "escalating", "Moved at noon."), time: "13:05" } as ReturnType<typeof beat>]);
+
+        expect(editionCount(story)).toBe(1);
+        expect(storyFacts(story, "2026-11-20")).toMatchObject({ editions: 1, moves: 2 });
+        expect(storyStrip(story, ["2026-11-20"])).toEqual([{ date: "2026-11-20", kind: "first", anchor: "beat-2026-11-20" }]);
+        expect(story.beats.map(beatAnchor)).toEqual(["beat-2026-11-20", "beat-2026-11-20-1305"]);
+    });
+
+    it("make a carried day a move, anchored on the wire's row", () =>
+    {
+        const story = thread([beat("2026-11-20", "new"), beat("2026-11-21", "carryover"), { ...beat("2026-11-21", "escalating"), time: "18:10" } as ReturnType<typeof beat>]);
+
+        expect(storyStrip(story, ["2026-11-20", "2026-11-21"]).at(-1)).toEqual({ date: "2026-11-21", kind: "move", anchor: "beat-2026-11-21-1810" });
     });
 });

@@ -13,6 +13,8 @@ import { BulletinHeading } from "../bulletin-heading";
 import { listBulletins, listFinds } from "../bulletin-list";
 import { EditionFront } from "../deck";
 import { storyCards } from "../deck-data";
+import { dayWire } from "../story-list";
+import { WireBand } from "../wire";
 
 /* Carried by every edition, so they distinguish none of them. They are the vault's
    taxonomy, which the generator is required to emit; on a page of a publication called AI
@@ -55,6 +57,9 @@ export async function generateMetadata(props: { params: Promise<{ date: string }
  * An edition that carries `cards` (from 2026-12-13) opens with concept A's deck, and the
  * written edition follows under its own heading. One without them is the page it always
  * was: dateline, headline, summary, sections.
+ *
+ * A day with a wire (`wire/<date>.yaml`) gets its band under the deck, or above the written
+ * edition when there is no deck.
  */
 export default async function EditionPage(props: { params: Promise<{ date: string }> })
 {
@@ -71,6 +76,7 @@ export default async function EditionPage(props: { params: Promise<{ date: strin
     const newer = bulletins[index - 1];
     const older = bulletins[index + 1];
     const finds = deck ? (await listFinds()).filter((find) => find.date === date) : [];
+    const wire = await dayWire(date);
 
     return (
         <>
@@ -82,8 +88,11 @@ export default async function EditionPage(props: { params: Promise<{ date: strin
                     fullEdition="#edition"
                     headline={headline}
                     kicker="Briefing"
+                    wire={wire}
                 />
             )}
+
+            {!deck && wire && <WireBand date={date} {...wire} />}
 
             {/* Pagefind indexes only pages carrying this attribute. On `<article>`, so the
                 masthead, the deck and the colophon stay out of the index; the deck says

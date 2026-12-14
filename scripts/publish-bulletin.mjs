@@ -45,8 +45,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WRITER = "tasks/update-ai-morning-bulletin.md";
 const PROOFREADER = "tasks/proofread-ai-morning-bulletin.md";
 
-/** The directories a waiting edition, proofread or article leaves changes in. */
-export const GUARDED = ["bulletins/", "content/", "reviews/"];
+/**
+ * The directories a waiting edition, proofread, article or wire update leaves changes in.
+ *
+ * `wire/` because a wire run that died mid-way leaves its draft there, and the site's build
+ * reads it: the morning would otherwise build, and stop on, a file nobody checked.
+ */
+export const GUARDED = ["bulletins/", "content/", "reviews/", "wire/"];
 
 /** The files one day's run may write: the edition, its page, the index, and two logs. */
 export function pathsFor(date)
@@ -158,7 +163,7 @@ export function parseArgv(argv)
 }
 
 /** A step that cannot go on: `retry`, `fix` or `human`, and the reason the agent reads. */
-class Stop extends Error
+export class Stop extends Error
 {
     constructor(kind, message)
     {
@@ -170,7 +175,7 @@ class Stop extends Error
 const log = (message) => console.error(`pipeline: ${message}`);
 
 /** Run a command in the repository root with inherited output, returning its exit code. */
-function run(command, args)
+export function run(command, args)
 {
     log(`$ ${command} ${args.join(" ")}`);
 
@@ -182,7 +187,7 @@ function run(command, args)
 }
 
 /** Run a command and capture its output, echoing it unless told not to. */
-function capture(command, args, { echo = true } = {})
+export function capture(command, args, { echo = true } = {})
 {
     const result = spawnSync(command, args, { cwd: ROOT, encoding: "utf8" });
 
@@ -196,16 +201,20 @@ function capture(command, args, { echo = true } = {})
 }
 
 /** Run a command that must succeed, or stop with `kind`. */
-function must(command, args, kind, failure)
+export function must(command, args, kind, failure)
 {
     if (run(command, args) !== 0) throw new Stop(kind, failure);
 }
 
-const git = (...args) => capture("git", args, { echo: false });
-const status = () => changedPaths(git("status", "--porcelain", "--untracked-files=all").stdout);
+/** A git command's captured output, never echoed. */
+export const git = (...args) => capture("git", args, { echo: false });
+/** Every changed or untracked path in the checkout. */
+export const status = () => changedPaths(git("status", "--porcelain", "--untracked-files=all").stdout);
 const exists = (file) => fs.existsSync(path.join(ROOT, file));
-const inTree = (ref, file) => git("cat-file", "-e", `${ref}:${file}`).status === 0;
-const unpushedSubjects = () => git("log", "--format=%s", "origin/main..HEAD").stdout.split("\n").filter(Boolean);
+/** Whether `ref` holds `file`. */
+export const inTree = (ref, file) => git("cat-file", "-e", `${ref}:${file}`).status === 0;
+/** Subjects of the local commits origin/main does not have. */
+export const unpushedSubjects = () => git("log", "--format=%s", "origin/main..HEAD").stdout.split("\n").filter(Boolean);
 const verdictFor = (date) => proofreadVerdict(capture("node", ["scripts/proofread-state.mjs", `--only=${date}`], { echo: false }).output);
 
 /** What git says about the day, for `nextStep`. */
@@ -247,7 +256,7 @@ function noStrays(before, allowed, who)
 }
 
 /** Pull, rebasing this day's commits onto whatever the snapshot workflow pushed. */
-function pull()
+export function pull()
 {
     if (run("git", ["pull", "--rebase", "--autostash"]) !== 0)
     {
@@ -327,11 +336,11 @@ function publish(date, files, before, push)
         if (attempt === 2) throw new Stop("retry", "git push was rejected twice; the commits are local");
     }
 
-    return watchDeploy(date);
+    return watchDeploy(`the ${date} edition`);
 }
 
-/** Wait for the deploy run of the pushed commit and report how it ended. */
-function watchDeploy(date)
+/** Wait for the deploy run of the pushed commit and report how it ended; `what` names what was pushed. */
+export function watchDeploy(what)
 {
     const head = git("rev-parse", "HEAD").stdout.trim();
 
@@ -350,7 +359,7 @@ function watchDeploy(date)
                 throw new Stop("human", `pushed, but deploy run ${found.databaseId} failed; the site still serves the previous build`);
             }
 
-            return `the ${date} edition is published and deployed`;
+            return `${what} is published and deployed`;
         }
 
         spawnSync("sleep", ["5"]);

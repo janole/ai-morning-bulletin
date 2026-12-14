@@ -239,6 +239,11 @@ extensions:
             - { match: fs_write(bulletins/*), action: allow }
             - { match: fs_patch(bulletins/*), action: allow }
 
+            # The intraday wire (tasks/update-ai-wire.md): one file per day under `wire/`,
+            # created by the day's first update and patched by its second.
+            - { match: fs_write(wire/*), action: allow }
+            - { match: fs_patch(wire/*), action: allow }
+
             # The proofread task's log of what it changed, one file per edition. It
             # runs under this same profile; see tasks/proofread-ai-morning-bulletin.md.
             - { match: fs_write(reviews/*), action: allow }

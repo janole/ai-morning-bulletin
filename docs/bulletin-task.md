@@ -132,6 +132,43 @@ story before 2026-12-13, had only its ledger `line`, 20 to 45 words of one day's
   than one entry before the field got their titles once, in `data/story-titles.json`, and an
   edition's own title overrides them. Stories reported once before the field keep their line.
 
+## The wire
+
+A published day can take up to two short **wire** updates, each at most
+three one-line items, in `wire/<date>.yaml` (`scripts/wire.mjs` has the format). They are
+written by `tasks/update-ai-wire.md` and published by `pnpm run wire:pipeline`
+(`scripts/publish-wire.mjs`). Plan 011 chose this frequency: a morning edition, plus one or
+two intraday updates.
+
+- **A separate file, never the edition.** An update arrives hours after the edition's
+  proofread. Appending it to the edition would change a published, proofread file, and
+  the proofread's state, its commit pair and the recompile check all assume that file is
+  finished.
+- **An item is a ledger entry with a time.** It has `story`, `status`, `title`, `line` and
+  `url`, and nothing else. The site folds each item into its story's thread as a beat
+  stamped with the time it went out. The `line` is the band's text and the timeline's.
+  That is two readers for one field, as a coverage `line` already has, and it is the same
+  sentence in both places.
+- **It is not in the ledger of record.** `storyIndex`, which `doctor` and `pnpm run ledger`
+  build from editions, does not read the wire. A story the wire broke at 18:00 can
+  therefore still be the next morning's NEW card. Were the wire in the index, the morning
+  would have to call it a carryover, and a carryover gets no card. Continuity comes from
+  the ledger's printout instead: `pnpm run ledger` ends with the latest day's wire, so the
+  morning reuses its ids and titles and can cite its URLs. `doctor:wire` checks continuity
+  the other way. An `escalating` item must name a story the index or an earlier update has.
+  A `new` one must not.
+- **No proofread, and no fix step.** Three sentences do not repay a second agent's run.
+  A wire update is also optional: a draft that fails `doctor:wire` or the build is set
+  aside rather than repaired. So `doctor:wire` is all that stands between the wire and the
+  site. It checks the shape, the budgets, continuity, a new source on every escalation,
+  engagement counts and every URL against the writer's transcript. What it cannot check
+  is whether a `line` says what its source says. That is the price, and the task tells
+  the writer it is the only reader. The trigger for adding a proofread is the first wire
+  item a human finds wrong.
+- **Cheap by design.** The writer is told to use about ten searches, and to write nothing
+  on a quiet afternoon. Plan 009, cheaper bulletin runs, decides what a run may cost. If
+  the wire turns out to cost a large share of the morning, that is the plan to revisit.
+
 ## Derive what can be derived
 
 **A model should never be asked to copy what a script can compute.** The `coverage` ledger

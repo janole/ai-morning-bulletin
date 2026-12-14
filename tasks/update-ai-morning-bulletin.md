@@ -128,6 +128,13 @@ enough to write about it. **Before reusing a dormant id, look it up:**
 looks new is worth one search too: `doctor` fails an id marked `new` that any earlier
 edition recorded, and it cannot catch the same story under a fresh id.
 
+**Yesterday's wire comes last.** If yesterday had intraday wire updates (`wire/<date>.yaml`),
+the index ends with a `## Wire since the <date> edition` section: stories reported after
+yesterday's edition went out, which no ledger holds yet. A wire item is not in the index, so
+covering its story is NEW if the index does not have it, and ESCALATING if it does. Either
+way, reuse the wire's `id`, and the `title` of a story the wire opened, so the thread stays
+one story. Its URL is printed there, so you may cite it.
+
 Editions written before `coverage` existed have none, and the index starts on 2026-09-19.
 For a story older than that, `grep` the archive's prose, and do not backfill it from here.
 

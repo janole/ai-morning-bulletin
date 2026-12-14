@@ -16,6 +16,9 @@
  * edition's ledger is printed in full: those are the ones a morning can carry or escalate.
  * Every other story is a single row with its id and the date it last moved, enough to
  * recognise it; `--search` or `--id` prints one in full before its id is reused.
+ *
+ * After both comes the latest edition's day of wire (`scripts/wire.mjs`), when it has any:
+ * stories reported after that edition went out, which no ledger holds yet.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +26,7 @@ import { fileURLToPath } from "node:url";
 
 import { parseArgv, pendingCarryovers, readEdition } from "./doctor.mjs";
 import { LEDGER_INDEX_SINCE, STORY_TITLES_FILE, storyIndex } from "./story-index.mjs";
+import { formatWire, parseWire, wirePath, wireUpdates } from "./wire.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "bulletins");
@@ -134,7 +138,22 @@ function main(argv)
         return;
     }
 
-    console.log(formatIndex(index, before, editions.at(-1)?.date, editions.length));
+    const newest = editions.at(-1)?.date;
+
+    console.log(formatIndex(index, before, newest, editions.length) + formatWire(readWire(newest), newest));
+}
+
+/** The latest edition's day of wire, if it has any: what happened after that edition went out. */
+function readWire(newest)
+{
+    const file = newest === undefined ? undefined : path.join(ROOT, wirePath(newest));
+
+    if (!file || !fs.existsSync(file))
+    {
+        return [];
+    }
+
+    return [{ date: newest, updates: wireUpdates(parseWire(fs.readFileSync(file, "utf8")).value) }];
 }
 
 // Guarded so the tests can import the formatting without reading the archive.
