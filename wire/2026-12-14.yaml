@@ -1,0 +1,11 @@
+updates:
+  - time: "18:02"
+    items:
+      - story: deepseek-v41-flash
+        status: escalating
+        line: DeepSeek released V4.1-Flash-1214 with MIT-licensed open weights, reporting improved computer-use and agent benchmarks and adding parallel tool calling.
+        url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+      - story: g20-miami-ai-governance
+        status: escalating
+        line: A planned US-China AI dialogue at the Miami G20 failed to materialize, with semiconductor restrictions and chip-smuggling tensions complicating discussions.
+        url: https://www.scmp.com/tech/policy/article/3377966/can-china-and-us-make-progress-ai-guard-rails-g20-miami
