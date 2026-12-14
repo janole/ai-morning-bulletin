@@ -18,13 +18,16 @@
  * recognise it; `--search` or `--id` prints one in full before its id is reused.
  *
  * After both comes the latest edition's day of wire (`scripts/wire.mjs`), when it has any:
- * stories reported after that edition went out, which no ledger holds yet.
+ * stories reported after that edition went out, which no ledger holds yet. Last, the find
+ * categories and the tags already in use, which a new find is filed under
+ * (`scripts/find-facets.mjs`).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { parseArgv, pendingCarryovers, readEdition } from "./doctor.mjs";
+import { FIND_CATEGORIES, FIND_FACETS_FILE, findFacets, tagCounts } from "./find-facets.mjs";
 import { LEDGER_INDEX_SINCE, STORY_TITLES_FILE, storyIndex } from "./story-index.mjs";
 import { formatWire, parseWire, wirePath, wireUpdates } from "./wire.mjs";
 
@@ -110,6 +113,26 @@ export function formatIndex(index, date, newest, editions)
     ].join("\n");
 }
 
+/**
+ * The find categories and every tag in use, most used first, for filing today's finds.
+ *
+ * @param {[string, number][]} tags as `tagCounts` returns them
+ */
+export function formatFindFacets(tags)
+{
+    return [
+        "",
+        "## Find categories and tags",
+        "",
+        "Each find takes one `category` and 1-4 `tags`. Reuse a tag below where one fits; a new one is for a subject none of them names.",
+        "",
+        ...FIND_CATEGORIES.map((category) => `- \`${category.id}\`: ${category.blurb}`),
+        "",
+        `Tags: ${tags.map(([tag, count]) => `${tag} (${count})`).join(", ")}`,
+        "",
+    ].join("\n");
+}
+
 /** Stories whose id, title, line or URL contains `term`, case-insensitively. */
 export function search(index, term)
 {
@@ -125,9 +148,11 @@ function main(argv)
     const editions = fs.readdirSync(SOURCE).sort()
         .map((entry) => [FILENAME.exec(entry)?.[1], path.join(SOURCE, entry)])
         .filter(([date]) => date !== undefined && date < before)
-        .map(([date, file]) => ({ date, coverage: readEdition(fs.readFileSync(file, "utf8")).meta?.coverage }))
-        .filter((edition) => Array.isArray(edition.coverage));
-    const index = storyIndex(editions, JSON.parse(fs.readFileSync(path.join(ROOT, STORY_TITLES_FILE), "utf8")));
+        .map(([date, file]) => ({ date, meta: readEdition(fs.readFileSync(file, "utf8")).meta }))
+        .map(({ date, meta }) => ({ date, coverage: meta?.coverage, finds: Array.isArray(meta?.finds) ? meta.finds : [] }));
+    const findBackfill = JSON.parse(fs.readFileSync(path.join(ROOT, FIND_FACETS_FILE), "utf8"));
+    const tags = tagCounts(editions.flatMap((edition) => edition.finds.map((find) => findFacets(find, findBackfill))));
+    const index = storyIndex(editions.filter((edition) => Array.isArray(edition.coverage)), JSON.parse(fs.readFileSync(path.join(ROOT, STORY_TITLES_FILE), "utf8")));
 
     if (typeof args.id === "string" || typeof args.search === "string")
     {
@@ -138,9 +163,10 @@ function main(argv)
         return;
     }
 
-    const newest = editions.at(-1)?.date;
+    const ledgers = editions.filter((edition) => Array.isArray(edition.coverage));
+    const newest = ledgers.at(-1)?.date;
 
-    console.log(formatIndex(index, before, newest, editions.length) + formatWire(readWire(newest), newest));
+    console.log(formatIndex(index, before, newest, ledgers.length) + formatWire(readWire(newest), newest) + formatFindFacets(tags));
 }
 
 /** The latest edition's day of wire, if it has any: what happened after that edition went out. */

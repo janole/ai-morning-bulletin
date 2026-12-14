@@ -154,6 +154,23 @@ story before 2026-12-13, had only its ledger `line`, 20 to 45 words of one day's
   than one entry before the field got their titles once, in `data/story-titles.json`, and an
   edition's own title overrides them. Stories reported once before the field keep their line.
 
+## A find's shelf
+
+From 2026-12-15 each `finds` entry carries a `category` and 1-4 `tags`, so `/finds/` can be
+a directory a reader filters rather than one long list (Plan 011). Three decisions in it:
+
+- **One closed list, one open one.** The nine categories live in `scripts/find-facets.mjs`
+  and `doctor` refuses any other, because a shelf nobody else stands on is not a filter.
+  Tags stay open, since subjects arrive faster than a list can be edited, but `pnpm run
+  ledger` prints every tag in use with its count and `doctor` warns on a new one: a tag
+  carried by one find filters nothing, and most new tags are synonyms of old ones.
+- **No "why look" field.** The plan asked for one; `line` already is that sentence by
+  contract, and a second would be **Say it once** broken inside one find.
+- **The archive was not edited.** The 237 finds before the field are filed in
+  `data/find-facets.json`, written once by an agent pass, for the reason the story titles
+  were: a published edition stays as it was written. An edition's own pair overrides it, and
+  a test fails if a find before 2026-12-15 is missing from it.
+
 ## The wire
 
 A published day can take up to two short **wire** updates, each at most

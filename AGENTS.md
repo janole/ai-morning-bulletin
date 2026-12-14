@@ -360,8 +360,10 @@ These cost real time to rediscover. Do not "clean them up".
 Every surface renders the Swiss theme, inside two route groups that wrap it the same way.
 There were three until Plan 011 moved the bulletins out of the Nextra docs theme.
 
-- `app/(site)/` — the front page at `/`, the archive at `/archive/`, the link list at `/finds/`
-  (every edition's `finds`, the one list on the site that is not news), and the model registry at
+- `app/(site)/` — the front page at `/`, the archive at `/archive/`, the finds directory at
+  `/finds/` (every edition's `finds`, the one list on the site that is not news, filtered by the
+  `category` and `tags` that `scripts/find-facets.mjs` defines, with the finds before 2026-12-15
+  filed in `data/find-facets.json`), and the model registry at
   `/models/` and `/models/<id>/`, which is unlinked for now: nothing points at it. Story
   threads live at `/stories/` and `/stories/<id>/`: one page per `coverage` id, its timeline
   folded by `storyThreads` in `scripts/story-index.mjs`, reached from the story cards and from

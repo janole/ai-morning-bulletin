@@ -1,5 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { getPageMap } from "nextra/page-map";
 
+import { FIND_FACETS_FILE, type FindFacets,findFacets } from "../../scripts/find-facets.mjs";
 import { type StoryCard, storyCards } from "./deck-data";
 
 type PageMapEntry = Awaited<ReturnType<typeof getPageMap>>[number];
@@ -24,6 +28,10 @@ export type Find = {
     line: string;
     url: string;
     release?: string;
+    /** Its shelf on `/finds/`: the edition's own from 2026-12-15, the backfill's before. Absent when neither files it. */
+    category?: string;
+    /** Its subjects on `/finds/`, from the same place as `category`; empty when nothing files it. */
+    tags: string[];
     /** The edition that recommended it. */
     date: string;
     route: string;
@@ -34,7 +42,7 @@ type BulletinFrontMatter = {
     headline?: string;
     teaser?: string;
     description?: string;
-    finds?: Omit<Find, "date" | "route">[];
+    finds?: Omit<Find, "date" | "route" | "tags">[];
 };
 
 const FIND_KINDS = new Set(["post", "repo", "tool"]);
@@ -91,10 +99,14 @@ export async function listBulletins(): Promise<Bulletin[]>
  * through, so `finds` reaches here the way `teaser` does. Editions before 2026-10-10 have
  * none and contribute nothing. An entry missing a field the page prints is skipped rather
  * than rendered half-empty; `pnpm run doctor` is what fails an edition for it.
+ *
+ * Each carries its `category` and `tags`, read by `findFacets`: the edition's own, else the
+ * backfill in `data/find-facets.json` that files the finds published before the fields.
  */
 export async function listFinds(): Promise<Find[]>
 {
     const pageMap = await getPageMap();
+    const backfill = JSON.parse(fs.readFileSync(path.join(process.cwd(), FIND_FACETS_FILE), "utf8")) as Record<string, FindFacets>;
     const finds: Find[] = [];
 
     for (const item of pageMap)
@@ -112,7 +124,9 @@ export async function listFinds(): Promise<Find[]>
         {
             if (entry?.title && entry.line && entry.url && FIND_KINDS.has(entry.kind))
             {
-                finds.push({ ...entry, date: bulletin.date, route: bulletin.route });
+                const facets = findFacets(entry, backfill);
+
+                finds.push({ ...entry, category: facets?.category, tags: facets?.tags ?? [], date: bulletin.date, route: bulletin.route });
             }
         }
     }
