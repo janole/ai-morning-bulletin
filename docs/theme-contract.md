@@ -248,10 +248,19 @@ lays every route out in a pair of same-origin iframes, and compares each element
 and computed style. Two builds of the same source should differ in nothing; the page
 title reads `PASS` or `FAIL`.
 
-It sweeps three widths either side of both breakpoints and both colour schemes
-(`--widths=`, `--schemes=` to override). One desktop-width pass in light mode cannot see
-a grid that fails to collapse or a token that only exists in one palette — and those are
-half of what this theme's tokens do.
+It sweeps one width in each band the site's breakpoints cut (390, 900, 1180 and 1280
+against 44rem, 64rem and 80rem), plus 1920, and both colour schemes (`--widths=`,
+`--schemes=` to override). One desktop-width pass in light mode cannot see a grid that
+fails to collapse or a token that only exists in one palette — and those are half of what
+this theme's tokens do. A new breakpoint needs a width on its narrow side here, or the
+band it opens is never laid out: 80rem went unswept that way until 1180 was added.
+
+Each frame gets its own empty localStorage and sessionStorage, injected into the page's
+`<head>`, because both sides share one origin and the deck keeps its reading state there.
+Every case therefore renders a first visit. On a phone the deck's row marks its front card
+seen after 1.2 s, so the sweep waits for that mark before measuring, and the seen tick,
+meter and dots are compared in their marked state. A frame that kept the shared storage
+is reported as `VOID`, like a scheme that did not apply.
 
 A surface that declares no `color-scheme` is compared once and labelled; a scheme that
 was *requested* but did not take effect is reported as `VOID` rather than passing. That

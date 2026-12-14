@@ -21,6 +21,11 @@
  * Nothing is copied: `/_next/*` is resolved from whichever export has the file, and
  * chunk names are content-hashed, so the two builds' assets cannot collide.
  *
+ * The one thing the server does change is every page's `<head>`: it injects storage of
+ * the frame's own (see `ISOLATE`), so the deck's seen marks and row position cannot pass
+ * from one side to the other. On a phone-width deck the sweep also waits for the row's
+ * timed seen mark before it measures (see `dwell`).
+ *
  * `<head>` is skipped deliberately. A refactor that splits one stylesheet into two adds
  * a `<link>`, which is a real and harmless difference that would otherwise offset every
  * index and drown the report.
@@ -54,6 +59,25 @@ const MIME = {
     ".woff2": "font/woff2",
     ".xml": "application/xml",
 };
+
+/**
+ * Gives each frame a localStorage and sessionStorage of its own, empty, before any of the
+ * page's scripts run. Served at the top of every compared page's `<head>`, which the
+ * signature skips.
+ *
+ * Both exports share one origin, which is the whole trick, so they also share its storage.
+ * The deck keeps its seen marks in localStorage and the phone row's position in
+ * sessionStorage, and a write in one frame is a `storage` event in every other. That leaks
+ * state from the baseline into the build it is judged against, and from one case into the
+ * next, so a frame measured an instant later can render another reader's morning. A
+ * frame with storage of its own always renders a first visit.
+ */
+const ISOLATE = "<script>(function(){function mem(){var m=new Map();return{get length(){return m.size},"
+    + "key:function(i){var k=Array.from(m.keys())[i];return k===undefined?null:k},"
+    + "getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},"
+    + "setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},"
+    + "clear:function(){m.clear()}}}"
+    + "[\"localStorage\",\"sessionStorage\"].forEach(function(n){Object.defineProperty(window,n,{configurable:true,value:mem()})})})();</script>";
 
 /** Route paths (`/`, `/articles/`) for every `index.html` under an export directory. */
 function routesOf(outDir)
@@ -110,8 +134,11 @@ const flag = (name, fallback) => rest.find((arg) => arg.startsWith(`--${name}=`)
 const port = Number(flag("port", "4100"));
 const only = flag("routes", "");
 
-// Either side of both breakpoints (44rem and 64rem), since a grid that collapses its
-// named lines is exactly the kind of thing one desktop-width pass cannot see.
+// One width in each band the site's three breakpoints cut (44rem, 64rem and 80rem), since a
+// grid that collapses its named lines is exactly the kind of thing one desktop-width pass
+// cannot see. 1180 is the band 80rem opened, the 3-column deck and the sticky story rail
+// without the widest deck's extra room: the sweep went without it while 1280, at exactly
+// 80rem, sat on the wide side of a breakpoint it was meant to straddle.
 //
 // 1920 IS NOT A FOURTH SAMPLE OF THE SAME THING. Below it, every headline in the front
 // page's bulletin listing wraps to two lines. A whole class of layout only exists once one
@@ -119,14 +146,15 @@ const only = flag("routes", "");
 // has to go somewhere. That case went through two rewrites and two clean sweeps at 1280
 // before a wider window showed it. A width at which the longest line in a listing fits on
 // one line is a different layout, not a bigger one.
-const widths = flag("widths", "390,900,1280,1920").split(",").map(Number);
+const widths = flag("widths", "390,900,1180,1280,1920").split(",").map(Number);
 const schemes = flag("schemes", "light,dark").split(",");
 // Each case is two hidden iframes that mostly sit waiting on the network and on fonts, so
 // a handful in flight costs little and divides the wall clock by about the same number.
 const jobs = Math.max(1, Number(flag("jobs", "4")));
-// Seconds the whole sweep gets before the driver gives up. A full 80×4×2 run is minutes,
-// so this is generous; its job is to make a wedged page an error rather than a wait.
-const timeout = Math.max(1, Number(flag("timeout", "900")));
+// Seconds the whole sweep gets before the driver gives up. A full 908×5×2 run takes about
+// eight minutes, so this is generous; its job is to make a wedged page an error rather
+// than a wait.
+const timeout = Math.max(1, Number(flag("timeout", "1800")));
 const serveOnly = rest.includes("--serve");
 const baselineRoutes = routesOf(baselineDir);
 const shared = baselineRoutes
@@ -196,6 +224,7 @@ const load = async (src, width, scheme) =>
     // elements that were really one <kbd> at 54px against 32px.
     await frame.contentDocument.fonts.ready;
     await settle(frame, scheme);
+    await dwell(frame, scheme);
     await new Promise((resolve) =>
         frame.contentWindow.requestAnimationFrame(() => frame.contentWindow.requestAnimationFrame(resolve)));
 
@@ -269,6 +298,41 @@ const settle = (frame, scheme) => new Promise((resolve) =>
     bump();
 });
 
+// The longest this waits for the phone deck to mark its front card seen.
+const DWELL_CAP = 4000;
+
+/**
+ * On a page whose deck is a swipeable row, wait until the row has marked its front card seen.
+ *
+ * THE ROW CHANGES ON A TIMER, which no quiet period can wait out: a card that rests fully in
+ * view for 1.2 s (SETTLE_MS in deck-reader.tsx) counts as read, and the tick, the meter
+ * and the dots all redraw. That is ten times QUIET, so settle() always finished first and
+ * the sweep measured a deck nobody had looked at yet, every time but not by any guarantee.
+ * Waiting for the mark makes the snapshot deterministic and puts the seen styling in the
+ * comparison too, which it had never been. The grid marks nothing on a timer, so a deck
+ * that is not a row is measured as it is.
+ */
+const dwell = async (frame, scheme) =>
+{
+    const row = [...frame.contentDocument.querySelectorAll("ol")]
+        .find((ol) => ol.querySelector(":scope > [data-story]") && ol.scrollWidth > ol.clientWidth + 1);
+
+    if (!row) return;
+
+    const start = performance.now();
+
+    while (!row.querySelector("[data-seen]") && performance.now() - start < DWELL_CAP)
+    {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+
+    await settle(frame, scheme);
+};
+
+/** Whether the frame got the storage of its own that the server injected, rather than the origin's. */
+const isolated = (frame) => !(frame.contentWindow.localStorage instanceof frame.contentWindow.Storage)
+    && !(frame.contentWindow.sessionStorage instanceof frame.contentWindow.Storage);
+
 /** What the browser actually resolved, so a scheme that failed to apply cannot pass quietly. */
 const observedScheme = (frame) => frame.contentWindow.getComputedStyle(frame.contentDocument.body).colorScheme;
 
@@ -328,7 +392,14 @@ const runCase = async ({ route, width, scheme }) =>
         // for a dark run, which reads as a bug in the check rather than in the other frame.
         if (resolved !== "normal" && (!resolved.includes(scheme) || !observedScheme(after).includes(scheme)))
         {
-            return { label, void: true, resolved: "before=" + resolved + " after=" + observedScheme(after) };
+            return { label, void: "scheme did not apply (resolved to \\"before=" + resolved + " after=" + observedScheme(after) + "\\")" };
+        }
+
+        // Same reasoning as the scheme: a frame on the shared storage can render the other
+        // side's state and pass on it.
+        if (!isolated(before) || !isolated(after))
+        {
+            return { label, void: "storage was not isolated, so either side may show the other's state" };
         }
 
         const a = signature(before.contentDocument);
@@ -401,7 +472,7 @@ const runCase = async ({ route, width, scheme }) =>
         {
             differing += 1;
             heading.className = "bad";
-            heading.textContent = "VOID  " + result.label + "  scheme did not apply (resolved to \\"" + result.resolved + "\\") — result is meaningless";
+            heading.textContent = "VOID  " + result.label + "  " + result.void + " — result is meaningless";
             out.appendChild(heading);
             continue;
         }
@@ -610,6 +681,13 @@ const server = http.createServer((req, res) =>
     }
 
     res.writeHead(200, { "content-type": MIME[path.extname(file)] ?? "application/octet-stream" });
+
+    if (side && file.endsWith(".html"))
+    {
+        res.end(fs.readFileSync(file, "utf8").replace(/<head[^>]*>/, (tag) => tag + ISOLATE));
+        return;
+    }
+
     fs.createReadStream(file).pipe(res);
 }).listen(port, async () =>
 {
