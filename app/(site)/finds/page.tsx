@@ -57,7 +57,7 @@ export default async function FindsPage()
                 <h1 className={styles.heading}>Worth your evening.</h1>
                 <p className={styles.dek}>
                     {first
-                        ? `${finds.length} posts to read, repos to clone and tools to try, picked since ${new Date(first).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}. None of it is news.`
+                        ? `${finds.length} posts to read, repos to clone and tools to try, picked one morning at a time since ${new Date(first).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}. None of it is news.`
                         : "Finds begin with the edition of 10 October 2026."}
                 </p>
             </header>
