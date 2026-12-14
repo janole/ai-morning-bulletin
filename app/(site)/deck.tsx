@@ -4,6 +4,7 @@ import bands from "../../theme/swiss/bands.module.css";
 import { type Find, hostOf, splitBulletinDate } from "./bulletin-list";
 import styles from "./deck.module.css";
 import { CARD_KIND_LABELS, CARD_STATUS_LABELS, type StoryCard } from "./deck-data";
+import { restoreScript } from "./deck-position";
 import { DeckReader } from "./deck-reader";
 import { WireBand, type WireBandProps, WireNote } from "./wire";
 import { wireTimes } from "./wire-source";
@@ -125,6 +126,8 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                         </p>
                     </li>
                 </ol>
+                {/* Must stay the row's next sibling: it finds the row as its previous one. */}
+                <script dangerouslySetInnerHTML={{ __html: restoreScript(date) }} />
             </DeckReader>
 
             {wire && <WireBand date={date} names={wire.names} updates={wire.updates} />}
