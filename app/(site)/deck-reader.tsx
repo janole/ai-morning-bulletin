@@ -1,8 +1,9 @@
 "use client";
 
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./deck.module.css";
+import { END_POSITION, positionIndex, positionKey } from "./deck-position";
 import { parseSeen, seenKey, staleSeenKeys } from "./deck-seen";
 
 /** How long a card has to sit in the phone row, fully in view, before it counts as read. */
@@ -31,7 +32,9 @@ export type DeckReaderProps = {
  * A card is seen when it is opened (any link in it), and on a phone also once it has
  * settled fully in view for {@link SETTLE_MS}: swiping past a card is not reading it, but
  * stopping on it is. On the grid every card is in view at once, so only opening counts.
- * Marks are per edition, kept in localStorage; see `deck-seen.ts`.
+ * Marks are per edition, kept in localStorage; see `deck-seen.ts`. The row's front card is
+ * kept per edition in sessionStorage and restored on mount, so Back from a story page
+ * returns to the card the reader left; see `deck-position.ts`.
  */
 export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
 {
@@ -106,6 +109,18 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
         return () => element.removeEventListener("click", onClick);
     }, [mark]);
 
+    // Before the first paint, put the row back on the card the reader left. On a full load
+    // the inline script in `deck.tsx` has already done it, and this finds nothing to move.
+    useLayoutEffect(() =>
+    {
+        const row = box.current?.querySelector("ol");
+
+        if (row)
+        {
+            restoreRow(row, readPosition(positionKey(date)), ids);
+        }
+    }, [date, ids]);
+
     // The phone row: which card is in front, and which have settled long enough to count.
     useEffect(() =>
     {
@@ -127,7 +142,11 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
 
             if (isRow)
             {
-                setCurrent(frontIndex(row));
+                const index = frontIndex(row);
+                const item = row.children[index] as HTMLElement | undefined;
+
+                setCurrent(index);
+                writePosition(positionKey(date), item?.dataset.story ?? END_POSITION);
             }
         };
 
@@ -171,7 +190,7 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
             row.removeEventListener("scroll", onScroll);
             window.removeEventListener("resize", onScroll);
         };
-    }, [mark]);
+    }, [date, mark]);
 
     const step = (delta: number) =>
     {
@@ -237,6 +256,44 @@ function leftOf(row: HTMLElement, item: HTMLElement): number
 function snapPadding(row: HTMLElement): number
 {
     return parseFloat(getComputedStyle(row).scrollPaddingInlineStart) || 0;
+}
+
+/** Scrolls the row, at once, to the item a stored position names; a row at its front, or the grid, is left alone. */
+function restoreRow(row: HTMLElement, stored: string | null, ids: readonly string[])
+{
+    const target = row.children[positionIndex(stored, ids)] as HTMLElement | undefined;
+
+    if (target && target !== row.firstElementChild && row.scrollWidth > row.clientWidth + 1)
+    {
+        row.scrollTo({ left: leftOf(row, target) - snapPadding(row), behavior: "instant" });
+    }
+}
+
+function readPosition(key: string): string | null
+{
+    try
+    {
+        return sessionStorage.getItem(key);
+    }
+    catch
+    {
+        return null;
+    }
+}
+
+function writePosition(key: string, id: string)
+{
+    try
+    {
+        if (sessionStorage.getItem(key) !== id)
+        {
+            sessionStorage.setItem(key, id);
+        }
+    }
+    catch
+    {
+        // Storage refused: the row starts at the front next time, as it always did.
+    }
 }
 
 /**
