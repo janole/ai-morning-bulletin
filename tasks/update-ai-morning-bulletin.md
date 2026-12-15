@@ -205,6 +205,7 @@ drifted from its policy, not an invitation to work around it: say so in the run 
 | Web — models       | `web_search`                                                                          | Official announcements + non-HN coverage (Axios, FT, BI, Verge, Guardian, AP, Reuters) |
 | Web — coding       | `web_search`                                                                          | Tool changelogs/releases (Claude Code, Codex CLI, Cursor)                              |
 | Web — apps         | `web_search`                                                                          | Product launches the HN crowd misses (e.g. Meta, Google)                               |
+| Web — beats        | `web_search`, one query per beat (see **Beats cover what the feeds cannot**)                                | What neither HN nor the feeds reach: Chinese labs and press, Europe, money, compute, policy elsewhere |
 | Format reference   | `fs_read` on `bulletins/ai-morning-bulletin-2026-07-08.md`                            | The canonical example to match in structure & voice — kept beside yours for this      |
 | Story index        | `pnpm run ledger -- --before=<today>`, plus `fs_read` on yesterday's edition         | NEW / ESCALATING / CARRYOVER classification                                      |
 | Today's date       | session current-date context (avoid shell)                                            | Filename + header date                                                                 |
@@ -225,6 +226,30 @@ the aggregator's permalink. Any host you cite still goes through
 its output; carry on without it. A model upload or a paper with nothing said about it yet is
 rarely a story on its own: it earns a place when someone shipped something that changes what
 a reader can do, and a 🔗 Finds line otherwise.
+
+**Beats cover what the feeds cannot.** HN chooses what a US crowd discusses and the feeds list
+what a fixed set of publishers posted; neither reaches a Chinese lab with no Hugging Face
+upload that day, a European government, a funding round or a data-centre deal. Each beat is
+**one** `web_search` query for the last day or two, run in the step 5 batch:
+
+| Beat | Look for | Already on a feed, so not this beat's job |
+| --- | --- | --- |
+| China | Chinese labs and companies (Moonshot, Zhipu, MiniMax, ByteDance, Alibaba, Tencent, Baidu) and Chinese AI policy, in Chinese and English press | DeepSeek and Qwen uploads on Hugging Face |
+| Europe | national governments, regulators and courts, European labs, European press | European Commission press releases, Mistral |
+| Money | funding rounds, acquisitions, valuations, partnerships and big contracts | — |
+| Compute | chips, export controls, data centres, power and cloud capacity | — |
+| Policy elsewhere | the UK government, Japan, Korea, India, the Gulf, Canada, Australia; the UN and the OECD | the UK AI Security Institute, the US Federal Register |
+
+Search every beat every morning, and keep only what clears the bar in **Sourcing &
+fact-checking rules** rule 5. A beat is a place to look, not a slot to fill: a quiet beat
+contributes nothing, and no section owes a beat a line. A story a beat turns up needs a
+source of its own like any other; the search result is where you found it, not what proves
+it, and `docs/source-reliability.md` still applies to the host you cite. Phrase a beat's
+query broadly ("China AI model launch", "AI startup funding round") with the date in it. A
+candidate a beat turns up gets the follow-up searches its sourcing needs; the beat itself
+stays one query. In the run summary, name the beat behind each story in the edition that
+neither HN nor the feeds raised, so a beat that never produces one can be dropped on
+evidence.
 
 **Web search fallback.** If `web_search` errors (token/provider issue), do not abort — fall
 back to **HN-only**, and add a single one-line note at the **bottom** of the bulletin:
@@ -924,10 +949,12 @@ one.
    example: the Mythos/GPT-5.6 threads were full of "Chinese models" chatter → a derived
    query like "China AI model restrictions" caught the July 7 Reuters scoop "China weighs
    curbs on overseas access to its advanced AI models," which had **zero** HN story hits.)
-5. **Web sweep — fixed topics + derived queries.** Run `web_search` in parallel for:
-   today/yesterday's AI news, coding-tool updates, new app launches, **the derived
-   queries from step 4, and the feed items from step 2 that need a primary source or a
-   second one**. If web_search fails, note it and proceed HN-only.
+5. **Web sweep — fixed topics, beats + derived queries.** Run `web_search` in parallel, in
+   one batch, for: today/yesterday's AI news, coding-tool updates, new app launches, **one
+   query for each of the five beats** (China, Europe, money, compute, policy elsewhere; see
+   **Beats cover what the feeds cannot**), **the derived queries from step 4, and the feed
+   items from step 2 that need a primary source or a second one**. If web_search fails,
+   note it and proceed HN-only.
    Collect **finds** as you go: `hackernews_top({ list: "show" })` and the posts and repos
    the threads point at (see **Finds**).
 6. **Read the example + the story index.** `fs_read` on
@@ -1028,7 +1055,8 @@ one.
   the import regenerates. The run ends with a dirty working tree on purpose: a human reads
   the edition before it becomes a deploy.
 - **Report** in the final summary: the filename written, whether the import and the build
-  passed, and anything you wanted to do and were refused.
+  passed, the beat behind each story only a beat raised, and anything you wanted to do and
+  were refused.
 - If web_search was down, the bottom-of-bulletin note already covers it; no extra action.
 - If a genuinely huge story broke too late to fully source, include it in **👀 What to
   watch** rather than overclaiming in the body.
