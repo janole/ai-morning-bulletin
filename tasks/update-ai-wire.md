@@ -63,8 +63,19 @@ print an engagement count (points, comments, "front page").
      carded stories (by its `title`), to see whether any of them moved.
    - `hackernews_top` once, to see what broke since the morning. Cite what a story links
      to, not the thread.
+   - `pnpm run feeds -- --since=<hours>` in the same batch, where `<hours>` is the current
+     hour plus one (13 at 12:40), so the window reaches back past midnight. It reads the
+     labs, open-weight uploads, tool releases and policy offices in `data/feeds.yaml` and
+     costs no search from the ten. Treat it as the morning does (**Feeds are a lead list**
+     in `tasks/update-ai-morning-bulletin.md`): a lab's own post or a release page is a
+     primary source and may be the `url`; an aggregator's line (Techmeme) is a tip, so find
+     the story it points at and cite that, never the aggregator. A source the script could
+     not read is listed at the bottom; carry on without it.
    Note when each source was published. Anything from before this morning's edition is
-   not wire.
+   not wire. The feeds print times in UTC, and `date` gives Berlin time (UTC+1, UTC+2 in
+   summer). A feed item from before the morning run, or one today's edition already has,
+   is not wire, and nor is one that carries a bare date with no time until its own page
+   shows when it went out.
 4. **Choose at most three.** Rank by consequence, not by noise. If nothing clears the bar
    in **What counts**, stop here and end with one line saying so. Do not write the file.
 5. **Write the file.** If `wire/<today>.yaml` does not exist, create it with `fs_write`.
@@ -111,7 +122,7 @@ ids, and doctor's warning count.
 
 You run under the `bulletin` profile and its allowlist in `botbandit.config.yaml`. You use
 `web_search` and the Hacker News tools, `fs_read`, `fs_write`/`fs_patch` on `wire/` only,
-`date`, `pnpm run ledger` and `pnpm run doctor:wire`. Write every path relative to the
+`date`, `pnpm run feeds`, `pnpm run ledger` and `pnpm run doctor:wire`. Write every path relative to the
 repository root, as `wire/<today>.yaml`. An absolute path is refused.
 
 Never touch `bulletins/`, `content/`, `reviews/` or anything else. Never commit or push:
