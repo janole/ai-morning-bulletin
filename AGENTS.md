@@ -423,6 +423,10 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   copied forward by hand each morning, and at 333 entries the run began to truncate it. Do not
   bring the copy back. Each story's `title` rides in the index too; the threads that ran before
   titles existed take theirs from `data/story-titles.json`. See `docs/bulletin-task.md`.
+- `scripts/edition-stats.mjs` — `pnpm run edition-stats -- --since=<date>`: one row per edition,
+  its stories by status, cards, finds, prose words and links, and from `.sessions/` the writer's
+  and proofread's searches, tokens and minutes. Read-only. It is the baseline a change to how many
+  stories a morning covers is reviewed against; a worktree passes `--sessions=` to read the main checkout's transcripts.
 - `scripts/publish-bulletin.mjs` — `pnpm run bulletin:pipeline`: one step of the morning per
   call (write, draft, proofread, publish), resumed from git, and the only code that commits
   or pushes an edition. `tasks/publish-ai-morning-bulletin.md` (`pnpm run bulletin:publish`)
