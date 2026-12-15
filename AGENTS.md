@@ -423,6 +423,13 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   copied forward by hand each morning, and at 333 entries the run began to truncate it. Do not
   bring the copy back. Each story's `title` rides in the index too; the threads that ran before
   titles existed take theirs from `data/story-titles.json`. See `docs/bulletin-task.md`.
+- `scripts/feeds.mjs` — `pnpm run feeds -- --since=<hours>`: the morning run's lead list beyond
+  Hacker News. It reads the sources in `data/feeds.yaml` (lab blogs, Hugging Face, GitHub
+  releases, policy offices, Techmeme) and prints at most 80 deduplicated items, title and link
+  only. **Network at run time, never from the build**; a source that fails is reported and
+  skipped. Each source records what its terms allow, and a candidate left out records why:
+  check a new one's robots.txt and terms before adding it. The writer runs it under
+  `bash(pnpm run feeds*)` and cites the primary page, never the feed line.
 - `scripts/edition-stats.mjs` — `pnpm run edition-stats -- --since=<date>`: one row per edition,
   its stories by status, cards, finds, prose words and links, and from `.sessions/` the writer's
   and proofread's searches, tokens and minutes. Read-only. It is the baseline a change to how many

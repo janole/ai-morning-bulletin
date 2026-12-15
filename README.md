@@ -22,6 +22,7 @@ pnpm run doctor:articles  # check every article (--only=<slug>)
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run doctor:wire  # check the newest intraday wire file in wire/ (--only=<date> / --all)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
+pnpm run feeds  # the morning run's lead list beyond Hacker News, from data/feeds.yaml (--since=<hours>, default 24; network, writes nothing)
 pnpm run edition-stats -- --since=<date>  # per edition: stories by status, cards, finds, words, links, and the run's searches, tokens and minutes (read-only)
 pnpm run snapshot:models  # refresh data/snapshots/ from OpenRouter + models.dev
 pnpm run snapshot:benchmarks  # refresh data/snapshots/terminal-bench.json

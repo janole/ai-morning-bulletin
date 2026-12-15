@@ -296,5 +296,10 @@ provider for it in `botbandit.config.yaml`.
   before it becomes a deploy.
 - **A style guide.** The frozen reference edition does that job; see above.
 - **Per-edition revision history.** Parked with its reasoning in `docs/bulletin-versioning.md`.
+- **A browser or a feed tool for the writer.** Every tool is a turn the model can spend, and
+  the writer reads dozens of stories rather than one page each. Sources beyond Hacker News
+  reach it as `pnpm run feeds`, one bash call whose output is a tool result like any search's,
+  so its links pass the transcript check. The list it reads, `data/feeds.yaml`, is a lead
+  list: the task says a story found there still needs its own primary source.
 - **The countable rules in the checklist.** Moved to doctor in full; putting one back means
   the run certifies its own homework again.

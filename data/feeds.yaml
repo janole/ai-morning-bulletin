@@ -1,0 +1,164 @@
+# The sources `pnpm run feeds` reads: a lead list for the morning run, beyond Hacker News.
+#
+# Only each item's title, link and published time are read. Nothing is stored and nothing is
+# republished; the writer still cites the primary page (tasks/update-ai-morning-bulletin.md).
+# Order is priority: when two sources carry the same link or title, the one listed first
+# keeps the item, so primary sources come before aggregators.
+#
+# Each entry: `name`, `url`, `kind` (`rss`, `atom` or `api`), `beat`, and `terms`, which
+# records what was checked about automated reading and when. An `api` source names the
+# `adapter` that reads its JSON. `match`, if present, is a case-insensitive pattern a title
+# must contain, for a source that publishes far more than AI.
+#
+# A candidate left out goes under `excluded:` with the reason, so the next reader can tell
+# "checked and refused" from "nobody looked". scripts/feeds.mjs reads only `sources:`.
+
+sources:
+    # Labs and vendors: releases on the day, before anyone discusses them.
+    - name: OpenAI News
+      url: https://openai.com/news/rss.xml
+      kind: rss
+      beat: labs
+      terms: Publisher's own feed, linked as "RSS" in the site footer; robots.txt allows / (checked 2026-12-15).
+
+    - name: Google DeepMind blog
+      url: https://deepmind.google/blog/rss.xml
+      kind: rss
+      beat: labs
+      terms: Publisher's own feed; robots.txt allows / (checked 2026-12-15).
+
+    - name: Google AI blog
+      url: https://blog.google/innovation-and-ai/technology/ai/rss/
+      kind: rss
+      beat: labs
+      terms: Publisher's own feed (the old /technology/ai/rss/ redirects here); robots.txt disallows only search (checked 2026-12-15).
+
+    - name: Mistral AI news
+      url: https://mistral.ai/news/rss
+      kind: rss
+      beat: labs
+      terms: Publisher's own feed; robots.txt allows / (checked 2026-12-15).
+
+    - name: Hugging Face blog
+      url: https://huggingface.co/blog/feed.xml
+      kind: rss
+      beat: labs
+      terms: Publisher's own feed; robots.txt allows / (checked 2026-12-15).
+
+    # Open weights, mainly from Chinese labs. DeepSeek and Qwen publish no working blog feed,
+    # so their Hugging Face organisations stand in for one: a release is an upload there.
+    - name: Hugging Face trending models
+      url: https://huggingface.co/api/models?sort=trendingScore&limit=50
+      kind: api
+      adapter: huggingface-models
+      beat: open-weights
+      terms: Public, documented Hub API, unauthenticated; robots.txt allows / (checked 2026-12-15). Only models created inside the window are listed.
+
+    - name: DeepSeek on Hugging Face
+      url: https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=20
+      kind: api
+      adapter: huggingface-models
+      beat: open-weights
+      terms: As Hugging Face trending models.
+
+    - name: Qwen on Hugging Face
+      url: https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=20
+      kind: api
+      adapter: huggingface-models
+      beat: open-weights
+      terms: As Hugging Face trending models.
+
+    # Research HN picks up late or never.
+    - name: Hugging Face Daily Papers
+      url: https://huggingface.co/api/daily_papers?limit=50
+      kind: api
+      adapter: huggingface-papers
+      beat: research
+      terms: As Hugging Face trending models. The editors' daily pick from arXiv, which is why it stands in for the raw listings (see excluded). Ranked by upvotes, so the per-source cap keeps the most voted.
+
+    # Coding tools: changes that ship without an HN post. Prereleases are skipped. The REST API, not the
+    # `releases.atom` feeds: github.com's robots.txt disallows `*.atom` to AI agents.
+    - name: Claude Code releases
+      url: https://api.github.com/repos/anthropics/claude-code/releases?per_page=10
+      kind: api
+      adapter: github-releases
+      beat: coding-tools
+      terms: GitHub REST API under GitHub's Terms of Service; 60 unauthenticated requests an hour, GITHUB_TOKEN lifts it (checked 2026-12-15).
+
+    - name: Codex CLI releases
+      url: https://api.github.com/repos/openai/codex/releases?per_page=10
+      kind: api
+      adapter: github-releases
+      beat: coding-tools
+      terms: As Claude Code releases.
+
+    - name: vLLM releases
+      url: https://api.github.com/repos/vllm-project/vllm/releases?per_page=10
+      kind: api
+      adapter: github-releases
+      beat: coding-tools
+      terms: As Claude Code releases.
+
+    - name: llama.cpp releases
+      url: https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10
+      kind: api
+      adapter: github-releases
+      beat: coding-tools
+      terms: As Claude Code releases. Its build tags, several a day, are all prereleases; what is left is a versioned release.
+
+    - name: Ollama releases
+      url: https://api.github.com/repos/ollama/ollama/releases?per_page=10
+      kind: api
+      adapter: github-releases
+      beat: coding-tools
+      terms: As Claude Code releases.
+
+    # Policy outside the US tech press.
+    - name: European Commission press corner
+      url: https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=50
+      kind: rss
+      beat: policy
+      match: "\\bAI\\b|artificial intelligence|digital|data|chips?\\b|semiconductor|cyber|platform"
+      terms: Publisher's own feed; Commission content is reusable with acknowledgement (Decision 2011/833/EU); robots.txt does not cover /commission/presscorner (checked 2026-12-15).
+
+    - name: UK AI Security Institute
+      url: https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=ai-security-institute
+      kind: atom
+      beat: policy
+      terms: GOV.UK's own search feed; Open Government Licence v3.0; robots.txt disallows only print pages and site search (checked 2026-12-15).
+
+    - name: US Federal Register
+      url: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22artificial+intelligence%22&order=newest&per_page=50&fields%5B%5D=title&fields%5B%5D=html_url&fields%5B%5D=publication_date
+      kind: api
+      adapter: federal-register
+      beat: policy
+      match: "artificial intelligence|\\bAI\\b|machine learning|algorithm"
+      terms: Public API, no key; US government works are public domain (checked 2026-12-15). The full-text term matches any filing that mentions AI, so titles are filtered.
+
+    # Broad tech and business news picked by human editors. Last: an aggregator's entry is a tip
+    # that points at someone else's story, and loses any duplicate to the primary source.
+    - name: Techmeme
+      url: https://www.techmeme.com/feed.xml
+      kind: rss
+      beat: tech-news
+      terms: Publisher's own feed; robots.txt allows the feed and asks crawlers for a 10 s delay, which one request a morning keeps (checked 2026-12-15).
+
+excluded:
+    - name: Anthropic news
+      reason: No feed. /rss.xml and /news/rss.xml are 404 (checked 2026-12-15); Claude Code releases cover the tool side.
+    - name: Meta AI blog
+      reason: No feed. /blog/rss/ redirects to the home page (checked 2026-12-15).
+    - name: DeepSeek blog
+      reason: No feed (api-docs.deepseek.com/news/ is 404, checked 2026-12-15); DeepSeek on Hugging Face stands in.
+    - name: Qwen blog
+      reason: qwenlm.github.io/blog/index.xml last built 2025-09-23 and qwen.ai serves no feed (checked 2026-12-15); Qwen on Hugging Face stands in.
+    - name: arXiv cs.CL, cs.LG, cs.AI new listings
+      reason: Allowed by arXiv's terms, but hundreds of unranked items a day; a per-source cap would keep an arbitrary few. Hugging Face Daily Papers is the curated layer on top of it.
+    - name: Lobsters ai tag
+      reason: robots.txt disallows / to every agent but named search engines and sets `Content-Signal ai-input=no` (checked 2026-12-15). Its terms forbid this use.
+    - name: Bluesky lists
+      reason: Bluesky serves RSS for single profiles, not for lists, and no set of accounts has been chosen. Revisit with a list of accounts in hand.
+    - name: Reddit r/LocalLLaMA
+      reason: /r/LocalLLaMA/.rss answers 404 to an unauthenticated client (checked 2026-12-15), and Reddit's terms require its Data API agreement for automated access.
+    - name: X
+      reason: Cannot be read headlessly.

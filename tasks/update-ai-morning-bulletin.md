@@ -172,6 +172,7 @@ stalling it. What it grants, and the whole of it:
 | `fs_read`, `fs_ls`, `bash(grep *)`, `bash(wc *)` | reading and searching the repo — past editions, the reference, this contract. There is no `grep` *tool*; grep is a shell command |
 | `fs_write(bulletins/*)`, `fs_patch(bulletins/*)` | writing today's edition, and only that |
 | `bash(pnpm run ledger*)` | the story index you classify against |
+| `bash(pnpm run feeds*)` | the lead list from sources beyond Hacker News |
 | `bash(pnpm run doctor*)`, `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
 | `bash(pnpm run evidence*)`, `bash(pnpm run proofread*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
 | `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks and the proofread journal, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
@@ -183,7 +184,8 @@ use `$(…)`, or contain a `..` path segment; those are refused even when the co
 is allowed. To check finds, one `grep -rn -e <url> -e <id> bulletins/` searches the whole
 archive in one call.
 
-Nothing else — no network beyond the research tools, no `git commit`, no `git push`. A run
+Nothing else — no network beyond the research tools and `pnpm run feeds`, no `git commit`,
+no `git push`. A run
 finishes by leaving a dirty working tree for a human to read. Do not attempt to publish.
 
 If you find yourself needing a command that isn't listed, that is a signal the task has
@@ -199,6 +201,7 @@ drifted from its policy, not an invitation to work around it: say so in the run 
 | HN search — apps   | same, queries around "AI app / service / launch"                                      | New apps/services                                                                      |
 | HN — finds         | `hackernews_top({ list: "show", limit: 30 })`, `hackernews_search` with `tags:["show_hn"]` | Repos, tools and posts for 🔗 Finds — see **Finds**                                   |
 | HN discussion      | `hackernews_thread({ id, depth:1, limit:10-12 })` for the 3-5 biggest items           | Nuance, counter-takes, the "why"                                                       |
+| Feeds              | `pnpm run feeds` (last 24 h; `-- --since=<hours>` to widen)                           | Lab and vendor posts, open-weight uploads, coding-tool releases, policy offices, Techmeme — **leads, not citations** |
 | Web — models       | `web_search`                                                                          | Official announcements + non-HN coverage (Axios, FT, BI, Verge, Guardian, AP, Reuters) |
 | Web — coding       | `web_search`                                                                          | Tool changelogs/releases (Claude Code, Codex CLI, Cursor)                              |
 | Web — apps         | `web_search`                                                                          | Product launches the HN crowd misses (e.g. Meta, Google)                               |
@@ -210,6 +213,18 @@ drifted from its policy, not an invitation to work around it: say so in the run 
 yesterday / day-before**. Include items up to a week old **only when they are genuinely
 important** or supply essential context for a current story (e.g. a regulatory backstory).
 Always run HN searches in parallel; fetch threads only for the few highest-leverage items.
+
+**Feeds are a lead list.** `pnpm run feeds` reads the sources in `data/feeds.yaml` and prints
+up to 80 recent items, title and link only. HN chooses what gets discussed; the feeds catch
+what was *published* without a thread: a lab post on the day, an open-weight upload, a
+policy notice. Treat each line as a candidate, exactly like an HN story. A lab's own post
+or a release page is a primary source and may be cited as one. An aggregator's entry
+(Techmeme) is a tip that points at someone else's story: find that story and cite it, never
+the aggregator's permalink. Any host you cite still goes through
+`docs/source-reliability.md`. A source the script could not read is listed at the bottom of
+its output; carry on without it. A model upload or a paper with nothing said about it yet is
+rarely a story on its own: it earns a place when someone shipped something that changes what
+a reader can do, and a 🔗 Finds line otherwise.
 
 **Web search fallback.** If `web_search` errors (token/provider issue), do not abort — fall
 back to **HN-only**, and add a single one-line note at the **bottom** of the bulletin:
@@ -894,9 +909,12 @@ one.
 1. **Get the date.** Read today's date from the session's current-date context, not from
    `date` — the approval policy does not allow it, and the context already has it. That is
    the `YYYY-MM-DD` for the filename and the header.
-2. **Gather HN.** Run the HN searches (top + models + coding + apps) **in parallel**. Use a
-   ~7-day `created_at_i` window. The research tools need no enabling — see **Approval /
-   unattended execution**.
+2. **Gather HN and the feeds.** Run the HN searches (top + models + coding + apps) **in
+   parallel**, and `pnpm run feeds` in the same batch. Use a ~7-day `created_at_i` window for
+   HN; the feeds default to the last 24 hours. The research tools need no enabling — see
+   **Approval / unattended execution**. A feed item worth covering joins the candidates
+   from HN, and step 5 finds its primary source if the feed line is not one (see
+   **Feeds are a lead list**).
 3. **Dig deeper into the biggest items.** For the 3-5 highest-signal items, fetch
    `hackernews_thread` (depth 1, ~10-12 comments) to extract nuance and the sharpest takes.
 4. **Mine the threads → derive queries.** Scan those threads' comments for
@@ -907,8 +925,9 @@ one.
    query like "China AI model restrictions" caught the July 7 Reuters scoop "China weighs
    curbs on overseas access to its advanced AI models," which had **zero** HN story hits.)
 5. **Web sweep — fixed topics + derived queries.** Run `web_search` in parallel for:
-   today/yesterday's AI news, coding-tool updates, new app launches, **and the derived
-   queries from step 4**. If web_search fails, note it and proceed HN-only.
+   today/yesterday's AI news, coding-tool updates, new app launches, **the derived
+   queries from step 4, and the feed items from step 2 that need a primary source or a
+   second one**. If web_search fails, note it and proceed HN-only.
    Collect **finds** as you go: `hackernews_top({ list: "show" })` and the posts and repos
    the threads point at (see **Finds**).
 6. **Read the example + the story index.** `fs_read` on

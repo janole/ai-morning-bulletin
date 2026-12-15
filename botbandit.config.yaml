@@ -281,6 +281,12 @@ extensions:
             - { match: bash(pnpm run ledger*), action: allow }
             - { match: bash(pnpm run doctor*), action: allow }
             - { match: bash(pnpm run evidence*), action: allow }
+            # The morning run's lead list beyond Hacker News (scripts/feeds.mjs): it reads the
+            # sources in data/feeds.yaml over the network and writes nothing. A script rather
+            # than a browser or a feed tool, for the reason the bulletin profile has neither.
+            # It sits in these shared rules, so the registry run may call it too; it has no use
+            # for it, and the publisher's own policy does not include it.
+            - { match: bash(pnpm run feeds*), action: allow }
             # The proofread task's first step: whether to start, resume or stop. Read-only.
             - { match: bash(pnpm run proofread*), action: allow }
             - { match: bash(pnpm run import*), action: allow }
