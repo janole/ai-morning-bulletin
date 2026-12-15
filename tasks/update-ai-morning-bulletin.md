@@ -820,12 +820,19 @@ published edition is never edited.
 
 ### `cards` — the deck
 
-**What the card surface prints, and nothing else reads it.** The site is moving from one
-long page per day to a deck of five to eight cards: a card per top story, then a models
-card and a finds card, each opening into the detail (Plan 011, concept A). The models and
-finds cards are built from the models table and `finds`; `cards` holds the story cards,
-**at most six, in deck order, the lead first.** They are the TL;DR's stories, in the
-TL;DR's order, plus at most one that did not make the TL;DR.
+**What the card surface prints, and nothing else reads it.** The deck leads the edition's
+page and, for the newest edition, the front page: a card per top story, then a finds card
+built from `finds`, each opening into the detail (Plan 011, concept A). `cards` holds the
+story cards, **at most ten, in deck order, the lead first.** The TL;DR's stories come first,
+in the TL;DR's order, so on a day the TL;DR runs to five they are the first five cards; the
+rest are the day's next new or escalating stories, by consequence. A carryover still gets no
+card.
+
+**Ten is a ceiling, not a quota.** It was six through the 2026-12-15 edition, and the December editions
+moved 8 to 11 new or escalating stories a day while the deck showed at most six of them, so
+stories with a section and a story page of their own had no way in from the deck. A slow
+day writes fewer. A card that only restates a minor 📰 item makes the deck worse: each card
+past the fifth must be a story a reader would want to open, not one that fills a slot.
 
 This field ships ahead of the surface that renders it, on purpose: the surface is designed
 against real editions, so the run starts writing them first. Until it ships, `doctor` is
@@ -859,7 +866,7 @@ section it draws on, carries no link, no source name in brackets, no bold, and n
 engagement count, and it is written for one card at a time, so it names its subject rather
 than saying "the story". The 🔮 strategic read stays in the body as it is.
 
-`doctor` errors from 2026-12-13 on a missing `cards`, a seventh card, an unknown `kind`, a
+`doctor` errors from 2026-12-13 on a missing `cards`, an eleventh card, an unknown `kind`, a
 `story` that is not in this edition's `coverage` or is a `carryover`, a duplicate story, a
 link, and a `headline` or `why` over its cap; from 2026-12-15 on a card with no `analysis`,
 or one over 150 words or carrying a link. It warns over the budgets, an `analysis` under 60
@@ -955,7 +962,9 @@ one.
      says happened, and does each `why` say what it changes rather than repeat the
      headline with a figure? A `why` is the most compressed claim in the edition and the
      likeliest to drop a qualifier. Does each `analysis` argue what the story means rather
-     than retell its section or its insider take, and does it keep their hedges?
+     than retell its section or its insider take, and does it keep their hedges? And does
+     every card past the TL;DR's stories earn its place? Doctor counts to ten; it cannot
+     tell a story a reader would open from a minor item that fills a slot. Cut the latter.
    - **Every find is new.** `grep` `bulletins/` for each find's URL and `id`. A hit in an
      earlier `finds:` list means pick another, unless this is a major new release (then
      reuse the id and set `release`); a hit anywhere else in an earlier edition is worth

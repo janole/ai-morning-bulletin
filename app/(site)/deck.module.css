@@ -495,6 +495,15 @@
         min-height: 15.5rem;
     }
 
+    /* The finds card closes the deck's last row: it takes the cells the story cards leave,
+       or a row of its own when they leave none. `EditionFront` counts them, because a deck
+       of three to ten stories beside a lead that spans two columns leaves a different
+       remainder at each count, and a fixed span left a hole at most of them. */
+    .findsCard
+    {
+        grid-column: span var(--finds-span-two);
+    }
+
     .lead
     {
         grid-column: span 2;
@@ -525,15 +534,14 @@
         grid-row: span 2;
     }
 
-    /* Six stories fill three rows beside a 2×2 lead, which left the finds card alone in a
-       fourth. Across the row, its finds sit side by side instead. */
     .findsCard
     {
-        grid-column: 1 / -1;
+        grid-column: span var(--finds-span-three);
         min-height: 0;
     }
 
-    .findList
+    /* Across a whole row, its finds sit side by side; in one or two cells they stack. */
+    .findsWide .findList
     {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));

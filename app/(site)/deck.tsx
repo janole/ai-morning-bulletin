@@ -1,9 +1,10 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import bands from "../../theme/swiss/bands.module.css";
 import { type Find, hostOf, splitBulletinDate } from "./bulletin-list";
 import styles from "./deck.module.css";
-import { CARD_KIND_LABELS, CARD_STATUS_LABELS, type StoryCard } from "./deck-data";
+import { CARD_KIND_LABELS, CARD_STATUS_LABELS, findsSpans, type StoryCard } from "./deck-data";
 import { restoreScript } from "./deck-position";
 import { DeckReader } from "./deck-reader";
 import { WireBand, type WireBandProps, WireNote } from "./wire";
@@ -54,6 +55,7 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
     const count = ids.length;
+    const findsSpan = findsSpans(cards.length);
     const tally = finds.length > 0 ? `${plural(cards.length, "story", "stories")} and ${plural(Math.min(finds.length, FINDS_ON_CARD), "find", "finds")}` : plural(cards.length, "story", "stories");
 
     return (
@@ -94,7 +96,7 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                     ))}
 
                     {finds.length > 0 && (
-                        <li className={`${styles.card} ${styles.findsCard}`} data-story={FINDS_ID}>
+                        <li className={`${styles.card} ${styles.findsCard} ${findsSpan.three === 3 ? styles.findsWide : ""}`} data-story={FINDS_ID} style={{ "--finds-span-three": findsSpan.three, "--finds-span-two": findsSpan.two } as CSSProperties}>
                             <p className={styles.kicker}><span className={styles.kind}>Finds</span><SeenMark /></p>
                             <h3 className={styles.cardHeadline}>Worth a look</h3>
                             <ul className={styles.findList}>
