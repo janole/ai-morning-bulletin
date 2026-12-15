@@ -1,7 +1,10 @@
 name: MiniMax-M4
 # The blog writes "MiniMax M4" in prose; the hyphenated form matches the API/catalogue id
 # and the existing MiniMax-M3 / MiniMax-M3.1-Flash files.
-aliases: [MiniMax M4, minimax-m4]
+# "Highspeed" is a speed tier, not other weights: MiniMax's API overview lists
+# MiniMax-M4-Highspeed as "High-speed version of MiniMax-M4 with the same performance
+# and ~2-3x output speed (pay-as-you-go only)."
+aliases: [MiniMax M4, minimax-m4, MiniMax-M4-Highspeed, minimax-m4-highspeed]
 maker: minimax
 # The minimax line lists "MiniMax H3" as its member, but the models MiniMax ships are the
 # M series (M3, M3.1-Flash, M4); the H3 member should be revisited. M4 is a new generation,

@@ -3,7 +3,10 @@ name: DeepSeek-V4.1-Flash
 # "DeepSeek Flash" (2026-07-08, meaning V4-Flash). That alias stays with V4-Flash.
 # "DeepSeek V4.1 Flash 1017" is a dated snapshot (-1017 = Oct 17) listed by Mistral
 # as a host of this maker's model; a dated snapshot is an alias, not a new model.
-aliases: [DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, deepseek-v4-1-flash-1017]
+# "DeepSeek V4.1-Flash-1214" (-1214 = Dec 14) is the same: DeepSeek's news page says
+# "DeepSeek V4.1 Flash has been updated to version V4.1-Flash-1214" with "API calls
+# remain unchanged", and models.dev lists it under tencent-tokenhub as a reseller entry.
+aliases: [DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, deepseek-v4-1-flash-1017, DeepSeek V4.1-Flash-1214, DeepSeek V4.1 Flash 1214, deepseek-v4-1-flash-1214]
 maker: deepseek
 line: deepseek-flash
 variant_of: none

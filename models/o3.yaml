@@ -1,0 +1,42 @@
+name: o3
+# o3-2025-04-16 is the dated API snapshot; the bare "o3" alias points at it.
+aliases: [o3-2025-04-16]
+maker: openai
+# No o-series line exists in the Lines table; o3 is deprecated and the o-series was
+# succeeded by GPT-5, so a line for it would not serve the cycle panel.
+line: none
+variant_of: none
+tier: frontier-lab
+status: deprecated
+announced: 2025-04-16
+released: 2025-04-16
+open_weights: false
+context: 200000
+max_output: 100000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 8, cached: 0.5 }
+benchmarks: []
+strengths: []
+sources:
+  - title: o3 model page
+    url: https://developers.openai.com/api/docs/models/o3
+    publisher: OpenAI
+    kind: primary
+    date: 2026-12-15
+    supports: [name, open_weights, context, max_output, modalities, tool_use, pricing]
+    note: "Live page read 2026-12-15. Status shown as \"Shut down\". 200,000 context window, 100,000 max output, Jun 01 2024 knowledge cutoff. Input Text and Image, output Text. Input $2, cached input $0.50, output $8 per 1M tokens. API-only, no weights offered. \"o3 is succeeded by GPT-5.\""
+  - title: Introducing OpenAI o3 and o4-mini
+    url: https://openai.com/index/introducing-o3-and-o4-mini/
+    publisher: OpenAI
+    kind: primary
+    date: 2025-04-16
+    supports: [name, announced, released]
+    note: "Datelined April 16, 2025. \"Today, we're releasing OpenAI o3 and o4-mini.\" Available in ChatGPT and via API at launch."
+  - title: API deprecations
+    url: https://developers.openai.com/api/docs/deprecations
+    publisher: OpenAI
+    kind: primary
+    date: 2026-12-15
+    supports: [status]
+    note: "Past deprecations table lists o3 and o3-2025-04-16 with shutdown date Dec 11, 2026 (notice date Jun 11, 2026), recommended replacement gpt-6.2-sol."
