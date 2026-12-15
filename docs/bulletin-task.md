@@ -213,6 +213,12 @@ two intraday updates.
 - **Cheap by design.** The writer is told to use about ten searches, and to write nothing
   on a quiet afternoon. Plan 009, cheaper bulletin runs, decides what a run may cost. If
   the wire turns out to cost a large share of the morning, that is the plan to revisit.
+- **The feeds are in, the beats are not.** `pnpm run feeds` is one bash call that spends
+  none of the ten searches, and what it lists (a lab post, a release, a policy notice with
+  no thread yet) is what an afternoon most often adds. The morning's five beat queries would
+  take half the budget for news that is no less news the next morning, when the morning
+  sweep catches it. Revisit only if a review of the morning sweep (Plan 013) finds a beat often turning up
+  same-day news.
 
 ## Derive what can be derived
 
