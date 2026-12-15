@@ -301,5 +301,12 @@ provider for it in `botbandit.config.yaml`.
   reach it as `pnpm run feeds`, one bash call whose output is a tool result like any search's,
   so its links pass the transcript check. The list it reads, `data/feeds.yaml`, is a lead
   list: the task says a story found there still needs its own primary source.
+- **A quota per beat.** The web sweep searches five fixed beats (China, Europe, money,
+  compute, policy elsewhere) for what neither HN nor the feeds reach, one query each in the
+  same parallel batch, so they add searches but no turns: on 2026-12-01 to 12-15 a run's
+  cost tracked its turns, not its 4 to 12 web searches. A beat is a place to look, and
+  nothing counts how many stories one yields. `doctor` cannot tell a quiet beat from a
+  skipped one, so the run names in its summary the beat behind each story only a beat
+  raised, and the beat list is trimmed against that.
 - **The countable rules in the checklist.** Moved to doctor in full; putting one back means
   the run certifies its own homework again.
