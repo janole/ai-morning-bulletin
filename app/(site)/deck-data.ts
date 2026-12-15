@@ -97,3 +97,17 @@ function nonEmpty(value: unknown): value is string
 {
     return typeof value === "string" && value.trim().length > 0;
 }
+
+/**
+ * How many columns the finds card spans to close the deck's last row, on the two- and the
+ * three-column grid. On two columns the lead takes a row of its own; on three it takes two
+ * rows of two columns, beside which the second and third stories stack. A full row left over
+ * means the stories closed theirs, and the finds card takes a row of its own.
+ */
+export function findsSpans(stories: number): { two: number; three: number }
+{
+    const two = (stories - 1) % 2 === 0 ? 2 : 1;
+    const three = stories < 3 ? 1 : 3 - ((stories - 3) % 3);
+
+    return { three, two };
+}

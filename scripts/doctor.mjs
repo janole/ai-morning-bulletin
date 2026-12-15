@@ -60,13 +60,15 @@ const TLDR_BUDGET = { bullets: 5, words: 20, wordsCap: 25 };
 
 /* The story cards of Plan 011's card surface. A card opens into a `coverage` entry, which
    carries its link and status, so a card holds only what the entry does not: a kind, a
-   headline and a why-it-matters line. Six story cards leave room for the models and finds
-   cards in a deck of five to eight. The headline budget is three lines of a phone card; the
-   why's is the TL;DR's twenty words with the same 25-word cap. */
+   headline and a why-it-matters line. Ten is a ceiling, not a quota: the first five are the
+   TL;DR's stories, the rest the next new or escalating ones (Plan 013), and the December 2026
+   editions moved 8 to 11 such stories a day while six cards showed at most six of them. The
+   headline budget is three lines of a phone card; the why's is the TL;DR's twenty words with
+   the same 25-word cap. */
 const CARDS_SINCE = "2026-12-13";
 const CARD_KINDS = ["launch", "coding", "research", "policy", "business", "security"];
 const CARD_KEYS = ["story", "kind", "headline", "why"];
-const CARDS_BUDGET = { min: 3, max: 6, headline: 75, headlineCap: 90, why: 20, whyCap: 25 };
+const CARDS_BUDGET = { min: 3, max: 10, headline: 75, headlineCap: 90, why: 20, whyCap: 25 };
 
 /* A card's `analysis`: what the edition makes of the story, for its story page. The page finds
    the story's own section by its link, but never the strategic read or the Big Picture
@@ -845,7 +847,7 @@ export function checkCards(meta, body, date)
 
     if (cards.length > CARDS_BUDGET.max)
     {
-        out.push(finding("error", "cards", `${cards.length} cards, over the cap of ${CARDS_BUDGET.max} — the deck also carries a models and a finds card`));
+        out.push(finding("error", "cards", `${cards.length} cards, over the cap of ${CARDS_BUDGET.max} — a deck past the day's top stories is restating minor ones`));
     }
     else if (cards.length < CARDS_BUDGET.min)
     {

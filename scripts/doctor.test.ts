@@ -1202,12 +1202,14 @@ describe("checkCards", () =>
         expect(at(checkCards(valid(), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
     });
 
-    it("errors on a seventh card and warns under three", () =>
+    it("errors on an eleventh card and warns under three", () =>
     {
-        const seven = ["a", "b", "c", "d", "e", "f", "g"].map((letter) => card(`story-${letter}`));
+        const letters = [..."abcdefghijk"];
+        const eleven = letters.map((letter) => card(`story-${letter}`));
+        const coverage = letters.map((letter, index) => ({ id: `story-${letter}`, line: "Something happened.", status: "new", url: `https://example.com/${index}` }));
 
-        expect(at(checkCards(deck(seven), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
-        expect(at(checkCards(deck(seven.slice(0, 6)), tldr, "2026-12-13"), "error", "cards")).toEqual([]);
+        expect(at(checkCards(deck(eleven, { coverage }), tldr, "2026-12-13"), "error", "cards")).toHaveLength(1);
+        expect(at(checkCards(deck(eleven.slice(0, 10), { coverage }), tldr, "2026-12-13"), "error", "cards")).toEqual([]);
         expect(at(checkCards(deck([card("story-a"), card("story-b")]), tldr, "2026-12-13"), "warn", "cards")).toHaveLength(1);
     });
 

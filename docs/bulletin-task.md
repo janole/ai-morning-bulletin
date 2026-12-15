@@ -109,6 +109,12 @@ long page. Three decisions in it are worth keeping:
   `doctor` is its only reader. Once it lands, the surface is the field's one consumer. It
   landed the day before the first edition with cards: `app/(site)/deck.tsx`, on the
   edition's page and, for the newest edition, on the front page.
+- **The deck follows the TL;DR and then goes past it.** The TL;DR's stories are the first
+  cards, in its order; up to ten in all, the rest by consequence (Plan 013). The cap was six
+  until 2026-12-15, and it held the deck below what the run already covered: every December
+  edition to then moved 8 to 11 new or escalating stories and carded at most six. The ten is
+  a ceiling `doctor` counts; whether the cards past the TL;DR earn their place is step 9's,
+  because a checker cannot tell a story worth opening from a slot filled.
 
 The TL;DR stays in the body for now. When the card surface replaces the page, whether the
 TL;DR is then generated from `cards` or dropped is that surface's decision, not this one's.

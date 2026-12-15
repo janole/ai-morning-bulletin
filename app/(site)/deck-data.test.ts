@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { storyCards } from "./deck-data";
+import { findsSpans, storyCards } from "./deck-data";
 
 const coverage = [
     { id: "a", line: "A happened.", url: "https://a.example/", status: "new" },
@@ -47,5 +47,29 @@ describe("storyCards", () =>
     {
         expect(storyCards({ coverage })).toEqual([]);
         expect(storyCards({})).toEqual([]);
+    });
+});
+
+describe("findsSpans", () =>
+{
+    it("closes the last row at every count from three to ten", () =>
+    {
+        for (let stories = 3; stories <= 10; stories++)
+        {
+            const { three, two } = findsSpans(stories);
+
+            // Two columns: the lead fills row one, then stories and finds fill whole rows.
+            expect((stories - 1 + two) % 2).toBe(0);
+            // Three columns: the 2×2 lead and two stories fill rows one and two.
+            expect((stories - 3 + three) % 3).toBe(0);
+        }
+    });
+
+    it("gives the finds a row of their own when the stories close theirs", () =>
+    {
+        expect(findsSpans(6)).toEqual({ three: 3, two: 1 });
+        expect(findsSpans(9)).toEqual({ three: 3, two: 2 });
+        expect(findsSpans(7)).toEqual({ three: 2, two: 2 });
+        expect(findsSpans(5)).toEqual({ three: 1, two: 2 });
     });
 });
