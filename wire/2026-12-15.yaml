@@ -1,0 +1,12 @@
+updates:
+  - time: "13:02"
+    items:
+      - story: openai-federal-ai-agency
+        status: new
+        title: "OpenAI pitches federal and global AI agencies"
+        line: OpenAI's Altman and Brockman pitched Congress and the Trump administration on a new federal AI agency and a companion international body to set safety limits and inspect AI development.
+        url: https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies
+      - story: openai-math-results
+        status: escalating
+        line: OpenAI posted a paper and Lean formalization claiming a proof of Beal's conjecture in its math repository, adding to last week's abc conjecture and Riemann hypothesis results.
+        url: https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
