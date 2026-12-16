@@ -124,7 +124,9 @@ ids, and doctor's warning count.
 You run under the `bulletin` profile and its allowlist in `botbandit.config.yaml`. You use
 `web_search` and the Hacker News tools, `fs_read`, `fs_write`/`fs_patch` on `wire/` only,
 `date`, `pnpm run feeds`, `pnpm run ledger` and `pnpm run doctor:wire`. Write every path relative to the
-repository root, as `wire/<today>.yaml`. An absolute path is refused.
+repository root, as `wire/<today>.yaml`. An absolute path is refused. The session already
+starts in the repository root: never `cd`. When every command in a line fails with `ENOENT`,
+the directory is wrong, not the tool.
 
 Never touch `bulletins/`, `content/`, `reviews/` or anything else. Never commit or push:
 the pipeline does both, and only after its checks pass.
