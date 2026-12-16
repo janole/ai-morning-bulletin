@@ -1,10 +1,11 @@
 ---
 title: Update AI Morning Bulletin — daily AI news briefing
 type: task
-profile: bulletin
-model: glm-5.2:cloud
-scheduled:
-    cwd: .
+launch:
+    subject: session
+    profile: bulletin
+    model: glm-5.2:cloud
+    cwd: /Users/ole/projekte/ai-morning-bulletin
 tags:
   - ai
   - bulletin
@@ -144,20 +145,16 @@ This task runs **unattended on a schedule**. The research tools are loaded from 
 turn and cannot be switched off — `botbandit.config.yaml` runs that extension in `fixed`
 mode — so use them directly; there is no `research_activate` to call.
 
-The `profile:` and `model:` in the frontmatter above are read straight off this document —
-`run-task` takes them from top-level frontmatter or from a `scheduled:` block, whichever is
-present. `cwd:` is the exception: it is read **only** from the `scheduled:` block, so the
-block above exists to carry that one key and nothing else. Without it a run starts in
-botbandit's scratch home instead of the repository, and `fs_write(bulletins/*)` — a relative
-path the policy approves wherever it lands — writes the edition into that scratch directory
-and reports success. The first test run survived it only because the model noticed and
-called `session_context_set_cwd` itself; do not rely on that.
+The `launch:` block in the frontmatter above sets the run: `run-task` reads its `profile`,
+`model` and `cwd` and nothing else. Without a `cwd` a run starts in botbandit's scratch home
+instead of the repository, and `fs_write(bulletins/*)`, a relative path the policy approves
+wherever it lands, writes the edition into that scratch directory and reports success. The
+first test run survived it only because the model noticed and called `session_context_set_cwd`
+itself; do not rely on that.
 
-`cwd: .` resolves against the process working directory rather than naming a machine, which
-keeps this document portable and ties the session's directory to the same invariant the rest
-of the run already has: **start from the repository root.** From anywhere else botbandit
-loads a different config and there is no `bulletin` profile to find, so the config, the
-session store and the working directory hold together or fail together.
+The run still has to **start from the repository root.** From anywhere else botbandit loads a
+different config and there is no `bulletin` profile to find, so the config, the session store
+and the working directory hold together or fail together.
 
 Nothing else in the frontmatter configures the run: the tools, the provider and the approval
 policy all come from the named profile, which is defined in `botbandit.config.yaml` at the

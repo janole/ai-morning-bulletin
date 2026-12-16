@@ -340,13 +340,15 @@ These cost real time to rediscover. Do not "clean them up".
   that silent case. Run the bulletin tasks with `pnpm run bulletin:run` and
   `pnpm run bulletin:proofread` (`scripts/run-task.mjs`), which clear both variables, run
   from the root, and exit non-zero if no new transcript landed in `.sessions/`.
-- **`run-task` reads `cwd` from a `scheduled:` block only**, never from top-level
-  frontmatter, where `profile` and `model` *are* read. Without one the session starts
-  in botbandit's scratch home while the config still loads from this directory, and
+- **`run-task` reads a task's profile, model and `cwd` from its `launch:` block only.**
+  Since BotBandit 0.0.46 the old top-level `profile`/`model` and `scheduled.cwd` are
+  ignored there (later versions refuse them). A task that names no `cwd` starts in
+  botbandit's scratch home while the config still loads from this directory, and
   because `fs_write(bulletins/*)` matches a relative path wherever it lands, a run
   that does not notice writes the edition into the scratch directory and reports
-  success. That is why `tasks/update-ai-morning-bulletin.md` carries a `scheduled:`
-  block whose only key is `cwd: .`.
+  success. That is why every task's `launch.cwd` names this repository. It is
+  absolute because 0.0.46 accepts nothing else; a later version takes `cwd: .`
+  (the repository holding the task).
 - **The social card is a route handler at `app/og.png/route.tsx`,** not the
   `app/opengraph-image` file convention. The convention emits no `og:image` at all
   for pages inside a route group when there is no root `app/layout.tsx`, and the

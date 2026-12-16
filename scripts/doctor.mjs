@@ -1722,18 +1722,22 @@ export function urlTokens(url)
  */
 export const NO_EVIDENCE_PROFILES = ["publisher"];
 
-/** The profile a transcript ran under, from its `config` record. */
+/**
+ * The profile a transcript ran under: its `session_host_profile` record (BotBandit 0.0.46 and
+ * later, whose `config` record no longer names it), else the `config` record of an older one.
+ */
 export function transcriptProfile(transcript)
 {
     for (const line of transcript.split("\n", 20))
     {
-        if (!line.includes("\"config\"")) continue;
+        if (!line.includes("\"session_host_profile\"") && !line.includes("\"config\"")) continue;
 
         try
         {
             const record = JSON.parse(line);
 
-            if (record?.type === "config") return record.config?.profile;
+            if (record?.type === "session_host_profile" && typeof record.record?.name === "string") return record.record.name;
+            if (record?.type === "config" && typeof record.config?.profile === "string") return record.config.profile;
         }
         catch
         {

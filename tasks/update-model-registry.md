@@ -1,10 +1,11 @@
 ---
 title: Update the model registry — file the models it has not caught up with
 type: task
-profile: registry
-model: glm-5.2:cloud
-scheduled:
-    cwd: .
+launch:
+    subject: session
+    profile: registry
+    model: glm-5.2:cloud
+    cwd: /Users/ole/projekte/ai-morning-bulletin
 tags:
   - models
   - registry
