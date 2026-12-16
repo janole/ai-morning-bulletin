@@ -79,6 +79,11 @@ export const sharedMetadata: Metadata = {
         card: "summary_large_image",
         images: [`${siteUrl}/og.png`],
     },
+    // Feed discovery on every page (Plan 014). Absolute for the reason the card is. A page
+    // that sets `alternates` of its own replaces this whole key, so it must restate `types`.
+    alternates: {
+        types: { "application/atom+xml": [{ url: `${siteUrl}/feed.xml`, title: site.name }] },
+    },
     // Installable (Plan 011). Written with the base path for the reason the card is
     // absolute: Next does not prefix a hand-written metadata URL.
     manifest: assetPath("/manifest.webmanifest"),

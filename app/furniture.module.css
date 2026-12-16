@@ -106,6 +106,26 @@
     position: relative;
 }
 
+/* The colophon's links: the feed now, `llms.txt` beside it next (Plan 014). Stated in ink
+   against the muted label, as the masthead's links are, so the one row reads as navigation
+   beside two lines of record. */
+.colophonLinks
+{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.colophonLinks a
+{
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.colophonLinks a:hover
+{
+    color: var(--accent);
+}
+
 .navMenu
 {
     display: none;
