@@ -175,10 +175,14 @@ stalling it. What it grants, and the whole of it:
 | `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks and the proofread journal, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
 | `bash(git status*)`, `bash(git diff*)`, `bash(ls *)`, `bash(cat *)` | reading back what the import produced |
 
-A command may pipe into `grep`, `head`, `tail` or `wc`, merge stderr with `2>&1`, chain
-allowed commands with `&&`, and start with `cd <dir> &&`. It may not redirect into a file,
-use `$(…)`, or contain a `..` path segment; those are refused even when the command itself
-is allowed. To check finds, one `grep -rn -e <url> -e <id> bulletins/` searches the whole
+A command may pipe into `grep`, `head`, `tail` or `wc`, merge stderr with `2>&1`, and chain
+allowed commands with `&&`. It may not redirect into a file, use `$(…)`, or contain a `..`
+path segment; those are refused even when the command itself is allowed.
+
+The session already starts in the repository root, and every command runs there: never `cd`,
+and write every path relative to the root (`pnpm run feeds`, `grep -n … bulletins/…`). When
+every command in a line fails with `ENOENT` (`Failed to start 'pnpm'`, and `head` with it),
+the directory is wrong, not the tool: drop the `cd` rather than hunting for `pnpm`. To check finds, one `grep -rn -e <url> -e <id> bulletins/` searches the whole
 archive in one call.
 
 Nothing else — no network beyond the research tools and `pnpm run feeds`, no `git commit`,
