@@ -346,9 +346,10 @@ These cost real time to rediscover. Do not "clean them up".
   botbandit's scratch home while the config still loads from this directory, and
   because `fs_write(bulletins/*)` matches a relative path wherever it lands, a run
   that does not notice writes the edition into the scratch directory and reports
-  success. That is why every task's `launch.cwd` names this repository. It is
-  absolute because 0.0.46 accepts nothing else; a later version takes `cwd: .`
-  (the repository holding the task).
+  success. That is why every task's `launch.cwd` is `.`, which BotBandit 0.0.47 and later
+  resolve to the repository holding the task (0.0.46 refuses it: it takes only an
+  absolute path). `scripts/run-task.mjs` also fails a run whose session did not start in
+  this repository, so the scratch case is an error even if a task loses its `cwd` again.
 - **The social card is a route handler at `app/og.png/route.tsx`,** not the
   `app/opengraph-image` file convention. The convention emits no `og:image` at all
   for pages inside a route group when there is no root `app/layout.tsx`, and the

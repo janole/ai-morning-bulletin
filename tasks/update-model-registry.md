@@ -5,7 +5,7 @@ launch:
     subject: session
     profile: registry
     model: glm-5.2:cloud
-    cwd: /Users/ole/projekte/ai-morning-bulletin
+    cwd: .
 tags:
   - models
   - registry
