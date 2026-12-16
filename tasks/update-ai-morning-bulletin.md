@@ -179,6 +179,10 @@ A command may pipe into `grep`, `head`, `tail` or `wc`, merge stderr with `2>&1`
 allowed commands with `&&`. It may not redirect into a file, use `$(…)`, or contain a `..`
 path segment; those are refused even when the command itself is allowed.
 
+| Refused | Why |
+| --- | --- |
+| `bash(cd *)`, alone or as `cd <dir> && …` | no step needs another directory. With a current `boba` a line that starts with `cd` is refused as a whole, even when the rest is allowed: drop the `cd` and use a relative path |
+
 The session already starts in the repository root, and every command runs there: never `cd`,
 and write every path relative to the root (`pnpm run feeds`, `grep -n … bulletins/…`). When
 every command in a line fails with `ENOENT` (`Failed to start 'pnpm'`, and `head` with it),
