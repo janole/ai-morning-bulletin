@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { finalReply, newTranscripts, OVERRIDES, taskEnv } from "./run-task.mjs";
+import { finalReply, newTranscripts, OVERRIDES, sessionCwd, taskEnv } from "./run-task.mjs";
 
 describe("taskEnv", () =>
 {
@@ -33,6 +33,11 @@ describe("newTranscripts", () =>
     {
         expect(newTranscripts(["a.jsonl"], ["a.jsonl"])).toEqual([]);
     });
+
+    it("returns them oldest first whatever order the directory lists them in", () =>
+    {
+        expect(newTranscripts([], ["01B.jsonl", "01A.jsonl"])).toEqual(["01A.jsonl", "01B.jsonl"]);
+    });
 });
 
 describe("finalReply", () =>
@@ -54,5 +59,20 @@ describe("finalReply", () =>
     it("is undefined when the run never answered", () =>
     {
         expect(finalReply(message("user", [{ text: "hi", type: "text" }]))).toBeUndefined();
+    });
+});
+
+describe("sessionCwd", () =>
+{
+    const context = (cwd: string) => JSON.stringify({ type: "context", event_id: "e", cwd });
+
+    it.each([
+        ["the first context event's cwd", [context("/repo"), context("/elsewhere")], "/repo"],
+        ["undefined without a context event", [JSON.stringify({ type: "message" })], undefined],
+        ["undefined for a context event without a cwd", [JSON.stringify({ type: "context" })], undefined],
+        ["skips a line that is not JSON", ["{\"context\" broken", context("/repo")], "/repo"],
+    ])("returns %s", (_name, lines, expected) =>
+    {
+        expect(sessionCwd(lines.join("\n"))).toBe(expected);
     });
 });

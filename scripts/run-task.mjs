@@ -25,6 +25,10 @@
  * So this clears both variables and runs from the repository root, and then checks the one
  * outcome that proves the root config was used: a new transcript in `.sessions/`, which only
  * that config writes to. No new transcript is an error, whatever boba's exit code said.
+ *
+ * The right config is not enough: on 2026-12-16 a task whose `cwd` boba no longer read loaded
+ * this config, wrote its transcript here, and ran in botbandit's scratch home. So the session's
+ * first working directory must be this repository too, or the run is an error.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -52,7 +56,9 @@ export function newTranscripts(before, after)
 {
     const seen = new Set(before);
 
-    return after.filter((name) => name.endsWith(".jsonl") && !seen.has(name));
+    /* Sorted: transcript names are ULIDs, so the first is the run's own session and later ones
+       are the nested runs it started (the publisher's pipeline runs the writer and proofreader). */
+    return after.filter((name) => name.endsWith(".jsonl") && !seen.has(name)).sort();
 }
 
 /** The text of the last assistant message in a transcript, or undefined if it has none. */
@@ -79,6 +85,28 @@ export function finalReply(transcript)
     }
 
     return reply;
+}
+
+/** The working directory a transcript's session started in, or undefined if it records none. */
+export function sessionCwd(transcript)
+{
+    for (const line of transcript.split("\n"))
+    {
+        if (!line.includes("\"context\"")) continue;
+
+        let record;
+        try { record = JSON.parse(line); } catch { continue; }
+
+        if (record?.type === "context" && typeof record.cwd === "string") return record.cwd;
+    }
+
+    return undefined;
+}
+
+/** `dir` with symlinks resolved, or as given when it no longer exists. */
+function realPath(dir)
+{
+    try { return fs.realpathSync(dir); } catch { return path.resolve(dir); }
 }
 
 /** The transcript file names currently in `.sessions/`, or none if it does not exist yet. */
@@ -126,7 +154,20 @@ function main(argv)
 
     if (written.length === 0)
     {
-        console.error("run-task: no new transcript in .sessions/ — the run did not use this repository's botbandit config");
+        console.error("run-task: no new transcript in .sessions/ — boba refused the task or did not use this repository's botbandit config");
+        if (report) console.error(`run-task: boba's output ${path.relative(ROOT, logPath)}`);
+
+        return 1;
+    }
+
+    const transcript = fs.readFileSync(path.join(SESSIONS, written[0]), "utf8");
+    const cwd = sessionCwd(transcript);
+
+    if (cwd === undefined || realPath(cwd) !== realPath(ROOT))
+    {
+        console.error(`run-task: the session started in ${cwd ?? "an unrecorded directory"}, not ${ROOT} — check the task's launch.cwd`);
+        console.error(`run-task: transcript .sessions/${written.join(", .sessions/")}`);
+        if (report) console.error(`run-task: boba's output ${path.relative(ROOT, logPath)}`);
 
         return 1;
     }
@@ -137,7 +178,7 @@ function main(argv)
         const kept = path.join(SESSIONS, `${id}.log`);
 
         fs.renameSync(logPath, kept);
-        console.log(finalReply(fs.readFileSync(path.join(SESSIONS, written[0]), "utf8")) ?? "(the run gave no final answer)");
+        console.log(finalReply(transcript) ?? "(the run gave no final answer)");
         console.error(`run-task: output .sessions/${id}.log`);
     }
 

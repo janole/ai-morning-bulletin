@@ -5,7 +5,7 @@ launch:
     subject: session
     profile: bulletin
     model: glm-5.2:cloud
-    cwd: /Users/ole/projekte/ai-morning-bulletin
+    cwd: .
 tags:
   - ai
   - bulletin
