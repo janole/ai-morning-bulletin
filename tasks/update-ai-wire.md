@@ -1,10 +1,11 @@
 ---
 title: Update the AI wire — one short intraday update to today's stories
 type: task
-profile: bulletin
-model: glm-5.2:cloud
-scheduled:
-    cwd: .
+launch:
+    subject: session
+    profile: bulletin
+    model: glm-5.2:cloud
+    cwd: /Users/ole/projekte/ai-morning-bulletin
 tags:
   - ai
   - bulletin

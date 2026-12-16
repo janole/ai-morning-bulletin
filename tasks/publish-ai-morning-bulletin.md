@@ -1,10 +1,11 @@
 ---
 title: Publish AI Morning Bulletin — write, proofread and deploy today's edition
 type: task
-profile: publisher
-model: glm-5.2:cloud
-scheduled:
-    cwd: .
+launch:
+    subject: session
+    profile: publisher
+    model: glm-5.2:cloud
+    cwd: /Users/ole/projekte/ai-morning-bulletin
 tags:
   - ai
   - bulletin

@@ -1,10 +1,11 @@
 ---
 title: Proofread AI Morning Bulletin — the second reader
 type: task
-profile: bulletin
-model: glm-5.2:cloud
-scheduled:
-    cwd: .
+launch:
+    subject: session
+    profile: bulletin
+    model: glm-5.2:cloud
+    cwd: /Users/ole/projekte/ai-morning-bulletin
 tags:
   - ai
   - bulletin
