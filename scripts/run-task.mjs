@@ -56,7 +56,9 @@ export function newTranscripts(before, after)
 {
     const seen = new Set(before);
 
-    return after.filter((name) => name.endsWith(".jsonl") && !seen.has(name));
+    /* Sorted: transcript names are ULIDs, so the first is the run's own session and later ones
+       are the nested runs it started (the publisher's pipeline runs the writer and proofreader). */
+    return after.filter((name) => name.endsWith(".jsonl") && !seen.has(name)).sort();
 }
 
 /** The text of the last assistant message in a transcript, or undefined if it has none. */
@@ -152,7 +154,8 @@ function main(argv)
 
     if (written.length === 0)
     {
-        console.error("run-task: no new transcript in .sessions/ — the run did not use this repository's botbandit config");
+        console.error("run-task: no new transcript in .sessions/ — boba refused the task or did not use this repository's botbandit config");
+        if (report) console.error(`run-task: boba's output ${path.relative(ROOT, logPath)}`);
 
         return 1;
     }
@@ -164,6 +167,7 @@ function main(argv)
     {
         console.error(`run-task: the session started in ${cwd ?? "an unrecorded directory"}, not ${ROOT} — check the task's launch.cwd`);
         console.error(`run-task: transcript .sessions/${written.join(", .sessions/")}`);
+        if (report) console.error(`run-task: boba's output ${path.relative(ROOT, logPath)}`);
 
         return 1;
     }

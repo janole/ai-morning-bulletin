@@ -33,6 +33,11 @@ describe("newTranscripts", () =>
     {
         expect(newTranscripts(["a.jsonl"], ["a.jsonl"])).toEqual([]);
     });
+
+    it("returns them oldest first whatever order the directory lists them in", () =>
+    {
+        expect(newTranscripts([], ["01B.jsonl", "01A.jsonl"])).toEqual(["01A.jsonl", "01B.jsonl"]);
+    });
 });
 
 describe("finalReply", () =>
