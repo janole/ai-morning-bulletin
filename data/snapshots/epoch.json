@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
   "date": "2026-12-16",
-  "fetched": "2026-12-16T00:18:11.234Z",
+  "fetched": "2026-12-16T15:20:33.064Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -3086,6 +3086,26 @@
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
+          "model_name": "gemma-4-31B-it-qat-w4a16-ct",
+          "effort": null,
+          "model_label": null,
+          "accuracy": 30.88,
+          "margin": 5.37,
+          "listed": "2026-12-11",
+          "released": "2026-06-05",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
+          "model_name": "gemma-4-31B-it-self-hosted",
+          "effort": null,
+          "model_label": null,
+          "accuracy": 40,
+          "margin": 5.7,
+          "listed": "2026-12-11",
+          "released": "2026-04-02",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
           "model_name": "glm-5.1",
           "effort": "none",
           "model_label": null,
@@ -5425,6 +5445,16 @@
           "listed": "2026-08-06",
           "released": "2026-04-02",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FP5L8qbXo42vTvbU3UvTNjk.eval"
+        },
+        {
+          "model_name": "gemma-4-31B-it-qat-w4a16-ct",
+          "effort": null,
+          "model_label": null,
+          "accuracy": 85.16,
+          "margin": 4.3,
+          "listed": "2026-12-10",
+          "released": "2026-06-05",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSFCvRbXTLT7TN7qMRc2mFM.eval"
         },
         {
           "model_name": "gemma-4-31B-it-self-hosted",

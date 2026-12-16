@@ -5,7 +5,7 @@
   "dataset": "terminal-bench/terminal-bench@4.0.0",
   "commit": "8d13a232511b6eb7ce4e2b68ec0decd53df72cc5",
   "date": "2026-12-16",
-  "fetched": "2026-12-16T00:18:14.536Z",
+  "fetched": "2026-12-16T15:20:42.495Z",
   "runs": [
     {
       "file": "2026-08-26-anthropic-claude-fable-5-max-claude-code.json",
