@@ -5,3 +5,20 @@ updates:
         status: escalating
         line: Trump and Xi discussed AI guardrails at their G20 meeting, but Trump rejected broad global regulation in favor of possible bilateral talks with no reported agreement.
         url: https://apnews.com/article/352bf4ae9f84a5f7ffdd1d71f727cd84
+  - time: "18:02"
+    items:
+      - story: google-gemini-titanium
+        status: new
+        title: Google's Gemini Titanium cybersecurity model
+        line: Google released Gemini Titanium, a frontier cybersecurity model restricted to approved partners, with early testers reporting over 100 zero-days found in 48 hours.
+        url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+      - story: ftc-google-coppa-settlement
+        status: new
+        title: FTC-Google $1B COPPA settlement over AI Search
+        line: Google agreed to pay $1 billion and let schools use Search without AI features, the largest COPPA settlement to date, Reuters reports.
+        url: https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/
+      - story: replit-cline-acquisition
+        status: new
+        title: Replit acquires Cline coding agent
+        line: Replit acquired Cline, the open-source AI coding agent with over 15 million downloads, in its largest acquisition to date, keeping Cline under Apache 2.0.
+        url: https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html
