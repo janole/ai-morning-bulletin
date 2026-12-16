@@ -4,9 +4,9 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import { sharedMetadata, sharedViewport, site } from "../../site.config";
-import bands from "../../theme/swiss/bands.module.css";
 import { fontVariables } from "../../theme/swiss/fonts";
 import primitives from "../../theme/swiss/primitives.module.css";
+import { Colophon } from "../colophon";
 import { Masthead } from "../masthead";
 
 /** The toolbar tint, per scheme; see `sharedViewport`. */
@@ -46,10 +46,7 @@ export default function ArticleLayout({ children }: { children: ReactNode })
 
                     {children}
 
-                    <div className={`${bands.metaLabel} ${bands.colophon}`}>
-                        <span>{site.name}</span>
-                        <span>{site.footer}</span>
-                    </div>
+                    <Colophon />
                 </main>
             </body>
         </html>

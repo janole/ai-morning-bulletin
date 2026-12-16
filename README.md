@@ -88,6 +88,7 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | `/models/<id>/` | One model's spec sheet, every value footnoted to its source in `models/<id>.yaml` |
 | `/stories/` | Every story in the ledger, newest movement first: threads that more than one edition touched, then the stories reported once — no masthead entry; reached from the story cards, each of which opens its story's page |
 | `/stories/<id>/` | One story, in the card deck's design: the latest card's headline and why-line (else the story's title, else its ledger line), a derived state, and for a thread a fact row, a strip of one tick per edition, where it stands and a timeline with carry runs folded and absences shown. A story reported once reads as an opened card. Its sources and the other stories of its edition sit in a rail. Folded by `storyThreads` in `scripts/story-index.mjs`, laid out by `app/(site)/story-view.ts` |
+| `/feed.xml` | The Atom feed: the newest 30 editions and every article, each with its summary and links to its page and its `.md` source. Advertised in every page's `<head>` and by the colophon's Subscribe link. The wire is not in it |
 | `/manifest.webmanifest` | The web app manifest that makes the site installable, with its icons at `/icon-192.png`, `/icon-512.png`, `/icon-maskable.png` and `/apple-touch-icon.png`, all drawn at build time. No service worker; see `docs/pwa.md` |
 
 A deck remembers what its reader has seen. Opening a card marks it, and on a phone so does
