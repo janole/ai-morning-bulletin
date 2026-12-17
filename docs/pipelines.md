@@ -1,0 +1,117 @@
+# Pipelines and committing: the full account
+
+`AGENTS.md`'s **Committing** section keeps the rules; this is the reasoning behind them and
+the detail of the two publishing pipelines, the snapshot workflow and the agent config they
+run under. Moved out of `AGENTS.md` on 2026-12-18. Read this before changing
+`scripts/publish-bulletin.mjs`, `scripts/publish-wire.mjs`, `scripts/run-task.mjs`, a
+workflow in `.github/workflows/`, or a profile in `botbandit.config.yaml`.
+
+## Committing
+
+
+**Work lands on `main` through a self-merged pull request.** A change made for a work item
+goes on its own branch in its own worktree. Once the gate is green it goes up as a PR that
+its author squash-merges, with no reviewer and no wait for CI. Nobody approves the PR. It is
+there so each change lands as one squash commit with a description, which is what makes a
+reading after the fact possible. The vault's Dispatch template for this project
+(`projects/ai-bulletin/prompts/dispatch.md`) carries out the steps. Never push a work item
+to `main` directly and never force-push. The one exception is the bulletin pipeline below,
+which commits and pushes editions to `main` itself, and so does its intraday sibling, the
+wire pipeline.
+
+**Keep out of the main checkout.** The morning pipeline runs in it and works out from git
+state where it left off, so a branch switch, a pull or a stray file there can derail a run.
+Work-item changes belong in a worktree. The pipeline pulls with `--rebase` before it pushes,
+so a PR merged overnight is picked up rather than overwritten.
+
+**Pushing `main` publishes.** `.github/workflows/deploy.yml` fires on every push to
+`main` and deploys to GitHub Pages; there is no staging step and no approval between the
+push and the live URL. So the gate is not a formality here — it is the only thing standing
+between a commit and a broken public site. `noindex` in `site.config.ts` keeps the result
+out of search engines, but it does not keep it off the internet: see `AGENTS.md`, **Known traps**.
+
+That makes the *bulletin's* working tree the exception to all of this. A writer or
+proofread run ends dirty on purpose: neither agent commits, and neither may. Committing a
+bulletin is a separate, deliberate act, never a tidy-up.
+
+**`pnpm run bulletin:publish` is that act, automated, and it publishes before a human
+reads.** It is what the scheduled morning run calls: a task (`tasks/publish-ai-morning-bulletin.md`,
+profile `publisher`) that drives `pnpm run bulletin:pipeline` (`scripts/publish-bulletin.mjs`)
+one step at a time — writer, checks, a commit of the edition as written, proofread, checks, a
+commit of the proofread, push, deploy — and fixes the writer's draft when the pipeline says it
+may. The split is the point: the agent can make a draft pass doctor, but only the script
+commits or pushes, and only after its checks agree. Neither `git commit` nor `git push` is on
+any agent's allowlist; do not add them. That ordering is the operator's decision, and its
+price is that the checks are the only thing between a draft and the public site. None may be
+relaxed to get a push through. The human read happens afterwards, on the commits:
+`git show HEAD` is exactly what the proofread changed, and a correction lands as a `fix:`
+commit. A `human` stop leaves the day's work local, and the pipeline refuses to go on until
+a person has dealt with it.
+
+**`pnpm run wire:pipeline` is the same act for the intraday wire,** and runs with no agent
+in front of it. One call writes one update (`tasks/update-ai-wire.md`), checks it with
+`doctor:wire` and the build, and commits, pushes and deploys `wire/<date>.yaml` alone. It
+runs only on a day whose edition is already on `origin/main`, with a clean tree and nothing
+unpushed. A draft that fails is set aside to `.sessions/wire-rejected/` and the file is
+restored, so a failed update never blocks the next morning. `wire/` is one of the morning
+pipeline's guarded directories, so a wire run that died mid-write does stop it: that file is
+for a human. The schedule that calls it lives in the vault, like the morning's.
+
+**A `publisher` session can never evidence a URL.** `doctor` checks an edition's links
+against every transcript that touched it, and a publisher session touches it while relaying
+doctor's own list of unevidenced URLs. `transcriptsFor` therefore skips that profile
+(`NO_EVIDENCE_PROFILES`); a new profile that edits editions without search tools belongs on
+the same list.
+
+**One automated commit lands on `main` every day, and it is data.**
+`.github/workflows/snapshot.yml` takes the models catalogue snapshot each morning and
+commits `data/snapshots/` when it changed. Its push is made with the workflow's own
+token, which by GitHub's rule starts no other workflow, so it neither deploys nor runs CI.
+That makes it the one exception to "a human reads it before it deploys", and it is
+acceptable only because it is catalogue data, never prose. In practice: **pull before
+committing an edition**, or the push is rejected.
+
+
+## The agent config
+
+The full versions of the config traps that `AGENTS.md`'s **Known traps** keeps short.
+
+- **`botbandit.config.yaml` at the root shadows the global one for any agent session
+  started here.** botbandit loads the *first* config it finds — cwd, then
+  `~/.botbandit/` — and does not merge them, so a session started in this directory
+  gets one profile, deny-by-default approvals and no daemon. That is right for the
+  daily bulletin run and wrong for everything else; start general-purpose sessions
+  somewhere else, or set `BOTBANDIT_CONFIG_PATH`. Its approval patterns are exact
+  matches unless they end in `*`, which makes them a prefix — there is no interior
+  glob, so `fs_write(bulletins/*)` covers a repo-relative path and not an absolute
+  one pointing at the same file. It also redirects the session store to `.sessions/`
+  (gitignored) by a **relative** path, which resolves against the working directory
+  — the same condition that makes the config findable, so both hold or neither does.
+- **The runs under that config do not read `AGENTS.md`.** Its three profiles set
+  `systemPrompt: { includeProjectPrompt: false }`, so a writer, proofread, wire, publisher
+  or registry run no longer gets `AGENTS.md` in its system prompt; what they needed from it
+  (naming the subject, the gloss at first mention) is in their tasks. A rule a run must
+  follow therefore goes in its task, not in `AGENTS.md`. The option is undocumented in botbandit
+  0.0.47, so `scripts/run-task.mjs` fails a run whose transcript shows the file loaded, or
+  shows no `contextParts` to check.
+- **A session started under another config hands it to everything it launches.** With
+  `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` set, both override the "first config in the
+  working directory" rule above, so a `boba run-task` it starts for the bulletin loads that
+  config, not the root one. On 2026-10-10 the Newsroom agent (an article agent with its own
+  config, retired with the articles) failed loudly that way, because its config had no
+  `bulletin` profile. Had it had one, the edition would have run under the wrong approval
+  policy and written its transcript somewhere `doctor` cannot read, and `doctor` only
+  *warns* when a transcript is missing. Do not fix this by copying the `bulletin` profile
+  into another config: that creates exactly that silent case. Run the bulletin tasks with `pnpm run bulletin:run` and
+  `pnpm run bulletin:proofread` (`scripts/run-task.mjs`), which clear both variables, run
+  from the root, and exit non-zero if no new transcript landed in `.sessions/`.
+- **`run-task` reads a task's profile, model and `cwd` from its `launch:` block only.**
+  Since BotBandit 0.0.46 the old top-level `profile`/`model` and `scheduled.cwd` are
+  ignored there (later versions refuse them). A task that names no `cwd` starts in
+  botbandit's scratch home while the config still loads from this directory, and
+  because `fs_write(bulletins/*)` matches a relative path wherever it lands, a run
+  that does not notice writes the edition into the scratch directory and reports
+  success. That is why every task's `launch.cwd` is `.`, which BotBandit 0.0.47 and later
+  resolve to the repository holding the task (0.0.46 refuses it: it takes only an
+  absolute path). `scripts/run-task.mjs` also fails a run whose session did not start in
+  this repository, so the scratch case is an error even if a task loses its `cwd` again.
