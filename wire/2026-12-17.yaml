@@ -1,0 +1,12 @@
+updates:
+  - time: "18:03"
+    items:
+      - story: nvidia-chip-smuggling-china
+        status: escalating
+        line: Commerce Secretary Lutnick told the Senate he expects Alice Huang to be indicted soon, defending the chip-export regime as senators pressed him over the delayed Megaspeed Entity List listing.
+        url: https://apnews.com/article/204ca002d9b82c2fc883ebc90dd8acd8
+      - story: ai-frontier-freeze-lawsuit
+        status: escalating
+        title: Advocacy groups' lawsuit to freeze frontier AI
+        line: Advocacy groups asked a California court to preliminarily bar Anthropic, Google, Meta, OpenAI and SpaceX from developing or deploying models more capable than those released by November 12.
+        url: https://www.axios.com/2026/12/17/california-court-ai-freeze-injunction
