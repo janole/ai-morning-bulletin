@@ -166,8 +166,9 @@ and the sorted imports above put `bands.module.css` *before* `primitives.module.
 bundle, so written as a plain rule it loses (`margin: 0` outlives the `margin-top`; the same
 tie cost `.kicker` its accent against `.label`). `composes: ruleStrong from
 "./primitives.module.css"` makes the primitive a dependency of the band, which the bundler
-must emit first, and lets the call site carry `bands.headerRule` alone. `compare-css` cannot
-see this class of regression — the declarations are identical either way; `compare-layout` can.
+must emit first, and lets the call site carry `bands.headerRule` alone. Counting
+declarations cannot see this class of regression — they are identical either way; a
+screenshot can.
 
 ## The content contract
 
@@ -232,50 +233,19 @@ body copy. **They stay.**
 ## Checking an extraction
 
 Moving a class into a layer is supposed to change nothing about the rendered page, so
-the previous build is the standard the new one is graded against. Build both, then run
-**both** checks:
+the previous build is the standard the new one is graded against: build `origin/main` and
+the change, and compare screenshots of both exports at 390, 820, 1180 and 1440 wide, in
+both colour schemes, of `/`, `/archive/`, one edition and one story page. `pnpm run ok`
+cannot do this job. A build that lost half a stylesheet still typechecks, still lints, and
+emits near-identical HTML.
 
-```bash
-git stash && rm -rf out .next && pnpm run build && cp -R out /tmp/out-baseline
-git stash pop && rm -rf out .next && pnpm run build
+The widths are one in each band the site's breakpoints cut (44rem, 64rem and 80rem), plus
+desktop. One desktop-width look in light mode cannot see a grid that fails to collapse or
+a token that only exists in one palette — and those are half of what this theme's tokens
+do. A new breakpoint needs a width on its narrow side here, or the band it opens is never
+looked at.
 
-node scripts/compare-layout.mjs /tmp/out-baseline out   # then open the URL it prints
-node scripts/compare-css.mjs /tmp/out-baseline out
-```
-
-`compare-layout.mjs` is the one that decides. It serves both exports from one origin,
-lays every route out in a pair of same-origin iframes, and compares each element's box
-and computed style. Two builds of the same source should differ in nothing; the page
-title reads `PASS` or `FAIL`.
-
-It sweeps one width in each band the site's breakpoints cut (390, 900, 1180 and 1280
-against 44rem, 64rem and 80rem), plus 1920, and both colour schemes (`--widths=`,
-`--schemes=` to override). One desktop-width pass in light mode cannot see a grid that
-fails to collapse or a token that only exists in one palette — and those are half of what
-this theme's tokens do. A new breakpoint needs a width on its narrow side here, or the
-band it opens is never laid out: 80rem went unswept that way until 1180 was added.
-
-Each frame gets its own empty localStorage and sessionStorage, injected into the page's
-`<head>`, because both sides share one origin and the deck keeps its reading state there.
-Every case therefore renders a first visit. On a phone the deck's row marks its front card
-seen after 1.2 s, so the sweep waits for that mark before measuring, and the seen tick,
-meter and dots are compared in their marked state. A frame that kept the shared storage
-is reported as `VOID`, like a scheme that did not apply.
-
-A surface that declares no `color-scheme` is compared once and labelled; a scheme that
-was *requested* but did not take effect is reported as `VOID` rather than passing. That
-distinction is load-bearing: the first version of the sweep applied the scheme during
-hydration, where it did not stick, and reported a confident pass on twenty-seven
-duplicate light renders.
-
-`compare-css.mjs` compares the declarations shipped. It is the faster check and it
-localises a fault well — it will name the rule you dropped — but it is **not
-sufficient**, for the reason below.
-
-`pnpm run ok` cannot do either job. A build that lost half a stylesheet still
-typechecks, still lints, and emits near-identical HTML.
-
-### Why the CSS check alone is not enough
+### Why the shipped CSS is not the evidence
 
 A declaration can still be in the bundle and match nothing. `.header .ruleStrong`
 compiles to two hashed class names; move `ruleStrong` into the theme and the element
@@ -283,35 +253,16 @@ carries one hash from the theme's module and one from the surface's, so the sele
 matches no element in the document. The rule is shipped, counted, and dead.
 
 Any selector combining a surface class with a theme class has this failure mode, and it
-is invisible to declaration counting — which is why the layout check exists. When a
-surface needs to position a theme primitive, it adds **its own class alongside** the
-primitive rather than naming the primitive in a descendant selector.
+is invisible to anything that reads the stylesheet rather than the rendered page — a
+screenshot shows it. When a surface needs to position a theme primitive, it adds **its own
+class alongside** the primitive rather than naming the primitive in a descendant selector.
 
-Two further cautions when reading `compare-css.mjs` output:
-
-- It strips CSS-module hashes so classes compare across builds, which means two modules
-  that both define `.body` collapse into one key. Expect noise when a module moves.
-- A shared stylesheet makes the bundler merge chunks, so a route can start linking
-  another surface's CSS. Those declarations are class-scoped and inert, but they show up
-  as a large `+` block.
-
-Real movement is expected and correct: lifting the page background out of `body` and
-into `[data-theme="swiss"]` is a genuine difference. Read the differences rather than
-counting them, and let the layout check settle whether anything actually changed.
-
-### One expected report that is not a regression
-
-Bulletin pages carry Nextra's git-derived "Last updated on …" line, which a baseline
-built from a `git worktree` checkout renders empty — so every bulletin route reports a
-difference at the foot of the page. Build the baseline from the same checkout instead
-(stash, build, unstash), which is cheaper and avoids the artifact entirely.
-
-### The sweep drives two switches, because the site has two
-
-`data-scheme` is the Swiss token layer's; a `light`/`dark` class on the root is the one
-next-themes writes for the shell the bulletins still sit in, and the class wins where both
-are in play. The sweep sets both. Setting only the first reported `VOID` on seventy of
-eighty-two routes — honest, but blind on most of the site.
+Until 2026-12-17 two scripts did this job: a layout sweep, which laid every route out in
+headless Chrome and compared each element's box and computed style, and a CSS diff of the
+declarations each route shipped. The layout
+sweep hung with no error and no CPU use, and its history was more repairs than catches,
+so both were removed. They are recoverable from git; the commit that removed them names
+the one to restore from.
 
 ## Calls I am least sure about
 
@@ -380,7 +331,7 @@ primitives. CSS Modules hash the two classes separately, so the compiled selecto
 for a combination no element carries, and the strong rule under every Swiss headline lost
 44px of space above it. The declaration was still in the shipped CSS, so the
 declaration-level check reported no loss. The rule is now in *The rule for surfaces*, and
-the layout check in *Checking an extraction* exists to catch the next one.
+the screenshots in *Checking an extraction* are how the next one is caught.
 
 **Layer 4 needs a component, not only a stylesheet.** Swapping the MDX seam to Swiss
 needed something to hand the renderer, and `grid` + `prose` pasted together at each call
