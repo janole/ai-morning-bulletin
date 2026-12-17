@@ -31,7 +31,7 @@ coverage:
     status: escalating
   - id: krebs-ai-attack-tools
     title: AI attack tools exploit tech debt
-    line: Allstate disclosed it has been attacked almost continuously by AI tools and took its applications offline from November 18, the first major US insurer to publicly attribute a service shutdown to AI-driven attacks.
+    line: Allstate disclosed it has been attacked almost continuously by AI tools and took its applications offline from November 18.
     url: https://www.allstate.com/serviceupdate
     status: escalating
   - id: g20-miami-ai-governance
@@ -98,7 +98,7 @@ cards:
     headline: "Four states sue AI developers over high-risk models"
     why: State litigation fills the space a federal regulator has left open.
     analysis: >-
-      The lawsuit is the state-level answer to a federal regulator that has left open. OpenAI pitched a
+      The lawsuit is the state-level answer to a federal regulator that has left the space open. OpenAI pitched a
       federal AI agency to Congress on December 15, and the states sued the next day seeking
       independent monitors, safety-incident disclosures and a pause on high-risk development
       until independent review finds models reasonably safe. The relief the states seek is the
@@ -125,7 +125,7 @@ cards:
     why: The smuggling scale is now a federal indictment, with a Senate hearing today.
     analysis: >-
       The DOJ's superseding indictment alleging approximately $2.5 billion in server diversion is
-      the first federal criminal case putting a number on the chip-smuggling scale that earlier
+      a federal criminal case putting a number on the chip-smuggling scale that earlier
       probes kept stalled, and CBS's account of a State Department cable warning of at least
       $1.2 billion in industrial-scale diversion through networks around Taiwan is the diplomatic
       track reaching the same conclusion. Lutnick's December 17 Senate testimony is the stage
@@ -160,9 +160,9 @@ cards:
   - story: ftc-google-coppa-settlement
     kind: policy
     headline: "Google pays $1B in the largest COPPA settlement"
-    why: Children's-data law meets AI search features for the first time.
+    why: Children's-data law meets AI search features.
     analysis: >-
-      The $1 billion COPPA settlement is the first major enforcement tying children's-data law to
+      The $1 billion COPPA settlement ties children's-data law to
       AI search features, and letting schools opt out of AI mode is the remedy that treats AI
       in Search as an opt-in. The settlement is the precedent for AI features meeting a
       children's-data regulatory boundary. Trump opening the voluntary White House accord to
@@ -253,7 +253,7 @@ The week compressed both sides of the cyber frontier into a few days.
 2. **December 13 — AI-linked attacks hit unemployment systems in at least 17 states**, with Maryland declaring a state of emergency and the president ordering a federal cybersecurity review.
 3. **December 16 — Google shipped Gemini Titanium, gated to approved partners**, with testers reporting more than 100 zero-days in 48 hours; the same day **Allstate disclosed continuous AI-driven attacks and took its applications offline** from November 18 ([Allstate](https://www.allstate.com/serviceupdate) · [HN](https://news.ycombinator.com/item?id=50921788)).
 
-The synthesis: the offense is commoditizing on open weights, and the defense is being gated behind partner programmes. The tempo is the story. ARTEX's 81 servers in 13 hours, Allstate offline for a month, Titanium's 100 zero-days in 48 hours: both sides are accelerating, and the access gap means the defenders being attacked cannot reach the defensive model. Allstate's own disclosure is the tell, a major insurer going public about AI-driven attacks is the moment the offense stopped being a rumor and became an operating cost.
+The synthesis: the offense is commoditizing on open weights, and the defense is being gated behind partner programmes. The tempo is the story. ARTEX's 81 servers in 13 hours, Allstate offline for a month, Titanium's 100 zero-days in 48 hours: both sides are accelerating, and the access gap means the defenders being attacked cannot reach the defensive model. Allstate's own disclosure is the tell; a major insurer going public about AI-driven attacks is the moment the offense stopped being a rumor and became an operating cost.
 
 > 💡 **Insider take — the speed differential is the new threat.** The cyber week is a tempo change: AI tools chaining known vulnerabilities faster than patch cycles can close them, and a gated model finding them faster still. The gap the Krebs report and the Allstate disclosure point at is the one between machine-speed offense and human-speed patching, and gating the defensive model widens it. Cross-reference Gemini Titanium above: the week's two sides are accelerating at different access levels.
 
@@ -263,7 +263,7 @@ The synthesis: the offense is commoditizing on open weights, and the defense is 
 
 Kentucky, New Hampshire, New Mexico and Rhode Island sued AI developers in the US District Court for the District of Rhode Island on December 16, seeking independent safety oversight and a pause on developing or releasing high-risk systems until independent review finds them reasonably safe ([RI AG](https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent) · [complaint](https://riag.ri.gov/media/9586/download) · [WSJ](https://www.wsj.com/tech/ai/states-sue-ai-developers-over-increasingly-dangerous-models-9f2c96c3) · [CNN](https://www.cnn.com/2026/12/16/business/states-sue-ai-companies)). New Mexico AG Raúl Torrez leads the coalition; the complaint names OpenAI, Anthropic, Meta and Chinese AI firms among the defendants, per the attorneys general. The requested relief includes independent monitors and safety-incident disclosures. The states frame the models as "increasingly dangerous" and "out-of-control"; these are allegations and requests for relief, and no court has yet ruled on them.
 
-> 💡 **Insider take — state litigation is filling the federal gap.** The lawsuit is the state-level answer to a federal regulator that has left open. OpenAI pitched a federal AI agency to Congress on December 15, and the states sued the next day. Whether the court grants the pause on high-risk development is the test of whether state litigation becomes the de facto regulator while the federal track stays empty, and the SAFE AI Act's capability-based restrictions are the legislative version of what the states are forcing through the courts.
+> 💡 **Insider take — state litigation is filling the federal gap.** The lawsuit is the state-level answer to a federal regulator that has left the space open. OpenAI pitched a federal AI agency to Congress on December 15, and the states sued the next day. Whether the court grants the pause on high-risk development is the test of whether state litigation becomes the de facto regulator while the federal track stays empty, and the SAFE AI Act's capability-based restrictions are the legislative version of what the states are forcing through the courts.
 
 ---
 
