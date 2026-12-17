@@ -24,8 +24,8 @@ ledger held and this one dropped), one claim restated across the summary layers,
 printed past its third strike **or retired while it still holds a pending date**, em dashes chained past the pair that is a
 parenthesis, "not X, but Y" past its cap, an HN engagement count anywhere in the edition
 (an error in the frontmatter and the ledger, a warning in the body) or a lone HN link where
-the story has an artifact, a line opening with two list markers (`- - `), the
-output format, and every URL checked against the transcript of the run that wrote it.
+the story has an artifact, a line opening with two list markers (`- - `), a headline (the
+edition's or a card's) that carries no proper name from its story's title, the output format, and every URL checked against the transcript of the run that wrote it.
 That last check reads the run's **tool results only** — never its own prose or the echo of
 the file it is writing, which is where a fabricated citation lives. It does not demand the
 URL verbatim, because a search tool returns an item id and the run builds the link around
