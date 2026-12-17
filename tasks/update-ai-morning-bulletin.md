@@ -364,6 +364,25 @@ took. HN discussion is the lead; web search is the catcher.
   construction is an HN item link built from a returned id. If no URL was captured for a
   claim, keep the plain-text attribution — a missing link is fine; a wrong link is not.
 
+### Naming rules
+
+The reader has not read the sources, yesterday's edition or your research. A morning
+reader skims, and an archive reader arrives months later from a search.
+
+- **Name the subject wherever a claim is made.** "OpenAI's GPT-6.3 Astra", not "its newest
+  model"; "the FTC", not "the regulator". A named thing can be checked against the sources
+  and the archive, and a pronoun or a description cannot: an article once carried a wrong
+  date through a full review because it said "its most capable model" where it meant a
+  named one.
+- **First mention carries the gloss.** A person gets their role ("Brad Smith, Microsoft's
+  president"), a case gets what it is, and a term of art gets a plain sentence. Once, at
+  first use, and not again. *2026-10-27* quoted Brad Smith in an Insider take with no role,
+  and the proofread noted that a reader who did not know him lost the point.
+- **A gloss is a claim, and is sourced like one.** Take the role from a tool result. If none
+  gives it, search for it; if the search finds nothing, describe the person by what this
+  story's sources say they did. Never supply it from memory: *2026-10-07* and *2026-11-04*
+  each glossed a person with a credential no tool had returned.
+
 ## Insider commentary — the two-layer system
 
 This is what turns a recap into a briefing. Use **both** layers, selectively.

@@ -328,6 +328,14 @@ These cost real time to rediscover. Do not "clean them up".
   one pointing at the same file. It also redirects the session store to `.sessions/`
   (gitignored) by a **relative** path, which resolves against the working directory
   — the same condition that makes the config findable, so both hold or neither does.
+- **The runs under that config do not read this file.** Its three profiles set
+  `systemPrompt: { includeProjectPrompt: false }`, so a writer, proofread, wire, publisher
+  or registry run no longer gets `AGENTS.md` in its system prompt; what they needed from it
+  (naming the subject, the gloss at first mention) is in their tasks. A rule a run must
+  follow therefore goes in its task, not here. The option is undocumented in botbandit
+  0.0.47, so `scripts/run-task.mjs` fails a run whose transcript shows the file loaded, or
+  shows no `contextParts` to check. The article tasks still `fs_read` **The reader is not in
+  your session** by its heading; keep the heading.
 - **A session of the Newsroom agent hands its config to everything it launches.** It runs
   with `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` set to `newsroom/`'s config and
   `~/.botbandit-newsroom`, and both override the "first config in the working directory"
@@ -443,7 +451,8 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   drives it. See **Committing**.
 - `scripts/run-task.mjs` — `pnpm run bulletin:run` / `bulletin:proofread`: runs a task under
   the root `botbandit.config.yaml` whatever the caller's environment, and fails unless the
-  run's transcript landed in `.sessions/`. See **Known traps**.
+  run's transcript landed in `.sessions/`, started in this repository and shows no `AGENTS.md`
+  in its system prompt. See **Known traps**.
 - `scripts/proofread-state.mjs` — `pnpm run proofread:state -- --only=<date>`: the proofread
   task's first step. Compares the committed edition, the edited one and the journal in
   `reviews/<date>.md`, and says whether a run starts, resumes or stops — which is what
@@ -477,8 +486,8 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   model a run belongs to, the rankings `/models/` prints and the combined score, whose
   definition is in `docs/model-registry-contract.md`. Shared with `doctor:models` for the
   reason `model-names.mjs` is.
-- `botbandit.config.yaml` — the agent that writes a bulletin: one profile, one model,
-  and the allowlist that bounds it. See **Known traps**.
+- `botbandit.config.yaml` — the agent that writes a bulletin: its three profiles, one model,
+  and the allowlist that bounds it. Its runs do not load this file. See **Known traps**.
 - `newsroom/botbandit.config.yaml` — a second agent, "Newsroom", for articles: a Claude
   manager with GLM-5.2 writer and reviewer sub-agents, reachable from the botbandit web page.
   Its `home:` key (`~/.botbandit-newsroom`) gives it an identity of its own. Start it

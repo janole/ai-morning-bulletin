@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { finalReply, newTranscripts, OVERRIDES, sessionCwd, taskEnv } from "./run-task.mjs";
+import { finalReply, newTranscripts, OVERRIDES, projectPrompts, promptSections, sessionCwd, taskEnv } from "./run-task.mjs";
 
 describe("taskEnv", () =>
 {
@@ -74,5 +74,33 @@ describe("sessionCwd", () =>
     ])("returns %s", (_name, lines, expected) =>
     {
         expect(sessionCwd(lines.join("\n"))).toBe(expected);
+    });
+});
+
+describe("promptSections", () =>
+{
+    const turnEnd = (...labels: string[]) => JSON.stringify({ contextParts: { sections: labels.map((label) => ({ hash: "h", label })) }, type: "turn_end" });
+
+    it("collects the labels of every turn_end, once each", () =>
+    {
+        expect(promptSections([turnEnd("model", "date"), turnEnd("date", "research")].join("\n"))).toEqual(["model", "date", "research"]);
+    });
+
+    it("is undefined when no turn_end records contextParts", () =>
+    {
+        expect(promptSections([JSON.stringify({ type: "turn_end" }), JSON.stringify({ contextParts: { sections: [] }, type: "message" })].join("\n"))).toBeUndefined();
+    });
+
+    it("is empty, not undefined, for contextParts with no sections listed", () =>
+    {
+        expect(promptSections(turnEnd())).toEqual([]);
+    });
+});
+
+describe("projectPrompts", () =>
+{
+    it("finds an AGENTS.md by path or bare name and nothing else", () =>
+    {
+        expect(projectPrompts(["model", "/repo/AGENTS.md", "AGENTS.md", "/repo/NOT-AGENTS.md", "research"])).toEqual(["/repo/AGENTS.md", "AGENTS.md"]);
     });
 });
