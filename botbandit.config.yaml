@@ -46,6 +46,14 @@ sessionStores:
 # Profiles
 # ------------------------------------------------------------------------------
 
+# Every profile below turns off botbandit's loading of the nearest `AGENTS.md` into the system
+# prompt, with `systemPrompt: { includeProjectPrompt: false }`. That file is written for work
+# sessions; on the ollama provider it rode on every turn of every run, about 10k tokens, and the
+# runs read human-operator advice in it as instructions. What the runs needed from it lives in
+# the tasks now. The option is read by botbandit 0.0.47's file-system prompt extension and is
+# not documented in BOTBANDIT.md, so `scripts/run-task.mjs` checks each run's transcript and
+# fails one whose system prompt carried `AGENTS.md`, or whose transcript no longer says.
+
 profiles:
     bulletin:
         provider: ollama
@@ -60,7 +68,15 @@ profiles:
         #                the task; every one of them is another tool the model can
         #                spend a turn on.
         #   supabaseBridge — no cloud sync for a run whose whole output is a file.
-        extensions: [systemPrompt, context, baseTools, research, approval, compaction, sessionMeta, selfHeal]
+        extensions:
+            - systemPrompt: { includeProjectPrompt: false }
+            - context
+            - baseTools
+            - research
+            - approval
+            - compaction
+            - sessionMeta
+            - selfHeal
 
     # The model-registry run (tasks/update-model-registry.md): the bulletin profile plus a
     # browser. A registry field is backed by one maker's page, and `web_search` returns a
@@ -69,7 +85,16 @@ profiles:
     # dozens of stories, not one page per field, and every tool is a turn it can spend.
     registry:
         provider: ollama
-        extensions: [systemPrompt, context, baseTools, research, browser, approval, compaction, sessionMeta, selfHeal]
+        extensions:
+            - systemPrompt: { includeProjectPrompt: false }
+            - context
+            - baseTools
+            - research
+            - browser
+            - approval
+            - compaction
+            - sessionMeta
+            - selfHeal
 
     # The morning run (tasks/publish-ai-morning-bulletin.md, `pnpm run bulletin:publish`). It
     # drives `pnpm run bulletin:pipeline`, which runs the two profiles above as separate
@@ -88,7 +113,7 @@ profiles:
     publisher:
         provider: ollama
         extensions:
-            - systemPrompt
+            - systemPrompt: { includeProjectPrompt: false }
             - context
             # One pipeline call can run the whole writer, and botbandit's `bash` caps a call at
             # five minutes unless told otherwise. A call cut off mid-run kills the writer with it.

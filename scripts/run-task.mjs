@@ -29,6 +29,14 @@
  * The right config is not enough: on 2026-12-16 a task whose `cwd` boba no longer read loaded
  * this config, wrote its transcript here, and ran in botbandit's scratch home. So the session's
  * first working directory must be this repository too, or the run is an error.
+ *
+ * And no run may carry `AGENTS.md` in its system prompt. botbandit loads the nearest one for the
+ * ollama provider unless the profile sets `systemPrompt: { includeProjectPrompt: false }`, an
+ * option botbandit 0.0.47 reads but does not document. Every profile in the root config sets
+ * it, and the transcript proves it held: the `contextParts.sections` of a `turn_end` name each
+ * part of the system prompt. A transcript that records no `contextParts` at all is an error
+ * too, because then this check can no longer see, and a botbandit update that drops the option
+ * would bring the file back in silence.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -103,6 +111,38 @@ export function sessionCwd(transcript)
     return undefined;
 }
 
+/**
+ * The labels of the system-prompt sections a transcript's `turn_end` events record, or
+ * undefined when none records `contextParts`.
+ */
+export function promptSections(transcript)
+{
+    let labels;
+
+    for (const line of transcript.split("\n"))
+    {
+        if (!line.includes("\"contextParts\"")) continue;
+
+        let record;
+        try { record = JSON.parse(line); } catch { continue; }
+
+        const sections = record?.type === "turn_end" ? record.contextParts?.sections : undefined;
+
+        if (!Array.isArray(sections)) continue;
+
+        labels ??= [];
+        for (const section of sections) if (typeof section?.label === "string" && !labels.includes(section.label)) labels.push(section.label);
+    }
+
+    return labels;
+}
+
+/** The sections among `labels` that are a project prompt file the runs must not load. */
+export function projectPrompts(labels)
+{
+    return labels.filter((label) => /(^|\/)AGENTS\.md$/.test(label));
+}
+
 /** `dir` with symlinks resolved, or as given when it no longer exists. */
 function realPath(dir)
 {
@@ -166,6 +206,22 @@ function main(argv)
     if (cwd === undefined || realPath(cwd) !== realPath(ROOT))
     {
         console.error(`run-task: the session started in ${cwd ?? "an unrecorded directory"}, not ${ROOT} — check the task's launch.cwd`);
+        console.error(`run-task: transcript .sessions/${written.join(", .sessions/")}`);
+        if (report) console.error(`run-task: boba's output ${path.relative(ROOT, logPath)}`);
+
+        return 1;
+    }
+
+    const sections = promptSections(transcript);
+    const loaded = sections === undefined ? [] : projectPrompts(sections);
+
+    /* A run that failed before its first turn ended records no sections; its own failure is the
+       report, and this check has nothing to add to it. */
+    if (loaded.length > 0 || (sections === undefined && run.status === 0))
+    {
+        console.error(loaded.length > 0
+            ? `run-task: the session's system prompt carried ${loaded.join(", ")} — check that every profile in botbandit.config.yaml sets systemPrompt: { includeProjectPrompt: false }`
+            : "run-task: the transcript records no contextParts, so it cannot show the session ran without AGENTS.md — check what the installed botbandit writes to turn_end");
         console.error(`run-task: transcript .sessions/${written.join(", .sessions/")}`);
         if (report) console.error(`run-task: boba's output ${path.relative(ROOT, logPath)}`);
 

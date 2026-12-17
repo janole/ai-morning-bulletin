@@ -179,6 +179,25 @@ grammatical is the writer's; leave it. Where two layers carry the same slip, fix
 separate changes. Log every fix like any other change, with **Why** naming the slip in a
 few words; no `evidence` is needed unless a name or term is in question.
 
+### 7. A subject left unnamed or unglossed
+
+The writer's **Naming rules**: a claim names its subject, and a person, case or term of art
+is glossed at first mention. Look for both in the same read as item 6. It is numbered after
+item 6 only because the earlier numbers are the kinds logged in past journals, and they stay
+as they were.
+
+- **A claim whose subject is a pronoun or a description** ("its newest model", "the
+  regulator") that the edition never names nearby. Replace it with the name the edition
+  uses elsewhere. An unnamed subject is where a wrong date or price hides, so once it is
+  named, check the claim as in item 1.
+- **A person with no role, a case with no description, a term with no plain sentence**, at
+  first mention. Add the gloss only if `pnpm run evidence` finds it in a tool result, and
+  name that result in **Why**. If it finds nothing, list it under **Questions for the
+  editor** instead: a gloss from memory is an unsourced claim, even a correct one.
+
+*2026-10-27:* Brad Smith was quoted in an Insider take with no role. The proofread listed it
+under **Questions for the editor** rather than supplying a title.
+
 ## How to edit
 
 - **The smallest edit that makes the sentence true.** Not the best sentence you could
@@ -273,8 +292,8 @@ record is how anyone can tell this task ran.
 4. **Read `reviews/2026-09-23.md`** for the shape of the output, and, unless you are
    resuming, **create the journal** as described in **The review file**.
 5. **Check** in the order of **What you are looking for**, running `pnpm run evidence` for
-   every named-party claim in the summary layers and every one you doubt below them. Item
-   6 is its own read of the whole file, top to bottom, after items 1–5.
+   every named-party claim in the summary layers and every one you doubt below them. Items
+   6 and 7 are one read of the whole file, top to bottom, after items 1–5.
 6. **Edit** with `fs_patch`, one hunk per change, and **log each change in the journal
    before moving on**.
 7. **Re-read your changes for lost qualifiers.** Then
