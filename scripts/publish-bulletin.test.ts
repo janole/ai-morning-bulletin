@@ -36,9 +36,9 @@ describe("foreignChanges", () =>
     it("keeps guarded paths that are not this day's", () =>
     {
         const files = pathsFor("2026-11-26");
-        const paths = ["bulletins/ai-morning-bulletin-2026-11-25.md", files.edition, "scripts/a.mjs", files.log, "reviews/articles/x.md"];
+        const paths = ["bulletins/ai-morning-bulletin-2026-11-25.md", files.edition, "scripts/a.mjs", files.log, "reviews/2026-11-25.md"];
 
-        expect(foreignChanges(paths, Object.values(files))).toEqual(["bulletins/ai-morning-bulletin-2026-11-25.md", "reviews/articles/x.md"]);
+        expect(foreignChanges(paths, Object.values(files))).toEqual(["bulletins/ai-morning-bulletin-2026-11-25.md", "reviews/2026-11-25.md"]);
     });
 });
 
@@ -67,9 +67,9 @@ describe("nextStep", () =>
         expect(nextStep({ ...base, unpushed: ["feat: something else"] }).stop).toBe("human");
     });
 
-    it("hands a waiting edition or article to a human", () =>
+    it("hands a waiting edition or another day's journal to a human", () =>
     {
-        expect(nextStep({ ...base, foreign: ["reviews/articles/x.md"] }).stop).toBe("human");
+        expect(nextStep({ ...base, foreign: ["reviews/2026-11-25.md"] }).stop).toBe("human");
     });
 
     it("hands a proofread STOP to a human", () =>

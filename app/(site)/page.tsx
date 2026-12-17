@@ -18,15 +18,15 @@ const FRONT_BULLETINS = 6;
  * The front page: the lead bulletin, then the rest of its week.
  *
  * The masthead and colophon come from the layout, which the archive shares. Everything
- * between them is the article's own furniture, the same grid and rail and hairlines, which
+ * between them is the edition's own furniture, the same grid and rail and hairlines, which
  * is what makes this a front page of the same publication rather than a landing page.
  *
  * It leads with the latest bulletin — a question this page left open while it was a flat
  * reverse-chronological list. Two registers: the hero, then the recent editions in the
  * archive's rows. The complete run is at `/archive/`.
  *
- * ARTICLES ARE HIDDEN, NOT GONE: they had the left column here until Plan 011, and their
- * URLs still resolve. `docs/articles-plan.md` says why and what replaces them.
+ * Articles had the left column here until Plan 011 and were retired on 2026-12-17;
+ * `docs/articles-plan.md` is the record.
  */
 export default async function HomePage()
 {

@@ -291,8 +291,9 @@ bad day. Today's four are already in the writer's task, because the reference re
 each of them in a published edition.
 
 What it does not buy: a different model. It runs on the writer's model today, and a
-fresh context is most of the gain. `docs/newsroom-pipeline.md` has evidence that a second
-*model* catches more. That is a one-line change in the task's frontmatter once there is a
+fresh context is most of the gain. The article review pipeline, retired on 2026-12-17
+(`docs/articles-plan.md`; git holds its `docs/newsroom-pipeline.md`), had evidence that a
+second *model* catches more. That is a one-line change in the task's frontmatter once there is a
 provider for it in `botbandit.config.yaml`.
 
 ## Deliberately absent

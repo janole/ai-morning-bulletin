@@ -3,23 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { type Article, readArticles } from "./(article)/article-source";
-import { articleMarkdown, bulletinMarkdown } from "./markdown-source";
-
-function article(overrides: Partial<Article> = {}): Article
-{
-    return {
-        slug: "a-slug",
-        date: "2026-09-23",
-        title: "The Hed",
-        subtitle: "The dek",
-        excerpt: "The standfirst.",
-        tags: ["policy"],
-        sources: [{ title: "A source", publisher: "Pub", date: "2026-09-01", url: "https://example.com/a" }],
-        body: "Body text.\n",
-        ...overrides,
-    };
-}
+import { bulletinMarkdown } from "./markdown-source";
 
 describe("bulletinMarkdown", () =>
 {
@@ -40,69 +24,6 @@ describe("bulletinMarkdown", () =>
 
             expect(markdown, file).toMatch(/^# /);
             expect(markdown, file).not.toMatch(/^coverage:/m);
-        }
-    });
-});
-
-describe("articleMarkdown", () =>
-{
-    it("renders the header and a numbered source list, and leaves out excerpt and tags", () =>
-    {
-        const markdown = articleMarkdown(article());
-
-        expect(markdown).toBe([
-            "# The Hed",
-            "*The dek*",
-            "23 September 2026",
-            "Body text.",
-            "## Sources",
-            "1. [A source](https://example.com/a) — Pub, 2026-09-01\n",
-        ].join("\n\n"));
-    });
-
-    it("rewrites Note and PullQuote as plain markdown", () =>
-    {
-        const body = [
-            "<Note kind=\"caution\" label=\"Alleged\">",
-            "First line.",
-            "",
-            "Second line.",
-            "</Note>",
-            "",
-            "<Note kind=\"key\">",
-            "Keyed.",
-            "</Note>",
-            "",
-            "<PullQuote cite=\"The gap\">",
-            "Louder.",
-            "</PullQuote>",
-        ].join("\n");
-
-        const markdown = articleMarkdown(article({ body }));
-
-        expect(markdown).toContain("> **Alleged**\n>\n> First line.\n>\n> Second line.");
-        expect(markdown).toContain("> **Key point**\n>\n> Keyed.");
-        expect(markdown).toContain("> Louder.\n>\n> — The gap");
-    });
-
-    it("refuses a component it has no markdown form for", () =>
-    {
-        expect(() => articleMarkdown(article({ body: "<Figure src=\"/a.svg\" alt=\"\" />\n" }))).toThrow("<Figure>");
-    });
-
-    it("renders every article in articles/ with no JSX left and every source listed", () =>
-    {
-        for (const piece of readArticles())
-        {
-            const markdown = articleMarkdown(piece);
-
-            expect(markdown, piece.slug).toMatch(new RegExp(`^# ${piece.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\n`));
-            expect(markdown, piece.slug).not.toMatch(/^<\/?[A-Z]/m);
-
-            for (const source of piece.sources)
-            {
-                expect(markdown, piece.slug).toContain(`](${source.url})`);
-            }
         }
     });
 });

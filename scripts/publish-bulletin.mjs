@@ -46,7 +46,7 @@ const WRITER = "tasks/update-ai-morning-bulletin.md";
 const PROOFREADER = "tasks/proofread-ai-morning-bulletin.md";
 
 /**
- * The directories a waiting edition, proofread, article or wire update leaves changes in.
+ * The directories a waiting edition, proofread or wire update leaves changes in.
  *
  * `wire/` because a wire run that died mid-way leaves its draft there, and the site's build
  * reads it: the morning would otherwise build, and stop on, a file nobody checked.

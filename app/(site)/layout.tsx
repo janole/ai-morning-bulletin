@@ -21,11 +21,13 @@ export const metadata: Metadata = {
 };
 
 /**
- * Root layout for the front page, the editions and every listing — one of two.
+ * Root layout for the front page, the editions and every listing.
  *
- * `(article)` is the other. The bulletins had a third, `nextra-theme-docs`' docs shell,
- * until Plan 011 brought them here; they now share the masthead and colophon with the
- * front page and the archive, which is the point of moving them.
+ * The only one since the articles' `(article)` group was retired. The bulletins had their
+ * own, `nextra-theme-docs`' docs shell, until Plan 011 brought them here; they now share the
+ * masthead and colophon with the front page and the archive, which is the point of moving
+ * them. There is still no `app/layout.tsx`, so a design competition can add a group with a
+ * root layout of its own.
  *
  * The font variables and `data-theme` sit on `<html>` rather than `<body>` so the tokens
  * are in scope for anything a portal renders outside the body subtree, and so the token

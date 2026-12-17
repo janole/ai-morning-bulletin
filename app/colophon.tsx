@@ -3,9 +3,9 @@ import bands from "../theme/swiss/bands.module.css";
 import styles from "./furniture.module.css";
 
 /**
- * The colophon `(site)` and `(article)` share: the name, the ways to follow the site, the
- * copyright line. At the root of `app/` for the masthead's reason — two route groups render
- * it, and a copy in each layout is how the two would drift.
+ * The colophon: the name, the ways to follow the site, the copyright line. At the root of
+ * `app/` for the masthead's reason — any route group's layout may render it, and a copy in
+ * each layout is how they would drift.
  *
  * The feed link is a plain `<a>` with the base path written in: it points at a file, which
  * `next/link` would try to route to and prefetch as a page.

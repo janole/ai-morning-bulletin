@@ -11,10 +11,10 @@
  *                                    [--base=<ref>]  # added since <ref> rather than since HEAD
  *
  * The contract's own section "What `doctor:models` checks" is the specification, and the
- * rules below follow it in its order. Separate from the bulletin and article doctors
- * because a model file is a record rather than a log or a claim: the unit of sourcing is
- * the field, so most of what is worth checking is whether each field that says something
- * names a source of a kind that field accepts.
+ * rules below follow it in its order. Separate from the bulletin doctor because a model
+ * file is a record rather than a log: the unit of sourcing is the field, so most of what is
+ * worth checking is whether each field that says something names a source of a kind that
+ * field accepts.
  *
  * What it cannot check is the same gap the contract names: whether the page at the other
  * end of a source says what the field claims. It proves a source is listed, of an
@@ -890,7 +890,7 @@ function checkSession(session, base = "HEAD")
     process.exit(errors > 0 ? 1 : 0);
 }
 
-/** Print one group of findings the way `doctor:articles` does. */
+/** Print one group of findings under a label and a count. */
 function report(label, findings)
 {
     console.log(`\n${label} — ${findings.length === 0 ? "clean" : `${findings.length} finding${findings.length === 1 ? "" : "s"}`}`);

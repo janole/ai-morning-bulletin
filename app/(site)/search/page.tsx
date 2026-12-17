@@ -6,7 +6,7 @@ import { SearchBox } from "./search-box";
 
 export const metadata: Metadata = { title: "Search" };
 
-/** Full-text search over every edition and article, which the docs shell's box used to do. */
+/** Full-text search over every edition, which the docs shell's box used to do. */
 export default function SearchPage()
 {
     return (

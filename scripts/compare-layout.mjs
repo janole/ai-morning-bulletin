@@ -79,7 +79,7 @@ const ISOLATE = "<script>(function(){function mem(){var m=new Map();return{get l
     + "clear:function(){m.clear()}}}"
     + "[\"localStorage\",\"sessionStorage\"].forEach(function(n){Object.defineProperty(window,n,{configurable:true,value:mem()})})})();</script>";
 
-/** Route paths (`/`, `/articles/`) for every `index.html` under an export directory. */
+/** Route paths (`/`, `/archive/`) for every `index.html` under an export directory. */
 function routesOf(outDir)
 {
     const routes = [];

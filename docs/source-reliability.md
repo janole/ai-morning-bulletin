@@ -6,9 +6,8 @@ run has to find before its claim can carry an argument.
 
 ## Status: a soft rule on trial, 2026-09-26 to 2026-10-03
 
-Three tasks read this file: `tasks/update-ai-morning-bulletin.md` (sourcing rule 7),
-`tasks/write-article.md` (Research, step 5) and `tasks/review-article.md` (Fact-check). The
-rule is **soft**. A listed source can still be cited alone, as long as it is named in the
+One task reads this file: `tasks/update-ai-morning-bulletin.md` (sourcing rule 7). The
+article tasks read it too until articles were retired on 2026-12-17. The rule is **soft**. A listed source can still be cited alone, as long as it is named in the
 sentence and its interpretation stays out of the commentary blocks. `doctor` does not check
 any of this yet.
 
@@ -23,7 +22,7 @@ entry below).
    check whether a second source sits beside it. Then check whether the outlet's
    interpretation still reached the strategic read, the Big Picture or an Insider take. The
    run summaries in `.sessions/` and the **Listed sources:** lines in `reviews/articles/`
-   say what each run believed it had found.
+   (removed with the articles; git holds them) say what each run believed it had found.
 2. **Did it cost anything?** Look for stories that were dropped, or hedged so heavily they
    say nothing, because a listed source could not be backed up.
 3. **Then decide.** One option is to make it hard: `doctor` would warn when a listed host

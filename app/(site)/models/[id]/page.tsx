@@ -199,7 +199,7 @@ export default async function ModelPage(props: { params: Promise<{ id: string }>
     return (
         <article>
             <header>
-                <div className={`${primitives.grid} ${bands.meta} ${styles.articleDateline}`}>
+                <div className={`${primitives.grid} ${bands.meta} ${styles.pageDateline}`}>
                     <p className={`${bands.metaLabel} ${bands.kicker}`}>
                         <Link className={styles.kickerLink} href="/models/">Models</Link>
                     </p>

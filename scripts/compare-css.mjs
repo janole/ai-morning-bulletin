@@ -179,7 +179,7 @@ function stylesheetsOf(htmlPath, outDir)
         .filter((file) => fs.existsSync(file));
 }
 
-/** Route paths (`/`, `/articles/x/`) for every `index.html` under an export directory. */
+/** Route paths (`/`, `/stories/x/`) for every `index.html` under an export directory. */
 function routesOf(outDir)
 {
     const routes = [];

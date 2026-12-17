@@ -8,6 +8,11 @@ with it.
 The idea that was raised: suppress Nextra's external-link arrow on bulletin pages, where
 it fires on every link and therefore distinguishes nothing.
 
+**Articles were retired on 2026-12-17** (`docs/articles-plan.md`). The article rows and the
+"two surfaces disagree" argument below are kept as the evidence they were; today only the
+bulletin surface compiles MDX with links, so the disagreement has no second side until a
+surface that renders its own `<a>` returns.
+
 ## Where this came from
 
 Reviewing the 2026-09-22 edition, a TL;DR bullet was pasted back with the rendered icon
@@ -161,8 +166,8 @@ per-page tweak.
 
 - A bulletin starts carrying internal links in its body, making the icon load-bearing —
   at which point keep it, and the question resolves the other way.
-- The article and bulletin surfaces are reconciled for some other reason and this has to
-  be decided as part of it.
+- A second link-bearing surface returns (articles, or something like them) and the two
+  have to be reconciled.
 - A decision that the theme, not Nextra, should own link affordance across every surface.
 
 ## What not to do

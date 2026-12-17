@@ -93,7 +93,7 @@ describe("the blockquote mapping", () =>
     });
 
     // The guard on the leak: `mdx-components.js` is the base component set for every
-    // `MDXRemote` on the site, including the competing article designs, and those map
+    // `MDXRemote` on the site, including any competing design, and those map
     // the three authored blocks and nothing else.
     test("requires an explicit Swiss surface mapping", () =>
     {

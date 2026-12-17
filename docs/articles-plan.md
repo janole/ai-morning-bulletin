@@ -1,45 +1,61 @@
-# Writing articles: the trigger, and why there is no schedule
+# Articles: retired, and what a restart would need
 
-An article surface exists, three articles are published, and `docs/article-contract.md`
-says what a valid one looks like. **Two tasks write them, and they run by hand:**
-`tasks/write-article.md` chooses a thread (or declines to) and writes one new file, or,
-handed a slug and a finding, revises that one; `tasks/review-article.md` fact-checks and
-proofreads it in a fresh session. **Nothing schedules them.**
+**Status: retired on 2026-12-17. Nothing here runs.** Long-form articles were removed from
+the repository and the site. Every file is in git: the last commit that has them all is
+`cf82d73`, and the commit that removed them is the squash of the PR titled "Retire articles
+(retire-articles)". Revert that commit, or `git checkout cf82d73 -- <paths>`, to bring them
+back.
 
-This records why, and what the tasks were built from, so a later reader can tell "decided
-against for now" from "nobody has thought about it".
+Everything below **What was removed** is the reasoning the article tasks were built from,
+kept because it is what a restart would need. It is written in the present tense of the
+time; the tasks, contract and doctor it names are among the removed files.
 
-## Hidden since 2026-12-12
+## Why they were retired
 
-**The articles are unlinked, not withdrawn.** On 2026-12-12 the operator took them out of
-the site's navigation: the masthead, the phone menu and the bulletin pages' navbar no longer
-link `/articles/`, the front page no longer gives them its left column, and `/articles` is
-filtered out of the bulletin page map alongside `/models`. Every article URL still resolves,
-`/articles/` still lists them, and `pnpm run doctor:articles` still guards them, so a link
-anyone already holds keeps working.
+No articles had been written since 2026-09-28. On 2026-12-12 the operator had already taken
+them out of the navigation: a rethink of the site (a vault plan, Plan 011) measured how the
+bulletin is actually read — the TL;DR, then a drill into one or two stories — and the argued
+long-form piece is not part of that habit. Five articles, each expensive to research and
+review, were taking half of the front page. Hidden rather than removed, they still built
+`/articles/` and a page per piece, the Atom feed (`/feed.xml`) still carried every one of
+them to subscribers the site no longer pointed at, and their tasks, checks and agent config
+filled about 6–7 KB of `AGENTS.md`. So they went. The site is `noindex` and nothing on it
+linked to `/articles/`, so the URLs went without redirects.
 
-Why: a rethink of the site (a vault plan, Plan 011) measured how the bulletin is actually
-read — the TL;DR, then a drill into one or two stories — and the argued long-form piece is
-not part of that habit. Five articles, none since 2026-09-28, each expensive to research and
-review, were taking half of the front page. What replaces them is planned as short
-*explainers*: about 300 words on one concept or story, with an illustration and a few
-links, which explain rather than claim a finding and are easier to get right.
+What was planned to replace them is short *explainers*: about 300 words on one concept or
+story, with an illustration and a few links, which explain rather than claim a finding and
+are easier to get right. Nothing for that is built.
 
-What would undo it: an explainer surface that wants the space, or a decision to resume
-argued articles. Restoring the links is the three `href="/articles/"` entries in
-`app/masthead.tsx`, `app/nav-menu.tsx` and the bulletin navbar (gone since Plan 011 took
-the bulletins out of the docs shell, so now only the first two), and a front-page column, whose old layout
-(`frontColumns`, `previewList`) git holds. The tasks in `tasks/write-article.md` and
-`tasks/review-article.md` are unchanged and still run by hand; nothing new is linked when
-they do.
+## What was removed
 
-## What already exists
+- **Pages:** `app/(article)/` — the `(article)` route group with its root layout,
+  `/articles/`, `/articles/<slug>/` and `/articles/<slug>/article.md`, and
+  `article-source.ts`, which read `articles/` at build time.
+- **Content:** `articles/` (`a-contract-not-a-law`, `a-tool-not-a-person`,
+  `pacing-alone-is-legal`, `the-labs-set-the-standard`, `us-frontier-ai-release-controls`)
+  and their review logs and selection records in `reviews/articles/`.
+- **Feed:** the article half of `app/feed-entries.ts`; `/feed.xml` carries editions only.
+- **Tasks and checks:** `tasks/write-article.md`, `tasks/review-article.md`,
+  `scripts/doctor-articles.mjs` with its test, and `pnpm run doctor:articles`.
+- **Agent config:** `newsroom/` (the "Newsroom" agent: a Claude manager with GLM writer and
+  reviewer sub-agents), and the `fs_write(articles/*)` and `fs_patch(articles/*)` rules in
+  the root `botbandit.config.yaml`.
+- **Docs:** `docs/article-contract.md` (the frontmatter contract and the prose rules),
+  `docs/newsroom-pipeline.md` (writer, fact-checker and proofreader as separate passes) and
+  `docs/citation-affordance.md` (how an article cites).
+- **Code with no other caller:** `articleMarkdown` and its MDX-block rewriting in
+  `app/markdown-source.ts`, the hero's dek, the article listing and dek styles in
+  `app/furniture.module.css`, the `argument` band in `theme/swiss/bands.module.css`, and
+  the article caps in `doctor`'s `ANTITHESIS_CAPS`.
 
-- `articles/` — authored in place, rendered by `app/(article)/` with no compile step.
-- `docs/article-contract.md` — the frontmatter contract, one consumer per field.
-- `pnpm run doctor:articles` — enforces it, plus the citation rule and a real MDX compile.
-- `tasks/update-ai-morning-bulletin.md` — the daily run, which produces the raw material
-  an article would be built from.
+Outside the repository, untouched: the Newsroom agent's home `~/.botbandit-newsroom` and
+any registration of it on the botbandit web page.
+
+## What would trigger a restart
+
+An explainer surface that wants the space, or a decision to resume argued articles. Either
+starts from the reasoning below, not from a quota: **an article is written when a thread
+earns one, and it must carry a finding.**
 
 ## The cadence question, and why it is a trigger
 
@@ -141,7 +157,7 @@ is editorial rather than mechanical:
    becomes a deploy. An article needs more of that, not less, and no lighter process has
    been designed. Note that an article is *worse* placed than a bulletin here: a weak
    bulletin is superseded tomorrow, and a weak article stays on the front of `/articles/`
-   until another one displaces it — linked or not; see **Hidden since 2026-12-12**.
+   until another one displaces it — linked or not; see **Why they were retired**.
 
 ## What was built, and what is still waiting
 

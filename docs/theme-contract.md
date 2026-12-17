@@ -59,7 +59,7 @@ The horizontal bands a *published piece* is made of:
 `masthead` · `mastheadLinks` · `wordmark` · `meta` · `metaRight` · `kicker` · `headerRule` ·
 `dek` · `excerpt` · `standfirst` · `footer` · `colophon`
 
-These are shared by the article, the bulletin and the landing page, but they are **not**
+These are shared by the bulletin, the listings and the landing page, but they are **not**
 primitives: they assume a page that has a nameplate, a headline, a dateline and a
 colophon. A documentation page has none of those and must not import this file.
 
@@ -84,8 +84,8 @@ apart — every rule under `prose` places its element on a named line that `grid
 and because the container is what an MDX seam has to hand a renderer.
 
 `blocks.tsx` exports the authored set — `PullQuote`, `Figure`, `Note` — and the Markdown
-`BlockQuote` renderer. Article MDX calls the authored three by name, so a theme must export
-all three or its articles will not compile. Both quote kinds share a ruled block with a
+`BlockQuote` renderer. Authored MDX calls the authored three by name, so a theme must export
+all three or a piece that uses one will not compile. Both quote kinds share a ruled block with a
 geometric quotation mark in the rail; a pull quote differs in type size, not structure.
 Swiss surfaces opt into `swissComponents` explicitly; the global MDX mapping supplies only
 the authored defaults, so element styles cannot leak into competing designs.
@@ -108,11 +108,11 @@ from the `body` primitive, and its rules assume nothing about what wraps them.
 Everything shaped by *this site's content*. Today that is:
 
 - `source` · `sourceList` · `sourceTitle` · `sourcePublisher` · `sourceDate` · `sources` —
-  these render a `sources:` frontmatter block. Most sites do not have one.
+  these render a model's sources. Most sites do not have one.
 - `tag` · `tagList` · `tags`
-- `indexSection` · `indexList` · `indexRow` · `indexHeadline` · `indexDek` · `indexSummary`
-  — the listing, plus one class per list that arranges those parts: `archiveList`
-  (the bulletin listing, on `/archive/` and the front page) and `articleList`.
+- `indexSection` · `indexList` · `indexRow` · `indexHeadline` · `indexSummary` — the
+  listing, plus one class per list that arranges those parts, such as `archiveList` (the
+  bulletin listing, on `/archive/` and the front page).
 
 A surface class **earns promotion into the theme when a second surface needs it, and not
 before.** One caller is not evidence of reuse; it is evidence of one caller. Promote on the

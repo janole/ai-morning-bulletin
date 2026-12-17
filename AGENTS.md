@@ -37,24 +37,6 @@ It checks the newest edition by default — `--only=`, `--since=` and `--all` wi
 Editions written before the frontmatter contract are checked only against the rules that
 predate them.
 
-**`pnpm run doctor:articles` is the same idea for `articles/`,** against
-`docs/article-contract.md`: the fields and their budgets, a source list that covers every
-link in the body, and the body compiled through the real MDX compiler rather than a
-guess at one. It checks every article by default — `--only=<slug>` narrows it — and is
-clean today at 0 errors. It is a separate command because the two contracts guard
-opposite things: a bulletin's checks are about continuity between editions, an article's
-about whether one piece stands up alone.
-
-**It also carries five prose rules, all warnings**, each earned by a real failure rather
-than guessed at: a dated claim must name its subject, bold is capped at four, the
-withheld-noun reveal at two, "not X, but Y" at one (and at none in a title or heading),
-and the three frontmatter layers must say three different things. The first is the load-bearing one — an article once shipped three errors in a
-single sentence and survived a full pass because it said "its most capable model" instead
-of naming the model, and an unnamed subject cannot be checked against `bulletins/`. The
-caps are constants, so the right number stays an editorial choice. `docs/article-contract.md`
-says what each rule is for and, just as importantly, **which rules were left out because a
-checker cannot judge them.**
-
 The gate cannot see a styling regression: a build that lost half a stylesheet still
 typechecks, still lints, and emits near-identical HTML. For a change that only moves CSS
 around, build the previous commit too and compare against it —
@@ -194,70 +176,8 @@ its place there, which rules belong in `doctor` instead, and what is missing fro
 purpose. It also records where the file came from, because the session that produced it is
 gone.
 
-## Articles
-
-**An article is authored in `articles/` and rendered from where it sits.** There is no
-compile step and no second copy in `content/` — `app/(article)/article-source.ts` reads
-the directory at build time and that is the whole pipeline. It is the opposite arrangement
-to the bulletins, where the authored form is compiled into a generated page, and the
-difference is deliberate: a bulletin is escaped and stripped on the way through, an
-article is authored MDX and must not be touched.
-
-**`docs/article-contract.md` is the agreement, and `pnpm run doctor:articles` enforces
-it.** Every frontmatter field named there has exactly one consumer — the rule the bulletin
-contract broke. The filename is the slug; there is no `slug:` key.
-
-**Sources live in frontmatter and nowhere else.** The footer renders them, and every URL
-in the body must appear in the list. That last check is the article's version of the
-transcript check `doctor` runs on a bulletin: not proof a claim is true, but proof the
-piece is not resting on something the reader cannot follow.
-
-**These began life in a document vault and `pnpm run import:articles` copied them out.**
-That importer is gone. It was a bare bulk copy with no `--only=` and an unconditional
-overwrite, pointed at the same store the **Known traps** warn about — the one that
-receives content by remote sync from another host. The bulletin importer learned that
-lesson and grew a `--only=`; this one never did, and retiring it was cheaper than
-guarding it. The two founding articles were verified to reproduce from the vault byte for
-byte before it was deleted, so nothing was lost.
-
-**The cadence is a trigger, not a quota.** An article is written when a thread in the
-bulletins earns one: a point the strategic reads and insider takes keep making across
-several `coverage` ids without explaining it, or two editions whose facts contradict each
-other, which is how both `a-tool-not-a-person` and `pacing-alone-is-legal` came about. A
-streak on one id is not the signal; the second article's thread looked dormant by that
-measure. A fixed articles-per-day number would be met by padding, and a padded argument
-asserts things its sources do not support.
-
-**A thread is not enough: an article must carry a finding.** That means something the run
-established itself from public material and, as far as its searches show, nobody has
-published: a count across the archive, a follow-up on a dated promise, a primary document
-set against its coverage, or a contradiction no edition drew. The rule dates from
-2026-09-29, after a well-sourced piece turned out to know nothing its sources had not
-already said. `docs/articles-plan.md` says what "scoop" can and cannot mean for a site with
-no sources of its own.
-
-**Two tasks write and review them, run by hand.** `tasks/write-article.md` picks a thread
-(or declines to), researches it from `bulletins/` outward and writes one new file.
-Handed a slug and a finding instead, it revises that one article and appends
-`## Revision N` to its review log.
-`tasks/review-article.md` then fact-checks, proofreads and re-checks hedges in a fresh
-session, logging to `reviews/articles/<slug>.md`. There is no schedule on purpose: the
-trigger is fitted to one example, and each run's selection record is the evidence for
-tuning it. See `docs/articles-plan.md`.
-
-**How an article cites is undecided, and the three published ones disagree.** Two name
-their sources in prose and let the numbered footer carry the URLs; the third cites inline
-because it was written by someone fresh from a morning of bulletins, where that is the
-house style. `docs/citation-affordance.md` records the options and recommends splitting by
-need — an identity gloss belongs in prose and is never a link, a citation belongs in the
-footer. Read it before making any article's apparatus match another's; the divergence has a
-useful half.
-
-**A separate agent should read an article before it ships.** `docs/newsroom-pipeline.md`
-sets out writer, fact-checker and proofreader as distinct passes, why their order matters,
-and the failure that proves it: asked for plainer prose, a second model returned three
-sentences that each asserted as fact an agreement that is only alleged. Plainness is bought
-with hedges, so the fact-checker runs last.
+**Long-form articles were retired on 2026-12-17.** `docs/articles-plan.md` lists every file
+that went and the commit to revert; read it before adding any long-form or explainer surface.
 
 ## Known traps
 
@@ -309,10 +229,10 @@ These cost real time to rediscover. Do not "clean them up".
   and `generateStaticParams` from the page map are what make it one static page per
   edition, and the static routes beside it (`archive`, `finds`, `search`, …) win over
   the dynamic segment, so a new top-level route needs no exception here.
-- **There is no `app/layout.tsx`.** `app/(site)` and `app/(article)` are separate
-  root layouts. They wrap the same masthead and colophon today; the split is what
-  lets a design competition run as its own group (see **The design competition is
-  over**). Adding a shared root layout ends that.
+- **There is no `app/layout.tsx`.** `app/(site)` is the only route group and carries
+  its own root layout. Keeping the root free is what lets a design competition run as
+  a group with a root layout of its own (see **The design competition is over**).
+  Adding a shared root layout ends that.
 - **`fetch-depth: 0` in the workflows** fed Nextra's "Last updated" line, which went
   with the docs shell. Nothing the site renders reads git history now; the setting is
   harmless and kept so a returning "last updated" date does not silently claim the
@@ -334,18 +254,16 @@ These cost real time to rediscover. Do not "clean them up".
   (naming the subject, the gloss at first mention) is in their tasks. A rule a run must
   follow therefore goes in its task, not here. The option is undocumented in botbandit
   0.0.47, so `scripts/run-task.mjs` fails a run whose transcript shows the file loaded, or
-  shows no `contextParts` to check. The article tasks still `fs_read` **The reader is not in
-  your session** by its heading; keep the heading.
-- **A session of the Newsroom agent hands its config to everything it launches.** It runs
-  with `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` set to `newsroom/`'s config and
-  `~/.botbandit-newsroom`, and both override the "first config in the working directory"
-  rule above. A `boba run-task` it starts for the bulletin therefore loads the Newsroom's
-  config, not the root one. On 2026-10-10 that failed loudly, because the Newsroom has no
-  `bulletin` profile. Had it had one, the edition would have run under the Newsroom's
-  approval policy and written its transcript to `~/.botbandit-newsroom/sessions/`, where
-  `doctor` cannot read it, and `doctor` only *warns* when a transcript is missing. Do not
-  fix this by copying the `bulletin` profile into the Newsroom config: that creates exactly
-  that silent case. Run the bulletin tasks with `pnpm run bulletin:run` and
+  shows no `contextParts` to check.
+- **A session started under another config hands it to everything it launches.** With
+  `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` set, both override the "first config in the
+  working directory" rule above, so a `boba run-task` it starts for the bulletin loads that
+  config, not the root one. On 2026-10-10 the Newsroom agent (an article agent with its own
+  config, retired with the articles) failed loudly that way, because its config had no
+  `bulletin` profile. Had it had one, the edition would have run under the wrong approval
+  policy and written its transcript somewhere `doctor` cannot read, and `doctor` only
+  *warns* when a transcript is missing. Do not fix this by copying the `bulletin` profile
+  into another config: that creates exactly that silent case. Run the bulletin tasks with `pnpm run bulletin:run` and
   `pnpm run bulletin:proofread` (`scripts/run-task.mjs`), which clear both variables, run
   from the root, and exit non-zero if no new transcript landed in `.sessions/`.
 - **`run-task` reads a task's profile, model and `cwd` from its `launch:` block only.**
@@ -390,37 +308,29 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   otherwise. Previous and next edition close the page.
 - `app/(site)/search/` — `/search/`, the Pagefind search the docs shell's box used to be. The
   index is written by `postbuild` and only covers what sits inside `data-pagefind-body`: an
-  edition's `<article>` and an article's.
-- `app/(article)/` — `/articles/` and `/articles/<slug>`. Its layout owns the colophon
-  and renders the shared masthead; both pages wanted the same ones. `/articles/` is a
-  **front, not an archive**: it leads with the newest piece and lists the rest with their
-  standfirsts. `/archive/` stays leadless on purpose, and the page says why.
+  edition's `<article>`.
 - `theme/swiss/` — the theme, in four layers. See `docs/theme-contract.md`.
 - `app/furniture.module.css` — what this site adds on top of the theme: the sources
   index, the tag row, the dated listing, the masthead's narrow-width menu. It sits at the
-  root of `app/` because surfaces in both route groups use it; a route group owns
-  its layout, not its vocabulary.
-- `app/masthead.tsx` — the wordmark and navigation band, shared by `(site)` and
-  `(article)`. A server component, because it counts the editions. It lives at the root of
-  `app/` for the reason `furniture.module.css` does: two route groups render it.
-- `app/hero.tsx` — the lead piece of a front, shared by `/` and `/articles/`. At the root
-  of `app/` for the reason the masthead is: two route groups render it. A bulletin has no
-  dek, so that part of it renders on the article index only.
+  root of `app/` because a route group owns its layout, not its vocabulary, and the
+  shared pieces beside it use it too.
+- `app/masthead.tsx` — the wordmark and navigation band. A server component, because it
+  counts the editions. It lives at the root of `app/` for the reason `furniture.module.css`
+  does: any route group's layout may render it.
+- `app/hero.tsx` — the lead piece of the front page, when the newest edition has no deck.
+  `/archive/` stays leadless on purpose, and the page says why.
 - `app/nav-menu.tsx` — the narrow-width disclosure menu. A `<details>`, so it opens with
   no JavaScript; the client boundary exists only to close the panel after a client-side
   navigation, which `/` ↔ `/archive/` do without remounting the layout.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
 - `bulletins/*.md` — the authored form of every edition since 2026-09-20, plus the frozen
   reference edition the generator matches its structure and voice against.
-- `articles/*.md` — long-form pieces, authored in place; authored MDX, not escaped.
-  See **Articles**.
 - `scripts/import-bulletins.mjs` — compiles `bulletins/` into `content/`. See **Content**.
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See **Quality Gate**.
-- `scripts/doctor-articles.mjs` — checks an article against `docs/article-contract.md`.
 - `wire/<date>.yaml` — the day's intraday wire: at most two updates of at most three
-  one-line items, appended after the edition is published. Read as it sits, like
-  `articles/`. `scripts/wire.mjs` is its format and the site's reader, `scripts/doctor-wire.mjs`
+  one-line items, appended after the edition is published. Read as it sits, with no
+  compile step. `scripts/wire.mjs` is its format and the site's reader, `scripts/doctor-wire.mjs`
   (`pnpm run doctor:wire`) its checks, `scripts/publish-wire.mjs` (`pnpm run wire:pipeline`)
   its pipeline, `tasks/update-ai-wire.md` its writer, and `app/(site)/wire.tsx` the band under
   the deck. **It is not in the story index:** each item is a beat on its story's thread on the
@@ -488,11 +398,6 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   reason `model-names.mjs` is.
 - `botbandit.config.yaml` — the agent that writes a bulletin: its three profiles, one model,
   and the allowlist that bounds it. Its runs do not load this file. See **Known traps**.
-- `newsroom/botbandit.config.yaml` — a second agent, "Newsroom", for articles: a Claude
-  manager with GLM-5.2 writer and reviewer sub-agents, reachable from the botbandit web page.
-  Its `home:` key (`~/.botbandit-newsroom`) gives it an identity of its own. Start it
-  **from `newsroom/`**: from the repository root you get the bulletin's config instead.
-  Experimental; the file's header says how to run it.
 - `tasks/update-ai-morning-bulletin.md` — what that agent is told to do.
 - `tasks/update-model-registry.md` — `pnpm run registry:run`, by hand after the bulletin: the
   same agent files models from `doctor:models`' gap list into `models/`, at most eight a run,
@@ -547,8 +452,8 @@ notices the gap, because from inside the session there is no gap.
 
 It shows up the same way in every register:
 
-- **Prose.** `pacing-alone-is-legal` named *Buist* once and then used it a dozen times as
-  if the reader had filed it. It said "waiver" repeatedly without ever saying what a
+- **Prose.** The since-retired article `pacing-alone-is-legal` named *Buist* once and then
+  used it a dozen times as if the reader had filed it. It said "waiver" repeatedly without ever saying what a
   business review letter is. It mentioned Greg Brockman with no role. Each is the same
   error: a term introduced once and thereafter assumed.
 - **Code.** A comment explaining *what* the line does, because the *why* felt obvious while
