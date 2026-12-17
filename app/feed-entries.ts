@@ -1,9 +1,8 @@
-import { type Article, readArticles } from "./(article)/article-source";
 import { type Bulletin, listBulletins } from "./(site)/bulletin-list";
 
-/** One edition or article as a feed or an index lists it: dated, summarised, with absolute URLs. */
+/** One edition as a feed or an index lists it: dated, summarised, with absolute URLs. */
 export type FeedEntry = {
-    kind: "edition" | "article";
+    kind: "edition";
     /** `YYYY-MM-DD`. */
     date: string;
     title: string;
@@ -15,22 +14,18 @@ export type FeedEntry = {
 };
 
 /**
- * Editions and articles merged newest first, with every URL absolute under `siteUrl`.
+ * Editions newest first, with every URL absolute under `siteUrl`.
  *
  * `siteUrl` already carries the base path (`resolveSiteUrl`), so `/<repo>` is not added
- * here. `editions` caps the bulletins only — the feed takes the newest 30, `llms.txt` takes
- * them all — while every article is always kept: there are a handful, and an old article
- * pushed out by a month of editions would vanish from a reader's subscription for no reason.
- * On a shared date the edition comes first, because it is what that morning published.
+ * here. `editions` caps the list — the feed takes the newest 30, `llms.txt` takes them all.
  */
 export function feedEntries(
     bulletins: Pick<Bulletin, "date" | "headline" | "summary">[],
-    articles: Pick<Article, "slug" | "date" | "title" | "subtitle" | "excerpt">[],
     siteUrl: string,
     editions = Infinity,
 ): FeedEntry[]
 {
-    const fromBulletins = [...bulletins]
+    return [...bulletins]
         .sort((a, b) => b.date.localeCompare(a.date))
         .slice(0, editions)
         .map((bulletin): FeedEntry => ({
@@ -41,23 +36,10 @@ export function feedEntries(
             url: `${siteUrl}/${bulletin.date}/`,
             markdownUrl: `${siteUrl}/bulletins/${bulletin.date}.md`,
         }));
-
-    const fromArticles = articles.map((article): FeedEntry => ({
-        kind: "article",
-        date: article.date,
-        title: article.title,
-        // The dek says what the piece argues in one line; the standfirst stands in without one.
-        summary: article.subtitle ?? article.excerpt,
-        url: `${siteUrl}/articles/${article.slug}/`,
-        markdownUrl: `${siteUrl}/articles/${article.slug}/article.md`,
-    }));
-
-    return [...fromBulletins, ...fromArticles].sort((a, b) =>
-        b.date.localeCompare(a.date) || (a.kind === b.kind ? 0 : a.kind === "edition" ? -1 : 1));
 }
 
-/** `feedEntries` over the archive as the site reads it: the page map and `articles/`. */
+/** `feedEntries` over the archive as the site reads it: the page map. */
 export async function listFeedEntries(siteUrl: string, editions?: number): Promise<FeedEntry[]>
 {
-    return feedEntries(await listBulletins(), readArticles(), siteUrl, editions);
+    return feedEntries(await listBulletins(), siteUrl, editions);
 }

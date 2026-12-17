@@ -204,8 +204,8 @@ under **Questions for the editor** rather than supplying a title.
   write. If a correction wants more than a sentence or two, flag it rather than rewrite.
 - **Never remove a qualifier.** *Reportedly*, *per*, *alleged*, *according to*, *claims* —
   every one in the original survives your edit unless the fact it hedges was cut entirely.
-  Plain prose is paid for in hedges, and `docs/newsroom-pipeline.md` records a reviewer
-  that traded away exactly that without being asked.
+  Plain prose is paid for in hedges: a reviewer once traded away exactly that without being
+  asked.
 - **No new stories, no new claims.** You may use the research tools to check a claim. A
   URL you add must come from your own tool results, and `doctor` checks that.
 - **Do not restyle.** Voice, structure, section order and emoji are the writer's. A

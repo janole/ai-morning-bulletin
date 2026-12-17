@@ -23,7 +23,7 @@ function QuoteMark({ className }: { className?: string })
 /**
  * The MDX blocks for the Swiss variant.
  *
- * Article MDX calls `<PullQuote>`, `<Figure>` and `<Note>` by name, so all three must
+ * Authored MDX calls `<PullQuote>`, `<Figure>` and `<Note>` by name, so all three must
  * exist or a page using one fails to render. Each is the same shape as a section
  * heading — a label in the rail, content beside it, a rule above — so the blocks read
  * as part of the page's structure rather than as objects placed on top of it.
@@ -123,7 +123,7 @@ export function Note({ children, label, kind = "default" }: {
 }
 
 /**
- * The authored blocks alone — the three an article's MDX calls by name.
+ * The authored blocks alone — the three authored MDX calls by name.
  *
  * Separate from `swissComponents` because these are safe as a *base* set under any
  * design: a variant that maps its own `PullQuote` replaces them, and one that does not

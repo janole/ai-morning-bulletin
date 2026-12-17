@@ -7,15 +7,16 @@ import styles from "./furniture.module.css";
 import { NavMenu } from "./nav-menu";
 
 /**
- * The masthead `(site)` and `(article)` share: wordmark, section links, narrow-width menu.
+ * The masthead: wordmark, section links, narrow-width menu.
  *
- * It sits at the root of `app/` for the same reason `furniture.module.css` does — two route
- * groups use it, and a route group owns its layout, not its vocabulary. It was a copy in each
- * layout until the menu arrived; two copies of a disclosure is how the two would drift.
+ * It sits at the root of `app/` for the same reason `furniture.module.css` does — a route
+ * group owns its layout, not its vocabulary, so a second group (a design competition) would
+ * render this one. It was a copy in each layout while `(article)` had its own; two copies of
+ * a disclosure is how they would drift.
  *
  * Async because the menu prints the edition count, which only the page map knows. That makes
  * this the third caller of `listBulletins` on the front page's build, and the cost is a map
- * already in memory — the alternative is threading a number through two root layouts.
+ * already in memory — the alternative is threading a number through the root layout.
  */
 export async function Masthead()
 {

@@ -1,7 +1,8 @@
 # The model registry contract
 
-The model registry is a directory of files, `models/<id>.yaml`, one per model. Like an
-article, a model file is **authored in this repository and rendered from where it sits**.
+The model registry is a directory of files, `models/<id>.yaml`, one per model. Like the
+articles were (retired on 2026-12-17), a model file is **authored in this repository and
+rendered from where it sits**.
 There is no compile step and no second copy. The pages that will read it, `/models/` and
 `/models/<id>/`, do not exist yet. Plan-008 in the operator's vault
 (`projects/ai-bulletin/plans/plan-008-models-page.md`) sequences them. This file is the
@@ -321,7 +322,7 @@ optional `note`.
 
 - `date` is the source's publication date, or, for a snapshot or a live page read
   without a date, the day it was read. A source date may be `YYYY-MM-DD`, `YYYY-MM` or
-  `YYYY`, as in the article contract.
+  `YYYY`, as in the retired article contract.
 - `supports` lists the fields this source backs: `[released, pricing, context]`.
 - `kind` is one of the kinds below.
 
@@ -697,5 +698,5 @@ for the checker, and its tests follow it in order.
   field becomes. `strengths` is one attributed line on purpose.
 - **Whether a source says what the field claims.** The checker can prove a source is
   listed against a field and of an accepted kind. It cannot read the page at the other
-  end. That gap is the same one `docs/article-contract.md` names for articles, and it is
+  end. That gap is the same one the retired article contract named for articles, and it is
   closed the same way: a reader checks the flagship dates by hand at seed time.

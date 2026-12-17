@@ -6,7 +6,7 @@ describe("taskEnv", () =>
 {
     it("removes every config override and keeps the rest", () =>
     {
-        const env = { BOTBANDIT_CONFIG_PATH: "/x/newsroom.yaml", BOTBANDIT_HOME: "/x/home", PATH: "/bin", ZAI_API_KEY: "k" };
+        const env = { BOTBANDIT_CONFIG_PATH: "/x/other.yaml", BOTBANDIT_HOME: "/x/home", PATH: "/bin", ZAI_API_KEY: "k" };
         const clean = taskEnv(env);
 
         for (const name of OVERRIDES) {expect(clean).not.toHaveProperty(name);}

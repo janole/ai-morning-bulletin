@@ -1656,8 +1656,9 @@ export function headlineSlots(body)
    per bulletin, 7 at worst, and 0 to 4 per article. That is about one per thousand words, and
    the count is not what a reader notices. The headline slots are: 118 contrasts across 84
    editions, and 68 of 494 Insider take labels. At these caps about half the archive warns,
-   which is the point. The caps are editorial, so they are constants. */
-export const ANTITHESIS_CAPS = { article: { body: 1, slots: 0 }, bulletin: { body: 2, slots: 1 } };
+   which is the point. The caps are editorial, so they are constants. Articles, now retired,
+   had their own tighter pair (1 and 0). */
+export const ANTITHESIS_CAPS = { bulletin: { body: 2, slots: 1 } };
 
 /**
  * Warn when a piece leans on "not X, but Y": more often than `caps.body` in its prose, or

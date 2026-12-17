@@ -14,9 +14,9 @@
  * the run's final answer is printed.
  *
  * botbandit normally loads `./botbandit.config.yaml` from the working directory, but
- * `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` override that. A session of the Newsroom agent
- * (`newsroom/botbandit.config.yaml`) carries both, so anything it launches inherits the
- * Newsroom's config, home and daemon. On 2026-10-10 a bulletin run started that way failed at
+ * `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` override that. A session of an agent with its
+ * own config carries both — the Newsroom article agent did, until it was retired with the
+ * articles — so anything it launches inherits that config, home and daemon. On 2026-10-10 a bulletin run started that way failed at
  * once ("Profile \"bulletin\" not found"). That failure was the lucky case: a config that
  * did define a `bulletin` profile would have run the edition under its approval policy and
  * written the transcript into its own home, where `pnpm run doctor` cannot read it, and the
@@ -173,7 +173,7 @@ function main(argv)
     if (inherited.length > 0) console.error(`run-task: clearing ${inherited.join(", ")} so the repository's config is used`);
 
     const before = listTranscripts();
-    /* Plain `boba` from PATH: the Newsroom also sets BOBA_BIN to a wrapper in its own home. */
+    /* Plain `boba` from PATH: such an agent may also set BOBA_BIN to a wrapper in its own home. */
     const logPath = path.join(SESSIONS, `run-task-${Date.now()}.log`);
 
     if (report) fs.mkdirSync(SESSIONS, { recursive: true });

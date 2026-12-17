@@ -127,9 +127,9 @@
 }
 
 /* THE HEADLINE a story is read under, for a surface that places its own hed out of
-   frontmatter — the article does, because its hed sits in the header above the prose
+   frontmatter — a model's page does, because its hed sits in the header above the prose
    rather than inside it. A hed that arrives inside an MDX body is caught by `.prose > h1`
-   instead, and both read the same `--headline-*` tokens, so a bulletin and an article
+   instead, and both read the same `--headline-*` tokens, so a bulletin and a placed hed
    carry one headline rather than two that happen to look alike.
 
    No `grid-column` and no top margin: this is type only, and the surface decides where

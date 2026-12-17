@@ -2,8 +2,9 @@
    its edition metadata is a separate band above it rather than part of the headline. */
 
 /* The header band is inside the prose wrapper here, because it is built from the MDX body;
-   on the article it sits outside it. So the wrapper's opening space stacked on top of the
-   band's own and put the dateline 24px below where the article's meta row sits. Said as the
+   on a page that places its own hed (a model's page) it sits outside it. So the wrapper's
+   opening space stacked on top of the band's own and put the dateline 24px below where
+   that page's meta row sits. Said as the
    variable the theme reads rather than as a `padding-top` override: `.prose` only reads
    `--prose-space-before`, so there is no rule to tie with, and the fix cannot be undone by
    the bundler emitting this file before prose.module.css. The band supplies the space. */
@@ -12,14 +13,14 @@
     --prose-space-before: 0;
 }
 
-/* The row itself is `bands.meta` now — its opening space and its baseline alignment were
-   the article's, restated. What is left here is what the two surfaces genuinely do not
-   share, and both are consequences of WHERE the row sits rather than of what it is:
-   this one is a grid item inside the prose grid, so it has to span the tracks the article's
-   row gets for free from a `display: block` header; and the space down to the headline is
-   the bulletin's, because the article's title carries its own. The labels place themselves
-   into rail and text, as the article's do — naming a column for the date placed it no
-   differently and only hid that.
+/* The row itself is `bands.meta` now — its opening space and its baseline alignment are
+   the theme's. What is left here is what this surface does not share with a page whose
+   header sits outside the prose, and both are consequences of WHERE the row sits rather
+   than of what it is: this one is a grid item inside the prose grid, so it has to span the
+   tracks such a row gets for free from a `display: block` header; and the space down to the
+   headline is the bulletin's, because there the hed carries its own. The labels place
+   themselves into rail and text — naming a column for the date placed it no differently and
+   only hid that.
 
    The space down to the headline is the front page's hero padding (`furniture.module.css`,
    `.hero`), restated. The front page links here, and the same headline in the same type
@@ -66,7 +67,7 @@
 
 /* Every edition opens with one sentence written as `> *...*` under its headline: a dek
    in a quote's markup, not a source quoted. It is set as the header's last line — the
-   strong rule the article header closes with, a label in the rail, upright display
+   strong rule a page header closes with, a label in the rail, upright display
    type — without the quote mark or the italic, which a dek in a display sans does not
    need. The TL;DR heading that follows draws the rule beneath it.
 
@@ -142,11 +143,11 @@
     font-style: normal;
 }
 
-/* The space the article's tag row gets from `bands.footer` wrapping it. This one has no
+/* The space a tag row gets from `bands.footer` wrapping it. This one has no
    wrapper — the edition pager follows it — so the prose, which ends
    tight on its end mark by design, would otherwise put that accent square directly on the
-   hairline. Placement only: what the row LOOKS like is furniture's, shared with the article.
-   The same clamp `bands.footer` uses, so both surfaces open their closing matter alike. */
+   hairline. Placement only: what the row LOOKS like is furniture's.
+   The same clamp `bands.footer` uses, so the closing matter opens as it would there. */
 .tags
 {
     margin-top: clamp(3rem, 7vw, 6rem);

@@ -171,8 +171,7 @@ stalling it. What it grants, and the whole of it:
 | `bash(pnpm run ledger*)` | the story index you classify against |
 | `bash(pnpm run feeds*)` | the lead list from sources beyond Hacker News |
 | `bash(pnpm run doctor*)`, `bash(pnpm run import*)`, `bash(pnpm run build)`, `bash(pnpm run ok*)` | the self-check |
-| `bash(pnpm run evidence*)`, `bash(pnpm run proofread*)`, `fs_write(reviews/*)` | the proofread task, which runs under this profile too |
-| `fs_write(articles/*)`, `fs_patch(articles/*)`, `fs_patch(reviews/*)` | the article tasks and the proofread journal, which also share this profile. Not yours: this run writes nothing outside `bulletins/` |
+| `bash(pnpm run evidence*)`, `bash(pnpm run proofread*)`, `fs_write(reviews/*)`, `fs_patch(reviews/*)` | the proofread task and its journal, which run under this profile too. Not yours: this run writes nothing outside `bulletins/` |
 | `bash(git status*)`, `bash(git diff*)`, `bash(ls *)`, `bash(cat *)` | reading back what the import produced |
 
 A command may pipe into `grep`, `head`, `tail` or `wc`, merge stderr with `2>&1`, and chain
@@ -758,8 +757,7 @@ written for a person: the day's story in plain prose, not an inventory. No semic
 no parenthetical outlet attributions, no HN metadata.
 
 Think **executive summary**, not caption — a reader who reads only this should be able to
-say what happened today and why it matters. It is the same job the long-form articles'
-`excerpt` does, and it is written to the same length.
+say what happened today and why it matters.
 
 **Budget: 320–390 characters.** Measured, like `headline`'s. Two surfaces print it and both
 clamp. The front page prints the newest edition's as a hero standfirst — five lines, 18px,

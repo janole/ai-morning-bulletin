@@ -21,7 +21,6 @@
         "clean": "node scripts/clean.mjs",
         "dev": "next dev",
         "doctor": "node scripts/doctor.mjs",
-        "doctor:articles": "node scripts/doctor-articles.mjs",
         "doctor:models": "node scripts/doctor-models.mjs",
         "doctor:wire": "node scripts/doctor-wire.mjs",
         "edition-stats": "node scripts/edition-stats.mjs",

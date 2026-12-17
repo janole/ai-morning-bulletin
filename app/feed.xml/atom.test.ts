@@ -11,41 +11,27 @@ const bulletins = [
     { date: "2026-12-15", headline: "Tuesday" },
 ];
 
-const articles = [
-    { slug: "old-piece", date: "2026-09-23", title: "Old", subtitle: "The dek", excerpt: "Standfirst." },
-    { slug: "same-day", date: "2026-12-15", title: "Same day", excerpt: "Only a standfirst." },
-];
-
 describe("feedEntries", () =>
 {
-    it("merges editions and articles newest first, edition before article on a shared date", () =>
+    it("lists editions newest first", () =>
     {
-        const entries = feedEntries(bulletins, articles, SITE);
+        const entries = feedEntries(bulletins, SITE);
 
-        expect(entries.map((entry) => entry.title)).toEqual(["Wednesday", "Tuesday", "Same day", "Monday", "Old"]);
+        expect(entries.map((entry) => entry.title)).toEqual(["Wednesday", "Tuesday", "Monday"]);
     });
 
-    it("caps the editions but keeps every article", () =>
+    it("caps the editions", () =>
     {
-        const entries = feedEntries(bulletins, articles, SITE, 1);
+        const entries = feedEntries(bulletins, SITE, 1);
 
-        expect(entries.map((entry) => entry.title)).toEqual(["Wednesday", "Same day", "Old"]);
+        expect(entries.map((entry) => entry.title)).toEqual(["Wednesday"]);
     });
 
     it("builds absolute page and markdown URLs under the base path", () =>
     {
-        const [edition] = feedEntries(bulletins, [], SITE, 1);
-        const [article] = feedEntries([], articles, SITE);
+        const [edition] = feedEntries(bulletins, SITE, 1);
 
         expect(edition).toMatchObject({ url: `${SITE}/2026-12-16/`, markdownUrl: `${SITE}/bulletins/2026-12-16.md` });
-        expect(article).toMatchObject({ url: `${SITE}/articles/same-day/`, markdownUrl: `${SITE}/articles/same-day/article.md` });
-    });
-
-    it("summarises an article by its dek, falling back to the standfirst", () =>
-    {
-        const entries = feedEntries([], articles, SITE);
-
-        expect(entries.map((entry) => entry.summary)).toEqual(["Only a standfirst.", "The dek"]);
     });
 });
 
@@ -65,7 +51,7 @@ describe("atomFeed", () =>
         author: "Site",
         homeUrl: `${SITE}/`,
         selfUrl: `${SITE}/feed.xml`,
-        entries: feedEntries([{ date: "2026-12-16", headline: "R&D <now>", summary: "A & B < C" }], [], SITE),
+        entries: feedEntries([{ date: "2026-12-16", headline: "R&D <now>", summary: "A & B < C" }], SITE),
     });
 
     it("escapes a teaser and a headline rather than emitting them raw", () =>

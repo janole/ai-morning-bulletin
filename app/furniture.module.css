@@ -8,10 +8,8 @@
  * tag row, the dated listing — and another site on the same theme would not share it.
  * See `docs/theme-contract.md`.
  *
- * It sits at the root of `app/` rather than inside a route group because three surfaces
- * in three groups use it: the listing serves both `(site)`'s front page and `(article)`'s
- * index, and the sources and tags serve `(article)`'s pages. A route group owns its
- * layout, not its vocabulary. */
+ * It sits at the root of `app/` rather than inside a route group because the masthead and
+ * the hero there use it too: a route group owns its layout, not its vocabulary. */
 
 /* ---- index page ---------------------------------------------------------- */
 
@@ -36,7 +34,7 @@
  * So Display was genuinely merging the pair, at every width. -0.02 keeps a positive gap
  * down to the floor size while getting most of the optical tightening back.
  *
- * The heds are now the tagline and "Articles", neither of which contains that pair, so the
+ * The heds are now page names such as "Archive", none of which contains that pair, so the
  * value is held by the general half of the argument rather than by the measurement: at 55px
  * Display's -0.045 is compensation for type three times the size and only cramps. The table
  * stays because it is evidence, and because a future hed carrying `rn` — the name is one
@@ -46,7 +44,7 @@
  * nothing else writes them, so this is supplying a value rather than overriding a rule —
  * no cascade tie to lose. The surface chooses the scale, the theme owns the shape.
  *
- * TWO CALLERS: the article index's "Articles" and the archive's "Archive". The front page
+ * CALLERS: the index pages' nameplates, "Archive" among them. The front page
  * reaches the same tier by a different route — a pair of column heds built on `columnHead`
  * below, through the `--headline-*` seam — and lands within a few pixels of these. A
  * near-duplicate worth collapsing the next time either is touched.
@@ -351,14 +349,14 @@
     }
 }
 
-/* ---- article header ------------------------------------------------------ */
+/* ---- page header --------------------------------------------------------- */
 
-/* The gap between the dateline row and the hed it introduces. `primitives.headline` is
-   type only — the surface places it — so this is the article saying where its own bands
-   sit, and `(site)/bulletin.module.css` states the same 2rem on the bulletin's
+/* The gap between the dateline row and the hed it introduces, on a model's page.
+   `primitives.headline` is type only — the surface places it — so this is the page saying
+   where its own bands sit, and `(site)/bulletin.module.css` states the same 2rem on the bulletin's
    dateline. The value is duplicated because the placement decision is, genuinely, each
    surface's own; the HED ITSELF is shared, through the `--headline-*` tokens. */
-.articleDateline
+.pageDateline
 {
     margin-bottom: 2rem;
 }
@@ -490,12 +488,12 @@
     border-right: 0;
 }
 
-/* ---- index (archive and article listings) -------------------------------- */
+/* ---- index (archive and other listings) ---------------------------------- */
 
-/* The listing is the article's source index with a different payload: a rule above, a
+/* The listing is the model page's source index with a different payload: a rule above, a
    tabular stamp in its own column, hairlines between rows. Nothing here is new
-   vocabulary, which is what lets the front page and the article index read as one
-   publication rather than as two pages that happen to share a font. */
+   vocabulary, which is what lets the front page and the listings read as one publication
+   rather than as pages that happen to share a font. */
 
 .indexSection
 {
@@ -512,10 +510,9 @@
     border-top: 2px solid var(--rule-strong);
 }
 
-/* THE TRACKS HERE ARE A DEFAULT NO LIST TAKES. Each list — `archiveList`, `articleList` —
-   states its own, because what a row puts in a rail is what separates them; this pair is
-   what a third would start from. Everything else in the rule is the row itself and is used
-   by both. */
+/* THE TRACKS HERE ARE A DEFAULT A LIST MAY OVERRIDE. A list such as `archiveList` states
+   its own, because what a row puts in a rail is what separates one list from another; this
+   pair is what a new one would start from. Everything else in the rule is the row itself. */
 .indexRow
 {
     display: grid;
@@ -532,12 +529,10 @@
     color: var(--accent);
 }
 
-/* Sized through a property so a listing can raise it without overriding a rule here; the
-   article previews do, being the only listing whose rows are a whole page in miniature. */
 .indexHeadline
 {
     font-family: var(--display);
-    font-size: var(--index-headline-size, 1.375rem);
+    font-size: 1.375rem;
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: -0.02em;
@@ -558,65 +553,6 @@
     line-height: 1.5;
     color: var(--ink-muted);
     text-wrap: pretty;
-}
-
-/* The dek, between an article's title and its standfirst. It separates from the hed above by
-   weight and colour, not by face: `--text` (Inter) under a hed in `--display` (Inter Tight),
-   which does NOT follow the article's own page, where the dek is condensed too. It is 30px
-   there, the size a condensed face is drawn for. At 16px the same face is only pinched, so
-   the argument that justifies Inter Tight large argues against it here.
-
-   Bulletins have no equivalent — their frontmatter carries one summary, not two. */
-.indexDek
-{
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    margin-top: 0.375rem;
-    font-family: var(--text);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.35;
-    letter-spacing: -0.005em;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-}
-
-/* THE WIRE DATELINE: the date opens the standfirst instead of standing above the title.
-   Above, it was the first thing read in a row whose whole point is the writing — a label the
-   size of a footnote holding the top slot. Inside the sentence it is still the first thing
-   there, and no longer the first thing seen.
-
-   It is a band label (`bands.metaLabel` at the call site) and takes its case, tracking and
-   size from there: separated from the sentence it opens by shape rather than by weight, since
-   going bolder or darker would only make it another heavy thing at the top of the row. Only
-   the ink is this surface's, a tier BELOW `--ink-muted`, which is as far as the ink scale
-   goes. Mixed toward the paper rather than given a fourth token: this is the only type on the
-   site that wants to be quieter than muted, and a token earns its place by having more than
-   one caller. Mixing toward `--paper` also inverts correctly in dark mode, where quieter
-   means darker.
-
-   SCOPED TO ITS CONTAINER SO THE OVERRIDE CANNOT LOSE. `label` sets `--ink-muted` on the same
-   element and is the class this one is layered over, so a bare `.previewDate` ties with it at
-   0,1,0 and wins only because this stylesheet is emitted after the theme's — the tie that has
-   already cost `.kicker` its accent once. The dateline is only ever inside an excerpt, so
-   saying so costs nothing and settles the cascade on purpose rather than by bundle order. */
-.indexExcerpt .previewDate
-{
-    color: color-mix(in oklab, var(--ink-muted) 65%, var(--paper));
-}
-
-/* Five lines, against the listing's two: this is the only place on the front page where a
-   reader can find out what an article is about before opening it, and an article is not
-   filed under a date the way a bulletin is. At the column's width that is most of a
-   standfirst, which is the point — the clamp is a guard against a runaway paragraph, not a
-   teaser length. Smaller than the summary it composes so the dek above keeps its step. */
-.indexExcerpt
-{
-    composes: indexSummary;
-    -webkit-line-clamp: 5;
-    font-size: 0.875rem;
 }
 
 @media (max-width: 44rem)
@@ -668,9 +604,7 @@
  * these three lines wider than the numeral they hang under, which is the one edge the whole
  * device depends on.
  *
- * Deliberately NOT given to the article listing, whose rows are previews rather than index
- * entries and open with a wire dateline instead. Articles are occasional, so a large day
- * numeral would claim a rhythm that is not there. Nor to the hero, which is one story rather
+ * Deliberately NOT given to the hero, which is one story rather
  * than a listing and carries its date in the kicker; a rail for a single row is a table of one.
  *
  * The three sizes are custom properties rather than fixed values because the ratios between
@@ -769,12 +703,12 @@
 /* ---- hero ---------------------------------------------------------------- */
 
 /* The lead piece of a front, at the scale it carries on its own page: the newest bulletin
-   above the front page's listing, the newest article above the article index. A page
+   above the front page's listing. A page
    that opens with a section hed is an index; one that opens with a story is a front.
 
-   The lead is therefore dropped from the listing below it on both — the lead repeating
-   directly under itself reads as a bug. Those two pages are then the only ones that omit
-   anything, which is why `/archive/` lists every edition including the newest: the hero is a
+   The lead is therefore dropped from the listing below it — the lead repeating directly
+   under itself reads as a bug. The front page is then the only one that omits anything,
+   which is why `/archive/` lists every edition including the newest: the hero is a
    placement, not a filter, and the complete run has to be complete somewhere.
 
    A block, not a grid, and deliberately without the stamp the listing below carries — a rail
@@ -837,49 +771,6 @@
     margin-bottom: 0.875rem;
 }
 
-/* The lead's dek, between the hed and the standfirst. Only an article has one — a bulletin's
-   frontmatter carries a single summary — so this renders on the article index and never on
-   the front page.
- *
- * SET IN THE DISPLAY FACE, unlike `indexDek` in the listing below, and the size is the whole
- * reason: Inter Tight is drawn for large type, so at the listing's 16px it is merely pinched
- * and at this size it is what the article's own page uses for the same line. The dek follows
- * the hed it sits under rather than the row it sits in.
- *
- * The clamp is a guard against a subtitle written as a paragraph, not a length. `balance`,
- * as on the hed, because a dek is one or two lines: `pretty` only refuses a lone last word,
- * so it happily leaves "for it" hanging under a full line. */
-.heroDek
-{
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    max-width: var(--hero-measure);
-    margin-bottom: 0.875rem;
-    font-family: var(--display);
-    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: var(--ink-soft);
-    text-wrap: balance;
-}
-
-/* On a phone the clamp bottoms out at 20px, where the display face's tight setting pinches,
-   as it does on the article page's dek (`primitives.subtitle`). Same relief here, and a
-   third line, because the larger size wraps a two-line subtitle into three. */
-@media (max-width: 44rem)
-{
-    .heroDek
-    {
-        -webkit-line-clamp: 3;
-        font-size: 1.375rem;
-        line-height: 1.25;
-        letter-spacing: -0.01em;
-    }
-}
-
 /* The lead edition's standfirst, set as a paragraph rather than a caption: five lines
    against the listing's two, at reading size, in a measure it can be read across.
 
@@ -887,13 +778,10 @@
    to the line, which is twice a comfortable measure and reads as a thin band under a 68px
    headline — the reason a longer teaser did not fix this on its own. Capping it turns the
    same words into a block a reader can enter, and it is why the clamp can afford five lines
-   without the summary swallowing the page. The cap is `--hero-measure`, shared with the dek
-   above so the two end on one edge.
+   without the summary swallowing the page. The cap is `--hero-measure`.
 
-   Five, matching `indexExcerpt`: this and the article preview are the two places on the
-   front page where a reader learns what something says before opening it, and they should
-   answer at the same length. Darker and a step larger than the listing summary it composes,
-   because at this length it is read rather than skimmed.
+   Darker and a step larger than the listing summary it composes, because at this length it
+   is read rather than skimmed.
 
    The clamp stays a guard against a runaway paragraph, not a teaser length — the editions
    written before the frontmatter contract fall back to `description`, which on the oldest
@@ -1049,87 +937,6 @@
     {
         grid-column: 2;
         align-self: end;
-        margin-top: 0.375rem;
-    }
-}
-
-/* ---- article index ------------------------------------------------------- */
-
-/* The article preview at the width of a page: hed and dek in one track, the standfirst
-   beside them in another, a wire dateline opening the standfirst — the move `archiveList`
-   makes for the bulletin listing one section up.
-
-   NO DATE RAIL, though this page had one before and the archive has one. A stamp is 4.75rem
-   and a spelled-out date is 9.5rem; but the deeper reason is that articles are occasional. A column of
-   dates down the left edge promises a rhythm a reader can scan, and three pieces a quarter
-   do not have one. The date stays inside the standfirst, where it is read rather than
-   scanned.
-
-   A separate list class, following `archiveList`: a row belongs to one list, and only one
-   of these selectors can ever match it. See the note there for what a shared selector would
-   cost.
-
-   The headline is two steps above the index row — this is the widest the row ever gets and
-   the only page where an article headline is not competing with a bulletin's. */
-.articleList
-{
-    composes: indexList;
-    --index-headline-size: 1.75rem;
-}
-
-.articleList .indexRow
-{
-    /* Fixed rather than fractional, like the archive's: the standfirsts then start on the
-       same line in every row, which is the point of the second track. 28rem is what a 28px
-       hed needs to hold two lines rather than three — the dek under it is the shorter line
-       of the two and does not set the width. */
-    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
-    column-gap: clamp(1.25rem, 3vw, 2.5rem);
-    align-items: start;
-    padding: 1.5rem 0;
-}
-
-/* Placed rather than auto-flowed: the standfirst spans both text rows, so leaving the hed
-   and the dek to auto-placement would push one of them into the second track behind it. */
-.articleList .indexHeadline
-{
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.articleList .indexDek
-{
-    grid-column: 1;
-    grid-row: 2;
-}
-
-.articleList .indexExcerpt
-{
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    margin-top: 0;
-}
-
-/* Below the wide layout the second track has nothing left to be, and the row folds to hed,
-   dek, standfirst, stacked. */
-@media (max-width: 64rem)
-{
-    .articleList .indexRow
-    {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0.25rem;
-    }
-
-    .articleList .indexHeadline,
-    .articleList .indexDek,
-    .articleList .indexExcerpt
-    {
-        grid-column: 1;
-        grid-row: auto;
-    }
-
-    .articleList .indexExcerpt
-    {
         margin-top: 0.375rem;
     }
 }

@@ -18,7 +18,6 @@ pnpm run dev     # http://localhost:3000
 pnpm run ok      # build + typecheck + lint + test
 pnpm run doctor  # check the newest edition (--only= / --since= / --all)
 pnpm run ledger -- --before=<date>  # the story index the bulletin run classifies against (--search= / --id=)
-pnpm run doctor:articles  # check every article (--only=<slug>)
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run doctor:wire  # check the newest intraday wire file in wire/ (--only=<date> / --all)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
@@ -32,12 +31,6 @@ pnpm run snapshot:benchmarks  # refresh data/snapshots/terminal-bench.json
 continuity ledger against the story index of every edition before it, the output format, and every URL against
 the transcript of the run that wrote it, which is what catches a citation that came from
 no tool result.
-
-`doctor:articles` is the same idea for `articles/`, against `docs/article-contract.md`:
-the fields and their budgets, a source list covering every link in the body, and the body
-put through the real MDX compiler. It is separate because the two contracts guard opposite
-things — a bulletin's checks are about continuity between editions, an article's about
-whether one piece stands up alone.
 
 `doctor:models` checks `models/*.yaml` against `docs/model-registry-contract.md`: every
 field written out, every claim backed by a source of a kind that field accepts, aliases
@@ -79,31 +72,28 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | `/archive/` | Every edition, newest first |
 | `/finds/` | Every edition's 🔗 Finds as a directory: posts, repos and tools worth a reader's time, newest first, filtered by shelf (`category`), kind, subject (`tags`) and a search box, with the filter in the query string. Read from each edition's `finds` frontmatter, which starts with 2026-10-10; finds before 2026-12-15 take their shelf and subjects from `data/find-facets.json` |
 | `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, the day's wire when it has one (`wire/<date>.yaml`: "Since this morning", newest update first, and an "Updated" mark on each card it moved), then the written edition, then the previous and next edition. `/` shows the latest day's wire the same way |
-| `/search/` | Full-text search over every edition and article (Pagefind, built after the export) |
-| `/articles/` | The articles front: the newest piece, then the rest with their standfirsts — **unlinked since Plan 011**: no masthead or menu entry and off the front page; see `docs/articles-plan.md` |
-| `/articles/<slug>` | One article |
-| `/articles/<slug>/article.md` | That article's markdown, verbatim from `articles/` |
+| `/search/` | Full-text search over every edition (Pagefind, built after the export) |
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
 | `/models/` | The model registry as one table, sortable by price, context and five benchmark columns: the site's combined score, ECI, Terminal-Bench 4.0, FrontierMath and GPQA Diamond. `#sort=<board>` opens it ranked by one — **unlinked for now**: no masthead entry, and out of the search index |
 | `/models/<id>/` | One model's spec sheet, every value footnoted to its source in `models/<id>.yaml` |
 | `/stories/` | Every story in the ledger, newest movement first: threads that more than one edition touched, then the stories reported once — no masthead entry; reached from the story cards, each of which opens its story's page |
 | `/stories/<id>/` | One story, in the card deck's design: the latest card's headline and why-line (else the story's title, else its ledger line), a derived state, and for a thread a fact row, a strip of one tick per edition, where it stands and a timeline with carry runs folded and absences shown. A story reported once reads as an opened card. Its sources and the other stories of its edition sit in a rail. Folded by `storyThreads` in `scripts/story-index.mjs`, laid out by `app/(site)/story-view.ts` |
-| `/feed.xml` | The Atom feed: the newest 30 editions and every article, each with its summary and links to its page and its `.md` source. Advertised in every page's `<head>` and by the colophon's Subscribe link. The wire is not in it |
+| `/feed.xml` | The Atom feed: the newest 30 editions, each with its summary and links to its page and its `.md` source. Advertised in every page's `<head>` and by the colophon's Subscribe link. The wire is not in it |
 | `/manifest.webmanifest` | The web app manifest that makes the site installable, with its icons at `/icon-192.png`, `/icon-512.png`, `/icon-maskable.png` and `/apple-touch-icon.png`, all drawn at build time. No service worker; see `docs/pwa.md` |
 
 A deck remembers what its reader has seen. Opening a card marks it, and on a phone so does
 stopping on it in the swipeable row. A meter above the deck counts the marks. They live in
 the reader's localStorage, per edition, for 14 days (`app/(site)/deck-reader.tsx`).
 
-The eleven HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
+The nine HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.
 
 All of them share the masthead in `app/masthead.tsx`, which below 44rem folds its links
 into a disclosure menu. The bulletin pages used to be the exception, inside Nextra's docs
 theme with its own navbar; since Plan 011 they render in `app/(site)/` like the rest.
 
-`/` and `/articles/` also share the lead in `app/hero.tsx`: both are fronts, so both open
-with one piece at the size it carries on its own page. `/archive/` deliberately does not —
+`/` opens with the lead in `app/hero.tsx` when the newest edition has no deck: one piece at
+the size it carries on its own page. `/archive/` deliberately does not —
 an archive's job is to hold every edition, and a lead there is row one printed twice.
 
 ## Content is generated
@@ -171,20 +161,9 @@ copied to `.sessions/wire-rejected/` and the file goes back to its committed sta
 an afternoon without an update loses nothing. `docs/bulletin-task.md` (**The wire**) has the
 contract and what it trades away.
 
-Articles have the same two-step shape, run by hand rather than every morning:
-
-```bash
-boba run-task tasks/write-article.md    # picks a thread, or declines to
-git commit …                            # the article exactly as written
-boba run-task tasks/review-article.md   # fact-check, proofread, hedge check
-```
-
-To steer it at a theme, or to send an article back with a finding, tell the Newsroom agent
-(`newsroom/botbandit.config.yaml`) in chat or through a work item; there is no file to
-write. Its manager hands the writer that instruction, and the writer searches inside the
-theme but may still decline. The writer copies the instruction verbatim into
-`reviews/articles/<slug>.md` with why it chose the thread, and the reviewer appends what it
-changed. `docs/articles-plan.md` says why there is no schedule.
+Long-form articles, with their tasks, `doctor:articles` and the Newsroom agent, were
+retired on 2026-12-17; `docs/articles-plan.md` lists what was removed and how to bring it
+back.
 
 That config is loaded because it sits in the working directory, and it **replaces** the
 global one rather than merging with it — so it governs any agent session started here, not

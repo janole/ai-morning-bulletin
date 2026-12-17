@@ -12,7 +12,7 @@ const WIRE = path.join(process.cwd(), "wire");
 /**
  * Every day's wire, by date, read from `wire/` at build time.
  *
- * Read from where it sits, like the articles: a wire file is YAML with no prose to escape, so
+ * Read from where it sits: a wire file is YAML with no prose to escape, so
  * it needs no compile step into `content/`. `wireUpdates` drops what would print half-empty;
  * `pnpm run doctor:wire` is what fails a file for it before it is committed.
  */

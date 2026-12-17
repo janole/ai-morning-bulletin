@@ -26,10 +26,9 @@ export function NavMenu({ editions }: { editions: number })
 
     useEffect(() =>
     {
-        // `(site)` and `(article)` are separate root layouts, so a link that crosses between
-        // them loads a document and resets this on its own. `/` and `/archive/` are in the
-        // same group and navigate on the client, where the panel would otherwise stay open
-        // over the page it just opened.
+        // Every page is in `(site)` and navigates on the client, where the panel would
+        // otherwise stay open over the page it just opened. A link into another root layout
+        // would load a document and reset this on its own.
         if (menu.current)
         {
             menu.current.open = false;
