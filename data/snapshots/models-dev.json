@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-16",
-  "fetched": "2026-12-16T15:20:29.033Z",
+  "date": "2026-12-17",
+  "fetched": "2026-12-17T10:55:43.997Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -7808,7 +7808,7 @@
         {
           "id": "deepseek-v4.1-flash-fast",
           "name": "DeepSeek V4.1 Flash 1214 Fast",
-          "family": "deepseek-flash",
+          "family": "deepseek-flash-fast",
           "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
           "release_date": "2026-12-15",
           "last_updated": "2026-12-15",
@@ -7868,7 +7868,7 @@
         {
           "id": "deepseek-v4.1-flash-ultra-fast",
           "name": "DeepSeek V4.1 Flash 1214 Ultra Fast",
-          "family": "deepseek-flash",
+          "family": "deepseek-flash-ultra-fast",
           "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
           "release_date": "2026-12-07",
           "last_updated": "2026-12-07",
@@ -12983,6 +12983,7 @@
           "name": "Kimi K2.8 Preview",
           "family": "kimi",
           "canonical_model_id": "moonshotai/kimi-k2.8-preview",
+          "status": "beta",
           "release_date": "2026-09-11",
           "last_updated": "2026-09-11",
           "open_weights": false,
