@@ -112,8 +112,9 @@ general, not because the details matter:
    been hidden.
 
 Every one is the same shape: **a derived metric with a degenerate state that scores well.**
-This is the failure the self-comparison oracle in `compare-layout.mjs` exists to prevent,
-and none of these ad-hoc probes had one. Any future attempt should start by running its
+This is the failure a self-comparison guards against (the layout sweep this repository
+once ran was checked against a copy of its own export for exactly this reason), and none
+of these ad-hoc probes had one. Any future attempt should start by running its
 metric against an unmodified export and asserting it reproduces the baseline above.
 
 ### What a fix has to satisfy
@@ -175,6 +176,7 @@ per-page tweak.
 Do not remove it as a tidy-up, and do not remove it from bulletins alone — that widens the
 gap between the two surfaces rather than closing it.
 
-Whatever is done, it changes the rendering of all 77 bulletin pages, so it needs
-`node scripts/compare-layout.mjs <baseline-out> <current-out>` against a baseline build,
-and the verdict belongs in the commit message the way `b406f14` reported `656/664`.
+Whatever is done, it changes the rendering of every bulletin page, so it needs screenshots
+against a baseline build of `origin/main` (see *Checking an extraction* in
+`docs/theme-contract.md`), and what they showed belongs in the commit message the way
+`b406f14` reported its layout sweep's `656/664`.

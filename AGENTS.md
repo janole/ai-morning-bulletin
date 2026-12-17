@@ -38,31 +38,9 @@ Editions written before the frontmatter contract are checked only against the ru
 predate them.
 
 The gate cannot see a styling regression: a build that lost half a stylesheet still
-typechecks, still lints, and emits near-identical HTML. For a change that only moves CSS
-around, build the previous commit too and compare against it —
-`node scripts/compare-layout.mjs <baseline-out> <current-out>` for what the pages render,
-`node scripts/compare-css.mjs` for what they ship. Both are described in
-`docs/theme-contract.md`; the layout one is the check that decides.
-
-**`compare-layout.mjs` drives its own browser and exits with a code.** Only a browser can
-lay a page out, so it still serves both exports from one origin — but it now launches
-headless Chrome over the DevTools protocol, reads the verdict, and exits 0 on `PASS`,
-1 on `FAIL`, 2 if it could not find a browser (`CHROME_PATH` overrides the search; it
-needs no npm dependency). A full sweep is every exported route (908 on 2026-12-14, 625 of
-them story pages) × 5 widths × 2 schemes and takes about 8 minutes; `--routes=`,
-`--widths=` and `--schemes=` cut it down, `--jobs=` and `--timeout=` tune it. Each frame
-gets its own browser storage, so the deck's seen marks and row position cannot leak
-between the two sides. Pass `--serve` to get the old behaviour and drive it yourself.
-
-It is a **self-comparison oracle**: run it against a copy of the same export and anything
-other than a `PASS` with every case identical is a bug in the tool, not in the site. Four flake classes were
-fixed that way and all four are still latent — forced schemes being overwritten by
-next-themes' hydration, snapshots taken while the DOM is still settling, colours caught
-mid-transition, which serialize as `oklab()` while animating and `lab()` once landed, and
-the phone deck's seen mark, which lands on a 1.2 s timer and reaches the other frame
-through shared storage. If
-the sweep starts reporting diffs it cannot explain, check it against itself before
-believing a word of it.
+typechecks, still lints, and emits near-identical HTML. So a CSS or layout change is
+checked by screenshots of the built `out/` against a build of `origin/main`, at phone
+(390), iPad (820 and 1180) and desktop (1440) widths.
 
 ## Committing
 
@@ -430,12 +408,7 @@ While the bulletins lived in `nextra-theme-docs`, its navigation was built from 
 map, which spans the whole `app/` tree: the `/design` routes were listed in the sidebar of
 **every bulletin**, and removing them changed 72 pages nobody edited. That shell is gone,
 but the lesson holds in a smaller form: the masthead is on every page, so a link added to
-it changes every route at once. Expect a route change to show up far from the route, and
-check with `compare-layout.mjs` rather than assuming.
-
-That also makes positional diffs misleading: removing ten DOM nodes near the top offsets
-every index after them, and the report reads as hundreds of differences in pages that are
-otherwise untouched. Read what was removed before believing the count.
+it changes every route at once. Expect a route change to show up far from the route.
 
 ## The reader is not in your session
 
