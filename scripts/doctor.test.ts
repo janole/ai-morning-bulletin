@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkCards, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, checkTitles, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, knownFindTags, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
+import { antitheses, bulletWords, carryoverCandidates, carryoverStreaks, checkAntitheses, checkArtifactLinks, checkBody, checkCards, checkDatedCarryovers, checkEmDashes, checkEngagement, checkFinds, checkFrontMatter, checkHeadlineNames, checkJournal, checkLedgerDrift, checkLedgerHistory, checkLedgerRetention, checkLedgerSize, checkRestatement, checkStillDeveloping, checkTitles, collectUrls, doubledListMarkers, editDistance, engagementCounts, headlineSlots, inheritedLedgerUrls, isContrast, knownFindTags, longDateFor, measure, pendingCarryovers, printedIds, readEdition, sectionBullets, titleNames, toolResults, transcriptProfile, urlKey, urlTokens, weekdayFor } from "./doctor.mjs";
 
 /** A frontmatter that passes every check, for a test to break one field of. */
 function valid(overrides: Record<string, unknown> = {})
@@ -1175,6 +1175,52 @@ describe("checkTitles", () =>
     {
         expect(at(checkTitles(ledger("[Copilot](https://github.blog)"), "2026-12-14"), "error", "titles")).toHaveLength(1);
         expect(at(checkTitles(ledger(42), "2026-12-14"), "error", "titles")).toHaveLength(1);
+    });
+});
+
+describe("titleNames", () =>
+{
+    it("takes the capitalised words after the first, minus a possessive actor and the generic AI", () =>
+    {
+        expect(titleNames("Google's Gemini Titanium")).toEqual(["gemini", "titanium"]);
+        expect(titleNames("Alpöge's Claude-assisted math proofs")).toEqual(["claude"]);
+    });
+
+    it("falls back to the first word when nothing else is a name", () =>
+    {
+        expect(titleNames("Opensky")).toEqual(["opensky"]);
+        expect(titleNames("Claude models breaking written rules in skills")).toEqual(["claude"]);
+        expect(titleNames("Anthropic and Arm's agent hardware standard")).toEqual(["anthropic"]);
+        expect(titleNames("States sue AI developers over high-risk models")).toEqual(["states"]);
+    });
+});
+
+describe("checkHeadlineNames", () =>
+{
+    const coverage = [
+        { id: "titanium", line: "A fact.", status: "new", title: "Google's Gemini Titanium", url: "https://example.com/t" },
+        { id: "qwen", line: "A fact.", status: "new", title: "Alibaba's Qwen 4", url: "https://example.com/q" },
+    ];
+    const edition = (headline: string, cardHeadline: string, story = "titanium") => valid({ cards: [{ headline: cardHeadline, story }], coverage, headline });
+
+    it("passes headlines that name their story", () =>
+    {
+        expect(checkHeadlineNames(edition("Google Gates Gemini Titanium as Allstate Goes Offline", "Google gates Gemini Titanium behind approved partners"), "2026-12-17")).toEqual([]);
+        expect(checkHeadlineNames(edition("Qwen4-Max Lands as Nvidia Braces for Earnings", "Alibaba's Qwen4-Max tops the open board", "qwen"), "2026-12-17")).toEqual([]);
+    });
+
+    it("warns on the 2026-12-17 headlines, which withheld the name", () =>
+    {
+        const findings = checkHeadlineNames(edition("Google Gates a Frontier Cyber Model as AI Attacks Force Allstate Offline", "Google gates a frontier cyber model behind approved partners"), "2026-12-17");
+
+        expect(at(findings, "warn", "names")).toHaveLength(2);
+        expect(findings.filter((entry) => entry.level === "error")).toEqual([]);
+    });
+
+    it("skips editions before titles, and a story with no title", () =>
+    {
+        expect(checkHeadlineNames(edition("Google Gates a Frontier Cyber Model", "Google gates a cyber model"), "2026-12-13")).toEqual([]);
+        expect(checkHeadlineNames(edition("Google Gates a Frontier Cyber Model", "Google gates a cyber model", "story-z"), "2026-12-17")).toEqual([]);
     });
 });
 

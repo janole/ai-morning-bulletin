@@ -958,6 +958,87 @@ export function checkCards(meta, body, date)
     return out;
 }
 
+/* Capitalised words a story title carries that name nothing: "AI" is in half the titles, so a
+   headline matching on it would pass while withholding the product. */
+const GENERIC_NAMES = new Set(["ai"]);
+
+/** A word lowercased, with its possessive and surrounding punctuation stripped. */
+function nameWord(word)
+{
+    return word.replace(/[’']s$/u, "").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase();
+}
+
+/**
+ * The proper names in a story title: its capitalised words other than the first, which sentence
+ * case capitalises anyway and which is usually the actor, and other than a possessive actor
+ * ("Anthropic and Arm's …"). A hyphenated word gives its capitalised parts ("Claude-assisted").
+ * A title that is nothing but its actor ("Opensky") keeps it.
+ */
+export function titleNames(title)
+{
+    const words = title.split(/\s+/).filter(Boolean);
+    const capitalised = (word) => /^[^\p{L}\p{N}]*\p{Lu}/u.test(word);
+    const names = words.slice(1)
+        .filter((word) => capitalised(word) && !/[’']s$/u.test(word))
+        .flatMap((word) => word.split(/[-/–]/).filter(capitalised))
+        .map(nameWord)
+        .filter((word) => word && !GENERIC_NAMES.has(word));
+
+    return names.length > 0 ? [...new Set(names)] : [nameWord(words[0] ?? "")].filter(Boolean);
+}
+
+/** Whether `name` (lowercased) starts a word in `text` and ends at anything but a letter, so "qwen" is in "Qwen4-Max". */
+function hasWord(text, name)
+{
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}($|[^\\p{L}])`, "u").test(text.toLowerCase());
+}
+
+/**
+ * Each card's headline, and the edition's against its lead card, names the story it is about.
+ *
+ * On 2026-12-17 the edition led with Gemini Titanium and neither headline said so ("Google
+ * gates a frontier cyber model behind approved partners"), though the story's title, its line
+ * and the previous evening's wire all named it. A headline passes when it carries any proper
+ * name from its story's `coverage` title. A warning: sometimes the actor alone is the headline.
+ */
+export function checkHeadlineNames(meta, date)
+{
+    if (date < TITLES_SINCE || !Array.isArray(meta.cards) || !Array.isArray(meta.coverage))
+    {
+        return [];
+    }
+
+    const titles = new Map(meta.coverage.filter((entry) => entry?.id && typeof entry.title === "string" && entry.title.trim()).map((entry) => [entry.id, entry.title]));
+    const out = [];
+    const check = (headline, story, where) =>
+    {
+        const title = titles.get(story);
+
+        if (typeof headline !== "string" || !title)
+        {
+            return;
+        }
+
+        const names = titleNames(title);
+
+        if (names.length > 0 && !names.some((name) => hasWord(headline, name)))
+        {
+            out.push(finding("warn", "names", `${where} names none of ${names.map((name) => `"${name}"`).join(", ")} from its story's title "${title}" — a named thing goes in the headline`));
+        }
+    };
+
+    check(meta.headline, meta.cards[0]?.story, "the edition headline");
+
+    for (const [index, card] of meta.cards.entries())
+    {
+        check(card?.headline, card?.story, `card ${index + 1}${card?.story ? ` (\`${card.story}\`)` : ""}`);
+    }
+
+    return out;
+}
+
 /**
  * Every `coverage` entry's `title`: present where the edition moved a story, short, no link.
  *
@@ -2110,6 +2191,7 @@ function checkEdition(date, file, history)
         ...checkArtifactLinks(meta, body),
         ...checkFinds(meta, body, date, history.filter((entry) => entry.date < date), knownFindTags(history.filter((entry) => entry.date < date), readFindFacets())),
         ...checkCards(meta, body, date),
+        ...checkHeadlineNames(meta, date),
         ...checkTitles(meta.coverage, date),
         ...checkEmDashes(body),
         ...checkAntitheses(body, [meta.headline, ...headlineSlots(body)].filter(Boolean), ANTITHESIS_CAPS.bulletin),

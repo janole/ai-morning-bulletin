@@ -708,6 +708,18 @@ what orders the archive. The editorial line goes in `headline` and nowhere else.
 One line, title case, no date, no "AI Morning Bulletin" prefix. Names the day's single most
 consequential story or theme.
 
+**When the lead story is a named thing, the headline names it**: a model, product, company,
+bill or case, by the name its `coverage` title gives it. On 2026-12-17 the edition led with
+Gemini Titanium and ran "Google Gates a Frontier Cyber Model as AI Attacks Force Allstate
+Offline". The run had the name in its `description`, in the story's `title` and `line`, and
+the previous evening's wire had carried the story by name, so a reader who saw it there
+could not recognise it the next morning. "Google Gates Gemini Titanium…" costs nothing.
+Measured across the 53 editions whose lead story has a title, 22 headlines named nothing in it,
+among them GPT-6 Sol (2026-09-23) and Gemini 4 Carbon (2026-10-29). `doctor` warns when the
+headline carries no proper name from the lead card's story title. It is a warning because
+sometimes the actor alone is the headline: a theme day, or a story whose title is only its
+actor. Overrule it on purpose, never by accident.
+
 **Budget: ≤ 80 characters. Hard cap 90.** This is measured, not a matter of taste. In the
 archive listing a headline sets at 22px in a 384px column, which gives:
 
@@ -887,7 +899,7 @@ the field's only reader, and a page that never prints a card shows no hole.
 | --- | ------- |
 | `story` | The `id` of this edition's `coverage` entry the card opens into. The card's link and its NEW / ESCALATING chip come from that entry, so they are never written twice. A `carryover` story gets no card: it is a 🔁 line, not today's news. |
 | `kind` | One of `launch` (a model, product or feature shipped), `coding` (coding tools and agents), `research` (a paper, benchmark or measured finding), `policy` (law, regulation, a government act), `business` (money, deals, people, lawsuits) or `security` (an incident, a vulnerability, a misuse). The card's kicker. Pick the one a reader would file it under, not every one that applies. |
-| `headline` | What happened, as a headline: the actor and the act, present tense, sentence case. **≤ 75 characters, hard cap 90:** a phone card sets it at three lines. |
+| `headline` | What happened, as a headline: the actor and the act, present tense, sentence case. **≤ 75 characters, hard cap 90:** a phone card sets it at three lines. When the story is a named thing, the headline names it, as the edition `headline` does: "Google gates Gemini Titanium behind approved partners", not 2026-12-17's "Google gates a frontier cyber model behind approved partners". `doctor` warns when it carries no proper name from the story's `title`. |
 | `why` | **Why it matters**: what it changes, for whom, or what it starts. The one line of the strategic read this story earns. **≤ 20 words, hard cap 25.** |
 | `analysis` | **What it means**, for the story's own page: the edition's reading of this story, the argument the 🔮 strategic read and 🏛️ synthesis make about it. **60–120 words, hard cap 150**, one paragraph of plain prose. |
 
@@ -999,6 +1011,10 @@ one.
    - Does the `teaser` read as prose a person would say out loud, and does its opening
      sentence stand alone? The listing shows only that sentence.
    - Does the `headline` describe the story the edition actually leads with?
+   - **Does each headline name the thing it is about?** The edition's and every card's.
+     Doctor warns when a headline carries no proper name from its story's `title`; it cannot
+     tell a withheld name ("a frontier cyber model" for Gemini Titanium) from a headline
+     where the actor alone is right. Name it, or keep the warning on purpose.
    - **Every "X, not Y" in a summary layer:** does the section with the detail say not-Y?
      2026-09-23's TL;DR had the frontier getting "cheaper, not smarter" above a body
      reporting Opus 5.5 at Fable 5.1's level.
