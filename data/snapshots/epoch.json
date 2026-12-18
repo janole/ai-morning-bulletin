@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-12-17",
-  "fetched": "2026-12-17T10:55:46.166Z",
+  "date": "2026-12-18",
+  "fetched": "2026-12-18T10:29:49.553Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -6454,7 +6454,7 @@
           "margin": 3.38,
           "listed": "2026-12-09",
           "released": "2026-11-04",
-          "url": "https://epoch.ai/benchmarks/gpqa-diamond"
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTV5h6e6k4dFoqjD5Rs3NE3.eval"
         },
         {
           "model_name": "Inkling",
