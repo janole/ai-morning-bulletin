@@ -1,0 +1,17 @@
+updates:
+  - time: "18:02"
+    items:
+      - story: openai-gpt-live-12
+        status: new
+        title: OpenAI's GPT-Live-1.2
+        line: OpenAI launched GPT-Live-1.2, a voice model with native full-duplex video that can listen, speak and see simultaneously, in ChatGPT and the API.
+        url: https://openai.com/index/introducing-gpt-live-1-2
+      - story: google-gemini-helium
+        status: new
+        title: Google's Gemini Helium
+        line: Google released Gemini Helium, matching Gemini Hydrogen's top intelligence score while using over 40% fewer output tokens, at $1.50 per million input tokens.
+        url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+      - story: ai-cyberattacks-unemployment-systems
+        status: escalating
+        line: The WSJ reports AI-linked cyberattacks have affected nearly 40 state unemployment offices, up from at least 17 states, suspending benefit checks to tens of thousands.
+        url: https://www.wsj.com/tech/cybersecurity/cyberattacks-affect-nearly-40-state-unemployment-offices-6566163f
