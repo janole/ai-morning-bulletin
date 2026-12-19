@@ -1,0 +1,7 @@
+updates:
+  - time: "18:02"
+    items:
+      - story: openai-skydive
+        status: escalating
+        line: A Zoom researcher demonstrated that a recorded voice command over an audio call made OpenAI's Skydive open a webpage on a Mac without the owner speaking or touching it.
+        url: https://www.axios.com/2026/12/19/openai-skydive-security-nightmare
