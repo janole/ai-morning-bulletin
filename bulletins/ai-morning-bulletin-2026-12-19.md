@@ -138,7 +138,7 @@ cards:
       its own verifier.
   - story: meta-muse-glimmer
     kind: launch
-    headline: "Meta's Muse Glimmer1.5 beats Qwen4 on a third the tokens"
+    headline: "Meta's Muse Glimmer 1.5 beats Qwen4 on a third the tokens"
     why: Open weights press the frontier on the efficiency axis from below.
     analysis: >-
       Muse Glimmer 1.5 is the open-weights release that keeps the efficiency pressure on the closed frontier from below:
@@ -304,7 +304,7 @@ The week turned on a divergence between the lab that gated the research that mak
 
 > 💡 **Insider take — the open weights are pressing the efficiency axis from below, and the dense choice is the practical fork.** A 30B dense model beating Qwen4-35B on a third the tokens is the case that local coding models compete on intelligence per token, not raw intelligence, and the 1M context on a small model is the trend. Cross-reference Mistral 5 Nano on a laptop and the chonk.cpp find at 107 tokens a second on one RTX3090: the local stack is closing the inference-cost gap Helium and the closed frontier are trying to hold.
 
-**More models:** Google also posted a [2026 year in review](https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/) framing its research breakthroughs for the agentic era, and shipped an Intelligent UI update for ChatGPT.
+**More models:** Google also posted a [2026 year in review](https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/) framing its research breakthroughs for the agentic era, and OpenAI shipped an Intelligent UI update for ChatGPT.
 
 ---
 
