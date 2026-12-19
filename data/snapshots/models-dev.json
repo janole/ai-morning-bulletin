@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-18",
-  "fetched": "2026-12-18T10:29:46.571Z",
+  "date": "2026-12-19",
+  "fetched": "2026-12-19T09:59:17.896Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -2500,7 +2500,6 @@
           "name": "Nano Banana",
           "family": "nano-banana",
           "canonical_model_id": "google/gemini-2.5-flash-image",
-          "status": "deprecated",
           "release_date": "2025-10-02",
           "last_updated": "2025-10-02",
           "knowledge": "2025-06",
@@ -2563,7 +2562,7 @@
           "id": "gemini-2.5-flash-preview-tts",
           "name": "Gemini 2.5 Flash Preview TTS",
           "family": "gemini-tts-flash",
-          "status": "deprecated",
+          "status": "beta",
           "release_date": "2025-05-01",
           "last_updated": "2025-05-01",
           "knowledge": "2025-01",
@@ -2625,7 +2624,7 @@
           "id": "gemini-2.5-pro-preview-tts",
           "name": "Gemini 2.5 Pro Preview TTS",
           "family": "gemini-tts-pro",
-          "status": "deprecated",
+          "status": "beta",
           "release_date": "2025-05-01",
           "last_updated": "2025-05-01",
           "knowledge": "2025-01",
@@ -2750,7 +2749,6 @@
           "id": "gemini-3.1-flash-lite",
           "name": "Gemini 3.1 Flash Lite",
           "family": "gemini-flash-lite",
-          "status": "deprecated",
           "release_date": "2026-05-07",
           "last_updated": "2026-05-07",
           "knowledge": "2025-01",
@@ -2852,7 +2850,7 @@
           "name": "Gemini 3.1 Flash TTS Preview",
           "family": "gemini-tts-flash",
           "canonical_model_id": "google/gemini-3.1-flash-tts-preview",
-          "status": "deprecated",
+          "status": "beta",
           "release_date": "2026-04-15",
           "last_updated": "2026-04-15",
           "knowledge": "2025-01",
@@ -3317,7 +3315,6 @@
           "id": "gemini-embedding-001",
           "name": "Gemini Embedding 001",
           "family": "gemini-embedding",
-          "status": "deprecated",
           "release_date": "2025-07-14",
           "last_updated": "2025-07-14",
           "knowledge": "2025-05",
@@ -3437,6 +3434,39 @@
             "output": 2.5,
             "cache_read": 0.03,
             "input_audio": 0.3
+          }
+        },
+        {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-helium",
+          "release_date": "2026-12-18",
+          "last_updated": "2026-12-18",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075,
+            "input_audio": 1.5
           }
         },
         {
@@ -4488,7 +4518,7 @@
           },
           "limit": {
             "context": 1048576,
-            "output": 262144
+            "output": 256000
           },
           "cost": {
             "input": 0.21,
@@ -4519,7 +4549,7 @@
           },
           "limit": {
             "context": 1048576,
-            "output": 262144
+            "output": 256000
           },
           "cost": {
             "input": 0.105,
@@ -8443,6 +8473,39 @@
           }
         },
         {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "family": "gemini",
+          "canonical_model_id": "google/gemini-helium",
+          "release_date": "2026-12-18",
+          "last_updated": "2026-12-18",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075,
+            "input_audio": 1.5
+          }
+        },
+        {
           "id": "glm-4.6",
           "name": "GLM-4.6",
           "family": "glm",
@@ -8677,6 +8740,34 @@
             "input": 0.56,
             "output": 1.76,
             "cache_read": 0.104
+          }
+        },
+        {
+          "id": "glm-5.3-fast",
+          "name": "GLM-5.3 Fast",
+          "family": "glm",
+          "canonical_model_id": "zhipuai/glm-5.3",
+          "release_date": "2026-12-19",
+          "last_updated": "2026-12-19",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "cost": {
+            "input": 2.8,
+            "output": 8.8,
+            "cache_read": 0.52
           }
         },
         {
@@ -10381,6 +10472,37 @@
           }
         },
         {
+          "id": "kimi-k3.1-pro-fast",
+          "name": "Kimi K3.1 Pro Fast",
+          "family": "kimi-pro",
+          "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+          "release_date": "2026-12-19",
+          "last_updated": "2026-12-19",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.4,
+            "cache_write": 4
+          }
+        },
+        {
           "id": "laguna-s-2.1-free",
           "name": "Laguna S 2.1 Free",
           "family": "laguna-s-free",
@@ -11145,6 +11267,37 @@
               "cache_read": 0.012,
               "cache_write": 0
             }
+          }
+        },
+        {
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1",
+          "family": "muse-ember",
+          "canonical_model_id": "meta/muse-ember-1.1",
+          "release_date": "2026-12-18",
+          "last_updated": "2026-12-18",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 270000
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.35,
+            "cache_read": 0.002
           }
         },
         {
@@ -12315,6 +12468,35 @@
             "context": 0,
             "output": 0
           }
+        },
+        {
+          "id": "stepaudio-3-chat",
+          "name": "StepAudio 3 Chat",
+          "family": "step-audio",
+          "canonical_model_id": "stepfun/stepaudio-3-chat",
+          "release_date": "2026-12-18",
+          "last_updated": "2026-12-18",
+          "open_weights": false,
+          "reasoning": false,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 0,
+            "output": 0
+          },
+          "cost": {
+            "input": 0.4022,
+            "output": 3.2772,
+            "cache_read": 0.10427
+          }
         }
       ]
     },
@@ -12794,7 +12976,6 @@
           "name": "Hy3",
           "family": "hy",
           "canonical_model_id": "tencent/hy3",
-          "status": "deprecated",
           "release_date": "2026-07-06",
           "last_updated": "2026-07-06",
           "open_weights": true,
@@ -12884,7 +13065,6 @@
           "name": "Kimi K2.6",
           "family": "kimi",
           "canonical_model_id": "moonshotai/kimi-k2.6",
-          "status": "deprecated",
           "release_date": "2026-04-20",
           "last_updated": "2026-04-20",
           "knowledge": "2025-01",
@@ -12916,7 +13096,6 @@
           "name": "Kimi K2.7 Code",
           "family": "kimi-code",
           "canonical_model_id": "moonshotai/kimi-k2.7-code",
-          "status": "deprecated",
           "release_date": "2026-06-12",
           "last_updated": "2026-06-12",
           "knowledge": "2025-01",
@@ -12948,7 +13127,6 @@
           "name": "Kimi K2.7 Code Highspeed",
           "family": "kimi-code",
           "canonical_model_id": "moonshotai/kimi-k2.7-code-highspeed",
-          "status": "deprecated",
           "release_date": "2026-06-12",
           "last_updated": "2026-06-12",
           "knowledge": "2025-01",
@@ -13331,7 +13509,6 @@
           "name": "Step 5 Preview",
           "family": "step",
           "canonical_model_id": "stepfun/step-5-preview",
-          "status": "deprecated",
           "release_date": "2026-09-16",
           "last_updated": "2026-09-20",
           "open_weights": true,
@@ -13766,6 +13943,7 @@
           "id": "grok-4.20-multi-agent-0309",
           "name": "Grok 4.20 Multi-Agent",
           "family": "grok",
+          "status": "beta",
           "release_date": "2026-03-09",
           "last_updated": "2026-03-09",
           "open_weights": false,
