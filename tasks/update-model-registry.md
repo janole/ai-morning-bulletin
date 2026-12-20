@@ -103,7 +103,9 @@ appears in all three under slightly different spellings. Fold those into one can
   is new: `grep -ril "<name>" models/`.
 - **Not a model**: an API, a product, a chip, a feature, a benchmark result, a family name
   ("GPT-6"), a robotics, video, image, speech or embedding model outside the registry's
-  general-purpose scope, or a name the bulletin parser split badly. It gets no file. List it
+  general-purpose scope, a model its maker had already deprecated or retired before it had
+  a file here (o3; see the contract's "No deprecated back-catalogue"), or a name the
+  bulletin parser split badly. It gets no file. List it
   in the run log as a proposed `NOT_A_MODEL` entry.
 - **Unclear**: you cannot tell from the maker's own pages which group it is in. It gets no
   file. List it in the run log with what you found.

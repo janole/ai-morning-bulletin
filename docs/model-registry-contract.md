@@ -36,6 +36,11 @@ because a reader of this repository cannot see the vault.
   labs, including smaller models such as GPT Luna and Gemini Flash. The future scope
   filter offers Frontier labs and The rest; open weights is an independent filter.
   That scope filter is what `tier` is for. The current index remains one flat table.
+- **No deprecated back-catalogue (decided 2026-12-20):** a model that is already
+  deprecated when a registry run first meets it gets no file, however notable it was. The
+  case was OpenAI's o3 (released 2025-04-16, shut down in the API on 2026-12-11), which
+  reached the bulletin only because it was being retired. A file that becomes `deprecated`
+  after it was filed stays in the registry, with its status updated. Decided on issue #24.
 - **Benchmarks:** coding and agent benchmarks, from the set the extract proposed. See
   **Benchmarks**.
 - **Maintenance:** a separate registry task after each bulletin, but run by hand for now,
@@ -214,7 +219,9 @@ One of `announced`, `preview`, `ga`, `gated`, `deprecated`, describing the model
 - `ga`: generally available.
 - `gated`: usable only by approved partners or programmes. Mythos 5 and Gemini 4 Argon are
   the archive's examples.
-- `deprecated`: the maker has announced retirement or removed it.
+- `deprecated`: the maker has announced retirement or removed it. This status is for a
+  model the registry filed while it was current. A model already deprecated when first
+  met gets no file (see **The operator decisions it rests on**).
 
 The source must be dated, because status changes. The page prints the source date beside
 the badge.
