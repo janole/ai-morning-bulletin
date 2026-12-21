@@ -1,0 +1,29 @@
+name: Muse Glimmer 1.5
+aliases: [muse-glimmer-1-5, Muse-Glimmer-1.5-30B]
+maker: meta
+# No Lines-table line fits; it is Meta's open local model, the successor to Muse Glimmer
+# 1.0 (same efficient architecture, a new generation rather than a specialisation).
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-18
+released: 2026-12-18
+open_weights: true
+# The post describes memory budgets that fit "a million tokens of context" but does not
+# state the model's own context limit; like Muse Glimmer 1.0, this is left unknown.
+context: unknown
+max_output: unknown
+modalities: { in: [text, image, video], out: [text] }
+tool_use: true
+pricing: { in: unknown, out: unknown, cached: unknown }
+benchmarks: []
+strengths: []
+sources:
+  - title: "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models"
+    url: https://research.meta.ai/blog/muse-glimmer-1-5
+    publisher: Meta
+    kind: primary
+    date: 2026-12-18
+    supports: [name, announced, released, open_weights, modalities, tool_use, status]
+    note: "Dec 18, 2026. \"Today, we're introducing Muse Glimmer 1.5, a 30-billion-parameter dense multimodal language model.\" \"Muse Glimmer 1.5 is available now on dev.meta.ai and Hugging Face in full precision, plus two quantized variants and DFlash-2 drafters.\" Released under Apache 2.0. \"Natively multimodal, accepting image and video inputs.\" muse-inference \"supports features such as tool calling.\" The successor to Muse Glimmer 1.0 (\"the same efficient architecture as Muse Glimmer 1.0\"). No list price stated; the model is downloadable and run locally."

@@ -1,0 +1,33 @@
+name: Mistral 5 Nano
+aliases: [mistral-5-nano]
+maker: mistral
+# No Mistral line is in the Lines table; the mistral-nano sequence needs one.
+line: none
+variant_of: none
+tier: frontier-lab
+status: preview
+announced: 2026-12-17
+released: 2026-12-17
+open_weights: true
+context: 1048576
+max_output: 256000
+modalities: { in: [text, image, pdf], out: [text] }
+tool_use: true
+pricing: { in: 0.105, out: 0.3, cached: 0.0125 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Mistral 5. Nano and Flash
+    url: https://mistral.ai/news/mistral-5/
+    publisher: Mistral
+    kind: primary
+    date: 2026-12-17
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Dec 17, 2026. \"We are announcing the preview of the Mistral 5 family of models.\" Mistral 5 Nano is 95B parameters (7B active), developed with NVIDIA. \"Mistral 5 Nano at: $0.105 input / M, $0.0125 cached input / M, and $0.30 output / M tokens.\" Weights on Hugging Face under the Mistral Ecosystem Open-Weight 5 license (a modified MIT license). API id mistral-5-nano. Public preview is the release date."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-12-20
+    supports: [context, max_output, modalities, tool_use]
+    note: "Mistral first-party entry: status beta, context 1048576, output 256000, input [text, image, pdf], output [text]; tool calling listed. Open weights listed true, matching the blog."

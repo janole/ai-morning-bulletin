@@ -1,0 +1,35 @@
+name: Gemini Helium
+aliases: [gemini-helium]
+maker: google
+# Left open by the contract, as for the other Gemini 4-element models: a new line or a
+# continuation of gemini-flash. Google's post does not say. Set to none until the cycle
+# panel picks it up.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-18
+released: 2026-12-18
+open_weights: false
+context: 1048576
+max_output: 65536
+modalities: { in: [text, image, video, audio, pdf], out: [text] }
+tool_use: true
+pricing: { in: 1.5, out: 7.5, cached: 0.075 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Gemini Helium
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+    publisher: Google
+    kind: primary
+    date: 2026-12-18
+    supports: [name, status, announced, released, open_weights, pricing]
+    note: "Dec 18, 2026. \"Gemini Helium is available to everyone today\" across the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, the Gemini app, and AI Mode in Search. $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window. The successor to Gemini Hydrogen in the high-volume tier. API-only; no weights offered."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-12-20
+    supports: [context, max_output, modalities, tool_use, pricing]
+    note: "Google first-party entry: context 1048576, output 65536, input [text, image, video, audio, pdf], output [text]; tool calling listed. Cost input $1.5, output $7.5, cache read $0.075 per 1M tokens, matching the blog for in/out and supplying the cached price."

@@ -1,0 +1,28 @@
+name: Gemini Titanium
+aliases: [gemini-titanium]
+maker: google
+# A standalone frontier cybersecurity model, not described as a variant of a specific
+# base model (unlike Gemini 3.8 Flash Cyber, which is variant_of its Flash base). No
+# Lines-table line fits.
+line: none
+variant_of: none
+tier: other
+status: gated
+announced: 2026-12-16
+released: none
+open_weights: false
+context: unknown
+max_output: unknown
+modalities: unknown
+tool_use: unknown
+pricing: { in: 6, out: 30, cached: unknown }
+benchmarks: []
+strengths: []
+sources:
+  - title: Advancing frontier cyber defense with Gemini Titanium
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+    publisher: Google
+    kind: primary
+    date: 2026-12-16
+    supports: [name, announced, status, released, open_weights, pricing]
+    note: "Dec 16, 2026. \"Gemini Titanium, our frontier cybersecurity model\" available to approved partners through the new Fairwind Beacon tier of the Fairwind Program — vetted critical infrastructure operators, allied governments and authorised red-team providers. No public availability, so released is none. API-only to approved partners; no weights offered. Priced at $6 per million input tokens and $30 per million output tokens; no cached-input price stated. Builds on the Gemini 4 safety and security stack; not described as a fine-tune of a single base model."
