@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-12-20",
-  "fetched": "2026-12-20T10:04:19.488Z",
+  "date": "2026-12-21",
+  "fetched": "2026-12-21T11:44:06.472Z",
   "benchmarks": [
     {
       "key": "eci",
@@ -3796,6 +3796,26 @@
           "url": "https://epoch.ai/benchmarks/frontiermath"
         },
         {
+          "model_name": "Muse-Glimmer-1.5-30B",
+          "effort": "xhigh",
+          "model_label": null,
+          "accuracy": 74.74,
+          "margin": 5.05,
+          "listed": "2026-12-19",
+          "released": "2026-12-18",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
+          "model_name": "Muse-Glimmer-1.5-30B-GGUF",
+          "effort": "xhigh",
+          "model_label": null,
+          "accuracy": 68.77,
+          "margin": 5.39,
+          "listed": "2026-12-19",
+          "released": "2026-12-18",
+          "url": "https://epoch.ai/benchmarks/frontiermath"
+        },
+        {
           "model_name": "muse-spark-1.3",
           "effort": "max",
           "model_label": null,
@@ -6905,6 +6925,26 @@
           "listed": "2026-12-10",
           "released": "2026-12-08",
           "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeWS7GkVRBou456gV4bfgt6.eval"
+        },
+        {
+          "model_name": "Muse-Glimmer-1.5-30B",
+          "effort": "xhigh",
+          "model_label": null,
+          "accuracy": 90.28,
+          "margin": 3.59,
+          "listed": "2026-12-19",
+          "released": "2026-12-18",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjFe9mRSFygjR94DCwFRwDc.eval"
+        },
+        {
+          "model_name": "Muse-Glimmer-1.5-30B-GGUF",
+          "effort": "xhigh",
+          "model_label": null,
+          "accuracy": 89.02,
+          "margin": 3.77,
+          "listed": "2026-12-19",
+          "released": "2026-12-18",
+          "url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkrCgrDaTNafm2cPyhuikzK.eval"
         },
         {
           "model_name": "muse-spark",
