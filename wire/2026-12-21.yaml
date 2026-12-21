@@ -1,0 +1,12 @@
+updates:
+  - time: "18:02"
+    items:
+      - story: openai-voyager
+        status: new
+        title: OpenAI's Voyager gates access to unreleased models
+        line: OpenAI launched Voyager, a program giving select corporate and research partners early access to unreleased frontier models including GPT-Ada.
+        url: https://openai.com/index/voyager
+      - story: anthropic-pretraining-research-block
+        status: escalating
+        line: Axios reported Anthropic is also pitching select partners access to unreleased frontier models, with some deals in the nine figures.
+        url: https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models
