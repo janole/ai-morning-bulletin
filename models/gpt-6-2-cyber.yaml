@@ -1,0 +1,40 @@
+name: GPT-6.2 Cyber
+# A cyber-specialized variant of GPT-6.2 Astra, so it sits in Astra's line and is not
+# counted as a release there, mirroring GPT-6 Cyber (a variant of GPT-6 Astra).
+aliases: [gpt-6.2-cyber, GPT-6.2 Cyber]
+maker: openai
+line: gpt-astra
+variant_of: gpt-6-2-astra
+tier: other
+status: gated
+announced: 2026-12-21
+# "available through the OpenAI API and Codex to a limited group of vetted Daybreak Red
+# members" — gated, so released is none under the strict public-availability definition.
+released: none
+open_weights: false
+context: 1050000
+max_output: 128000
+# The model page lists Text input and Text output only (unlike GPT-6.2 Astra, which takes
+# image input); the maker's page wins.
+modalities: { in: [text], out: [text] }
+tool_use: unknown
+# Standard prices (up to 272K input): $40 in, $2 cached, $200 out per 1M; cache writes $50.
+# Over 272K input: $80 in, $4 cached, $300 out.
+pricing: { in: 40, out: 200, cached: 2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: GPT-6.2 Cyber System Card
+    url: https://deploymentsafety.openai.com/gpt-6-2-cyber
+    publisher: OpenAI
+    kind: primary
+    date: 2026-12-21
+    supports: [name, announced, status, released, open_weights]
+    note: "\"Published December 21, 2026.\" \"GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security work.\" \"GPT-6.2 Cyber is available through the OpenAI API and Codex to a limited group of vetted Daybreak Red members\" — gated, so released is none and no weights are offered. Same Preparedness designations as GPT-6.2 Astra: Critical cybersecurity, High biological/chemical, High AI self-improvement."
+  - title: GPT-6.2 Cyber model page
+    url: https://developers.openai.com/api/docs/models/gpt-6.2-cyber
+    publisher: OpenAI
+    kind: primary
+    date: 2026-12-22
+    supports: [status, context, max_output, modalities, pricing, open_weights]
+    note: "\"Your API organization needs Daybreak Red and approval for GPT-6.2 Cyber\" — status gated. 1,050,000 context window, 922,000 max input, 128,000 max output. Input Text, output Text (text-only, unlike GPT-6.2 Astra). Input $40, cached input $2, cache writes $50, output $200 per 1M (standard, up to 272K input; over 272K: $80/$4/$300). Daybreak Red API-only; no weights offered. Read 2026-12-22."

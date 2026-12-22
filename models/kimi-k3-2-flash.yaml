@@ -1,0 +1,43 @@
+name: Kimi K3.2 Flash
+# Moonshot's first Flash-tier model, a new smaller model focused on speed and cost, not a
+# specialisation of K3 or K3.1 Pro. "kimi-k3.2-flash" is the API-id-form alias (aliases are
+# not sourced); it follows the kimi-k3.1-pro pattern.
+aliases: [kimi-k3.2-flash, Kimi K3.2 Flash]
+maker: moonshot
+# Not the next step of the kimi line: Moonshot calls it "our first Flash Model" and says "K3.1 Pro is
+# still stronger on more demanding tasks". The Lines table has no Kimi Flash line.
+line: none
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-22
+released: 2026-12-22
+# "We'll roll out API access and open the model weights in the coming weeks" — a promise,
+# not a release, so open_weights is false.
+open_weights: false
+context: 1000000
+# The blog states a 1M context window but no max-output limit, so it stays unknown.
+max_output: unknown
+# The blog says "native support for image and video inputs"; output is text.
+modalities: { in: [text, image, video], out: [text] }
+# API access is "coming soon"; the blog does not document tool calling for this model
+# through its API, so tool_use is unknown.
+tool_use: unknown
+pricing: { in: 0.3, out: 1.2, cached: 0.006 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work
+    url: https://www.kimi.ai/blog/kimi-k3-2-flash
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-12-22
+    supports: [name, status, released, open_weights, context, modalities, pricing]
+    note: "\"Today, we're introducing Kimi K3.2 Flash, our first attempt to build a smaller model with a focus on speed and cost efficiency.\" \"With 1M context window and native support for image and video inputs.\" \"Kimi K3.2 Flash is available today in Kimi Work, Kimi Code, Kimi.ai, and the Kimi app.\" API at $0.30 per million input, $1.20 per million output, cached input $0.006 per million (98% less than uncached). \"We'll roll out API access and open the model weights in the coming weeks\" — weights promised, not released. The post prints no date of its own; the date is the blog index's below. Read 2026-12-22."
+  - title: Kimi Research & Tech Blog (index)
+    url: https://www.kimi.ai/blog/
+    publisher: Moonshot AI
+    kind: primary
+    date: 2026-12-22
+    supports: [announced, released]
+    note: "Lists \"Kimi K3.2 Flash\" dated 2026-12-22. Read 2026-12-22."

@@ -1,0 +1,39 @@
+name: Claude Sonnet 5.6
+aliases: [Sonnet 5.6, claude-sonnet-5-6]
+maker: anthropic
+line: claude-sonnet
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-21
+released: 2026-12-21
+open_weights: false
+context: 1000000
+max_output: 128000
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 10, cached: 0.1 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Claude Opus 5.6 and Claude Sonnet 5.6
+    url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    publisher: Anthropic
+    kind: primary
+    date: 2026-12-21
+    supports: [name, announced, status]
+    note: "Dateline \"Published Dec 21, 2026.\" Sonnet 5.6 is \"the new default model on our Free plan\" and is available on all platforms. API id claude-sonnet-5-6; priced the same per token as Sonnet 5.5 at $2 per million input and $10 per million output. Context and output limits are not stated on the page."
+  - title: Claude Sonnet 5.6
+    url: https://platform.claude.com/docs/en/models/sonnet-5-6/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-12-22
+    supports: [status, released, open_weights, context, max_output, modalities, pricing]
+    note: "Status \"Active (Latest)\"; \"Released December 21, 2026\"; retires not sooner than December 21, 2027. Context window 1M tokens, max output 128K tokens. Input → output \"Text and images → text.\" Pricing: input $2, output $10, cache read $0.10, 5m cache write $2.50, 1h cache write $4 per MTok. Cache read is half Sonnet 5.5's $0.20. Claude API cloud platform; no weights offered. Read 2026-12-22."
+  - title: Models overview
+    url: https://platform.claude.com/docs/en/models/overview
+    publisher: Anthropic
+    kind: primary
+    date: 2026-12-22
+    supports: [tool_use]
+    note: "\"All current models support text and image input, text output, multilingual capabilities, and tool use\"; Sonnet 5.6 (claude-sonnet-5-6) is in the current lineup. Read 2026-12-22."

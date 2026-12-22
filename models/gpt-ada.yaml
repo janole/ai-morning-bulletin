@@ -1,0 +1,44 @@
+name: GPT-Ada
+# "Ada" is a new OpenAI family name (named for Ada Lovelace), not in the Lines table; line is
+# none pending a line decision. Gated through the Voyager program to vetted partners, not a
+# public release, so released is none.
+aliases: [GPT-Ada]
+maker: openai
+line: none
+variant_of: none
+tier: frontier-lab
+status: gated
+announced: 2026-12-21
+# The system card calls it "a limited, invitation-only preview for a select group of trusted
+# enterprises" — gated, so released is none.
+released: none
+open_weights: false
+context: unknown
+max_output: unknown
+modalities: { in: [text, image, audio], out: [text] }
+tool_use: unknown
+pricing: { in: unknown, out: unknown, cached: unknown }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing OpenAI Voyager
+    url: https://openai.com/index/voyager/
+    publisher: OpenAI
+    kind: primary
+    date: 2026-12-22
+    supports: [name, status, released, open_weights]
+    note: "\"The first model we're making available through Voyager is GPT-Ada.\" \"We named GPT-Ada after Ada Lovelace.\" Customers use it \"in Codex, through the OpenAI API, and through partner platforms,\" to \"a small group of these companies and research organizations\" — partner-only access, not a public release, so released is none under the strict public-availability definition; no weights offered. Named partners: AMD, Shopify, Higgsfield, Epic Games, Diode Computers. The page prints no date of its own; dated by the physics post below. Read 2026-12-22."
+  - title: GPT-Ada helps physicists make progress on decades-old problems
+    url: https://openai.com/index/gpt-ada-physics/
+    publisher: OpenAI
+    kind: primary
+    date: 2026-12-21
+    supports: [announced]
+    note: "Dateline \"December 21, 2026.\" \"GPT-Ada, the first model available through the OpenAI Voyager program.\" Backs the announcement date the Voyager page lacks."
+  - title: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+    url: https://deploymentsafety.openai.com/gpt-ada
+    publisher: OpenAI
+    kind: primary
+    date: 2026-12-21
+    supports: [name, announced, status, released, modalities]
+    note: "\"Published December 21, 2026.\" \"We're offering GPT-Ada through OpenAI and our cloud partners in a limited, invitation-only preview for a select group of trusted enterprises.\" \"GPT-Ada accepts text, images, and audio as inputs and generates text as output.\" Read 2026-12-22."

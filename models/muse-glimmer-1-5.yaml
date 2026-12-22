@@ -1,5 +1,5 @@
 name: Muse Glimmer 1.5
-aliases: [muse-glimmer-1-5, Muse-Glimmer-1.5-30B]
+aliases: [muse-glimmer-1-5, Muse-Glimmer-1.5-30B, Muse-Glimmer-1.5-30B-GGUF]
 maker: meta
 # No Lines-table line fits; it is Meta's open local model, the successor to Muse Glimmer
 # 1.0 (same efficient architecture, a new generation rather than a specialisation).
