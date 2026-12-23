@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-22",
-  "fetched": "2026-12-22T11:28:52.713Z",
+  "date": "2026-12-23",
+  "fetched": "2026-12-23T11:25:27.131Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -3066,7 +3066,7 @@
           },
           "cost": {
             "input": 1.5,
-            "output": 9,
+            "output": 7.5,
             "cache_read": 0.15,
             "input_audio": 1.5
           }
@@ -13235,7 +13235,8 @@
           "modalities": {
             "input": [
               "text",
-              "image"
+              "image",
+              "video"
             ],
             "output": [
               "text"
@@ -13265,7 +13266,8 @@
           "modalities": {
             "input": [
               "text",
-              "image"
+              "image",
+              "video"
             ],
             "output": [
               "text"
