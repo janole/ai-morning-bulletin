@@ -5,3 +5,9 @@ updates:
         status: escalating
         line: China is weighing broad rare-earth export curbs, possibly extending to foreign chipmaking equipment with Chinese rare earths, if the U.S. chip-control bill becomes law, sources told Reuters.
         url: https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/
+  - time: "18:03"
+    items:
+      - story: nvidia-chip-smuggling-china
+        status: escalating
+        line: Trump warned in a Wall Street Journal interview the chip curbs could 'likely cause a large-scale trade war' and hurt stocks, which Axios called heavy hints at a veto.
+        url: https://www.axios.com/2026/12/23/trump-china-chips-veto
