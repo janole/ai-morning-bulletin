@@ -1,5 +1,5 @@
 name: Mistral 5 Nano
-aliases: [mistral-5-nano]
+aliases: [mistral-5-nano, Mistral 5 Nano Preview, mistral-5-0-nano]
 maker: mistral
 # No Mistral line is in the Lines table; the mistral-nano sequence needs one.
 line: none
