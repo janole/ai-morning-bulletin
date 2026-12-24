@@ -7,6 +7,12 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 const ENTRY_KEY = "ambScroll";
 const PREFIX = "amb:scroll:";
 
+/** How long a restored offset is defended against iOS, unless the reader takes over sooner. */
+const HOLD_MS = 2000;
+
+/** What a reader scrolls or navigates with; the first of these ends the hold. */
+const READER_EVENTS = ["touchstart", "pointerdown", "wheel", "keydown"] as const;
+
 /**
  * Puts the page back where the reader left it on Back and Forward.
  *
@@ -16,6 +22,11 @@ const PREFIX = "amb:scroll:";
  * its bottom. This restores the offset in the commit that swaps the page, before it paints,
  * and leaves the browser's own restore on: both aim at the same place.
  *
+ * After an edge swipe that is not enough. When the swipe's animation ends, about half a
+ * second after the page was swapped, iOS writes the offset of the page just left onto the new
+ * one. So a restored offset is held for {@link HOLD_MS}: a scroll that comes with no input
+ * from the reader is undone.
+ *
  * The offset is kept in sessionStorage per history entry rather than per URL, since one tab
  * can hold the front page twice at two offsets. A link opens a new entry with no id yet, so
  * it still starts at the top. A full page load is left to the browser.
@@ -24,6 +35,7 @@ export function ScrollKeeper()
 {
     const pathname = usePathname();
     const shown = useRef<string | null>(null);
+    const hold = useRef<{ top: number; until: number } | null>(null);
 
     useLayoutEffect(() =>
     {
@@ -32,6 +44,8 @@ export function ScrollKeeper()
         shown.current = window.location.pathname;
 
         const top = firstLoad ? null : readOffset();
+
+        hold.current = top === null ? null : { top, until: performance.now() + HOLD_MS };
 
         if (top !== null)
         {
@@ -45,17 +59,37 @@ export function ScrollKeeper()
         {
             // Between popstate and the router's commit the URL already names the next page
             // while the old one is still on screen, perhaps still coasting.
-            if (window.location.pathname === shown.current)
+            if (window.location.pathname !== shown.current)
             {
-                writeOffset(window.scrollY);
+                return;
             }
+
+            const held = hold.current;
+
+            if (held && performance.now() < held.until && Math.abs(window.scrollY - held.top) > 1)
+            {
+                window.scrollTo({ top: held.top, behavior: "instant" });
+
+                return;
+            }
+
+            writeOffset(window.scrollY);
+        };
+        const release = () =>
+        {
+            hold.current = null;
         };
 
         // Once unprompted: a page left without scrolling has an offset to return to as well.
         save();
         window.addEventListener("scroll", save, { passive: true });
+        READER_EVENTS.forEach((name) => window.addEventListener(name, release, { capture: true, passive: true }));
 
-        return () => window.removeEventListener("scroll", save);
+        return () =>
+        {
+            window.removeEventListener("scroll", save);
+            READER_EVENTS.forEach((name) => window.removeEventListener(name, release, { capture: true }));
+        };
     }, [pathname]);
 
     return null;
