@@ -8,6 +8,7 @@ import { fontVariables } from "../../theme/swiss/fonts";
 import primitives from "../../theme/swiss/primitives.module.css";
 import { Colophon } from "../colophon";
 import { Masthead } from "../masthead";
+import { ScrollKeeper } from "../scroll-keeper";
 
 /** The toolbar tint, per scheme; see `sharedViewport`. */
 export const viewport: Viewport = sharedViewport;
@@ -45,6 +46,7 @@ export default function SiteLayout({ children }: { children: ReactNode })
 
                     <Colophon />
                 </main>
+                <ScrollKeeper />
             </body>
         </html>
     );

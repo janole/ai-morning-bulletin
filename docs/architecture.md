@@ -45,6 +45,11 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
 - `app/nav-menu.tsx` — the narrow-width disclosure menu. A `<details>`, so it opens with
   no JavaScript; the client boundary exists only to close the panel after a client-side
   navigation, which `/` ↔ `/archive/` do without remounting the layout.
+- `app/scroll-keeper.tsx` — puts a page back at the offset the reader left on Back and
+  Forward, from the root layout. It saves the offset per history entry in sessionStorage and
+  restores it in the commit that swaps the page, because iOS Safari's own restore comes some
+  frames later. To test it, set `history.scrollRestoration` to `manual` on every entry:
+  with the browser's restore on, a broken keeper looks fine in desktop browsers.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
 - `bulletins/*.md` — the authored form of every edition since 2026-09-20, plus the frozen
   reference edition the generator matches its structure and voice against.
