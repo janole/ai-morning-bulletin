@@ -5,3 +5,14 @@ updates:
         status: escalating
         line: Singapore will charge Megaspeed International in court on December 28 over handling criminal proceeds tied to the alleged diversion of Nvidia AI chips to China.
         url: https://www.reuters.com/world/asia-pacific/megaspeed-international-be-charged-singapore-court-monday-2026-12-24/
+  - time: "18:05"
+    items:
+      - story: nvidia-chip-smuggling-china
+        status: escalating
+        line: US lawmakers are lining up bipartisan chip-export bills for 2027, including a Chip Licensing Act, pressing on regardless of Trump's veto warnings.
+        url: https://www.politico.com/news/2026/12/24/congress-pressing-forward-on-chips-bills-veto-or-not-01227435
+      - story: meta-smart-glasses-dutch-ban
+        status: new
+        title: Dutch court bans Meta smart glasses
+        line: An Amsterdam court ordered Meta to halt smart-glasses sales in the Netherlands over covert-filming privacy risks, threatening €100,000-a-day fines.
+        url: https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/
