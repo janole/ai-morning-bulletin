@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-23",
-  "fetched": "2026-12-23T11:25:27.131Z",
+  "date": "2026-12-24",
+  "fetched": "2026-12-24T11:25:29.752Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -161,7 +161,7 @@
           "canonical_model_id": "zhipuai/glm-5.4",
           "release_date": "2026-11-23",
           "last_updated": "2026-11-23",
-          "open_weights": false,
+          "open_weights": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
@@ -209,7 +209,8 @@
           "cost": {
             "input": 3,
             "output": 15,
-            "cache_read": 0.3
+            "cache_read": 0.3,
+            "cache_write": 3
           }
         },
         {
@@ -238,7 +239,8 @@
           "cost": {
             "input": 1.837,
             "output": 9.611,
-            "cache_read": 0.184
+            "cache_read": 0.184,
+            "cache_write": 1.837
           }
         },
         {
@@ -2628,8 +2630,8 @@
           "name": "Gemini 2.5 Flash Preview TTS",
           "family": "gemini-tts-flash",
           "status": "beta",
-          "release_date": "2025-05-01",
-          "last_updated": "2025-05-01",
+          "release_date": "2025-05-20",
+          "last_updated": "2025-05-20",
           "knowledge": "2025-01",
           "open_weights": false,
           "reasoning": false,
@@ -2682,7 +2684,8 @@
           "cost": {
             "input": 1.5,
             "output": 7.5,
-            "cache_read": 0.15
+            "cache_read": 0.15,
+            "input_audio": 1.5
           }
         },
         {
@@ -2690,8 +2693,8 @@
           "name": "Gemini 2.5 Pro Preview TTS",
           "family": "gemini-tts-pro",
           "status": "beta",
-          "release_date": "2025-05-01",
-          "last_updated": "2025-05-01",
+          "release_date": "2025-05-20",
+          "last_updated": "2025-05-20",
           "knowledge": "2025-01",
           "open_weights": false,
           "reasoning": false,
@@ -3213,6 +3216,7 @@
           "canonical_model_id": "google/gemini-3.8-flash",
           "release_date": "2026-09-02",
           "last_updated": "2026-09-02",
+          "knowledge": "2026-03",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -3442,6 +3446,7 @@
           "family": "gemini-flash",
           "release_date": "2026-09-02",
           "last_updated": "2026-09-02",
+          "knowledge": "2026-03",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -3508,6 +3513,7 @@
           "canonical_model_id": "google/gemini-helium",
           "release_date": "2026-12-18",
           "last_updated": "2026-12-18",
+          "knowledge": "2026-03",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -5033,7 +5039,7 @@
           "canonical_model_id": "zhipuai/glm-5.4",
           "release_date": "2026-11-23",
           "last_updated": "2026-11-23",
-          "open_weights": false,
+          "open_weights": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
@@ -8441,6 +8447,7 @@
           "canonical_model_id": "google/gemini-3.8-flash",
           "release_date": "2026-09-02",
           "last_updated": "2026-09-02",
+          "knowledge": "2026-03",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -8610,6 +8617,7 @@
           "canonical_model_id": "google/gemini-helium",
           "release_date": "2026-12-18",
           "last_updated": "2026-12-18",
+          "knowledge": "2026-03",
           "open_weights": false,
           "reasoning": true,
           "tool_call": true,
@@ -10329,7 +10337,7 @@
         },
         {
           "id": "hy4-flash-free",
-          "name": "Hy4 flash Free",
+          "name": "Hy4.1 flash Free",
           "family": "hy-flash-free",
           "canonical_model_id": "tencent/hy4-flash",
           "release_date": "2026-11-16",
@@ -12261,7 +12269,7 @@
           "name": "SubQ Savant 1.4 Free",
           "family": "subq-savant",
           "canonical_model_id": "subquadratic/subq-savant-1.4",
-          "status": "beta",
+          "status": "deprecated",
           "release_date": "2026-12-04",
           "last_updated": "2026-12-04",
           "open_weights": false,
@@ -12411,6 +12419,37 @@
       "doc": "https://platform.stepfun.com/docs/zh/overview/concept",
       "maker": "stepfun",
       "models": [
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "family": "deepseek-flash",
+          "canonical_model_id": "deepseek/deepseek-v4.1-flash",
+          "release_date": "2026-09-10",
+          "last_updated": "2026-09-10",
+          "knowledge": "2025-05",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "cost": {
+            "input": 0.14898,
+            "output": 0.59591,
+            "cache_read": 0.0029796
+          }
+        },
         {
           "id": "step-1o-turbo-vision",
           "name": "Step-1o Turbo Vision",
@@ -13086,7 +13125,7 @@
           "canonical_model_id": "zhipuai/glm-5.4",
           "release_date": "2026-11-23",
           "last_updated": "2026-11-23",
-          "open_weights": false,
+          "open_weights": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
@@ -15182,7 +15221,7 @@
           "canonical_model_id": "zhipuai/glm-5.4",
           "release_date": "2026-11-23",
           "last_updated": "2026-11-23",
-          "open_weights": false,
+          "open_weights": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
