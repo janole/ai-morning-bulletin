@@ -12,7 +12,7 @@
 # directory is not the place to start a general-purpose session. Run those from
 # somewhere else, or point `BOTBANDIT_CONFIG_PATH` at the global file.
 #
-# Nothing secret lives here. The two credentials are `env:` references, resolved
+# Nothing secret lives here. The credentials are `env:` references, resolved
 # from the environment at run time, exactly as the global config resolves them;
 # the file is safe to commit and useless to anyone who doesn't have the values.
 
@@ -191,11 +191,18 @@ extensions:
     baseTools:
         filesystem:
         shell:
-        # `web_search` delegates to the signed-in openai-codex account rather than to
-        # the provider above, so it keeps working under this config — the credentials
-        # live in the application home, which a local config file does not move. The
-        # task has an HN-only fallback for when it doesn't.
+        # `web_search` hands each query to a search model at Alibaba Model Studio, billed per
+        # token and per search. Botbandit's default engine is the signed-in ChatGPT/Codex
+        # account, whose usage limit failed every search of the 2026-12-24 run. There is no
+        # fallback between engines; the task has an HN-only fallback for when search is down.
+        # `ALIBABA_API_KEY` must be in the environment the run starts from. The model has to
+        # support a forced tool call with thinking off, which rules out the GLM models.
         webSearch:
+            engine: alibaba
+            alibaba:
+                baseURL: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+                apiKey: env:ALIBABA_API_KEY
+                model: qwen3.8-flash
 
     # THREE MODES, and the default is the wrong one for a task that always researches.
     # `gated` (what you get by omitting this) puts only `research_activate` in the tool
