@@ -50,6 +50,11 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   restores it in the commit that swaps the page, because iOS Safari's own restore comes some
   frames later. To test it, set `history.scrollRestoration` to `manual` on every entry:
   with the browser's restore on, a broken keeper looks fine in desktop browsers.
+  It then holds the offset for two seconds or until the reader touches the page, because iOS
+  writes the previous page's offset onto the new one when an edge swipe's animation ends.
+  Safari's toolbar button and `history.back()` never show that: it takes a real swipe on a
+  phone, or a `WKWebView` in the simulator driven with `_beginBackSwipeForTesting` and
+  `_completeBackSwipeForTesting`.
 - `content/*.mdx` — one bulletin per day, generated; `_meta.js` sets the order.
 - `bulletins/*.md` — the authored form of every edition since 2026-09-20, plus the frozen
   reference edition the generator matches its structure and voice against.
