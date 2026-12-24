@@ -1,5 +1,5 @@
 name: Gemini 4 Neon
-aliases: [gemini-4-neon, Gemini Neon]
+aliases: [gemini-4-neon, Gemini Neon, Neon]
 maker: google
 # Left open by the contract, as for Argon: a new line or a continuation of gemini-pro.
 # Google's post does not say. Set to none until the cycle panel picks it up.
