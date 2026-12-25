@@ -231,14 +231,16 @@ of them. The switch and the task's instructions change together, once the front 
 wire cards, the next morning's ledger marks them, and a proofread checks each one against
 its source.
 
-- **A new card is a `new` item with `kind`, `headline`, `why` and `analysis`,** all four, within
-  the limits a morning card has. `doctor:wire` fails an incomplete one. The item keeps its
-  `line`, which is still the band's text and the timeline's.
+- **A full card has `kind`, `headline`, `why` and `analysis`,** all four, within the limits a
+  morning card has. It is for a story with no card that day: a `new` one, or a known,
+  `escalating` one, so a big development the morning missed can still become a card.
+  `doctor:wire` fails an incomplete one. The item keeps its `line`, which is still the band's
+  text and the timeline's.
 - **A card update is an `escalating` item with `headline` and `why`,** both, and only for a story
   that has a card that day: the morning's, or one an earlier update added. The card keeps
-  its `kind` and `analysis`. A known story without a card that day can only get a line.
+  its `kind` and `analysis`.
 - **`lead: true` asks for the front page's lead.** At most one item per update may, it must
-  be a new card or a card update, and not of the story that already leads: the edition's
+  be a full card or a card update, and not of the story that already leads: the edition's
   first card, or the last item before it that asked. The edition's own order never changes.
   Whether a story outweighs the current lead is the writer's judgement; doctor cannot tell.
 - **A story the morning missed needs no field and no rule.** It is `new` when the index lacks

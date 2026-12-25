@@ -193,12 +193,22 @@ describe("checkWire, with cards on", () =>
         ]);
     });
 
-    it("rewrites only a card the story has today, the morning's or an earlier update's", () =>
+    it("gives a known story with no card today a full card, which later updates may rewrite and which may lead", () =>
     {
-        expect(errors(check(at("13:05", item("older", "escalating", rewrite))))).toEqual([expect.stringMatching(/the story has none today/)]);
-        expect(errors(check(at("13:05", item("astra", "escalating", { ...rewrite, kind: "launch" }))))).toEqual([expect.stringMatching(/`kind` is only for a new card/)]);
+        const later = item("older", "escalating", { ...rewrite, url: "https://example.com/older/later" });
+
+        expect(check(at("13:05", item("older", "escalating", { ...full, lead: true })), at("18:05", later))).toEqual([]);
+        expect(errors(check(at("13:05", item("older")), at("18:05", later)))).toEqual([
+            expect.stringMatching(/missing `kind`; a story with no card today takes kind, headline, why, analysis/),
+            expect.stringMatching(/missing `analysis`/),
+        ]);
+        expect(errors(check(at("13:05", item("older", "escalating", { ...full, kind: "rumour" }))))).toEqual([expect.stringMatching(/kind `rumour` is not one of/)]);
+    });
+
+    it("rewrites a card the story has today, the morning's or an earlier update's, with a headline and a why", () =>
+    {
+        expect(errors(check(at("13:05", item("astra", "escalating", { ...rewrite, kind: "launch" }))))).toEqual([expect.stringMatching(/`kind` is only for a story with no card today/)]);
         expect(errors(check(at("13:05", fresh()), at("18:05", item("fresh", "escalating", { ...rewrite, url: "https://example.com/fresh/later" }))))).toEqual([]);
-        expect(errors(check(at("13:05", fresh({})), at("18:05", item("fresh", "escalating", { ...rewrite, url: "https://example.com/fresh/later" }))))).toEqual([expect.stringMatching(/the story has none today/)]);
     });
 
     it("lets one card per update ask for the lead", () =>
@@ -229,11 +239,13 @@ describe("wireUpdates, on an item with card fields", () =>
 
         expect(read(item("fresh", "new", { title: "Fresh", ...card, why: " It\n matters. " }))).toEqual(item("fresh", "new", { title: "Fresh", ...card }));
         expect(read(item("astra", "escalating", { headline: "H", why: "W" }))).toEqual(item("astra", "escalating", { headline: "H", why: "W" }));
+        expect(read(item("older", "escalating", card))).toEqual(item("older", "escalating", card));
     });
 
     it("reads an incomplete card as the plain line it also is", () =>
     {
         expect(read(item("fresh", "new", { headline: "H", why: "W", lead: true }))).toEqual(item("fresh", "new"));
+        expect(read(item("older", "escalating", { kind: "launch", headline: "H", why: "W", lead: true }))).toEqual(item("older", "escalating"));
     });
 });
 
