@@ -54,10 +54,27 @@ const CORRECTABLE = ["title", "line", "headline", "why", "analysis"];
 
 /**
  * The fewest characters a page's text may have to count as read. A backstop for the run's own
- * judgement: a robot check, an empty shell or a "not found" page is at most a few hundred
- * characters (z.ai's is 535, menu included), and an article is thousands.
+ * judgement: in a browser on 2026-12-25, Bloomberg's robot check gave 665 characters and The
+ * Information's paywall page 1254, while an article is thousands. A genuine page shorter than
+ * this counts as blocked, so its card needs a second source or becomes a plain line.
  */
-const PAGE_MIN = 600;
+const PAGE_MIN = 1500;
+
+/**
+ * Query parameters that say how a reader reached a page, never which page it is. A search returns
+ * NYT and WSJ articles with `?eafs_enabled=false`. Only names with no other known use belong here:
+ * `ref`, `source` or `id` can pick the page, so they stay part of the address.
+ */
+const TRACKING = /^(?:utm_\w+|eafs_enabled|fbclid|gclid|gclsrc|dclid|gbraid|wbraid|msclkid|twclid|ttclid|yclid|igshid|mc_cid|mc_eid|mkt_tok|_ga|_gl|_hsenc|_hsmi|srsltid|smid|cmpid|reflink)$/i;
+
+/** `urlKey` without tracking parameters. For this check only: `doctor` compares links as they were written. */
+function pageKey(url)
+{
+    const [address, query] = String(url).split("#")[0].split(/\?(.*)/s);
+    const kept = (query ?? "").split("&").filter((pair) => pair !== "" && !TRACKING.test(pair.split("=")[0]));
+
+    return urlKey(kept.length > 0 ? `${address}?${kept.join("&")}` : address);
+}
 
 /** The repository-relative path of the report on one update's cards. */
 export function reportPath(date, time)
@@ -85,7 +102,7 @@ function sameSite(a, b)
 }
 
 /**
- * What a checking run's transcript proves it did, as sets of `urlKey`s.
+ * What a checking run's transcript proves it did, as sets of `pageKey`s.
  *
  * `read`: pages opened with `browser_navigate` whose text a later `browser_scrape` or
  * `browser_snapshot` returned. A redirect counts for both addresses, except one that ends on a
@@ -150,13 +167,13 @@ export function checkFacts(transcript)
         }
         else if ((name === "browser_scrape" && input.format !== "html") || name === "browser_snapshot")
         {
-            if (!failed && text.trim().length >= PAGE_MIN) for (const url of open) read.add(urlKey(url));
+            if (!failed && text.trim().length >= PAGE_MIN) for (const url of open) read.add(pageKey(url));
         }
         else if (name === "web_search" && !failed)
         {
             const sources = text.split(/^Sources:$/m);
 
-            if (sources.length > 1) for (const [, url] of sources.at(-1).matchAll(/^- (https?:\/\/\S+)$/gm)) linked.add(urlKey(url));
+            if (sources.length > 1) for (const [, url] of sources.at(-1).matchAll(/^- (https?:\/\/\S+)$/gm)) linked.add(pageKey(url));
         }
     }
 
@@ -166,18 +183,18 @@ export function checkFacts(transcript)
 /** Why a card's facts are not confirmed by the pages its check opened, or nothing when they are. */
 function unconfirmed(item, entry, facts)
 {
-    const cited = urlKey(item.url);
+    const cited = pageKey(item.url);
 
     if (entry.source === "read")
     {
-        return facts.read.has(cited) ? undefined : "the check says it read the cited page, and its transcript does not show that page's text";
+        return facts.read.has(cited) ? undefined : `the check says it read the cited page, and its transcript does not show ${PAGE_MIN} characters of that page's text`;
     }
 
     if (!facts.linked.has(cited)) return "the cited page is blocked and no search returned its exact link";
 
-    return entry.pages.some((page) => !sameSite(page.url, item.url) && facts.read.has(urlKey(page.url)))
+    return entry.pages.some((page) => !sameSite(page.url, item.url) && facts.read.has(pageKey(page.url)))
         ? undefined
-        : "the cited page is blocked and the transcript shows no page read on another site";
+        : `the cited page is blocked and the transcript shows no page on another site with ${PAGE_MIN} characters of text`;
 }
 
 /** What is wrong with the shape of one report entry, or nothing. */

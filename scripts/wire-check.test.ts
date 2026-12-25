@@ -12,7 +12,7 @@ import { applyOutcomes, checkCards, CHECKER, checkFacts, reportPath, settle } fr
 /* Everything here is invented: no story, page or update below exists. */
 const CITED = "https://news.example.com/astra";
 const OTHER = "https://other.example.org/astra-report";
-const ARTICLE = "An article. ".repeat(100);
+const ARTICLE = "An article. ".repeat(200);
 
 const line = { story: "older", status: "escalating", line: "Older moved.", url: "https://news.example.com/older" };
 const full = { story: "astra", status: "new", title: "Astra ships", line: "Astra shipped at $2.", url: CITED, kind: "launch", headline: "Astra ships at $2", why: "It is cheap.", analysis: "What it means.", lead: true };
@@ -56,6 +56,13 @@ describe("checkFacts", () =>
         expect([...facts(...opened(CITED, ARTICLE, "https://news.example.com/")).read]).toEqual(["news.example.com"]);
     });
 
+    it("does not count a page as long as a paywall's, and counts one from 1500 characters", () =>
+    {
+        for (const length of [665, 1254, 1499]) {expect(facts(...opened(CITED, "x".repeat(length))).read.size, String(length)).toBe(0);}
+
+        expect(facts(...opened(CITED, "x".repeat(1500))).read.size).toBe(1);
+    });
+
     it("credits a scrape to the page that was open, and reads a call made through tool_call", () =>
     {
         const [visit, scrape] = opened(OTHER) as [Call, Call];
@@ -74,6 +81,36 @@ describe("checkFacts", () =>
 
 describe("settle", () =>
 {
+    /** The outcome for a card citing `cited`, blocked, when the search returned `found`. */
+    const blockedAs = (cited: string, found: string) => settle({ items: [{ ...full, url: cited }] }, { cards: [entry({ source: "blocked", pages: [{ url: OTHER, shows: "All of it." }] })] }, facts(searched("", found), ...opened(OTHER)))[0]!.outcome;
+
+    it("ignores tracking parameters when it compares links, on either side", () =>
+    {
+        for (const query of ["?eafs_enabled=false", "?utm_source=x&utm_medium=y", "?UTM_Source=x", "?fbclid=1#top"])
+        {
+            expect(blockedAs(CITED, `${CITED}${query}`), query).toBe("kept");
+            expect(blockedAs(`${CITED}${query}`, CITED), query).toBe("kept");
+        }
+
+        expect(blockedAs(`${CITED}?id=7`, `${CITED}?utm_source=x&id=7&eafs_enabled=false`)).toBe("kept");
+        expect(one({ cards: [entry()] }, facts(...opened(`${CITED}?utm_source=x`))).outcome).toBe("kept");
+    });
+
+    it("keeps every parameter that may identify the page", () =>
+    {
+        expect(blockedAs(`${CITED}?id=7`, `${CITED}?id=8`)).toBe("line");
+        expect(blockedAs(`${CITED}?id=7`, CITED)).toBe("line");
+        expect(blockedAs(CITED, `${CITED}?ref=main`)).toBe("line");
+    });
+
+    it("keeps a card citing a short genuine page only when another site confirms it", () =>
+    {
+        const short = opened(CITED, "x".repeat(900));
+
+        expect(one({ cards: [entry()] }, facts(...short)).outcome).toBe("line");
+        expect(one({ cards: [entry({ source: "blocked", pages: [{ url: CITED, shows: "Short." }, { url: OTHER, shows: "All of it." }] })] }, facts(...short, searched("", CITED), ...opened(OTHER))).outcome).toBe("kept");
+    });
+
     const read = facts(...opened(CITED));
 
     it("leaves a plain line alone, whatever the report says about it", () =>
@@ -84,7 +121,7 @@ describe("settle", () =>
     it("keeps a card whose cited page was read, and not one that only claims it was", () =>
     {
         expect(one({ cards: [entry()] }, read).outcome).toBe("kept");
-        expect(one({ cards: [entry()] }, facts())).toMatchObject({ outcome: "line", note: expect.stringMatching(/does not show that page's text/) });
+        expect(one({ cards: [entry()] }, facts())).toMatchObject({ outcome: "line", note: expect.stringMatching(/does not show 1500 characters of that page's text/) });
     });
 
     it("keeps a card with a blocked source only on its exact link and a page read on another site", () =>
@@ -93,7 +130,7 @@ describe("settle", () =>
 
         expect(one(blocked, facts(searched("", CITED), ...opened(OTHER))).outcome).toBe("kept");
         expect(one(blocked, facts(searched("", `${CITED}-2`), ...opened(OTHER)))).toMatchObject({ outcome: "line", note: expect.stringMatching(/no search returned its exact link/) });
-        expect(one(blocked, facts(searched("", CITED)))).toMatchObject({ outcome: "line", note: expect.stringMatching(/no page read on another site/) });
+        expect(one(blocked, facts(searched("", CITED)))).toMatchObject({ outcome: "line", note: expect.stringMatching(/no page on another site with 1500 characters/) });
 
         const same = "https://amp.news.example.com/astra";
 

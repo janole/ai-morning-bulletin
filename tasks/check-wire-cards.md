@@ -54,12 +54,19 @@ address starts with `http://`, open it with `https://`. When the text looks cut 
 `browser_scroll` and scrape again; when it is empty, try `browser_snapshot`. If you can read the
 article, check the card against it: that is `source: read`.
 
+A page counts as read only if one scrape or snapshot returned at least 1,500 characters, because a
+robot check or a paywall page can have more than a thousand. **If the cited page is genuine but shorter than that,
+treat it as blocked:** go on with steps 2 and 3 and write `source: blocked`. List the short page
+under `pages` too, and say in `shows` that it is short and what it says. If it shows that the card is
+wrong, that still counts: use `line` or `drop`.
+
 **2. If the page is blocked, search for the article.** Blocked means a paywall, a robot check, a
 login, a blank page, an error, or only the first sentences. Try once more, then stop: never look for
 a way around it, and never use an archive copy or a site that strips paywalls. Search with
 `web_search` for the article's headline and outlet. Its exact link must be in the `Sources:` list
-at the end of a result, which shows the article exists. The list sometimes hides a link behind a
-`google.com/goto` address, so try up to three differently worded searches.
+at the end of a result, which shows the article exists. Tracking parameters on it (`utm_source`,
+`eafs_enabled`) do not matter; any other difference does. The list sometimes hides a link behind
+a `google.com/goto` address, so try up to three differently worded searches.
 
 **3. Then confirm the facts on another site.** Open another outlet's report of the same news, or
 the original document (the filing, the ruling, the company's own post), and check the card
@@ -157,8 +164,9 @@ cards:
 4. `browser_close`.
 5. `pnpm run wire:verdicts` prints what your report would do to each card, and why if that is not
    your verdict. If it names a mistake in the report, fix the report and run it again, at most
-   three times. If it says a page was not read, open and scrape that page, and change the
-   verdict if it does not say what you wrote. Never change an entry only to satisfy it.
+   three times. If it says a page's text is missing, open and scrape that page, and change the
+   verdict if it does not say what you wrote. If the page is too short to count, follow step 1's rule for
+   a short page. Never change an entry only to satisfy it.
 
 End with one line per card: its `story`, the verdict, and the page that decided it.
 

@@ -275,6 +275,12 @@ The operator's rule for one card (2026-12-25):
   transcript shows the text of the cited page. For a blocked one it must show the exact link in
   a search result's `Sources:` list and the text of a page on another site. The script cannot
   tell whether the page supports the card. It can tell that the page was read.
+- **A page counts as read from 1,500 characters of text** (`PAGE_MIN`). In a browser on 2026-12-25
+  Bloomberg's robot check gave 665 and The Information's paywall page 1254. The price is that a
+  genuine page shorter than that counts as blocked: its card needs a second source, or becomes a plain line.
+- **Tracking parameters do not make a link a different one.** A search returns some articles with
+  `?eafs_enabled=false` or `utm_` parameters, and the check ignores those (`TRACKING`). It keeps every
+  other parameter, such as `?id=`. `doctor` still compares whole addresses.
 - **When in doubt, the card goes and the line stays.** That covers a failed run, a missing or
   unusable verdict, and a correction that does not fit. One case goes further: if the check had
   found the `line` or `title` itself wrong and its correction cannot be used, the item is dropped,
