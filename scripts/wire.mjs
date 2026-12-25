@@ -13,7 +13,7 @@
  *             title: OpenAI ships GPT-6 Astra  # required on new, as on a coverage entry
  *             line: One sentence of fact, at most 40 words.
  *             url: https://example.com/source
- *             # Card fields, refused until WIRE_CARDS is true:
+ *             # Card fields, while WIRE_CARDS is true:
  *             kind: launch                   # a full card only
  *             headline: OpenAI ships GPT-6 Astra to every plan
  *             why: Why it matters, at most 20 words.
@@ -23,7 +23,9 @@
  * The card fields come as a set. All four make a full card, for a story with no card today:
  * a `new` one, or an `escalating` one whose older story has none. `headline` and `why` alone,
  * on an `escalating` item, rewrite the card its story already has today. Either may ask to
- * lead the front page with `lead: true`. An item with no card fields is a plain line.
+ * lead the front page with `lead: true`. An item with no card fields is a plain line. A card is
+ * checked against its source before it is published (`scripts/wire-check.mjs`), and one that
+ * does not pass loses its card fields or the whole item.
  *
  * An item is a ledger entry with a time: the site folds it into the story's thread as one
  * more beat, and the next morning's `pnpm run ledger` prints it so the edition reuses its id.
@@ -53,16 +55,20 @@ export const WIRE_ITEM_KEYS = ["story", "status", "title", "line", "url"];
 /** The card fields an item takes, all or none: a full card's, or an update's, which keeps the card's kind and analysis. */
 export const WIRE_CARD_FIELDS = { full: ["kind", "headline", "why", "analysis"], update: ["headline", "why"] };
 
+/** The keys that make an item more than a plain line. */
+export const WIRE_CARD_KEYS = [...WIRE_CARD_FIELDS.full, "lead"];
+
 /** Every key a wire item may carry once cards are on. */
-export const WIRE_CARD_ITEM_KEYS = [...WIRE_ITEM_KEYS, ...WIRE_CARD_FIELDS.full, "lead"];
+export const WIRE_CARD_ITEM_KEYS = [...WIRE_ITEM_KEYS, ...WIRE_CARD_KEYS];
 
 /**
  * Whether `doctor:wire` lets a wire file carry card fields.
  *
- * Off until the front page shows them, the next morning knows about them and a proofread
- * checks them. While it is off, a card field is an unknown key and the draft is refused.
+ * On since the front page shows them, the next morning knows about them and a second run
+ * checks them. Off, a card field is an unknown key and a file with one is refused, a published
+ * one included. The site does not read this: it shows the cards a file has.
  */
-export const WIRE_CARDS = false;
+export const WIRE_CARDS = true;
 
 /**
  * How much wire a day takes. Two updates is the operator's "one or two short intraday
@@ -72,6 +78,12 @@ export const WIRE_BUDGET = { updates: 2, items: 3, words: 30, wordsCap: 40 };
 
 /** What the ledger says about a marked item. `tasks/update-ai-morning-bulletin.md` has the rule in full. */
 const WIRE_CARD_NOTE = "Exception: an item with a `card` line was already a card on the front page that day. The next edition gives its story a card only for a new fact, one that neither that item nor an earlier one on the story states. With a new fact, classify it as above. Without one: no card, one line in 🔁 Still developing, and a `coverage` entry with that item's `line` and `url`, `new` if the index above lacks the story and `carryover` if it has it.";
+
+/** Whether an item carries any card field, complete or not. */
+export function isCard(item)
+{
+    return WIRE_CARD_KEYS.some((key) => key in item);
+}
 
 /** The repository-relative path of one day's wire file. */
 export function wirePath(date)

@@ -39,7 +39,8 @@
         "test": "vitest run --passWithNoTests",
         "typecheck": "tsc --noEmit",
         "ledger": "node scripts/ledger.mjs",
-        "wire:pipeline": "node scripts/publish-wire.mjs"
+        "wire:pipeline": "node scripts/publish-wire.mjs",
+        "wire:verdicts": "node scripts/wire-check.mjs"
     },
     "dependencies": {
         "next": "16.1.6",

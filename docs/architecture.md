@@ -63,13 +63,18 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
 - `scripts/doctor.mjs` — checks an edition against the frontmatter contract, the output
   format and its own run transcript. See `docs/doctor.md`.
 - `wire/<date>.yaml` — the day's intraday wire: at most two updates of at most three
-  one-line items, appended after the edition is published. Read as it sits, with no
+  items, each one line and some also a card, appended after the edition is published. Read as it sits, with no
   compile step. `scripts/wire.mjs` is its format and the site's reader, `scripts/doctor-wire.mjs`
   (`pnpm run doctor:wire`) its checks, `scripts/publish-wire.mjs` (`pnpm run wire:pipeline`)
   its pipeline, `tasks/update-ai-wire.md` its writer, and `app/(site)/wire.tsx` the band under
   the deck. **It is not in the story index:** each item is a beat on its story's thread on the
   site, and `pnpm run ledger` prints the latest day's wire after the index so that the next
   morning reuses its ids and does not repeat a card the wire already made. `docs/bulletin-task.md` (**The wire**) says why.
+- `scripts/wire-check.mjs` — settles a wire update's cards from the report of the run that checked
+  them (`tasks/check-wire-cards.md`): keeps, corrects, reduces to a line or drops each, and
+  believes a verdict only if that run's transcript shows the pages were read. The wire pipeline
+  calls it; `pnpm run wire:verdicts` prints what today's report would do and changes nothing.
+  `reviews/wire/<date>-<HHMM>.yaml` is the record of each check. See `docs/pipelines.md`.
 - `scripts/ledger.mjs` — `pnpm run ledger -- --before=<date>`: prints the story index, every
   `coverage` id the archive has recorded folded into one entry per story, which the bulletin
   run classifies against. `scripts/story-index.mjs` is its pure half, shared with `doctor`.
@@ -130,7 +135,7 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   model a run belongs to, the rankings `/models/` prints and the combined score, whose
   definition is in `docs/model-registry-contract.md`. Shared with `doctor:models` for the
   reason `model-names.mjs` is.
-- `botbandit.config.yaml` — the agent that writes a bulletin: its three profiles, one model,
+- `botbandit.config.yaml` — the agent that writes a bulletin: its four profiles, one model,
   and the allowlist that bounds it. Its runs do not load `AGENTS.md`. See `docs/pipelines.md`, **The agent config**.
 - `tasks/update-ai-morning-bulletin.md` — what that agent is told to do.
 - `tasks/update-model-registry.md` — `pnpm run registry:run`, by hand after the bulletin: the

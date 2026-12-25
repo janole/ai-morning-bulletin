@@ -180,7 +180,8 @@ a directory a reader filters rather than one long list (Plan 011). Three decisio
 ## The wire
 
 A published day can take up to two short **wire** updates, each at most
-three one-line items, in `wire/<date>.yaml` (`scripts/wire.mjs` has the format). They are
+three items, in `wire/<date>.yaml` (`scripts/wire.mjs` has the format). An item is one line of
+fact, and can also be a card on the front page (**Cards in the wire**, below). They are
 written by `tasks/update-ai-wire.md` and published by `pnpm run wire:pipeline`
 (`scripts/publish-wire.mjs`). Plan 011 chose this frequency: a morning edition, plus one or
 two intraday updates.
@@ -190,8 +191,8 @@ two intraday updates.
   the proofread's state, its commit pair and the recompile check all assume that file is
   finished.
 - **An item is a ledger entry with a time.** It has `story`, `status`, `title`, `line` and
-  `url`; the optional card fields below are not turned on yet. The site folds each item into its story's thread as a beat
-  stamped with the time it went out. The `line` is the band's text and the timeline's.
+  `url`, and on a card the fields below. The site folds each item into its story's thread as a
+  beat stamped with the time it went out. The `line` is the band's text and the timeline's.
   That is two readers for one field, as a coverage `line` already has, and it is the same
   sentence in both places.
 - **It is not in the ledger of record.** `storyIndex`, which `doctor` and `pnpm run ledger`
@@ -202,14 +203,15 @@ two intraday updates.
   morning reuses its ids and titles and can cite its URLs. `doctor:wire` checks continuity
   the other way. An `escalating` item must name a story the index or an earlier update has.
   A `new` one must not.
-- **No proofread, and no fix step.** Three sentences do not repay a second agent's run.
-  A wire update is also optional: a draft that fails `doctor:wire` or the build is set
-  aside rather than repaired. So `doctor:wire` is all that stands between the wire and the
-  site. It checks the shape, the budgets, continuity, a new source on every escalation,
-  engagement counts and every URL against the writer's transcript. What it cannot check
-  is whether a `line` says what its source says. That is the price, and the task tells
-  the writer it is the only reader. The trigger for adding a proofread is the first wire
-  item a human finds wrong.
+- **No proofread for a plain line, and no fix step.** Three sentences do not repay a second
+  agent's run. A wire update is also optional: a draft that fails `doctor:wire` or the build is
+  set aside rather than repaired. So for an update of plain lines `doctor:wire` is all that
+  stands between the wire and the site. It checks the shape, the budgets, continuity, a new
+  source on every escalation, engagement counts and every URL against the writer's transcript.
+  What it cannot check is whether a `line` says what its source says. That is the price, and
+  the task tells the writer it is the only reader of such a line. The trigger for checking plain
+  lines too is the first one a human finds wrong. A card does get a second reader
+  (**The check on a card**, below).
 - **Cheap by design.** The writer is told to use about ten searches, and to write nothing
   on a quiet afternoon. Plan 009, cheaper bulletin runs, decides what a run may cost. If
   the wire turns out to cost a large share of the morning, that is the plan to revisit.
@@ -220,15 +222,14 @@ two intraday updates.
   sweep catches it. Revisit only if a review of the morning sweep (Plan 013) finds a beat often turning up
   same-day news.
 
-### Cards in the wire: the format exists, and is not turned on
+### Cards in the wire
 
-The front page is meant to change during the day: a wire item will be able to add a story card,
-rewrite one, or take the lead, while the edition file stays as the morning wrote it. The
-format and its checks came first. **No wire run may write a card yet.** `WIRE_CARDS` in
-`scripts/wire.mjs` is `false`, so `doctor:wire` refuses a card field as an unknown key, and
-`tasks/update-ai-wire.md` does not mention cards. The site is ready for them (below). The
-switch and the task's instructions change together, once a proofread checks each card
-against its source. The next morning is ready too (**The morning after a wire card**, below).
+The front page changes during the day: a wire item can add a story card, rewrite one, or take
+the lead, while the edition file stays as the morning wrote it. `tasks/update-ai-wire.md`
+(**Cards**) tells the writer how, and `WIRE_CARDS` in `scripts/wire.mjs` is the switch. To stop
+cards, set it to `false` and take that section out of the task, in one commit: `doctor:wire`
+then refuses a card field as an unknown key. It refuses the published days that have cards as
+well, so a later update on the same day is set aside too, and `doctor:wire -- --all` stops being clean.
 
 - **A full card has `kind`, `headline`, `why` and `analysis`,** all four, within the limits a
   morning card has. It is for a story with no card that day: a `new` one, or a known,
@@ -244,9 +245,56 @@ against its source. The next morning is ready too (**The morning after a wire ca
   Whether a story outweighs the current lead is the writer's judgement; doctor cannot tell.
 - **A story the morning missed needs no field and no rule.** It is `new` when the index lacks
   it, and `escalating` with a new source when an older edition has it. `doctor:wire` accepts
-  both, because it reads no publication dates. What keeps such a story out today is the task,
-  which takes only news from after the morning edition. When cards are turned on, the task
-  will take news published since the previous day's edition, if today's does not have it.
+  both, because it reads no publication dates. The task sets the window: news published since
+  the previous day's edition, if neither today's edition nor yesterday's wire has it.
+- **The `line` of a card states its main fact.** The next morning copies the `line` into its
+  ledger (below), and it is what remains when the check takes the card away.
+
+**The check on a card.** A card adds a headline, a reason and an analysis to one line, and all of
+them are written from search results. The text of a search result is a model's summary: on
+2026-12-25 one gave the wrong date for the story that led the morning edition. So
+`scripts/publish-wire.mjs` starts a second run when, and only when, the new update has a card
+field: `tasks/check-wire-cards.md`, under the profile `wire-check`, with a browser that only reads.
+
+The operator's rule for one card (2026-12-25):
+
+1. Open the cited page. If it can be read, check the card against it.
+2. If it is blocked, search for the article. Its exact link must come back, which shows it exists.
+3. Then confirm the facts on another outlet's page or in the original document. The card still
+   links to the article it cites.
+4. If the link does not come back, or no readable page confirms the facts, the item is published
+   as a plain line without any card field, `lead` included.
+
+- **The run judges, and a script acts.** The run writes one verdict per card to
+  `reviews/wire/<date>-<HHMM>.yaml` and may not write to `wire/`. `scripts/wire-check.mjs` applies the
+  verdicts: `keep`, `correct` (exact replacements in the card's own text), `line` or `drop`. So a
+  checking run can only change words inside a card or take something away. It cannot add an item,
+  touch a published update or change a link, and the pipeline does not have to work out
+  afterwards whether it did.
+- **A verdict needs proof from the transcript.** `keep` and `correct` count only if the run's own
+  transcript shows the text of the cited page. For a blocked one it must show the exact link in
+  a search result's `Sources:` list and the text of a page on another site. The script cannot
+  tell whether the page supports the card. It can tell that the page was read.
+- **A page counts as read from 1,500 characters of text** (`PAGE_MIN`). In a browser on 2026-12-25
+  Bloomberg's robot check gave 665 and The Information's paywall page 1254. The price is that a
+  genuine page shorter than that counts as blocked: its card needs a second source, or becomes a plain line.
+- **Tracking parameters do not make a link a different one.** A search returns some articles with
+  `?eafs_enabled=false` or `utm_` parameters, and the check ignores those (`TRACKING`). It keeps every
+  other parameter, such as `?id=`. `doctor` still compares whole addresses.
+- **When in doubt, the card goes and the line stays.** That covers a failed run, a missing or
+  unusable verdict, and a correction that does not fit. One case goes further: if the check had
+  found the `line` or `title` itself wrong and its correction cannot be used, the item is dropped,
+  because the text left over is known to be false.
+- **The checking run is not evidence for a URL.** `doctor:wire` accepts a link only from the
+  transcript of a run that touched the wire file, and `wire-check` is excluded
+  (`NO_EVIDENCE_PROFILES` in `scripts/doctor.mjs`). `browser_navigate` repeats the address it was given
+  even when there is no such page, so counting it would let an invented link vouch for itself.
+  Excluding it cannot fail a good card, because the check never adds or changes a link: each
+  one still has the writer's transcript behind it.
+- **The report becomes the record.** The script rewrites it with what was published beside what
+  the check said, which pages it read, and the draft of any card it changed. It is committed with
+  the update. If the update is set aside, the record goes with the draft to
+  `.sessions/wire-rejected/`.
 
 **What the site does with them.** `mergeWire` in `app/(site)/deck-wire.ts` computes the deck
 of `/` and of the day's page from the edition's cards and the day's updates, in order:

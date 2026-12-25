@@ -6,8 +6,8 @@
  *      pnpm run doctor:wire -- --only=2026-12-14
  *      pnpm run doctor:wire -- --all
  *
- * The wire is published without a proofread (`docs/bulletin-task.md`, **The wire**), so
- * these checks are the whole of what stands between a wire run and the public site. Errors
+ * Only an update with a card gets a second reader (`scripts/wire-check.mjs`), so for a plain
+ * line these checks are the whole of what stands between a wire run and the public site. Errors
  * are what is provably wrong and set the exit code; warnings are editorial. Every URL is
  * checked against the transcript of the run that wrote the file, exactly as `doctor` checks
  * an edition's.

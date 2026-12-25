@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { appendsOnly, checkWire, lineWords } from "./doctor-wire.mjs";
-import { clockIn, draftProblem, precheck, wireSubject } from "./publish-wire.mjs";
+import { clockIn, draftProblem, needsCheck, precheck, wireSubject } from "./publish-wire.mjs";
 import { storyThreads } from "./story-index.mjs";
 import { formatWire, markCards, parseWire, wireLedgers, wireUpdates } from "./wire.mjs";
 
@@ -145,13 +145,13 @@ describe("checkWire", () =>
         const long = Array.from({ length: 41 }, (_, i) => `w${i}`).join(" ");
         const found = errors(checkWire(file({ time: "13:05", items: [
             { story: "a-one", status: "carryover", line: "x", url: "https://example.com/1" },
-            { story: "b-two", status: "new", line: long, url: "not a url", why: "extra" },
+            { story: "b-two", status: "new", line: long, url: "not a url", note: "extra" },
             { story: "astra", status: "escalating", line: "It drew 900 points on HN.", url: "https://example.com/3", title: "See [here](https://x.y)" },
         ] }), known, true));
 
         expect(found).toEqual(expect.arrayContaining([
             expect.stringMatching(/`status` must be new or escalating/),
-            expect.stringMatching(/unknown key why/),
+            expect.stringMatching(/unknown key note/),
             expect.stringMatching(/line is 41 words, over the hard cap of 40/),
             expect.stringMatching(/`url` must be one http\(s\) link/),
             expect.stringMatching(/is new and has no `title`/),
@@ -181,10 +181,13 @@ describe("checkWire, with cards on", () =>
     const check = (...updates: unknown[]) => checkWire(file(...updates), stories, true, { cards: true, deck: ["borealis", "astra"] });
     const at = (time: string, ...items: unknown[]) => ({ time, items });
 
-    it("is off by default: a card field is an unknown key, as it was before cards", () =>
+    it("is on by default; switched off, a card field is an unknown key", () =>
     {
-        expect(errors(checkWire(file(at("13:05", fresh())), stories, true))).toEqual([expect.stringMatching(/unknown keys kind, headline, why, analysis; an item is story, status, title, line, url$/)]);
-        expect(errors(checkWire(file(at("13:05", item("astra", "escalating", { lead: true }))), stories, true))).toEqual([expect.stringMatching(/unknown key lead/)]);
+        const off = { cards: false };
+
+        expect(errors(checkWire(file(at("13:05", fresh())), stories, true))).toEqual([]);
+        expect(errors(checkWire(file(at("13:05", fresh())), stories, true, off))).toEqual([expect.stringMatching(/unknown keys kind, headline, why, analysis; an item is story, status, title, line, url$/)]);
+        expect(errors(checkWire(file(at("13:05", item("astra", "escalating", { lead: true }))), stories, true, off))).toEqual([expect.stringMatching(/unknown key lead/)]);
     });
 
     it("passes a new card, a card update and a plain line", () =>
@@ -309,6 +312,15 @@ describe("the wire pipeline", () =>
         expect(draftProblem({ updates: [one] }, { updates: [{ ...one, line: "x" }] }, window)).toMatch(/changes or removes/);
         expect(draftProblem(undefined, { updates: [one, { ...one, time: "13:06" }] }, window)).toMatch(/adds 2 updates/);
         expect(draftProblem(undefined, { updates: [{ ...one, time: "09:00" }] }, window)).toMatch(/not between 13:00 and 13:12/);
+    });
+
+    it("checks cards only when the new update has one", () =>
+    {
+        const card = item("astra", "escalating", { headline: "H", why: "W" });
+
+        expect(needsCheck({ updates: [{ time: "13:05", items: [item("astra"), item("older")] }] })).toBe(false);
+        expect(needsCheck({ updates: [{ time: "13:05", items: [item("older"), card] }] })).toBe(true);
+        expect(needsCheck({ updates: [{ time: "13:05", items: [card] }, { time: "18:05", items: [item("older")] }] })).toBe(false);
     });
 
     it("names the commit and reads the Berlin clock", () =>

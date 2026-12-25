@@ -1816,8 +1816,14 @@ export function urlTokens(url)
  * was told is the edition, this script's output or the pipeline's, which relays both. Read
  * as evidence, one pipeline call that stopped on an unevidenced URL would put that URL in a
  * tool result and pass it on the next check.
+ *
+ * `wire-check` (tasks/check-wire-cards.md) does search and browse, but it opens the URLs the
+ * wire's writer cited, and `browser_navigate` repeats the address it was given even when the page
+ * does not exist. Read as evidence, opening an invented link would vouch for it. Leaving the run
+ * out costs a good card nothing: it may not add or change a link, so every one in the file is
+ * the writer's and has the writer's transcript behind it.
  */
-export const NO_EVIDENCE_PROFILES = ["publisher"];
+export const NO_EVIDENCE_PROFILES = ["publisher", "wire-check"];
 
 /**
  * The profile a transcript ran under: its `session_host_profile` record (BotBandit 0.0.46 and
