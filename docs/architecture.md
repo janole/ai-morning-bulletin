@@ -69,7 +69,7 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   its pipeline, `tasks/update-ai-wire.md` its writer, and `app/(site)/wire.tsx` the band under
   the deck. **It is not in the story index:** each item is a beat on its story's thread on the
   site, and `pnpm run ledger` prints the latest day's wire after the index so that the next
-  morning reuses its ids. `docs/bulletin-task.md` (**The wire**) says why.
+  morning reuses its ids and does not repeat a card the wire already made. `docs/bulletin-task.md` (**The wire**) says why.
 - `scripts/ledger.mjs` — `pnpm run ledger -- --before=<date>`: prints the story index, every
   `coverage` id the archive has recorded folded into one entry per story, which the bulletin
   run classifies against. `scripts/story-index.mjs` is its pure half, shared with `doctor`.

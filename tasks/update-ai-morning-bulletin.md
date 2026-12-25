@@ -136,6 +136,23 @@ covering its story is NEW if the index does not have it, and ESCALATING if it do
 way, reuse the wire's `id`, and the `title` of a story the wire opened, so the thread stays
 one story. Its URL is printed there, so you may cite it.
 
+**A story the wire already made a card gets another only for a new fact.** The front page
+changes during the day: a wire item can add a card or rewrite one. The section marks such an
+item with a `card added:` or `card rewritten:` line, which holds the headline and the why
+that readers saw. With no such line, this rule does not apply. A new fact is one that neither
+the marked item nor an earlier wire item on the story states. A later item without a mark
+does count as one, because it never was a card.
+
+- **With a new fact:** NEW or ESCALATING as above, with a card if it earns one. The card's
+  `headline` and `why` say the new fact, not the wire's again.
+- **Without one:** no card, no TL;DR bullet and no section. Print one line in 🔁 Still
+  developing and give the story a `coverage` entry with the last marked item's `line` and
+  `url`, copied. Its `status` is `carryover` if the index has the story. If the index lacks it,
+  the `status` is `new`, with the wire's `title`, because `doctor` fails a carryover that no
+  earlier edition recorded. Always print this line, inside the six and even on a third strike:
+  it is how the wire's fact enters the index, and without it the same fact looks new again
+  tomorrow.
+
 Editions written before `coverage` existed have none, and the index starts on 2026-09-19.
 For a story older than that, `grep` the archive's prose, and do not backfill it from here.
 
@@ -900,7 +917,8 @@ built from `finds`, each opening into the detail (Plan 011, concept A). `cards` 
 story cards, **at most ten, in deck order, the lead first.** The TL;DR's stories come first,
 in the TL;DR's order, so on a day the TL;DR runs to five they are the first five cards; the
 rest are the day's next new or escalating stories, by consequence. A carryover still gets no
-card.
+card, and nor does a story that yesterday's wire made a card and that has no new fact since
+(see **Yesterday's wire comes last**).
 
 **Ten is a ceiling, not a quota.** It was six through the 2026-12-15 edition, and the December editions
 moved 8 to 11 new or escalating stories a day while the deck showed at most six of them, so

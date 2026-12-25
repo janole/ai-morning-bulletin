@@ -227,8 +227,8 @@ rewrite one, or take the lead, while the edition file stays as the morning wrote
 format and its checks came first. **No wire run may write a card yet.** `WIRE_CARDS` in
 `scripts/wire.mjs` is `false`, so `doctor:wire` refuses a card field as an unknown key, and
 `tasks/update-ai-wire.md` does not mention cards. The site is ready for them (below). The
-switch and the task's instructions change together, once the next morning's ledger marks
-wire cards and a proofread checks each one against its source.
+switch and the task's instructions change together, once a proofread checks each card
+against its source. The next morning is ready too (**The morning after a wire card**, below).
 
 - **A full card has `kind`, `headline`, `why` and `analysis`,** all four, within the limits a
   morning card has. It is for a story with no card that day: a `new` one, or a known,
@@ -262,6 +262,28 @@ of `/` and of the day's page from the edition's cards and the day's updates, in 
   morning card's.
 - A malformed item that slips past `doctor:wire` shows as its plain line. The comment on
   `mergeWire` lists the cases.
+
+**The morning after a wire card.** A reader who saw the card at 18:00 should not meet it again
+at 06:15 as news. `pnpm run ledger` marks each wire item that was a card (`markCards` in
+`scripts/wire.mjs`, which decides as `mergeWire` does) and prints its headline and why. The
+morning gives that story a card only for a fact the wire's card did not have. A rewritten card
+is marked as well, since its text is as familiar to the reader as an added one's.
+
+| The story | With a new fact | Without one |
+| --- | --- | --- |
+| In no edition; the wire opened it | `new`, may have a card | `new`, no card, one 🔁 line |
+| In an earlier edition | `escalating`, may have a card | `carryover`, no card, one 🔁 line |
+
+- **The wire stays out of the ledger of record.** The marks are only in the printout, so no
+  `doctor` rule changes. That is why a story the wire opened is `new` even when nothing has
+  happened since: `doctor` fails a `carryover` that no earlier edition recorded. Nothing
+  requires a `new` story to have a card.
+- **The one line is not optional.** The ledger prints only the latest day's wire. A story the
+  morning skipped would be in no ledger, and the day after could report the same fact as new.
+  The line's `coverage` entry takes the wire's `line` and `url` for the same reason. It also
+  tells readers of the feed, which has no wire.
+- **`doctor` does not check any of this.** Whether a fact is new is a judgement about two
+  sentences, as it is for `escalating`.
 
 ## Derive what can be derived
 

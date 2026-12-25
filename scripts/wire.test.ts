@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { appendsOnly, checkWire, lineWords } from "./doctor-wire.mjs";
 import { clockIn, draftProblem, precheck, wireSubject } from "./publish-wire.mjs";
 import { storyThreads } from "./story-index.mjs";
-import { formatWire, parseWire, wireLedgers, wireUpdates } from "./wire.mjs";
+import { formatWire, markCards, parseWire, wireLedgers, wireUpdates } from "./wire.mjs";
 
 const item = (story: string, status: "new" | "escalating" = "escalating", extra: Record<string, unknown> = {}) => ({ story, status, line: `${story} moved.`, url: `https://example.com/${story}/wire`, ...extra });
 const known = new Map([["astra", { url: "https://example.com/astra" }]]);
@@ -73,6 +73,31 @@ describe("formatWire", () =>
     {
         expect(formatWire(days, "2026-12-15")).toBe("");
         expect(formatWire([], "2026-12-14")).toBe("");
+    });
+});
+
+describe("formatWire, after a day with wire cards", () =>
+{
+    const card = { headline: "Fresh arrives", why: "It matters." };
+    const print = (...items: object[]) => formatWire([{ date: "2026-12-14", updates: markCards(wireUpdates({ updates: [{ time: "13:05", items }] }), ["astra"], ["policy"]) }], "2026-12-14");
+
+    it("marks an added and a rewritten card with the text readers saw, and says what the mark means", () =>
+    {
+        const text = print(item("fresh", "new", { title: "A fresh story", kind: "policy", analysis: "A reading.", ...card }), item("astra", "escalating", card), item("other"));
+
+        expect(text).toContain("https://example.com/fresh/wire\n  card added: Fresh arrives | It matters.");
+        expect(text).toContain("https://example.com/astra/wire\n  card rewritten: Fresh arrives | It matters.");
+        expect(text).toMatch(/other\/wire\n$/);
+        expect(text).toContain("Exception: an item with a `card` line");
+    });
+
+    it("says nothing about cards when no item was one", () =>
+    {
+        const lines = [item("fresh", "new", { title: "A fresh story" }), item("astra")];
+
+        expect(print(...lines)).toBe(formatWire([{ date: "2026-12-14", updates: wireUpdates({ updates: [{ time: "13:05", items: lines }] }) }], "2026-12-14"));
+        expect(print(...lines)).not.toMatch(/card/);
+        expect(print(item("fresh", "new", { title: "A fresh story", kind: "policy", ...card }))).not.toMatch(/card/);
     });
 });
 
