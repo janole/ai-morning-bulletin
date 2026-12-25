@@ -247,6 +247,15 @@ well, so a later update on the same day is set aside too, and `doctor:wire -- --
   it, and `escalating` with a new source when an older edition has it. `doctor:wire` accepts
   both, because it reads no publication dates. The task sets the window: news published since
   the previous day's edition, if neither today's edition nor yesterday's wire has it.
+- **After a morning without web search, the wire starts from that morning's failed searches.** On
+  2026-12-24 every search failed, and the edition went out with three cards. Its text named three
+  of the lost stories without a link and left two out. The run's transcript in `.sessions/` had all
+  of them, because the writer had searched for each by name. So
+  `pnpm run evidence -- --only=<date> --failed-searches` reads them from there, and the morning
+  has nothing extra to write down. A list in the edition would need a new field, and would depend
+  on a run that is already failing to fill it in. The price is that only the checkout that ran the
+  morning has the list, which is also where the wire runs. The list is a set of tips: `doctor:wire`
+  does not count this command's output as evidence for a link.
 - **The `line` of a card states its main fact.** The next morning copies the `line` into its
   ledger (below), and it is what remains when the check takes the card away.
 

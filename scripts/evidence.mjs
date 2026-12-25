@@ -14,10 +14,18 @@
  *
  * It reads the same filtered results `doctor` does, so the edition read back and
  * doctor's own output never count as evidence for the edition.
+ *
+ * Run: pnpm run evidence -- --only=2026-12-24 --failed-searches
+ *
+ * Lists the web searches of the writing run that failed and never succeeded. Each names a
+ * lead the edition could not source, and the intraday wire starts from them
+ * (`tasks/update-ai-wire.md`). `doctor` drops this script's output from a run's tool results,
+ * so an address in a listed search never evidences a link.
  */
 import { fileURLToPath } from "node:url";
 
 import { parseArgv, toolResults, transcriptsFor } from "./doctor.mjs";
+import { runKind } from "./edition-stats.mjs";
 
 /* What a run read out of this repository (earlier editions, mostly) is worth knowing but
    rarely decisive, and there is a lot of it; what a research tool returned is the evidence.
@@ -96,14 +104,89 @@ export function rankHits(hits)
     return { repository: hits.filter(repository), research: hits.filter((hit) => !repository(hit)) };
 }
 
+/* The two ways a failed search has come back: as an error (2026-10-04, signed out), and as an
+   ordinary text result that opens with the failure (2026-12-24, usage limit). */
+const SEARCH_FAILED = /^(ERROR: )?web[ _]search failed/i;
+
+/**
+ * The web searches that failed in some transcripts, as `{ context, query }` in the order they
+ * were asked. `context` is what the run told the search engine about the lead, often the only
+ * place its outlet is named. A query that also succeeded, on a retry, is left out.
+ */
+export function failedSearches(transcripts)
+{
+    const failed = new Map();
+    const succeeded = new Set();
+
+    for (const transcript of transcripts)
+    {
+        const calls = new Map();
+
+        for (const line of transcript.split("\n"))
+        {
+            if (!line.includes("web_search")) continue;
+
+            let record;
+            try { record = JSON.parse(line); } catch { continue; }
+
+            for (const part of Array.isArray(record?.message?.content) ? record.message.content : [])
+            {
+                if (part?.toolName !== "web_search") continue;
+                if (part.type === "tool-call") calls.set(part.toolCallId, part.input);
+                if (part.type !== "tool-result") continue;
+
+                const { query, user_prompt: context } = calls.get(part.toolCallId) ?? {};
+                const { type, value } = part.output ?? {};
+
+                if (typeof query !== "string") continue;
+                if (String(type).startsWith("error") || SEARCH_FAILED.test(String(value))) failed.set(query, { context, query });
+                else succeeded.add(query);
+            }
+        }
+    }
+
+    return [...failed.values()].filter(({ query }) => !succeeded.has(query));
+}
+
+/** Print the writing run's failed searches for a date; a run without any says so. */
+function printFailedSearches(date)
+{
+    const writers = transcriptsFor(date).filter((text) => runKind(text, date) === "writer");
+
+    if (writers.length === 0)
+    {
+        console.log(`No transcript of the run that wrote the ${date} edition, so its failed searches are unknown.`);
+
+        return;
+    }
+
+    const searches = failedSearches(writers);
+
+    console.log(searches.length === 0
+        ? `No web search failed for good while the ${date} edition was written.`
+        : `Web searches that failed while the ${date} edition was written: ${searches.length}. Leads, not sources:`);
+
+    for (const { context, query } of searches)
+    {
+        console.log(`- ${query}${context ? `\n  ${context}` : ""}`);
+    }
+}
+
 function main(argv)
 {
     const args = parseArgv(argv);
     const phrases = argv.filter((entry) => !entry.startsWith("--"));
 
+    if (typeof args.only === "string" && args["failed-searches"])
+    {
+        printFailedSearches(args.only);
+
+        return;
+    }
+
     if (typeof args.only !== "string" || phrases.length === 0)
     {
-        console.error("Usage: pnpm run evidence -- --only=YYYY-MM-DD \"phrase\" [\"phrase\" …]");
+        console.error("Usage: pnpm run evidence -- --only=YYYY-MM-DD \"phrase\" [\"phrase\" …]\n       pnpm run evidence -- --only=YYYY-MM-DD --failed-searches");
         process.exit(2);
     }
 

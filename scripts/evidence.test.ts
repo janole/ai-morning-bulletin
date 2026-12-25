@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { findEvidence, rankHits, resultParts } from "./evidence.mjs";
+import { failedSearches, findEvidence, rankHits, resultParts } from "./evidence.mjs";
 
 describe("findEvidence", () =>
 {
@@ -32,6 +32,30 @@ describe("findEvidence", () =>
         const escaped = JSON.stringify([{ output: "it&#x27;s Palantir&#x27;s fault", toolName: "hackernews_thread" }]);
 
         expect(findEvidence(resultParts(escaped), "palantir's fault")).toHaveLength(1);
+    });
+});
+
+describe("failedSearches", () =>
+{
+    const search = (id: string, query: string, output: object) => [
+        JSON.stringify({ message: { content: [{ input: { query, user_prompt: `about ${query}` }, toolCallId: id, toolName: "web_search", type: "tool-call" }], role: "assistant" }, type: "message" }),
+        JSON.stringify({ message: { content: [{ output, toolCallId: id, toolName: "web_search", type: "tool-result" }], role: "tool" }, type: "message" }),
+    ].join("\n");
+    const limit = { type: "text", value: "Web search failed before producing results.\n\nErrors:\n- The usage limit has been reached" };
+    const signedOut = { type: "error-text", value: "ERROR: web_search failed. Not logged in" };
+    const found = { type: "text", value: "The hosted web_search tool returned this result: a page about why a web search failed" };
+
+    it("lists both kinds of failure with what the run said about the lead", () =>
+    {
+        expect(failedSearches([[search("1", "sec letter", limit), search("2", "terra", signedOut), search("3", "metr", found)].join("\n")])).toEqual([
+            { context: "about sec letter", query: "sec letter" },
+            { context: "about terra", query: "terra" },
+        ]);
+    });
+
+    it("leaves out a search that succeeded on a retry, in the same run or another", () =>
+    {
+        expect(failedSearches([[search("1", "a", limit), search("2", "a", found), search("3", "b", limit)].join("\n"), search("1", "b", found)])).toEqual([]);
     });
 });
 
