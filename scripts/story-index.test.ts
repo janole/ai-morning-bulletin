@@ -52,6 +52,17 @@ describe("story titles", () =>
 {
     const titled = (id: string, status: string, title?: string) => ({ ...entry(id, status), ...title === undefined ? {} : { title } });
 
+    it("dates a card the wire wrote, which wins over its edition's", () =>
+    {
+        const card = { story: "astra", kind: "launch", headline: "Morning", why: "Because." };
+        const [thread] = storyThreads([
+            { cards: [{ ...card, headline: "Afternoon" }], coverage: [], date: "2026-12-14", time: "13:02" },
+            { cards: [card], coverage: [titled("astra", "new")], date: "2026-12-14" },
+        ]);
+
+        expect(thread?.card).toEqual({ date: "2026-12-14", headline: "Afternoon", kind: "launch", time: "13:02", why: "Because." });
+    });
+
     it("keeps the latest title through entries that leave it out", () =>
     {
         const index = storyIndex([

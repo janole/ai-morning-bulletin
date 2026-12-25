@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { END_POSITION, positionIndex, positionKey, restoreScript } from "./deck-position";
+import { END_POSITION, positionIndex, positionKey, restoreScript, storedPosition } from "./deck-position";
 
 describe("positionIndex", () =>
 {
@@ -17,6 +17,17 @@ describe("positionIndex", () =>
     {
         expect(positionIndex(null, ids)).toBe(0);
         expect(positionIndex("gone", ids)).toBe(0);
+    });
+});
+
+describe("storedPosition", () =>
+{
+    it("stores the card in front, or the end card, but nothing at the start of the row", () =>
+    {
+        expect(storedPosition(1, "b")).toBe("b");
+        expect(storedPosition(3, undefined)).toBe(END_POSITION);
+        // Were the lead stored, a new lead would open the row on the one it replaced.
+        expect(storedPosition(0, "a")).toBeNull();
     });
 });
 

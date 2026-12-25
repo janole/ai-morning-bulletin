@@ -123,6 +123,7 @@ export function storyIndex(ledgers, backfill = {})
  * @property {string} headline the day's angle on the story
  * @property {string} why its why-it-matters line
  * @property {string} [analysis] what the edition makes of the story, from 2026-12-15
+ * @property {string} [time] `HH:MM` when the day's wire wrote the card rather than its edition
  */
 
 /**
@@ -183,7 +184,7 @@ export function storyThreads(ledgers, backfill = {})
             {
                 const analysis = typeof card.analysis === "string" ? card.analysis.trim() : "";
 
-                latestCards.set(card.story, { date, kind: String(card.kind ?? ""), headline: card.headline, why: typeof card.why === "string" ? card.why : "", ...analysis ? { analysis } : {} });
+                latestCards.set(card.story, { date, kind: String(card.kind ?? ""), headline: card.headline, why: typeof card.why === "string" ? card.why : "", ...analysis ? { analysis } : {}, ...time ? { time } : {} });
             }
         }
     }

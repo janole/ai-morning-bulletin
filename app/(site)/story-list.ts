@@ -7,6 +7,8 @@ import { STORY_TITLES_FILE, storyThreads, type Thread } from "../../scripts/stor
 import { editionPassages, type Passage } from "../../scripts/story-passages.mjs";
 import { wireLedgers } from "../../scripts/wire.mjs";
 import { splitBulletinDate } from "./bulletin-list";
+import { type StoryCard, storyCards } from "./deck-data";
+import { mergeWire } from "./deck-wire";
 import { listWire, type WireUpdate } from "./wire-source";
 
 export type { Passage, Thread };
@@ -25,7 +27,8 @@ export const STATUS_LABELS: Record<string, string> = { new: "New", escalating: "
  * and so is the backfill of titles for stories that moved before `coverage[].title` existed.
  *
  * The day's wire (`wire/`) is folded in after its edition: each item is one more beat on its
- * story, carrying the time it went out.
+ * story, carrying the time it went out. A card the wire added or rewrote becomes its story's
+ * latest card, as the day's deck shows it, so the page a card opens says what the card said.
  */
 export function listStories(): Promise<Thread[]>
 {
@@ -40,6 +43,7 @@ let stories: Promise<Thread[]> | undefined;
 async function readStories(): Promise<Thread[]>
 {
     const ledgers = [];
+    const decks = new Map<string, StoryCard[]>();
 
     for (const item of await getPageMap())
     {
@@ -53,12 +57,21 @@ async function readStories(): Promise<Thread[]>
         if (date)
         {
             ledgers.push({ date, coverage: item.frontMatter.coverage, cards: item.frontMatter.cards });
+            decks.set(date, storyCards(item.frontMatter));
         }
     }
 
     for (const [date, updates] of listWire())
     {
         ledgers.push(...wireLedgers(date, updates));
+
+        for (const card of mergeWire(decks.get(date) ?? [], updates))
+        {
+            if (card.changedAt)
+            {
+                ledgers.push({ date, time: card.changedAt, coverage: [], cards: [card] });
+            }
+        }
     }
 
     const backfill = JSON.parse(fs.readFileSync(path.join(process.cwd(), STORY_TITLES_FILE), "utf8")) as Record<string, string>;

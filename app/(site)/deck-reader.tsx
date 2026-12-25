@@ -3,7 +3,7 @@
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./deck.module.css";
-import { END_POSITION, positionIndex, positionKey } from "./deck-position";
+import { positionIndex, positionKey, storedPosition } from "./deck-position";
 import { parseSeen, seenKey, staleSeenKeys } from "./deck-seen";
 
 /** How long a card has to sit in the phone row, fully in view, before it counts as read. */
@@ -14,6 +14,8 @@ export type DeckReaderProps = {
     date: string;
     /** Every counted card's `data-story`, in deck order: the story ids, then `finds`. */
     ids: string[];
+    /** What each of those cards is marked seen under, its `data-mark`, in the same order. */
+    marks: string[];
     /** What the deck holds, "5 stories and 3 finds": the meter line's lead, shown without JavaScript too. */
     tally: string;
     /** The server-rendered `<ol>` of cards. */
@@ -32,28 +34,29 @@ export type DeckReaderProps = {
  * A card is seen when it is opened (any link in it), and on a phone also once it has
  * settled fully in view for {@link SETTLE_MS}: swiping past a card is not reading it, but
  * stopping on it is. On the grid every card is in view at once, so only opening counts.
- * Marks are per edition, kept in localStorage; see `deck-seen.ts`. The row's front card is
+ * Marks are per edition, kept in localStorage, and a card the wire rewrites loses its mark;
+ * see `deck-seen.ts`. The row's front card is
  * kept per edition in sessionStorage and restored on mount, so Back from a story page
  * returns to the card the reader left; see `deck-position.ts`.
  */
-export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
+export function DeckReader({ children, date, ids, marks, tally }: DeckReaderProps)
 {
     const box = useRef<HTMLDivElement>(null);
     const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false);
     const stored = useSyncExternalStore(subscribeMarks, () => readMarks(seenKey(date)), () => null);
-    const seen = useMemo(() => parseSeen(stored, ids), [stored, ids]);
+    const seen = useMemo(() => parseSeen(stored, marks), [stored, marks]);
     const [current, setCurrent] = useState(0);
     const [scrollable, setScrollable] = useState(false);
 
     const mark = useCallback((id: string) =>
     {
-        const marks = parseSeen(readMarks(seenKey(date)), ids);
+        const known = parseSeen(readMarks(seenKey(date)), marks);
 
-        if (!marks.has(id))
+        if (!known.has(id))
         {
-            writeMarks(seenKey(date), JSON.stringify([...marks.add(id)]));
+            writeMarks(seenKey(date), JSON.stringify([...known.add(id)]));
         }
-    }, [date, ids]);
+    }, [date, marks]);
 
     // Sweep the marks of editions nobody will reopen.
     useEffect(() =>
@@ -79,7 +82,7 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
     {
         for (const card of cardsIn(box.current))
         {
-            card.toggleAttribute("data-seen", seen.has(card.dataset.story ?? ""));
+            card.toggleAttribute("data-seen", seen.has(card.dataset.mark ?? ""));
         }
     }, [seen]);
 
@@ -98,9 +101,9 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
             const target = event.target as Element | null;
             const card = target?.closest<HTMLElement>("[data-story]");
 
-            if (card?.dataset.story && target?.closest("a"))
+            if (card?.dataset.mark && target?.closest("a"))
             {
-                mark(card.dataset.story);
+                mark(card.dataset.mark);
             }
         };
 
@@ -146,7 +149,7 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
                 const item = row.children[index] as HTMLElement | undefined;
 
                 setCurrent(index);
-                writePosition(positionKey(date), item?.dataset.story ?? END_POSITION);
+                writePosition(positionKey(date), storedPosition(index, item?.dataset.story));
             }
         };
 
@@ -154,12 +157,12 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
         {
             for (const entry of entries)
             {
-                const story = (entry.target as HTMLElement).dataset.story;
+                const id = (entry.target as HTMLElement).dataset.mark;
                 const isRow = row.scrollWidth > row.clientWidth + 1;
 
-                if (entry.intersectionRatio >= 0.9 && isRow && story && !timers.has(entry.target))
+                if (entry.intersectionRatio >= 0.9 && isRow && id && !timers.has(entry.target))
                 {
-                    timers.set(entry.target, window.setTimeout(() => mark(story), SETTLE_MS));
+                    timers.set(entry.target, window.setTimeout(() => mark(id), SETTLE_MS));
                 }
                 else if (entry.intersectionRatio < 0.9 && timers.has(entry.target))
                 {
@@ -206,7 +209,7 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
         }
     };
 
-    const count = ids.filter((id) => seen.has(id)).length;
+    const count = marks.filter((id) => seen.has(id)).length;
     const total = ids.length;
 
     return (
@@ -225,7 +228,7 @@ export function DeckReader({ children, date, ids, tally }: DeckReaderProps)
             {mounted && scrollable && (
                 <div className={styles.rowNav}>
                     <span aria-hidden="true" className={styles.dots}>
-                        {ids.map((id, index) => (
+                        {marks.map((id, index) => (
                             <span
                                 className={`${styles.dot} ${seen.has(id) ? styles.dotSeen : ""} ${index === current ? styles.dotOn : ""}`}
                                 key={id}
@@ -281,11 +284,15 @@ function readPosition(key: string): string | null
     }
 }
 
-function writePosition(key: string, id: string)
+function writePosition(key: string, id: string | null)
 {
     try
     {
-        if (sessionStorage.getItem(key) !== id)
+        if (id === null)
+        {
+            sessionStorage.removeItem(key);
+        }
+        else if (sessionStorage.getItem(key) !== id)
         {
             sessionStorage.setItem(key, id);
         }

@@ -226,10 +226,9 @@ The front page is meant to change during the day: a wire item will be able to ad
 rewrite one, or take the lead, while the edition file stays as the morning wrote it. The
 format and its checks came first. **No wire run may write a card yet.** `WIRE_CARDS` in
 `scripts/wire.mjs` is `false`, so `doctor:wire` refuses a card field as an unknown key, and
-`tasks/update-ai-wire.md` does not mention cards. The site reads the fields and shows none
-of them. The switch and the task's instructions change together, once the front page shows
-wire cards, the next morning's ledger marks them, and a proofread checks each one against
-its source.
+`tasks/update-ai-wire.md` does not mention cards. The site is ready for them (below). The
+switch and the task's instructions change together, once the next morning's ledger marks
+wire cards and a proofread checks each one against its source.
 
 - **A full card has `kind`, `headline`, `why` and `analysis`,** all four, within the limits a
   morning card has. It is for a story with no card that day: a `new` one, or a known,
@@ -248,6 +247,21 @@ its source.
   both, because it reads no publication dates. What keeps such a story out today is the task,
   which takes only news from after the morning edition. When cards are turned on, the task
   will take news published since the previous day's edition, if today's does not have it.
+
+**What the site does with them.** `mergeWire` in `app/(site)/deck-wire.ts` computes the deck
+of `/` and of the day's page from the edition's cards and the day's updates, in order:
+
+- An added card stands behind the lead, newest update first, and says "Added 13:02". A
+  rewritten card stays where it is, links the wire item's source and says "Updated 13:02".
+- A new lead goes to the front. The card it replaced takes second place with a small mark
+  that says "Led until 13:02" on hover, tap or focus.
+- The deck holds ten cards. Past that, the last card still as the morning wrote it leaves
+  the deck and stays in the edition. A card the wire rewrote or that led is not the one to go.
+- A new or rewritten text clears the reader's seen mark on that card. A plain line does not.
+- The story page prints the wire card's `headline`, `why` and `analysis` as it does a
+  morning card's.
+- A malformed item that slips past `doctor:wire` shows as its plain line. The comment on
+  `mergeWire` lists the cases.
 
 ## Derive what can be derived
 

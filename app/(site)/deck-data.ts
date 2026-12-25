@@ -10,6 +10,8 @@ export type StoryCard = {
     /** From the coverage entry, never from the card: the contract keeps them in one place. */
     url?: string;
     status: "new" | "escalating";
+    /** What the edition or the wire makes of the story; its story page prints it, the deck does not. */
+    analysis?: string;
 };
 
 /** What a card's kind prints as, on a card and on the story page it opens. */
@@ -30,7 +32,7 @@ export const CARD_KIND_LABELS: Record<StoryCard["kind"], string> = {
 export const CARD_STATUS_LABELS: Record<StoryCard["status"], string> = { new: "New", escalating: "Developing" };
 
 type CoverageEntry = { id?: unknown; url?: unknown; status?: unknown };
-type CardEntry = { story?: unknown; kind?: unknown; headline?: unknown; why?: unknown };
+type CardEntry = { story?: unknown; kind?: unknown; headline?: unknown; why?: unknown; analysis?: unknown };
 
 const KINDS = new Set<string>(CARD_KINDS);
 
@@ -60,7 +62,7 @@ export function storyCards(frontMatter: Record<string, unknown>): StoryCard[]
 
     for (const card of asList<CardEntry>(frontMatter.cards))
     {
-        const { story, kind, headline, why } = card;
+        const { analysis, story, kind, headline, why } = card;
 
         if (typeof story !== "string" || seen.has(story) || typeof kind !== "string" || !KINDS.has(kind) || !nonEmpty(headline) || !nonEmpty(why))
         {
@@ -82,6 +84,7 @@ export function storyCards(frontMatter: Record<string, unknown>): StoryCard[]
             why: why.trim(),
             url: typeof entry.url === "string" ? entry.url : undefined,
             status: entry.status,
+            ...nonEmpty(analysis) ? { analysis: analysis.trim() } : {},
         });
     }
 
