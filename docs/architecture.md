@@ -83,6 +83,10 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   copied forward by hand each morning, and at 333 entries the run began to truncate it. Do not
   bring the copy back. Each story's `title` rides in the index too; the threads that ran before
   titles existed take theirs from `data/story-titles.json`. See `docs/bulletin-task.md`.
+- `scripts/evidence.mjs` — `pnpm run evidence -- --only=<date> "phrase"`: every tool result of the
+  run that wrote an edition that mentions the phrase, which the proofread checks claims against.
+  With `--failed-searches` it lists that run's web searches that never succeeded, the leads the
+  next wire run starts from. Reads `.sessions/`, writes nothing.
 - `scripts/feeds.mjs` — `pnpm run feeds -- --since=<hours>`: the morning run's lead list beyond
   Hacker News. It reads the sources in `data/feeds.yaml` (lab blogs, Hugging Face, GitHub
   releases, policy offices, Techmeme) and prints at most 80 deduplicated items, title and link

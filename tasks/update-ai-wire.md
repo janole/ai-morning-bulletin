@@ -64,7 +64,19 @@ day's news. You may catch up on one if all of these are true:
 - **Yesterday's wire does not have it.** `fs_read` `wire/<yesterday>.yaml` if there is one. Readers
   had that fact yesterday, so again only a newer one counts, under the same `id`.
 
-It is `new` when the index lacks the story and `escalating` when an older edition has it, and it
+**Start with the leads the morning could not source.** Step 2 lists the web searches that failed
+while today's edition was written. Most mornings there are none. When there are, each one that
+names a story is a lead: something the morning had heard of and found no source for.
+
+- **A lead is a tip, never a source.** Its text is what the morning's writer typed, and it may be
+  wrong. Search for the story, and write only what a source you found says, with that source's `url`.
+- **A bare mention does not count as having it.** On such a morning the edition may name a story
+  in its text without a link. If the story is one of these leads and is in neither `cards` nor
+  `coverage`, you may still cover it.
+- **Everything else holds:** the time window, the bar, three items at most. A lead you cannot
+  source, or that would not have made a card, is dropped. "No update" is still a good result.
+
+A missed story is `new` when the index lacks it and `escalating` when an older edition has it, and it
 meets the same bar as today's news. If the fact is from yesterday, the `line` says so
 ("on Wednesday"), because it is printed under the heading "Since this morning".
 
@@ -142,11 +154,18 @@ moves this morning's lead to second place.
    `url`. Classify every candidate against it by `id`, as the morning does: in the index
    with a new fact is `escalating`, not in it is `new`. `--search=<word>` finds a story by
    name before you mint an id for something that already has one.
+   In the same batch, run `pnpm run evidence -- --only=<today> --failed-searches`. It lists the
+   leads this morning's run could not source (**A story the morning missed**), or says there are
+   none. Make it a call of its own, never chained with `&&`: `doctor:wire` accepts no link from the
+   output of a command that contains it.
 3. **Search, briefly.** This run is meant to be cheap. Use at most about ten searches in
    total, run in parallel where you can.
    - `web_search` for AI news from the last few hours, plus one query for each of today's
      carded stories (by its `title`), to see whether any of them moved. If today's edition has
      fewer than five cards, use one or two of the ten on what it missed since yesterday morning.
+   - If step 2 listed failed searches, search for those leads first, the most consequential first,
+     with up to six of the ten. Skip a listed search that names no story ("China AI model launch"),
+     and a story that `cards`, `coverage` or today's wire file already has.
    - `hackernews_top` once, to see what broke since the morning. Cite what a story links
      to, not the thread.
    - `pnpm run feeds -- --since=<hours>` in the same batch, where `<hours>` is the current
@@ -220,7 +239,7 @@ ids and which are cards, and doctor's warning count.
 
 You run under the `bulletin` profile and its allowlist in `botbandit.config.yaml`. You use
 `web_search` and the Hacker News tools, `fs_read`, `fs_write`/`fs_patch` on `wire/` only,
-`date`, `pnpm run feeds`, `pnpm run ledger` and `pnpm run doctor:wire`. Write every path relative to the
+`date`, `pnpm run feeds`, `pnpm run ledger`, `pnpm run evidence` and `pnpm run doctor:wire`. Write every path relative to the
 repository root, as `wire/<today>.yaml`. An absolute path is refused. The session already
 starts in the repository root: never `cd`. When every command in a line fails with `ENOENT`,
 the directory is wrong, not the tool.

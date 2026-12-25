@@ -21,7 +21,7 @@ pnpm run ledger -- --before=<date>  # the story index the bulletin run classifie
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run doctor:wire  # check the newest intraday wire file in wire/ (--only=<date> / --all)
 pnpm run wire:verdicts  # what the card check's report would do to today's last wire update (changes nothing)
-pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
+pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase (--failed-searches: the searches that failed, which the wire starts from)
 pnpm run feeds  # the morning run's lead list beyond Hacker News, from data/feeds.yaml (--since=<hours>, default 24; network, writes nothing)
 pnpm run edition-stats -- --since=<date>  # per edition: stories by status, cards, finds, words, links, and the run's searches, tokens and minutes (read-only)
 pnpm run snapshot:models  # refresh data/snapshots/ from OpenRouter + models.dev
