@@ -121,6 +121,9 @@ class Skip extends Error
 
 const log = (message) => console.error(`wire: ${message}`);
 
+/** The commit the checkout is on. */
+const headCommit = () => git("rev-parse", "HEAD").stdout.trim();
+
 /** The committed wire file's text and parsed value, or nothing when HEAD has none. */
 function committedWire(file)
 {
@@ -195,7 +198,19 @@ function main(argv)
             return 0;
         }
 
+        const started = headCommit();
+
         pull();
+
+        /* Node loaded this file and its imports before the pull. Going on would pair the old
+           checks with the new tasks, which every agent run reads fresh: on 2026-12-25 the
+           writer was already told to make cards and this script did not yet check them. */
+        if (headCommit() !== started)
+        {
+            log("the pull brought new commits; starting again on them");
+
+            return run("node", [fileURLToPath(import.meta.url), ...argv]);
+        }
 
         const committed = committedWire(file);
         const before = status();

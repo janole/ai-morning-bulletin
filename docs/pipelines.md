@@ -58,6 +58,12 @@ restored, so a failed update never blocks the next morning. `wire/` is one of th
 pipeline's guarded directories, so a wire run that died mid-write does stop it: that file is
 for a human. The schedule that calls it lives in the vault, like the morning's.
 
+**After its first pull the wire pipeline starts itself again if the pull brought commits,** so the
+script that checks an update is never older than the task that wrote it. On 2026-12-25 it was: the
+running script had been loaded before the pull, the writer read the new task after it, and the first
+wire card was published without its check. The morning pipeline needs no restart, because it runs
+each step as a process of its own, so the checks after the writer load the pulled code.
+
 **An update with a card runs a second agent before the build.** After the draft passes
 `doctor:wire`, the pipeline runs `tasks/check-wire-cards.md`, which opens each card's source and
 writes a verdict to `reviews/wire/<date>-<HHMM>.yaml`. `scripts/wire-check.mjs` applies the verdicts,
