@@ -55,8 +55,8 @@ address starts with `http://`, open it with `https://`. When the text looks cut 
 article, check the card against it: that is `source: read`.
 
 A page counts as read only if one scrape or snapshot returned at least 1,500 characters, because a
-robot check or a paywall page can have more than a thousand. **If the cited page is genuine but shorter than that,
-treat it as blocked:** go on with steps 2 and 3 and write `source: blocked`. List the short page
+robot check or a paywall page can have more than a thousand. **If the cited page is genuine but
+shorter than that, treat it as blocked:** go on with steps 2 and 3 and write `source: blocked`. List the short page
 under `pages` too, and say in `shows` that it is short and what it says. If it shows that the card is
 wrong, that still counts: use `line` or `drop`.
 
@@ -88,6 +88,9 @@ Go through `line`, `title`, `headline`, `why` and `analysis`, claim by claim:
   yesterday, Berlin time.
 - **Every hedge.** If the source says "proposed", "reportedly", "plans to" or "according to", the
   card says it too, in every field that states the fact.
+- **Every attribution.** When the card says who found, said or decided something, the page must name
+  the same person or body. "Critics argue" does not confirm "the court found". If they differ, correct
+  the attribution when a small edit does it, or cut the claim.
 - **Every superlative.** "First", "largest" and "only" are claims, and the page must make them.
 - **What someone wants.** The `analysis` may argue what a fact means or leads to. It may not
   say what someone intended unless a source says so. Its argument is not yours to judge; the
