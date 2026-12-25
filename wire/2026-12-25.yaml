@@ -10,3 +10,9 @@ updates:
         headline: "Suspected AI hack may have exposed 860,000 travelers' data, Seoul says"
         why: "Extends the week's offensive-AI-cyber arc to a government border system."
         analysis: "The AI attribution, made by South Korea's customs service, not a security vendor, places the breach in the offensive-AI-cyber arc that SOCRadar's ARTEX exposure, the Pentagon's Cyber Effects as a Service doctrine and Cloudflare's incident-response spike defined. Unlike ARTEX, which probed government networks from exposed attacker servers, this is a suspected data exposure at a national border system. The 860,000 figure is an estimate, and the scale is still under investigation. The records may include names, birth dates and the first three characters of passport numbers. The agency has not said why it believes AI was used. Whether investigators confirm that, and whether other border platforms share the vulnerability, is what would turn a single breach into a pattern."
+  - time: "18:03"
+    items:
+      - story: nvidia-spacexsi-frontier-forum
+        status: escalating
+        line: The Frontier Model Forum is coordinating AI firms' compliance with Trump's voluntary safety accord and retaining outside counsel to formalize the work.
+        url: https://www.theinformation.com/articles/anthropic-rivals-building-quasi-safety-regulator-white-house
