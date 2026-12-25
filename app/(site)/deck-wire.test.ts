@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { wireUpdates } from "../../scripts/wire.mjs";
-import type { StoryCard } from "./deck-data";
+import { markCards, wireUpdates } from "../../scripts/wire.mjs";
+import { CARD_KINDS, type StoryCard } from "./deck-data";
 import { parseSeen, seenId } from "./deck-seen";
 import { DECK_LIMIT, mergeWire } from "./deck-wire";
 
@@ -153,5 +153,42 @@ describe("a card's seen mark", () =>
     {
         expect(parseSeen(all, marks(merge(morning(3), ["13:02", [plain("m2")]]))).size).toBe(3);
         expect([...parseSeen(all, marks(merge(morning(3), ["13:02", [full("a", { lead: true })]])))]).toEqual(["m1", "m2", "m3"]);
+    });
+});
+
+describe("markCards, which tells the next morning what was a card", () =>
+{
+    /** The items the ledger marks, and those whose text the deck shows after each update. */
+    const both = (cards: StoryCard[], ...updates: [string, object[]][]) =>
+    {
+        const parsed = wireUpdates({ updates: updates.map(([time, items]) => ({ time, items })) });
+        const marked = markCards(parsed, ids(cards), CARD_KINDS).flatMap(({ items, time }) => items.filter((item) => item.card).map((item) => `${time} ${item.story} ${item.card}`));
+        const shown = parsed.flatMap(({ time }, index) =>
+        {
+            const before = ids(mergeWire(cards, parsed.slice(0, index)));
+
+            return mergeWire(cards, parsed.slice(0, index + 1))
+                .filter((card) => card.changedAt === time)
+                .map((card) => `${time} ${card.story} ${before.includes(card.story) ? "rewritten" : "added"}`);
+        });
+
+        return { marked: marked.sort(), shown: shown.sort() };
+    };
+
+    it("marks what mergeWire shows: added cards, and rewrites of the morning's or the wire's", () =>
+    {
+        const { marked, shown } = both(morning(3), ["13:02", [full("a"), rewrite("m2"), plain("m3")]], ["18:03", [rewrite("a"), full("b", { status: "escalating" }), full("m1", { status: "escalating" })]]);
+
+        expect(marked).toEqual(["13:02 a added", "13:02 m2 rewritten", "18:03 a rewritten", "18:03 b added", "18:03 m1 rewritten"]);
+        expect(marked).toEqual(shown);
+    });
+
+    it("leaves unmarked what the deck does not show", () =>
+    {
+        const malformed: [string, object[]] = ["13:02", [full("a", { kind: "gossip" }), full("b", { analysis: "" }), rewrite("elsewhere")]];
+
+        expect(both(morning(3), malformed)).toEqual({ marked: [], shown: [] });
+        expect(both([], ["13:02", [full("a")]])).toEqual({ marked: [], shown: [] });
+        expect(both(morning(3), ["13:02", [full("a"), full("a")]])).toEqual({ marked: ["13:02 a added"], shown: ["13:02 a added"] });
     });
 });

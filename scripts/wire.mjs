@@ -29,7 +29,9 @@
  * more beat, and the next morning's `pnpm run ledger` prints it so the edition reuses its id.
  * It is deliberately not part of the story index that `doctor` and the ledger's continuity
  * rules read: the morning edition stays the ledger of record, so a story the wire broke at
- * 18:00 can still be the next morning's NEW card. `docs/bulletin-task.md` has the reasoning.
+ * 18:00 can still be the next morning's NEW card. One the wire already made a card is marked
+ * in that printout, and gets another only for a new fact. `docs/bulletin-task.md` has the
+ * reasoning.
  *
  * Pure apart from YAML parsing, so the site can read the files with the same definition the
  * checks use.
@@ -67,6 +69,9 @@ export const WIRE_CARDS = false;
  * updates" (Plan 011, 2026-12-12); three items keeps an update a glance, not an edition.
  */
 export const WIRE_BUDGET = { updates: 2, items: 3, words: 30, wordsCap: 40 };
+
+/** What the ledger says about a marked item. `tasks/update-ai-morning-bulletin.md` has the rule in full. */
+const WIRE_CARD_NOTE = "Exception: an item with a `card` line was already a card on the front page that day. The next edition gives its story a card only for a new fact, one that neither that item nor an earlier one on the story states. With a new fact, classify it as above. Without one: no card, one line in 🔁 Still developing, and a `coverage` entry with that item's `line` and `url`, `new` if the index above lacks the story and `carryover` if it has it.";
 
 /** The repository-relative path of one day's wire file. */
 export function wirePath(date)
@@ -155,12 +160,66 @@ export function wireLedgers(date, updates)
 }
 
 /**
+ * The updates with each item that put a card on the front page marked `card`: `added` for a
+ * story that had none, `rewritten` for one that did. A plain line gets no mark, and nor does an
+ * item whose card the site does not show.
+ *
+ * The same decisions as `mergeWire` in `app/(site)/deck-wire.ts`, which draws the deck; a test
+ * beside it holds the two together.
+ *
+ * @param {WireUpdate[]} updates as `wireUpdates` returns them
+ * @param {string[]} deck the stories the day's edition has cards for; without any there is no deck
+ * @param {readonly string[]} kinds the kinds a card may have
+ * @returns {(Omit<WireUpdate, "items"> & { items: (WireItem & { card?: "added" | "rewritten" })[] })[]}
+ */
+export function markCards(updates, deck, kinds)
+{
+    const carded = new Set(deck);
+
+    if (carded.size === 0)
+    {
+        return updates;
+    }
+
+    return updates.map((update) =>
+    {
+        const added = new Set();
+        const items = update.items.map((item) =>
+        {
+            if (!item.headline || !item.why)
+            {
+                return item;
+            }
+
+            if (carded.has(item.story))
+            {
+                return { ...item, card: "rewritten" };
+            }
+
+            if (!item.analysis || !kinds.includes(item.kind) || added.has(item.story))
+            {
+                return item;
+            }
+
+            added.add(item.story);
+
+            return { ...item, card: "added" };
+        });
+
+        for (const story of added) carded.add(story);
+
+        return { ...update, items };
+    });
+}
+
+/**
  * The wire the next edition has to know about, as `pnpm run ledger` prints it.
  *
  * Only the latest edition's day: anything older was already in front of the edition that
- * followed it, which recorded what it made of it in its own ledger.
+ * followed it, which recorded what it made of it in its own ledger. A day with no marked item
+ * prints nothing about cards.
  *
- * @param {{ date: string, updates: WireUpdate[] }[]} days
+ * @param {{ date: string, updates: ReturnType<typeof markCards> }[]} days
  * @param {string | undefined} newest the latest edition the index was built from
  */
 export function formatWire(days, newest)
@@ -173,7 +232,8 @@ export function formatWire(days, newest)
     }
 
     const rows = day.updates.flatMap((update) => update.items.map((item) =>
-        `- \`${item.story}\` — wire ${item.status} at ${update.time} on ${day.date}\n  title: ${item.title ?? "(as in the index)"}\n  ${item.line}\n  ${item.url}`));
+        `- \`${item.story}\` — wire ${item.status} at ${update.time} on ${day.date}\n  title: ${item.title ?? "(as in the index)"}\n  ${item.line}\n  ${item.url}${item.card ? `\n  card ${item.card}: ${item.headline} | ${item.why}` : ""}`));
+    const carded = day.updates.some((update) => update.items.some((item) => item.card));
 
     return [
         "",
@@ -181,6 +241,7 @@ export function formatWire(days, newest)
         "",
         "Reported during that day, after its edition, and in no ledger yet. If you cover one, reuse its `id`, and the `title` of a new one. Its fact counts as not yet in the ledger: a story that is here but not in the index above is NEW if you cover it, and one that is in the index is ESCALATING.",
         "",
+        ...carded ? [WIRE_CARD_NOTE, ""] : [],
         ...rows,
         "",
     ].join("\n");

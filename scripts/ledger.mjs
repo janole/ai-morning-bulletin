@@ -18,18 +18,18 @@
  * recognise it; `--search` or `--id` prints one in full before its id is reused.
  *
  * After both comes the latest edition's day of wire (`scripts/wire.mjs`), when it has any:
- * stories reported after that edition went out, which no ledger holds yet. Last, the find
- * categories and the tags already in use, which a new find is filed under
- * (`scripts/find-facets.mjs`).
+ * stories reported after that edition went out, which no ledger holds yet, with a mark on
+ * each item that was a card on the front page. Last, the find categories and the tags already
+ * in use, which a new find is filed under (`scripts/find-facets.mjs`).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { parseArgv, pendingCarryovers, readEdition } from "./doctor.mjs";
+import { CARD_KINDS, parseArgv, pendingCarryovers, readEdition } from "./doctor.mjs";
 import { FIND_CATEGORIES, FIND_FACETS_FILE, findFacets, tagCounts } from "./find-facets.mjs";
 import { LEDGER_INDEX_SINCE, STORY_TITLES_FILE, storyIndex } from "./story-index.mjs";
-import { formatWire, parseWire, wirePath, wireUpdates } from "./wire.mjs";
+import { formatWire, markCards, parseWire, wirePath, wireUpdates } from "./wire.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "bulletins");
@@ -149,7 +149,7 @@ function main(argv)
         .map((entry) => [FILENAME.exec(entry)?.[1], path.join(SOURCE, entry)])
         .filter(([date]) => date !== undefined && date < before)
         .map(([date, file]) => ({ date, meta: readEdition(fs.readFileSync(file, "utf8")).meta }))
-        .map(({ date, meta }) => ({ date, coverage: meta?.coverage, finds: Array.isArray(meta?.finds) ? meta.finds : [] }));
+        .map(({ date, meta }) => ({ date, cards: Array.isArray(meta?.cards) ? meta.cards : [], coverage: meta?.coverage, finds: Array.isArray(meta?.finds) ? meta.finds : [] }));
     const findBackfill = JSON.parse(fs.readFileSync(path.join(ROOT, FIND_FACETS_FILE), "utf8"));
     const tags = tagCounts(editions.flatMap((edition) => edition.finds.map((find) => findFacets(find, findBackfill))));
     const index = storyIndex(editions.filter((edition) => Array.isArray(edition.coverage)), JSON.parse(fs.readFileSync(path.join(ROOT, STORY_TITLES_FILE), "utf8")));
@@ -164,13 +164,18 @@ function main(argv)
     }
 
     const ledgers = editions.filter((edition) => Array.isArray(edition.coverage));
-    const newest = ledgers.at(-1)?.date;
+    const latest = ledgers.at(-1);
+    const newest = latest?.date;
+    const deck = (latest?.cards ?? []).map((card) => card?.story).filter(Boolean);
 
-    console.log(formatIndex(index, before, newest, ledgers.length) + formatWire(readWire(newest), newest) + formatFindFacets(tags));
+    console.log(formatIndex(index, before, newest, ledgers.length) + formatWire(readWire(newest, deck), newest) + formatFindFacets(tags));
 }
 
-/** The latest edition's day of wire, if it has any: what happened after that edition went out. */
-function readWire(newest)
+/**
+ * The latest edition's day of wire, if it has any: what happened after that edition went out.
+ * `deck` is the stories that edition has cards for.
+ */
+function readWire(newest, deck)
 {
     const file = newest === undefined ? undefined : path.join(ROOT, wirePath(newest));
 
@@ -179,7 +184,7 @@ function readWire(newest)
         return [];
     }
 
-    return [{ date: newest, updates: wireUpdates(parseWire(fs.readFileSync(file, "utf8")).value) }];
+    return [{ date: newest, updates: markCards(wireUpdates(parseWire(fs.readFileSync(file, "utf8")).value), deck, CARD_KINDS) }];
 }
 
 // Guarded so the tests can import the formatting without reading the archive.
