@@ -1,0 +1,12 @@
+updates:
+  - time: "13:04"
+    items:
+      - story: korea-customs-ai-hack
+        status: new
+        title: South Korea customs AI-powered hack
+        line: South Korea's customs agency said a suspected AI-powered hack exposed the personal data of about 860,000 travelers through its online declaration system.
+        url: https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/
+        kind: security
+        headline: "South Korea customs says suspected AI hack exposed 860,000 travelers' data"
+        why: "Extends the week's offensive-AI-cyber arc to a government border system breached at scale."
+        analysis: "The AI attribution, made by South Korea's customs service itself rather than a security vendor, places the breach in the offensive-AI-cyber arc that SOCRadar's ARTEX exposure, the Pentagon's Cyber Effects as a Service doctrine and Cloudflare's incident-response spike already defined. Unlike ARTEX, which probed government networks from exposed attacker servers, the customs case is a data-exposure incident with a measured victim count — the trend's first concrete impact on a national border system. The exposed records include names, birth dates and partial passport numbers, enough for identity theft at scale. Whether investigators confirm AI's role, and whether other border platforms share the vulnerability, is what would turn a single breach into a pattern."
