@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-24",
-  "fetched": "2026-12-24T11:25:29.752Z",
+  "date": "2026-12-25",
+  "fetched": "2026-12-25T11:28:46.802Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -167,7 +167,8 @@
           "modalities": {
             "input": [
               "text",
-              "image"
+              "image",
+              "video"
             ],
             "output": [
               "text"
@@ -285,7 +286,8 @@
           "modalities": {
             "input": [
               "text",
-              "image"
+              "image",
+              "video"
             ],
             "output": [
               "text"
@@ -3303,7 +3305,7 @@
           },
           "limit": {
             "context": 1048576,
-            "output": 32768
+            "output": 65536
           },
           "cost": {
             "input": 4,
@@ -11824,8 +11826,7 @@
           "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
@@ -12265,6 +12266,37 @@
           }
         },
         {
+          "id": "subq-savant-1.4",
+          "name": "SubQ Savant 1.4",
+          "family": "subq-savant",
+          "canonical_model_id": "subquadratic/subq-savant-1.4",
+          "status": "beta",
+          "release_date": "2026-12-25",
+          "last_updated": "2026-12-25",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 4194304,
+            "output": 4194304
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01
+          }
+        },
+        {
           "id": "subq-savant-1.4-free",
           "name": "SubQ Savant 1.4 Free",
           "family": "subq-savant",
@@ -12293,6 +12325,37 @@
             "input": 0,
             "output": 0,
             "cache_read": 0
+          }
+        },
+        {
+          "id": "subq-savant-1.5",
+          "name": "SubQ Savant 1.5",
+          "family": "subq-savant",
+          "canonical_model_id": "subquadratic/subq-savant-1.5",
+          "status": "beta",
+          "release_date": "2026-12-25",
+          "last_updated": "2026-12-25",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 4194304,
+            "output": 4194304
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01
           }
         },
         {
@@ -13294,11 +13357,11 @@
         },
         {
           "id": "hy4-flash",
-          "name": "Hy4 flash",
+          "name": "Hy4.1 flash",
           "family": "hy-flash",
-          "canonical_model_id": "tencent/hy4-flash",
-          "release_date": "2026-11-16",
-          "last_updated": "2026-11-16",
+          "canonical_model_id": "tencent/hy4.1-flash",
+          "release_date": "2026-12-24",
+          "last_updated": "2026-12-24",
           "open_weights": true,
           "reasoning": true,
           "tool_call": true,
