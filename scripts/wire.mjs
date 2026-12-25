@@ -14,15 +14,16 @@
  *             line: One sentence of fact, at most 40 words.
  *             url: https://example.com/source
  *             # Card fields, refused until WIRE_CARDS is true:
- *             kind: launch                   # new only
+ *             kind: launch                   # a full card only
  *             headline: OpenAI ships GPT-6 Astra to every plan
  *             why: Why it matters, at most 20 words.
- *             analysis: 60 to 120 words.     # new only
+ *             analysis: 60 to 120 words.     # a full card only
  *             lead: true                     # at most one item per update
  *
- * The card fields come as a set. A `new` item with all four is a card of its own; an
- * `escalating` one with `headline` and `why` rewrites the card its story already has today.
- * Either may ask to lead the front page with `lead: true`. An item with none is a plain line.
+ * The card fields come as a set. All four make a full card, for a story with no card today:
+ * a `new` one, or an `escalating` one whose older story has none. `headline` and `why` alone,
+ * on an `escalating` item, rewrite the card its story already has today. Either may ask to
+ * lead the front page with `lead: true`. An item with no card fields is a plain line.
  *
  * An item is a ledger entry with a time: the site folds it into the story's thread as one
  * more beat, and the next morning's `pnpm run ledger` prints it so the edition reuses its id.
@@ -47,11 +48,11 @@ export const WIRE_STATUSES = ["new", "escalating"];
 /** The keys a wire item may carry. */
 export const WIRE_ITEM_KEYS = ["story", "status", "title", "line", "url"];
 
-/** The card fields each status takes, all or none. An update keeps the card's kind and analysis. */
-export const WIRE_CARD_FIELDS = { new: ["kind", "headline", "why", "analysis"], escalating: ["headline", "why"] };
+/** The card fields an item takes, all or none: a full card's, or an update's, which keeps the card's kind and analysis. */
+export const WIRE_CARD_FIELDS = { full: ["kind", "headline", "why", "analysis"], update: ["headline", "why"] };
 
 /** Every key a wire item may carry once cards are on. */
-export const WIRE_CARD_ITEM_KEYS = [...WIRE_ITEM_KEYS, ...WIRE_CARD_FIELDS.new, "lead"];
+export const WIRE_CARD_ITEM_KEYS = [...WIRE_ITEM_KEYS, ...WIRE_CARD_FIELDS.full, "lead"];
 
 /**
  * Whether `doctor:wire` lets a wire file carry card fields.
@@ -80,10 +81,10 @@ export function wirePath(date)
  * @property {string} [title] the story's short name; required when `status` is `new`
  * @property {string} line one sentence of fact
  * @property {string} url its source
- * @property {string} [kind] the card's kind, on a `new` card
- * @property {string} [headline] the card's headline, on a `new` card or a card update
+ * @property {string} [kind] the card's kind, on a full card
+ * @property {string} [headline] the card's headline, on a full card or a card update
  * @property {string} [why] the card's why-it-matters line, wherever `headline` is
- * @property {string} [analysis] the story page's analysis, on a `new` card
+ * @property {string} [analysis] the story page's analysis, on a full card
  * @property {true} [lead] whether the card asks to lead the front page
  */
 
@@ -185,10 +186,16 @@ export function formatWire(days, newest)
     ].join("\n");
 }
 
-/** An item's card fields, trimmed, or none when the set its status takes is incomplete. */
+/**
+ * An item's card fields, trimmed, or none when its set is incomplete.
+ *
+ * An `escalating` item with a `kind` or an `analysis` is read as a full card, so one that
+ * lacks the other is incomplete rather than an update.
+ */
 function cardFields(item)
 {
-    const keys = WIRE_CARD_FIELDS[item.status];
+    const full = item.status === "new" || "kind" in item || "analysis" in item;
+    const keys = full ? WIRE_CARD_FIELDS.full : WIRE_CARD_FIELDS.update;
 
     if (!keys.every((key) => nonEmpty(item[key])))
     {

@@ -143,7 +143,7 @@ export function checkWire(value, stories, edition, { cards = WIRE_CARDS, deck = 
 
             for (const item of items)
             {
-                if (item?.status === "new" && hasCard(item)) carded.add(item.story);
+                if (WIRE_STATUSES.includes(item?.status) && hasCard(item)) carded.add(item.story);
             }
         }
 
@@ -162,11 +162,12 @@ export function checkWire(value, stories, edition, { cards = WIRE_CARDS, deck = 
 /** Whether an item carries any card field, complete or not. */
 function hasCard(item)
 {
-    return WIRE_CARD_FIELDS.new.some((key) => key in item);
+    return WIRE_CARD_FIELDS.full.some((key) => key in item);
 }
 
 /**
- * An item's card fields: the whole set or none, within the morning's limits.
+ * An item's card fields: the whole set or none, within the morning's limits. A story with no
+ * card today takes a full card, whatever its status; one that has a card takes an update.
  *
  * `carded` holds the stories with a card before this update, and `lead` the one that leads.
  */
@@ -178,30 +179,26 @@ function checkCard(item, where, carded, lead)
     }
 
     const out = [];
-    const fields = WIRE_CARD_FIELDS[item.status];
+    const full = item.status === "new" || !carded.has(item.story);
+    const fields = full ? WIRE_CARD_FIELDS.full : WIRE_CARD_FIELDS.update;
 
     if (hasCard(item))
     {
-        for (const key of WIRE_CARD_FIELDS.new)
+        for (const key of WIRE_CARD_FIELDS.full)
         {
             if (!fields.includes(key))
             {
-                if (key in item) out.push(finding("error", "wire", `${where}: \`${key}\` is only for a new card; an update replaces a card's ${fields.join(" and ")}`));
+                if (key in item) out.push(finding("error", "wire", `${where}: \`${key}\` is only for a story with no card today; an update replaces a card's ${fields.join(" and ")}`));
             }
             else if (typeof item[key] !== "string" || item[key].trim() === "")
             {
-                out.push(finding("error", "wire", `${where}: the card is missing \`${key}\`; ${item.status === "new" ? "a new card" : "a card update"} takes ${fields.join(", ")}`));
+                out.push(finding("error", "wire", `${where}: the card is missing \`${key}\`; ${full ? "a story with no card today" : "a card update"} takes ${fields.join(", ")}`));
             }
         }
 
-        if (item.status === "new" && typeof item.kind === "string" && item.kind.trim() !== "" && !CARD_KINDS.includes(item.kind))
+        if (full && typeof item.kind === "string" && item.kind.trim() !== "" && !CARD_KINDS.includes(item.kind))
         {
             out.push(finding("error", "wire", `${where}: kind \`${item.kind}\` is not one of ${CARD_KINDS.join(", ")}`));
-        }
-
-        if (item.status === "escalating" && !carded.has(item.story))
-        {
-            out.push(finding("error", "wire", `${where} rewrites a card, but the story has none today; leave the card fields out`));
         }
 
         out.push(...checkCardText(item, where, "wire"));
@@ -223,7 +220,7 @@ function checkCard(item, where, carded, lead)
     if ("lead" in item)
     {
         if (item.lead !== true) out.push(finding("error", "wire", `${where}: \`lead\` is \`true\` or left out (got ${JSON.stringify(item.lead)})`));
-        else if (!hasCard(item)) out.push(finding("error", "wire", `${where} asks for the lead without a card; only a new card or a card update may lead`));
+        else if (!hasCard(item)) out.push(finding("error", "wire", `${where} asks for the lead without a card; only a full card or a card update may lead`));
         else if (item.story === lead) out.push(finding("error", "wire", `${where} asks for the lead, but the story already leads`));
     }
 
