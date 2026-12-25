@@ -16,9 +16,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { checkProvenance, engagementCounts, finding, measure, parseArgv, readEdition } from "./doctor.mjs";
+import { CARD_KINDS, checkCardText, checkProvenance, engagementCounts, finding, measure, parseArgv, readEdition } from "./doctor.mjs";
 import { STORY_TITLES_FILE, storyIndex } from "./story-index.mjs";
-import { parseWire, WIRE_BUDGET, WIRE_DIR, WIRE_FILENAME, WIRE_ITEM_KEYS, WIRE_STATUSES, wirePath, wireUpdates } from "./wire.mjs";
+import { parseWire, WIRE_BUDGET, WIRE_CARD_FIELDS, WIRE_CARD_ITEM_KEYS, WIRE_CARDS, WIRE_DIR, WIRE_FILENAME, WIRE_ITEM_KEYS, WIRE_STATUSES, wirePath, wireUpdates } from "./wire.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EDITIONS = path.join(ROOT, "bulletins");
@@ -40,11 +40,17 @@ export function lineWords(line)
  * name and no `new` one may. A story an earlier update of the same day introduced counts as
  * known from that update on, so the second update can move it.
  *
+ * A story the morning missed needs no rule of its own: it is `new` when the index lacks it and
+ * `escalating` when an older edition has it. Nothing here can tell when a source was
+ * published, so that a missed story is recent enough is the writer's to check.
+ *
  * @param {unknown} value the parsed file
  * @param {Map<string, { url: string }>} stories
  * @param {boolean} edition whether the day's edition exists
+ * @param {{ cards?: boolean, deck?: string[] }} [options] `cards`: whether card fields are
+ *   allowed. `deck`: the stories the day's edition has cards for, the lead first
  */
-export function checkWire(value, stories, edition)
+export function checkWire(value, stories, edition, { cards = WIRE_CARDS, deck = [] } = {})
 {
     const out = [];
 
@@ -78,6 +84,8 @@ export function checkWire(value, stories, edition)
     }
 
     const known = new Map(stories);
+    const carded = new Set(deck);
+    let lead = deck[0];
     let previous = "";
 
     for (const [u, update] of updates.entries())
@@ -115,7 +123,28 @@ export function checkWire(value, stories, edition)
 
         for (const [i, item] of items.entries())
         {
-            out.push(...checkItem(item, `${at}, item ${i + 1}${typeof item?.story === "string" ? ` (\`${item.story}\`)` : ""}`, known, here));
+            const where = `${at}, item ${i + 1}${typeof item?.story === "string" ? ` (\`${item.story}\`)` : ""}`;
+
+            out.push(...checkItem(item, where, known, here, cards ? WIRE_CARD_ITEM_KEYS : WIRE_ITEM_KEYS));
+
+            if (cards) out.push(...checkCard(item, where, carded, lead));
+        }
+
+        if (cards)
+        {
+            const leads = items.filter((item) => item?.lead === true);
+
+            if (leads.length > 1)
+            {
+                out.push(finding("error", "wire", `${at}: ${leads.length} items ask for the lead; at most one per update may`));
+            }
+
+            lead = leads[0]?.story ?? lead;
+
+            for (const item of items)
+            {
+                if (item?.status === "new" && hasCard(item)) carded.add(item.story);
+            }
         }
 
         for (const item of items)
@@ -130,8 +159,79 @@ export function checkWire(value, stories, edition)
     return out;
 }
 
-/** One item's rules. `here` holds the stories already seen in the same update. */
-function checkItem(item, where, known, here)
+/** Whether an item carries any card field, complete or not. */
+function hasCard(item)
+{
+    return WIRE_CARD_FIELDS.new.some((key) => key in item);
+}
+
+/**
+ * An item's card fields: the whole set or none, within the morning's limits.
+ *
+ * `carded` holds the stories with a card before this update, and `lead` the one that leads.
+ */
+function checkCard(item, where, carded, lead)
+{
+    if (typeof item !== "object" || item === null || !WIRE_STATUSES.includes(item.status))
+    {
+        return [];
+    }
+
+    const out = [];
+    const fields = WIRE_CARD_FIELDS[item.status];
+
+    if (hasCard(item))
+    {
+        for (const key of WIRE_CARD_FIELDS.new)
+        {
+            if (!fields.includes(key))
+            {
+                if (key in item) out.push(finding("error", "wire", `${where}: \`${key}\` is only for a new card; an update replaces a card's ${fields.join(" and ")}`));
+            }
+            else if (typeof item[key] !== "string" || item[key].trim() === "")
+            {
+                out.push(finding("error", "wire", `${where}: the card is missing \`${key}\`; ${item.status === "new" ? "a new card" : "a card update"} takes ${fields.join(", ")}`));
+            }
+        }
+
+        if (item.status === "new" && typeof item.kind === "string" && item.kind.trim() !== "" && !CARD_KINDS.includes(item.kind))
+        {
+            out.push(finding("error", "wire", `${where}: kind \`${item.kind}\` is not one of ${CARD_KINDS.join(", ")}`));
+        }
+
+        if (item.status === "escalating" && !carded.has(item.story))
+        {
+            out.push(finding("error", "wire", `${where} rewrites a card, but the story has none today; leave the card fields out`));
+        }
+
+        out.push(...checkCardText(item, where, "wire"));
+
+        for (const key of ["headline", "why", "analysis"])
+        {
+            if (typeof item[key] === "string" && LINK.test(item[key]))
+            {
+                out.push(finding("error", "wire", `${where}: \`${key}\` carries a link; the url has its own field`));
+            }
+
+            for (const count of engagementCounts(item[key]))
+            {
+                out.push(finding("error", "engagement", `${where}: ${key} prints an HN engagement count ("${count}")`));
+            }
+        }
+    }
+
+    if ("lead" in item)
+    {
+        if (item.lead !== true) out.push(finding("error", "wire", `${where}: \`lead\` is \`true\` or left out (got ${JSON.stringify(item.lead)})`));
+        else if (!hasCard(item)) out.push(finding("error", "wire", `${where} asks for the lead without a card; only a new card or a card update may lead`));
+        else if (item.story === lead) out.push(finding("error", "wire", `${where} asks for the lead, but the story already leads`));
+    }
+
+    return out;
+}
+
+/** One item's rules, card fields aside. `here` holds the stories already seen in the same update. */
+function checkItem(item, where, known, here, keys)
 {
     const out = [];
 
@@ -140,11 +240,11 @@ function checkItem(item, where, known, here)
         return [finding("error", "wire", `${where} is not a mapping`)];
     }
 
-    const unknown = Object.keys(item).filter((key) => !WIRE_ITEM_KEYS.includes(key));
+    const unknown = Object.keys(item).filter((key) => !keys.includes(key));
 
     if (unknown.length > 0)
     {
-        out.push(finding("error", "wire", `${where}: unknown key${unknown.length === 1 ? "" : "s"} ${unknown.join(", ")}; an item is ${WIRE_ITEM_KEYS.join(", ")}`));
+        out.push(finding("error", "wire", `${where}: unknown key${unknown.length === 1 ? "" : "s"} ${unknown.join(", ")}; an item is ${keys.join(", ")}`));
     }
 
     const { line, status, story, title, url } = item;
@@ -261,12 +361,19 @@ function checkDay(date)
     const editions = fs.readdirSync(EDITIONS)
         .map((entry) => [EDITION_FILENAME.exec(entry)?.[1], entry])
         .filter(([day]) => day !== undefined && day <= date)
-        .map(([day, entry]) => ({ date: day, coverage: readEdition(fs.readFileSync(path.join(EDITIONS, entry), "utf8")).meta?.coverage }));
+        .map(([day, entry]) =>
+        {
+            const { meta } = readEdition(fs.readFileSync(path.join(EDITIONS, entry), "utf8"));
+
+            return { date: day, cards: meta?.cards, coverage: meta?.coverage };
+        });
+    const today = editions.find((edition) => edition.date === date);
+    const deck = (Array.isArray(today?.cards) ? today.cards : []).map((card) => card?.story).filter(Boolean);
     const stories = storyIndex(editions, JSON.parse(fs.readFileSync(path.join(ROOT, STORY_TITLES_FILE), "utf8")));
     const urls = [...new Set(wireUpdates(value).flatMap((update) => update.items.map((item) => item.url)))];
 
     return [
-        ...checkWire(value, stories, editions.some((edition) => edition.date === date)),
+        ...checkWire(value, stories, today !== undefined, { deck }),
         ...checkProvenance(urls, date, wirePath(date)),
     ];
 }

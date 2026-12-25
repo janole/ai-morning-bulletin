@@ -145,6 +145,98 @@ describe("checkWire", () =>
     });
 });
 
+describe("checkWire, with cards on", () =>
+{
+    const file = (...updates: unknown[]) => ({ updates });
+    const words = (count: number) => Array.from({ length: count }, (_, i) => `w${i}`).join(" ");
+    const full = { kind: "launch", headline: "Fresh ships", why: "It matters.", analysis: words(80) };
+    const rewrite = { headline: "Astra ships to everyone", why: "It matters more." };
+    const fresh = (extra: Record<string, unknown> = full) => item("fresh", "new", { title: "Fresh", ...extra });
+    const stories = new Map([...known, ["borealis", { url: "https://example.com/borealis" }], ["older", { url: "https://example.com/older" }]]);
+    const check = (...updates: unknown[]) => checkWire(file(...updates), stories, true, { cards: true, deck: ["borealis", "astra"] });
+    const at = (time: string, ...items: unknown[]) => ({ time, items });
+
+    it("is off by default: a card field is an unknown key, as it was before cards", () =>
+    {
+        expect(errors(checkWire(file(at("13:05", fresh())), stories, true))).toEqual([expect.stringMatching(/unknown keys kind, headline, why, analysis; an item is story, status, title, line, url$/)]);
+        expect(errors(checkWire(file(at("13:05", item("astra", "escalating", { lead: true }))), stories, true))).toEqual([expect.stringMatching(/unknown key lead/)]);
+    });
+
+    it("passes a new card, a card update and a plain line", () =>
+    {
+        expect(check(at("13:05", fresh(), item("astra", "escalating", rewrite), item("older")))).toEqual([]);
+    });
+
+    it("fails an incomplete card, naming what is missing", () =>
+    {
+        expect(errors(check(at("13:05", fresh({ headline: "Fresh ships", why: " " }), item("astra", "escalating", { headline: "Astra ships" }))))).toEqual([
+            expect.stringMatching(/`fresh`.*missing `kind`/),
+            expect.stringMatching(/`fresh`.*missing `why`/),
+            expect.stringMatching(/`fresh`.*missing `analysis`/),
+            expect.stringMatching(/`astra`.*missing `why`/),
+        ]);
+    });
+
+    it("holds a card to the morning's kinds and limits", () =>
+    {
+        const findings = check(at("13:05", fresh({ kind: "rumour", headline: "x".repeat(91), why: words(26), analysis: words(151) })));
+
+        expect(errors(findings)).toEqual([
+            expect.stringMatching(/kind `rumour` is not one of/),
+            expect.stringMatching(/headline is 91 chars, over the hard cap of 90/),
+            expect.stringMatching(/why runs 26 words, over the hard cap of 25/),
+            expect.stringMatching(/analysis runs 151 words, over the hard cap of 150/),
+        ]);
+        expect(errors(check(at("13:05", fresh({ ...full, why: "See https://example.com, 900 points on HN." }))))).toEqual([
+            expect.stringMatching(/`why` carries a link/),
+            expect.stringMatching(/why prints an HN engagement count/),
+        ]);
+    });
+
+    it("rewrites only a card the story has today, the morning's or an earlier update's", () =>
+    {
+        expect(errors(check(at("13:05", item("older", "escalating", rewrite))))).toEqual([expect.stringMatching(/the story has none today/)]);
+        expect(errors(check(at("13:05", item("astra", "escalating", { ...rewrite, kind: "launch" }))))).toEqual([expect.stringMatching(/`kind` is only for a new card/)]);
+        expect(errors(check(at("13:05", fresh()), at("18:05", item("fresh", "escalating", { ...rewrite, url: "https://example.com/fresh/later" }))))).toEqual([]);
+        expect(errors(check(at("13:05", fresh({})), at("18:05", item("fresh", "escalating", { ...rewrite, url: "https://example.com/fresh/later" }))))).toEqual([expect.stringMatching(/the story has none today/)]);
+    });
+
+    it("lets one card per update ask for the lead", () =>
+    {
+        const later = item("fresh", "escalating", { ...rewrite, lead: true, url: "https://example.com/fresh/later" });
+
+        expect(errors(check(at("13:05", item("astra", "escalating", { ...rewrite, lead: true })), at("18:05", fresh({ ...full, lead: true }))))).toEqual([]);
+        expect(errors(check(at("13:05", fresh({ ...full, lead: true }), item("astra", "escalating", { ...rewrite, lead: true }))))).toEqual([expect.stringMatching(/2 items ask for the lead/)]);
+        expect(errors(check(at("13:05", item("astra", "escalating", { lead: true }))))).toEqual([expect.stringMatching(/asks for the lead without a card/)]);
+        expect(errors(check(at("13:05", fresh({ ...full, lead: "yes" }))))).toEqual([expect.stringMatching(/`lead` is `true` or left out/)]);
+        expect(errors(check(at("13:05", item("borealis", "escalating", { ...rewrite, lead: true }))))).toEqual([expect.stringMatching(/already leads/)]);
+        expect(errors(check(at("13:05", fresh({ ...full, lead: true })), at("18:05", later)))).toEqual([expect.stringMatching(/already leads/)]);
+    });
+
+    it("takes a story the morning missed as new, or as escalating when an older edition has it", () =>
+    {
+        expect(check(at("13:05", item("missed", "new", { title: "Missed", ...full }), item("older")))).toEqual([]);
+    });
+});
+
+describe("wireUpdates, on an item with card fields", () =>
+{
+    const read = (entry: unknown) => wireUpdates({ updates: [{ time: "13:05", items: [entry] }] })[0]?.items[0];
+
+    it("keeps a complete card and its lead request", () =>
+    {
+        const card = { kind: "launch", headline: "Fresh ships", why: "It matters.", analysis: "What it means.", lead: true };
+
+        expect(read(item("fresh", "new", { title: "Fresh", ...card, why: " It\n matters. " }))).toEqual(item("fresh", "new", { title: "Fresh", ...card }));
+        expect(read(item("astra", "escalating", { headline: "H", why: "W" }))).toEqual(item("astra", "escalating", { headline: "H", why: "W" }));
+    });
+
+    it("reads an incomplete card as the plain line it also is", () =>
+    {
+        expect(read(item("fresh", "new", { headline: "H", why: "W", lead: true }))).toEqual(item("fresh", "new"));
+    });
+});
+
 describe("appendsOnly", () =>
 {
     const one = { time: "13:05", items: [item("astra")] };
