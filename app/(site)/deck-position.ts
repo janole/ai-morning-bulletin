@@ -8,6 +8,16 @@ const PREFIX = "amb:pos:";
 /** The row item that has no `data-story`: the end card that hands over to the full edition. */
 export const END_POSITION = "end";
 
+/**
+ * What to store for the card in front, or null at the row's start, which stores nothing: a
+ * reader who never left the first card should get the new lead when the wire replaces it,
+ * not follow the old one to second place.
+ */
+export function storedPosition(index: number, story: string | undefined): string | null
+{
+    return index === 0 ? null : story ?? END_POSITION;
+}
+
 /** The storage key for one edition's row position. */
 export function positionKey(date: string): string
 {

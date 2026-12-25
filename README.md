@@ -71,7 +71,7 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | `/` | The front page: the latest bulletin (as its deck of story cards when it carries `cards`, from 2026-12-13), then the six editions before it |
 | `/archive/` | Every edition, newest first |
 | `/finds/` | Every edition's 🔗 Finds as a directory: posts, repos and tools worth a reader's time, newest first, filtered by shelf (`category`), kind, subject (`tags`) and a search box, with the filter in the query string. Read from each edition's `finds` frontmatter, which starts with 2026-10-10; finds before 2026-12-15 take their shelf and subjects from `data/find-facets.json` |
-| `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, the day's wire when it has one (`wire/<date>.yaml`: "Since this morning", newest update first, and an "Updated" mark on each card it moved), then the written edition, then the previous and next edition. `/` shows the latest day's wire the same way |
+| `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, the day's wire when it has one (`wire/<date>.yaml`: "Since this morning", newest update first, an "Updated" mark on each card it moved, and any card it added, rewrote or gave the lead), then the written edition, then the previous and next edition. `/` shows the latest day's wire the same way |
 | `/search/` | Full-text search over every edition (Pagefind, built after the export) |
 | `/bulletins/YYYY-MM-DD.md` | That morning's authored markdown from `bulletins/`, not the escaped MDX in `content/` |
 | `/models/` | The model registry as one table, sortable by price, context and five benchmark columns: the site's combined score, ECI, Terminal-Bench 4.0, FrontierMath and GPQA Diamond. `#sort=<board>` opens it ranked by one — **unlinked for now**: no masthead entry, and out of the search index |
@@ -83,7 +83,8 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 
 A deck remembers what its reader has seen. Opening a card marks it, and on a phone so does
 stopping on it in the swipeable row. A meter above the deck counts the marks. They live in
-the reader's localStorage, per edition, for 14 days (`app/(site)/deck-reader.tsx`).
+the reader's localStorage, per edition, for 14 days (`app/(site)/deck-reader.tsx`). A card the
+day's wire rewrites loses its mark, because its text is new.
 
 The nine HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.

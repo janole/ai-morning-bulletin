@@ -378,12 +378,13 @@ function standsLabel(story: Thread, today: string)
  *
  * The analysis leads because it is the one layer extraction cannot find: the strategic read
  * and the Big Picture synthesis cite no link. It is the latest card's, so it is printed only
- * when that card belongs to the edition whose report follows, or when no report does.
+ * when that card belongs to the edition whose report follows, or when no report does. A card
+ * from the day's wire has no report of its own, so its analysis stands beside an older one.
  */
 function Depth({ reports, story }: { reports: Report[]; story: Thread })
 {
     const latest = reports.at(-1);
-    const analysis = story.card?.analysis && (!latest || latest.date === story.card.date) ? story.card.analysis : undefined;
+    const analysis = story.card?.analysis && (!latest || latest.date === story.card.date || story.card.time) ? story.card.analysis : undefined;
 
     if (!analysis && !latest)
     {

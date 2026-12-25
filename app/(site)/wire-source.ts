@@ -46,19 +46,3 @@ function readWire(): Map<string, WireUpdate[]>
 
     return days;
 }
-
-/** The latest wire time per story on one day: what a card says when its story moved since the morning. */
-export function wireTimes(updates: WireUpdate[]): Map<string, string>
-{
-    const times = new Map<string, string>();
-
-    for (const update of updates)
-    {
-        for (const item of update.items)
-        {
-            times.set(item.story, update.time);
-        }
-    }
-
-    return times;
-}

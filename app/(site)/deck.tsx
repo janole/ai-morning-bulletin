@@ -5,10 +5,12 @@ import bands from "../../theme/swiss/bands.module.css";
 import { type Find, hostOf, splitBulletinDate } from "./bulletin-list";
 import styles from "./deck.module.css";
 import { CARD_KIND_LABELS, CARD_STATUS_LABELS, findsSpans, type StoryCard } from "./deck-data";
+import { LedMark } from "./deck-led-mark";
 import { restoreScript } from "./deck-position";
 import { DeckReader } from "./deck-reader";
+import { seenId } from "./deck-seen";
+import { mergeWire } from "./deck-wire";
 import { WireBand, type WireBandProps, WireNote } from "./wire";
-import { wireTimes } from "./wire-source";
 
 /** The finds card shows the first few; the rest are one tap away on `/finds/`. */
 const FINDS_ON_CARD = 3;
@@ -20,6 +22,7 @@ const FINDS_ID = "finds";
 export type EditionFrontProps = {
     date: string;
     headline: string;
+    /** The edition's own cards; the day's wire is merged into them here. */
     cards: StoryCard[];
     finds: Find[];
     /** `h1` where the front is the page's heading, on the day's page and on `/`. */
@@ -28,7 +31,7 @@ export type EditionFrontProps = {
     fullEdition: string;
     /** The kicker: "Today" on `/`, "Briefing" on the day's page. */
     kicker: string;
-    /** The day's wire, when it has any: a band under the deck and a mark on each card it moved. */
+    /** The day's wire, when it has any: cards among the edition's, and a band under the deck. */
     wire?: Omit<WireBandProps, "date">;
 };
 
@@ -48,12 +51,17 @@ export type EditionFrontProps = {
  * over to the full edition; from 44rem up it is a grid with the lead across two columns.
  * It needs no JavaScript: scroll snapping is the browser's. `DeckReader` adds the seen
  * marks, the meter and the phone row's dots and arrows on top.
+ *
+ * The deck changes during the day: `mergeWire` adds, rewrites and reorders cards from the
+ * day's wire. The date over it and the edition's headline stay the morning's.
  */
-export function EditionFront({ cards, date, finds, fullEdition, headline, kicker, level = "h1", wire }: EditionFrontProps)
+export function EditionFront({ cards: morning, date, finds, fullEdition, headline, kicker, level = "h1", wire }: EditionFrontProps)
 {
-    const moved = wireTimes(wire?.updates ?? []);
+    const cards = mergeWire(morning, wire?.updates ?? []);
+    const changed = cards.some((card) => card.changedAt);
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
+    const marks = [...cards.map((card) => seenId(card.story, card.changedAt)), ...(finds.length > 0 ? [FINDS_ID] : [])];
     const count = ids.length;
     const findsSpan = findsSpans(cards.length);
     const tally = finds.length > 0 ? `${plural(cards.length, "story", "stories")} and ${plural(Math.min(finds.length, FINDS_ON_CARD), "find", "finds")}` : plural(cards.length, "story", "stories");
@@ -71,14 +79,15 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                 {wire && <WireNote updates={wire.updates} />}
             </header>
 
-            <DeckReader date={date} ids={ids} tally={tally}>
+            <DeckReader date={date} ids={ids} marks={marks} tally={tally}>
                 <ol className={styles.deck}>
                     {cards.map((card, index) => (
-                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-story={card.story} key={card.story}>
+                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-mark={seenId(card.story, card.changedAt)} data-story={card.story} key={card.story}>
                             <p className={styles.kicker}>
                                 <span className={styles.kind}>{CARD_KIND_LABELS[card.kind]}</span>
                                 <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{CARD_STATUS_LABELS[card.status]}</span>
-                                {moved.has(card.story) && <a className={`${styles.chip} ${styles.chipWire}`} href="#wire">{`Updated ${moved.get(card.story)}`}</a>}
+                                {card.moved && <a className={`${styles.chip} ${styles.chipWire}`} href="#wire">{`${card.moved.label} ${card.moved.time}`}</a>}
+                                {card.ledUntil && <LedMark until={card.ledUntil} />}
                                 <SeenMark />
                             </p>
                             <h3 className={styles.cardHeadline}>
@@ -96,7 +105,7 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                     ))}
 
                     {finds.length > 0 && (
-                        <li className={`${styles.card} ${styles.findsCard} ${findsSpan.three === 3 ? styles.findsWide : ""}`} data-story={FINDS_ID} style={{ "--finds-span-three": findsSpan.three, "--finds-span-two": findsSpan.two } as CSSProperties}>
+                        <li className={`${styles.card} ${styles.findsCard} ${findsSpan.three === 3 ? styles.findsWide : ""}`} data-mark={FINDS_ID} data-story={FINDS_ID} style={{ "--finds-span-three": findsSpan.three, "--finds-span-two": findsSpan.two } as CSSProperties}>
                             <p className={styles.kicker}><span className={styles.kind}>Finds</span><SeenMark /></p>
                             <h3 className={styles.cardHeadline}>Worth a look</h3>
                             <ul className={styles.findList}>
@@ -121,7 +130,7 @@ export function EditionFront({ cards, date, finds, fullEdition, headline, kicker
                     last card's edge. The grid has the link below it instead. */}
                     <li className={`${styles.card} ${styles.endCard}`}>
                         <p className={styles.kicker}><span className={styles.kind}>End of the briefing</span></p>
-                        <p className={styles.endHeadline}>That was the morning in {count} cards.</p>
+                        <p className={styles.endHeadline}>That was the {changed ? "day" : "morning"} in {count} cards.</p>
                         <p className={styles.why}>The full edition has every section and every source.</p>
                         <p className={styles.foot}>
                             <Link className={styles.endLink} href={fullEdition}>The full edition ›</Link>

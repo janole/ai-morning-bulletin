@@ -14,7 +14,18 @@ export function seenKey(date: string): string
 }
 
 /**
- * The stories a stored value marks as seen, limited to the ones this deck still prints.
+ * What a card is marked under: its story, and once the day's wire has written its text, the
+ * time it did. So a card that changes after it was seen counts as unseen again, while the
+ * marks on every other card stay.
+ */
+export function seenId(story: string, changedAt?: string): string
+{
+    return changedAt ? `${story}@${changedAt}` : story;
+}
+
+/**
+ * The cards a stored value marks as seen, limited to the ones this deck still
+ * prints. `ids` are the deck's `seenId`s.
  *
  * Storage is the reader's and may hold anything: a stale shape, another tab's write, a
  * value edited by hand. Whatever does not parse to a list of known ids counts as nothing

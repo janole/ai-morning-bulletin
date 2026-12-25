@@ -28,7 +28,8 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   every other page's does). An edition that carries `cards` opens with concept A's deck
   (`app/(site)/deck.tsx`) and prints the written edition under it; one without is the page it
   always was. `/` leads with the same deck when the newest edition has one, and with the hero
-  otherwise. Previous and next edition close the page.
+  otherwise. `app/(site)/deck-wire.ts` merges the day's wire cards into that deck. Previous and
+  next edition close the page.
 - `app/(site)/search/` — `/search/`, the Pagefind search the docs shell's box used to be. The
   index is written by `postbuild` and only covers what sits inside `data-pagefind-body`: an
   edition's `<article>`.
