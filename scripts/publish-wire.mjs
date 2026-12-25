@@ -9,9 +9,16 @@
  * The wire (`scripts/wire.mjs`) is at most two short updates a day, appended to the stories of
  * an edition that is already published. One call is the whole update, with no agent to drive
  * it: the writer (`tasks/update-ai-wire.md`) runs once, then `doctor:wire` and the build, then
- * a commit of the one file, the push and the deploy.
+ * a commit, the push and the deploy.
  *
- * There is no `fix` step and no proofread, and both are on purpose. A wire update is optional:
+ * An update with a card gets one step more. A second run (`tasks/check-wire-cards.md`) checks
+ * each card against its source, and `scripts/wire-check.mjs` turns its verdicts into what is
+ * published: the card, the card with a small correction, a plain line, or nothing. The result
+ * goes through `doctor:wire` again and the build, and the record of the check,
+ * `reviews/wire/<date>-<HHMM>.yaml`, is committed with the update. An update of plain lines
+ * skips all of that.
+ *
+ * There is no `fix` step, and that is on purpose. A wire update is optional:
  * a day without one loses nothing, so a draft that fails a check is set aside rather than
  * repaired. It is copied to `.sessions/wire-rejected/` and the file goes back to its committed
  * state, which leaves the checkout exactly as the next run, or the next morning, expects to
@@ -32,7 +39,8 @@ import { fileURLToPath } from "node:url";
 
 import { appendsOnly } from "./doctor-wire.mjs";
 import { capture, foreignChanges, git, inTree, must, pull, run, status, Stop, todayIn, unexpectedChanges, unpushedSubjects, watchDeploy } from "./publish-bulletin.mjs";
-import { parseWire, WIRE_BUDGET, wirePath } from "./wire.mjs";
+import { isCard, parseWire, WIRE_BUDGET, wirePath } from "./wire.mjs";
+import { checkCards, describeOutcomes } from "./wire-check.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WRITER = "tasks/update-ai-wire.md";
@@ -124,13 +132,25 @@ function committedWire(file)
     return { count: Array.isArray(value?.updates) ? value.updates.length : 0, text, value };
 }
 
-/** Keep the rejected draft for reading, and put the file back as HEAD has it. */
-function setAside(date, file, committed, reason)
+/** Whether a draft's new update carries a card, and so needs the checking run. */
+export function needsCheck(value)
+{
+    return value.updates.at(-1).items.some(isCard);
+}
+
+/** Keep the rejected draft for reading, with the record of its check if it had one, and put the file back as HEAD has it. */
+function setAside({ committed, date, file, report }, reason)
 {
     const target = path.join(ROOT, REJECTED, `${date}-${Date.now()}.yaml`);
 
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.copyFileSync(path.join(ROOT, file), target);
+
+    if (report)
+    {
+        fs.copyFileSync(path.join(ROOT, report), target.replace(/\.yaml$/, "-check.yaml"));
+        fs.rmSync(path.join(ROOT, report));
+    }
 
     if (committed.text === undefined) fs.rmSync(path.join(ROOT, file));
     else fs.writeFileSync(path.join(ROOT, file), committed.text);
@@ -200,16 +220,42 @@ function main(argv)
 
         const parsed = parseWire(draft);
 
-        if (parsed.error) setAside(date, file, committed, `the draft is ${parsed.error}`);
+        /** @type {{ committed: typeof committed, date: string, file: string, report?: string }} */
+        const day = { committed, date, file };
 
-        const problem = draftProblem(committed.value, parsed.value, { from, to });
+        if (parsed.error) setAside(day, `the draft is ${parsed.error}`);
 
-        if (problem) setAside(date, file, committed, `the draft is refused: ${problem}`);
+        /* Run on the writer's draft, and again on what the card check made of it. */
+        const refuse = (value, what) =>
+        {
+            const problem = draftProblem(committed.value, value, { from, to });
 
-        const doctor = capture("node", ["scripts/doctor-wire.mjs", `--only=${date}`]);
+            if (problem) setAside(day, `${what} is refused: ${problem}`);
+            if (capture("node", ["scripts/doctor-wire.mjs", `--only=${date}`]).status !== 0) setAside(day, `doctor:wire reports errors in ${what}; its output is above`);
+        };
 
-        if (doctor.status !== 0) setAside(date, file, committed, "doctor:wire reports errors; its output is above");
-        if (run("pnpm", ["run", "build"]) !== 0) setAside(date, file, committed, "the build fails with the draft; the error is above");
+        refuse(parsed.value, "the draft");
+
+        if (needsCheck(parsed.value))
+        {
+            log(`${date}: check the cards`);
+
+            const checked = checkCards({ date, draft, run: (task) => run("node", ["scripts/run-task.mjs", "--report", task]) });
+
+            day.report = checked.report;
+
+            const strays = unexpectedChanges(before, status(), [file, checked.report]);
+
+            if (strays.length > 0) throw new Stop("human", `the card check changed files beyond ${checked.report}: ${strays.join(", ")}`);
+            if (checked.problem) log(`the card check failed: ${checked.problem}`);
+            for (const outcome of describeOutcomes(checked.outcomes)) log(outcome);
+            if (checked.text === undefined) setAside(day, "the card check dropped every item");
+
+            fs.writeFileSync(path.join(ROOT, file), checked.text);
+            refuse(parseWire(checked.text).value, "the checked update");
+        }
+
+        if (run("pnpm", ["run", "build"]) !== 0) setAside(day, "the build fails with the update; the error is above");
 
         const time = parsed.value.updates.at(-1).time;
 
@@ -220,7 +266,7 @@ function main(argv)
             return 0;
         }
 
-        must("git", ["add", "--", file], "human", "git add failed");
+        must("git", ["add", "--", file, ...day.report ? [day.report] : []], "human", "git add failed");
         must("git", ["commit", "-m", wireSubject(date, time)], "human", "git commit failed");
 
         for (let attempt = 1; ; attempt++)

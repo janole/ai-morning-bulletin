@@ -20,6 +20,7 @@ pnpm run doctor  # check the newest edition (--only= / --since= / --all)
 pnpm run ledger -- --before=<date>  # the story index the bulletin run classifies against (--search= / --id=)
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run doctor:wire  # check the newest intraday wire file in wire/ (--only=<date> / --all)
+pnpm run wire:verdicts  # what the card check's report would do to today's last wire update (changes nothing)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase
 pnpm run feeds  # the morning run's lead list beyond Hacker News, from data/feeds.yaml (--since=<hours>, default 24; network, writes nothing)
 pnpm run edition-stats -- --since=<date>  # per edition: stories by status, cards, finds, words, links, and the run's searches, tokens and minutes (read-only)
@@ -155,9 +156,13 @@ The script is the only thing that commits or pushes; the agent's allowlist has n
 
 `pnpm run wire:pipeline` (`scripts/publish-wire.mjs`) is the intraday wire, at most two short
 updates a day to an edition that is already published. One call is one update: it runs
-`tasks/update-ai-wire.md` once, which writes up to three one-line items to `wire/<date>.yaml`
-or nothing; then `doctor:wire` and the build; then it commits that one file, pushes it and
-watches the deploy. There is no fix step and no proofread. A draft that fails a check is
+`tasks/update-ai-wire.md` once, which writes up to three items to `wire/<date>.yaml` or nothing;
+then `doctor:wire` and the build; then it commits, pushes and watches the deploy. An item is one
+line, and can also add, rewrite or lead with a card on the front page. An update with a card
+first goes to a second agent (`tasks/check-wire-cards.md`, profile `wire-check`), which opens each
+card's source in a read-only browser. `scripts/wire-check.mjs` then keeps the card, corrects it,
+reduces it to its line or drops it, and the record is committed as
+`reviews/wire/<date>-<HHMM>.yaml`. There is no fix step. A draft that fails a check is
 copied to `.sessions/wire-rejected/` and the file goes back to its committed state, because
 an afternoon without an update loses nothing. `docs/bulletin-task.md` (**The wire**) has the
 contract and what it trades away.

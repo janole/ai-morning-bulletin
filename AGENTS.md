@@ -70,8 +70,9 @@ workflow in `.github/workflows/`, or a profile in `botbandit.config.yaml`.
   `human` stop leaves the day local, and the pipeline refuses to go on until a person has
   dealt with it.
 - **`pnpm run wire:pipeline` is the same act for the intraday wire,** with no agent in
-  front of it. It commits and pushes `wire/<date>.yaml` alone, only on a day whose edition is
-  already on `origin/main`. A rejected draft goes to `.sessions/wire-rejected/`.
+  front of it. It commits and pushes `wire/<date>.yaml`, and `reviews/wire/` when a second run
+  checked a card, only on a day whose edition is already on `origin/main`. A rejected draft
+  goes to `.sessions/wire-rejected/`.
 - **One automated data commit lands on `main` every day:** `.github/workflows/snapshot.yml`
   commits `data/snapshots/` with the workflow's own token, so it neither deploys nor runs CI.
   Merge `origin/main` before pushing, or the push is rejected.
@@ -148,8 +149,8 @@ These cost real time to rediscover. Do not "clean them up".
   every task's `launch.cwd` is `.`. A task with no `cwd` writes its edition into botbandit's
   scratch home and reports success; `run-task` fails a session that did not start here.
 - **A `publisher` session can never evidence a URL.** `transcriptsFor` skips that profile
-  (`NO_EVIDENCE_PROFILES`); a new profile that edits editions without search tools belongs on
-  the same list.
+  (`NO_EVIDENCE_PROFILES`), and `wire-check`; a new profile that edits editions without search
+  tools, or that opens links another run cited, belongs on the same list.
 - **The social card is a route handler at `app/og.png/route.tsx`,** not the
   `app/opengraph-image` convention, which emits no `og:image` inside a route group without a
   root layout. Its URL in `site.config.ts` is absolute for the reason `basePath` is derived.

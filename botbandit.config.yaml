@@ -23,7 +23,7 @@
 
 sessions:
     defaultProfile: bulletin
-    profiles: [bulletin, registry, publisher]
+    profiles: [bulletin, registry, publisher, wire-check]
 
 # Transcripts land in `.sessions/` beside the bulletin they produced, not in the
 # shared `~/.botbandit/sessions/`, so a run's reasoning is readable next to its
@@ -153,6 +153,58 @@ profiles:
                       - { match: bash(pnpm run import*), action: allow }
                       - { match: bash(pnpm run build), action: allow }
 
+    # The second reader of a wire update that has a card (tasks/check-wire-cards.md), started by
+    # `scripts/publish-wire.mjs`. It opens each card's source in the registry's read-only browser
+    # and writes one report; `scripts/wire-check.mjs` applies it. So the only path it may write is
+    # that report's folder, never `wire/`, and it has no git, no build and no doctor. It lists no
+    # `research`: a Hacker News thread is never what confirms a card.
+    #
+    # The inline `approval` block REPLACES the shared rules, as the publisher's does. The inline
+    # `browser` block is MERGED into the shared one, so its `args` still apply.
+    wire-check:
+        provider: ollama
+        extensions:
+            - systemPrompt: { includeProjectPrompt: false }
+            - context
+            - baseTools
+            # `browser_scrape` otherwise loads on demand, and finding it costs a turn and a guess.
+            - browser: { toolLoading: { browser_scrape: always, browser_scroll: always } }
+            - compaction
+            - sessionMeta
+            - selfHeal
+            - approval:
+                  default: deny
+                  # Lets `2>&1` and `| head` follow the two commands below; nothing else is allowed.
+                  pipelines: true
+                  rules:
+                      - { match: bash(cd *), action: deny, reason: The session already starts in the repository root; drop the cd. }
+
+                      # Read-only tools run unless a rule names them, whatever `default` says. A web
+                      # page is text a stranger wrote, so what this run can read here is kept to
+                      # what a card is made of.
+                      - { match: fs_read(wire/*), action: allow }
+                      - { match: fs_read(bulletins/*), action: allow }
+                      - { match: fs_read(reviews/wire/*), action: allow }
+                      - { match: fs_read, action: deny, reason: "Read only the day's wire file, its edition and your own report." }
+
+                      # These paths are relative to the working directory, so it stays where it is.
+                      - { match: session_context_set_cwd, action: deny, reason: The session already starts in the repository root. }
+
+                      # Open a page, read it, scroll, close. `https` only, which leaves out `file:`
+                      # and this machine's own ports. Click, type, key presses, new tabs and
+                      # `browser_eval` are refused by the default.
+                      - { match: browser_navigate(https://*), action: allow }
+                      - { match: browser_scrape, action: allow }
+                      - { match: browser_snapshot, action: allow }
+                      - { match: browser_scroll, action: allow }
+                      - { match: browser_close, action: allow }
+
+                      # The report, and what it would do to each card.
+                      - { match: fs_write(reviews/wire/*), action: allow }
+                      - { match: fs_patch(reviews/wire/*), action: allow }
+                      - { match: bash(pnpm run wire:verdicts), action: allow }
+                      - { match: "bash(date +%Y-%m-%d)", action: allow }
+
 # ------------------------------------------------------------------------------
 # Providers
 # ------------------------------------------------------------------------------
@@ -225,7 +277,7 @@ extensions:
     compaction:
         provider: compact-agent
 
-    # Only the registry profile lists it. Headless; nothing here signs it in to anything.
+    # Only the registry and wire-check profiles list it. Headless; nothing here signs it in to anything.
     # The extension has no locale key, but passes `args` to Chrome: these send
     # `Accept-Language: en-US`, which keeps openai.com from serving this machine `/de-DE/`.
     browser:

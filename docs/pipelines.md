@@ -50,18 +50,39 @@ a person has dealt with it.
 
 **`pnpm run wire:pipeline` is the same act for the intraday wire,** and runs with no agent
 in front of it. One call writes one update (`tasks/update-ai-wire.md`), checks it with
-`doctor:wire` and the build, and commits, pushes and deploys `wire/<date>.yaml` alone. It
+`doctor:wire` and the build, and commits, pushes and deploys `wire/<date>.yaml`, with the record
+of the card check when there was one and nothing else. It
 runs only on a day whose edition is already on `origin/main`, with a clean tree and nothing
 unpushed. A draft that fails is set aside to `.sessions/wire-rejected/` and the file is
 restored, so a failed update never blocks the next morning. `wire/` is one of the morning
 pipeline's guarded directories, so a wire run that died mid-write does stop it: that file is
 for a human. The schedule that calls it lives in the vault, like the morning's.
 
+**An update with a card runs a second agent before the build.** After the draft passes
+`doctor:wire`, the pipeline runs `tasks/check-wire-cards.md`, which opens each card's source and
+writes a verdict to `reviews/wire/<date>-<HHMM>.yaml`. `scripts/wire-check.mjs` applies the verdicts,
+and the result goes through the append-only check, `doctor:wire` and the build. How it ends:
+
+| What happened | What is published |
+| --- | --- |
+| Every card confirmed, or corrected | the update, with its cards |
+| A card not confirmed, or without a usable verdict | that item as a plain line |
+| The checking run failed (non-zero exit, no transcript, no readable report, `wire/` touched) | every card as a plain line; a `drop` it had already written still counts |
+| Every item dropped, or the checked update fails `doctor:wire` or the build | nothing; the draft and the record go to `.sessions/wire-rejected/` |
+| The checking run changed any other file | nothing; the pipeline stops for a human |
+
+An update of plain lines skips the second run. `pnpm run wire:verdicts` prints what the report on
+today's last update would do. The checking run calls it before it ends, and it changes nothing.
+`docs/bulletin-task.md` (**Cards in the wire**) has the reasoning. Neither run has a time limit, so
+one that hangs holds the pipeline, and killing it leaves the draft in `wire/` for a human.
+
 **A `publisher` session can never evidence a URL.** `doctor` checks an edition's links
 against every transcript that touched it, and a publisher session touches it while relaying
 doctor's own list of unevidenced URLs. `transcriptsFor` therefore skips that profile
 (`NO_EVIDENCE_PROFILES`); a new profile that edits editions without search tools belongs on
-the same list.
+the same list. So does one that opens links another run cited: `wire-check` is there because
+`browser_navigate` repeats any address it is given, so its transcript would vouch for a link the
+writer invented.
 
 **One automated commit lands on `main` every day, and it is data.**
 `.github/workflows/snapshot.yml` takes the models catalogue snapshot each morning and
@@ -87,13 +108,17 @@ The full versions of the config traps that `AGENTS.md`'s **Known traps** keeps s
   one pointing at the same file. It also redirects the session store to `.sessions/`
   (gitignored) by a **relative** path, which resolves against the working directory
   — the same condition that makes the config findable, so both hold or neither does.
-- **The runs under that config do not read `AGENTS.md`.** Its three profiles set
-  `systemPrompt: { includeProjectPrompt: false }`, so a writer, proofread, wire, publisher
-  or registry run no longer gets `AGENTS.md` in its system prompt; what they needed from it
+- **The runs under that config do not read `AGENTS.md`.** Its four profiles set
+  `systemPrompt: { includeProjectPrompt: false }`, so a writer, proofread, wire, card check,
+  publisher or registry run no longer gets `AGENTS.md` in its system prompt; what they needed from it
   (naming the subject, the gloss at first mention) is in their tasks. A rule a run must
   follow therefore goes in its task, not in `AGENTS.md`. The option is undocumented in botbandit
   0.0.47, so `scripts/run-task.mjs` fails a run whose transcript shows the file loaded, or
   shows no `contextParts` to check.
+- **`default: deny` does not cover reading.** botbandit applies an approval policy's default only
+  to calls that write, execute or use the network. `fs_read`, `browser_scrape` and `web_search`
+  run unless a rule names them. A profile that should read only some paths, as `wire-check` does,
+  allows those and then denies the bare `fs_read`.
 - **A session started under another config hands it to everything it launches.** With
   `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` set, both override the "first config in the
   working directory" rule above, so a `boba run-task` it starts for the bulletin loads that
