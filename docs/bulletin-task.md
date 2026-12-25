@@ -190,7 +190,7 @@ two intraday updates.
   the proofread's state, its commit pair and the recompile check all assume that file is
   finished.
 - **An item is a ledger entry with a time.** It has `story`, `status`, `title`, `line` and
-  `url`, and nothing else. The site folds each item into its story's thread as a beat
+  `url`; the optional card fields below are not turned on yet. The site folds each item into its story's thread as a beat
   stamped with the time it went out. The `line` is the band's text and the timeline's.
   That is two readers for one field, as a coverage `line` already has, and it is the same
   sentence in both places.
@@ -219,6 +219,33 @@ two intraday updates.
   take half the budget for news that is no less news the next morning, when the morning
   sweep catches it. Revisit only if a review of the morning sweep (Plan 013) finds a beat often turning up
   same-day news.
+
+### Cards in the wire: the format exists, and is not turned on
+
+The front page is meant to change during the day: a wire item will be able to add a story card,
+rewrite one, or take the lead, while the edition file stays as the morning wrote it. The
+format and its checks came first. **No wire run may write a card yet.** `WIRE_CARDS` in
+`scripts/wire.mjs` is `false`, so `doctor:wire` refuses a card field as an unknown key, and
+`tasks/update-ai-wire.md` does not mention cards. The site reads the fields and shows none
+of them. The switch and the task's instructions change together, once the front page shows
+wire cards, the next morning's ledger marks them, and a proofread checks each one against
+its source.
+
+- **A new card is a `new` item with `kind`, `headline`, `why` and `analysis`,** all four, within
+  the limits a morning card has. `doctor:wire` fails an incomplete one. The item keeps its
+  `line`, which is still the band's text and the timeline's.
+- **A card update is an `escalating` item with `headline` and `why`,** both, and only for a story
+  that has a card that day: the morning's, or one an earlier update added. The card keeps
+  its `kind` and `analysis`. A known story without a card that day can only get a line.
+- **`lead: true` asks for the front page's lead.** At most one item per update may, it must
+  be a new card or a card update, and not of the story that already leads: the edition's
+  first card, or the last item before it that asked. The edition's own order never changes.
+  Whether a story outweighs the current lead is the writer's judgement; doctor cannot tell.
+- **A story the morning missed needs no field and no rule.** It is `new` when the index lacks
+  it, and `escalating` with a new source when an older edition has it. `doctor:wire` accepts
+  both, because it reads no publication dates. What keeps such a story out today is the task,
+  which takes only news from after the morning edition. When cards are turned on, the task
+  will take news published since the previous day's edition, if today's does not have it.
 
 ## Derive what can be derived
 

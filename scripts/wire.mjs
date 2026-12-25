@@ -13,6 +13,16 @@
  *             title: OpenAI ships GPT-6 Astra  # required on new, as on a coverage entry
  *             line: One sentence of fact, at most 40 words.
  *             url: https://example.com/source
+ *             # Card fields, refused until WIRE_CARDS is true:
+ *             kind: launch                   # new only
+ *             headline: OpenAI ships GPT-6 Astra to every plan
+ *             why: Why it matters, at most 20 words.
+ *             analysis: 60 to 120 words.     # new only
+ *             lead: true                     # at most one item per update
+ *
+ * The card fields come as a set. A `new` item with all four is a card of its own; an
+ * `escalating` one with `headline` and `why` rewrites the card its story already has today.
+ * Either may ask to lead the front page with `lead: true`. An item with none is a plain line.
  *
  * An item is a ledger entry with a time: the site folds it into the story's thread as one
  * more beat, and the next morning's `pnpm run ledger` prints it so the edition reuses its id.
@@ -37,6 +47,20 @@ export const WIRE_STATUSES = ["new", "escalating"];
 /** The keys a wire item may carry. */
 export const WIRE_ITEM_KEYS = ["story", "status", "title", "line", "url"];
 
+/** The card fields each status takes, all or none. An update keeps the card's kind and analysis. */
+export const WIRE_CARD_FIELDS = { new: ["kind", "headline", "why", "analysis"], escalating: ["headline", "why"] };
+
+/** Every key a wire item may carry once cards are on. */
+export const WIRE_CARD_ITEM_KEYS = [...WIRE_ITEM_KEYS, ...WIRE_CARD_FIELDS.new, "lead"];
+
+/**
+ * Whether `doctor:wire` lets a wire file carry card fields.
+ *
+ * Off until the front page shows them, the next morning knows about them and a proofread
+ * checks them. While it is off, a card field is an unknown key and the draft is refused.
+ */
+export const WIRE_CARDS = false;
+
 /**
  * How much wire a day takes. Two updates is the operator's "one or two short intraday
  * updates" (Plan 011, 2026-12-12); three items keeps an update a glance, not an edition.
@@ -56,6 +80,11 @@ export function wirePath(date)
  * @property {string} [title] the story's short name; required when `status` is `new`
  * @property {string} line one sentence of fact
  * @property {string} url its source
+ * @property {string} [kind] the card's kind, on a `new` card
+ * @property {string} [headline] the card's headline, on a `new` card or a card update
+ * @property {string} [why] the card's why-it-matters line, wherever `headline` is
+ * @property {string} [analysis] the story page's analysis, on a `new` card
+ * @property {true} [lead] whether the card asks to lead the front page
  */
 
 /**
@@ -82,7 +111,8 @@ export function parseWire(source)
  *
  * For the site, which reads the files as unknown YAML: an update or item that would print
  * half-empty is dropped rather than rendered. `pnpm run doctor:wire` is what fails a file
- * for it, before the pipeline commits it.
+ * for it, before the pipeline commits it. An item whose card is incomplete stays, as the
+ * plain line it also is.
  *
  * @returns {WireUpdate[]}
  */
@@ -102,6 +132,7 @@ export function wireUpdates(value)
                     ...nonEmpty(item.title) ? { title: item.title.trim() } : {},
                     line: item.line.replace(/\s+/g, " ").trim(),
                     url: item.url.trim(),
+                    ...cardFields(item),
                 })),
         }))
         .filter((update) => update.items.length > 0);
@@ -152,6 +183,22 @@ export function formatWire(days, newest)
         ...rows,
         "",
     ].join("\n");
+}
+
+/** An item's card fields, trimmed, or none when the set its status takes is incomplete. */
+function cardFields(item)
+{
+    const keys = WIRE_CARD_FIELDS[item.status];
+
+    if (!keys.every((key) => nonEmpty(item[key])))
+    {
+        return {};
+    }
+
+    return {
+        ...Object.fromEntries(keys.map((key) => [key, item[key].replace(/\s+/g, " ").trim()])),
+        ...item.lead === true ? { lead: true } : {},
+    };
 }
 
 function nonEmpty(value)

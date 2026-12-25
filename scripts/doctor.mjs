@@ -66,7 +66,7 @@ const TLDR_BUDGET = { bullets: 5, words: 20, wordsCap: 25 };
    headline budget is three lines of a phone card; the why's is the TL;DR's twenty words with
    the same 25-word cap. */
 const CARDS_SINCE = "2026-12-13";
-const CARD_KINDS = ["launch", "coding", "research", "policy", "business", "security"];
+export const CARD_KINDS = ["launch", "coding", "research", "policy", "business", "security"];
 const CARD_KEYS = ["story", "kind", "headline", "why"];
 const CARDS_BUDGET = { min: 3, max: 10, headline: 75, headlineCap: 90, why: 20, whyCap: 25 };
 
@@ -815,6 +815,56 @@ export function printedIds(coverage, body)
 }
 
 /**
+ * A card's `headline`, `why` and `analysis` against their length limits.
+ *
+ * Shared with `doctor:wire`, so a card the wire adds meets the morning's limits. Whether a
+ * field may be missing is the caller's rule. `check` is the name the findings go under.
+ */
+export function checkCardText(card, where, check)
+{
+    const out = [];
+
+    const headline = measure(card?.headline);
+
+    if (headline > CARDS_BUDGET.headlineCap)
+    {
+        out.push(finding("error", check, `${where}: headline is ${headline} chars, over the hard cap of ${CARDS_BUDGET.headlineCap}`));
+    }
+    else if (headline > CARDS_BUDGET.headline)
+    {
+        out.push(finding("warn", check, `${where}: headline is ${headline} chars, over the ${CARDS_BUDGET.headline} budget — a phone card sets it at four lines`));
+    }
+
+    const why = typeof card?.why === "string" ? bulletWords(card.why) : 0;
+
+    if (why > CARDS_BUDGET.whyCap)
+    {
+        out.push(finding("error", check, `${where}: why runs ${why} words, over the hard cap of ${CARDS_BUDGET.whyCap}`));
+    }
+    else if (why > CARDS_BUDGET.why)
+    {
+        out.push(finding("warn", check, `${where}: why runs ${why} words, over the ${CARDS_BUDGET.why} budget`));
+    }
+
+    const analysis = typeof card?.analysis === "string" ? bulletWords(card.analysis) : 0;
+
+    if (analysis > ANALYSIS_BUDGET.wordsCap)
+    {
+        out.push(finding("error", check, `${where}: analysis runs ${analysis} words, over the hard cap of ${ANALYSIS_BUDGET.wordsCap}`));
+    }
+    else if (analysis > ANALYSIS_BUDGET.words)
+    {
+        out.push(finding("warn", check, `${where}: analysis runs ${analysis} words, over the ${ANALYSIS_BUDGET.words} budget`));
+    }
+    else if (analysis > 0 && analysis < ANALYSIS_BUDGET.min)
+    {
+        out.push(finding("warn", check, `${where}: analysis runs ${analysis} words, under the ${ANALYSIS_BUDGET.min} that make it more than a second why`));
+    }
+
+    return out;
+}
+
+/**
  * The story cards against the edition's own ledger and TL;DR.
  *
  * Before `CARDS_SINCE` the field did not exist, so its absence is the archive's age. The
@@ -905,42 +955,7 @@ export function checkCards(meta, body, date)
             }
         }
 
-        const headline = measure(card?.headline);
-
-        if (headline > CARDS_BUDGET.headlineCap)
-        {
-            out.push(finding("error", "cards", `${where}: headline is ${headline} chars, over the hard cap of ${CARDS_BUDGET.headlineCap}`));
-        }
-        else if (headline > CARDS_BUDGET.headline)
-        {
-            out.push(finding("warn", "cards", `${where}: headline is ${headline} chars, over the ${CARDS_BUDGET.headline} budget — a phone card sets it at four lines`));
-        }
-
-        const why = typeof card?.why === "string" ? bulletWords(card.why) : 0;
-
-        if (why > CARDS_BUDGET.whyCap)
-        {
-            out.push(finding("error", "cards", `${where}: why runs ${why} words, over the hard cap of ${CARDS_BUDGET.whyCap}`));
-        }
-        else if (why > CARDS_BUDGET.why)
-        {
-            out.push(finding("warn", "cards", `${where}: why runs ${why} words, over the ${CARDS_BUDGET.why} budget`));
-        }
-
-        const analysis = typeof card?.analysis === "string" ? bulletWords(card.analysis) : 0;
-
-        if (analysis > ANALYSIS_BUDGET.wordsCap)
-        {
-            out.push(finding("error", "cards", `${where}: analysis runs ${analysis} words, over the hard cap of ${ANALYSIS_BUDGET.wordsCap}`));
-        }
-        else if (analysis > ANALYSIS_BUDGET.words)
-        {
-            out.push(finding("warn", "cards", `${where}: analysis runs ${analysis} words, over the ${ANALYSIS_BUDGET.words} budget`));
-        }
-        else if (analysis > 0 && analysis < ANALYSIS_BUDGET.min)
-        {
-            out.push(finding("warn", "cards", `${where}: analysis runs ${analysis} words, under the ${ANALYSIS_BUDGET.min} that make it more than a second why`));
-        }
+        out.push(...checkCardText(card, where, "cards"));
     }
 
     const byUrl = new Map([...ledger.values()].filter((entry) => entry.url).map((entry) => [urlKey(entry.url), entry.id]));
