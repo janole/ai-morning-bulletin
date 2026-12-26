@@ -1,6 +1,11 @@
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
-import { finalReply, newTranscripts, OVERRIDES, projectPrompts, promptSections, sessionCwd, taskEnv } from "./run-task.mjs";
+import { finalReply, newTranscripts, OVERRIDES, processTree, projectPrompts, promptSections, runLimited, sessionCwd, taskEnv, TIMED_OUT } from "./run-task.mjs";
 
 describe("taskEnv", () =>
 {
@@ -19,6 +24,39 @@ describe("taskEnv", () =>
 
         taskEnv(env);
         expect(env).toEqual({ BOTBANDIT_HOME: "/x/home" });
+    });
+});
+
+describe("processTree", () =>
+{
+    it("finds every descendant and nothing else", () =>
+    {
+        expect(processTree("    1     0\n   10     1\n   11    10\n   12    11\n   20     1\n", 10)).toEqual([10, 11, 12]);
+    });
+});
+
+describe("runLimited", () =>
+{
+    const options = { cwd: process.cwd(), env: process.env, stdio: "ignore" as const };
+
+    it("passes on the exit code of a run that ends in time", async () =>
+    {
+        expect(await runLimited("sh", ["-c", "exit 3"], { ...options, minutes: 1 })).toEqual({ status: 3 });
+    });
+
+    it("stops a run at its limit, with the program its launcher started", async () =>
+    {
+        const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "run-task-")), "pid");
+        const run = await runLimited("sh", ["-c", `sleep 30 & echo $! > '${file}'; wait`], { ...options, minutes: 0.01 });
+        const pid = Number(fs.readFileSync(file, "utf8"));
+
+        expect(run.status).toBe(TIMED_OUT);
+        await expect.poll(() => spawnSync("ps", ["-p", String(pid)]).status).toBe(1);
+    });
+
+    it("reports a command that cannot start", async () =>
+    {
+        expect((await runLimited("no-such-command-here", [], options)).error).toBeDefined();
     });
 });
 

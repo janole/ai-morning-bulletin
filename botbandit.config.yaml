@@ -153,10 +153,12 @@ profiles:
                       - { match: bash(pnpm run import*), action: allow }
                       - { match: bash(pnpm run build), action: allow }
 
-    # The second reader of a wire update that has a card (tasks/check-wire-cards.md), started by
-    # `scripts/publish-wire.mjs`. It opens each card's source in the registry's read-only browser
-    # and writes one report; `scripts/wire-check.mjs` applies it. So the only path it may write is
-    # that report's folder, never `wire/`, and it has no git, no build and no doctor. It lists no
+    # The run that opens a card's sources before the card is published. Two tasks use it: the
+    # wire's (tasks/check-wire-cards.md, started by `scripts/publish-wire.mjs`, applied by
+    # `scripts/wire-check.mjs`) and the morning's (tasks/check-morning-cards.md, started by
+    # `scripts/publish-bulletin.mjs`, settled by `scripts/edition-check.mjs`). It has the registry's
+    # read-only browser and writes one report. So the only paths it may write are the reports'
+    # folders, never `wire/` or `bulletins/`, and it has no git, no build and no doctor. It lists no
     # `research`: a Hacker News thread is never what confirms a card.
     #
     # The inline `approval` block REPLACES the shared rules, as the publisher's does. The inline
@@ -185,6 +187,7 @@ profiles:
                       - { match: fs_read(wire/*), action: allow }
                       - { match: fs_read(bulletins/*), action: allow }
                       - { match: fs_read(reviews/wire/*), action: allow }
+                      - { match: fs_read(reviews/check/*), action: allow }
                       - { match: fs_read, action: deny, reason: "Read only the day's wire file, its edition and your own report." }
 
                       # These paths are relative to the working directory, so it stays where it is.
@@ -203,6 +206,9 @@ profiles:
                       - { match: fs_write(reviews/wire/*), action: allow }
                       - { match: fs_patch(reviews/wire/*), action: allow }
                       - { match: bash(pnpm run wire:verdicts), action: allow }
+                      - { match: fs_write(reviews/check/*), action: allow }
+                      - { match: fs_patch(reviews/check/*), action: allow }
+                      - { match: bash(pnpm run check:verdicts), action: allow }
                       - { match: "bash(date +%Y-%m-%d)", action: allow }
 
 # ------------------------------------------------------------------------------
@@ -339,7 +345,10 @@ extensions:
             - { match: fs_patch(wire/*), action: allow }
 
             # The proofread task's log of what it changed, one file per edition. It
-            # runs under this same profile; see tasks/proofread-ai-morning-bulletin.md.
+            # runs under this same profile; see tasks/proofread-ai-morning-bulletin.md. Not the
+            # source check's records below it: the proofread answers to those.
+            - { match: fs_write(reviews/check/*), action: deny, reason: "The source check's record is not yours to change; correct the edition." }
+            - { match: fs_patch(reviews/check/*), action: deny, reason: "The source check's record is not yours to change; correct the edition." }
             - { match: fs_write(reviews/*), action: allow }
             - { match: fs_patch(reviews/*), action: allow }
 

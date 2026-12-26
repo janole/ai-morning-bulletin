@@ -875,6 +875,8 @@ describe("toolResults", () =>
             result("d", "https://invented.example/the-proofreader-s-own-notes"),
             call("e", { command: "pnpm run proofread:state -- --only=2026-09-23" }),
             result("e", "now: https://invented.example/a-diff-line"),
+            call("f", { path: "reviews/check/2026-09-23.yaml" }),
+            result("f", "url: https://invented.example/opened-by-the-source-check"),
         ].join("\n");
 
         const kept = toolResults(transcript, "2026-09-23");

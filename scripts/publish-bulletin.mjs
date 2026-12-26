@@ -14,8 +14,12 @@
  *   write     no edition yet: run the writer (`tasks/update-ai-morning-bulletin.md`).
  *   draft     an uncommitted edition: doctor 0 errors, nothing touched beyond it, a green
  *             build, then commit it as written. The proofread compares against that commit.
- *   proofread the original is committed: run `tasks/proofread-ai-morning-bulletin.md` until
- *             `proofread:state` says DONE.
+ *   check     the original is committed: run `tasks/check-morning-cards.md`, which compares the
+ *             first three cards with the pages they cite, and commit the record of it. It edits
+ *             nothing. A check that crashes, hangs or leaves no usable report is recorded as not
+ *             run, and the day goes on without it.
+ *   proofread run `tasks/proofread-ai-morning-bulletin.md` until `proofread:state` says DONE,
+ *             which it does only when every finding of the check was corrected or removed.
  *   publish   the proofread is done: doctor 0 errors, nothing touched beyond the edition and
  *             its logs, `pnpm run ok`, commit the proofread, push only this day's commits,
  *             and watch the deploy.
@@ -41,6 +45,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import YAML from "yaml";
+
+import { checkEdition, checkNote, checkPath, EDITION_CHECKER, leadAfter, renderRecord } from "./edition-check.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WRITER = "tasks/update-ai-morning-bulletin.md";
 const PROOFREADER = "tasks/proofread-ai-morning-bulletin.md";
@@ -53,10 +61,11 @@ const PROOFREADER = "tasks/proofread-ai-morning-bulletin.md";
  */
 export const GUARDED = ["bulletins/", "content/", "reviews/", "wire/"];
 
-/** The files one day's run may write: the edition, its page, the index, and two logs. */
+/** The files one day's run may write: the edition, its page, the index, the check's record and two logs. */
 export function pathsFor(date)
 {
     return {
+        check: checkPath(date),
         edition: `bulletins/ai-morning-bulletin-${date}.md`,
         log: `reviews/publish/${date}.md`,
         meta: "content/_meta.js",
@@ -69,6 +78,7 @@ export function pathsFor(date)
 export function subjectsFor(date)
 {
     return {
+        check: `docs: record the source check of the ${date} bulletin`,
         original: `feat: add the ${date} AI Morning Bulletin exactly as the run wrote it`,
         proofread: `fix: proofread the ${date} AI Morning Bulletin`,
         review: `docs: add proofread review for the ${date} bulletin`,
@@ -115,7 +125,7 @@ export function doctorCounts(output)
 /** The verdict word `proofread:state` opens its output with. */
 export function proofreadVerdict(output)
 {
-    return /^(FRESH|RESUME|DONE|STOP)\b/m.exec(output)?.[1];
+    return /^(FRESH|RESUME|DONE|UNRESOLVED|STOP)\b/m.exec(output)?.[1];
 }
 
 /**
@@ -124,9 +134,16 @@ export function proofreadVerdict(output)
  * `published`: the edition is on origin/main. `written`: the file exists. `committed`: HEAD
  * has it. `unpushed`: subjects of the commits on HEAD that origin/main lacks. `foreign`:
  * changes under a guarded directory that are not this day's. `verdict`: proofread:state's
- * first word, when the edition is committed.
+ * first word, when the edition is committed. `checked`: HEAD has the record of the source check.
+ * `leadless`: that check confirmed no card the edition could lead with.
+ *
+ * Only an edition nobody has started to proofread is checked: a proofread under way has already
+ * read it without the findings.
+ *
+ * @param {{ checked?: boolean, committed: boolean, date: string, foreign: string[], leadless?: boolean, published: boolean, unpushed: string[], verdict?: string, written: boolean }} day
+ * @returns {{ done?: string, reason?: string, step?: string, stop?: string }}
  */
-export function nextStep({ committed, date, foreign, published, unpushed, verdict, written })
+export function nextStep({ checked, committed, date, foreign, leadless, published, unpushed, verdict, written })
 {
     const ours = Object.values(subjectsFor(date));
     const theirs = unpushed.filter((subject) => !ours.includes(subject));
@@ -136,7 +153,9 @@ export function nextStep({ committed, date, foreign, published, unpushed, verdic
     if (published && unpushed.length === 0) return { done: `the ${date} edition is already on origin/main` };
     if (!written) return { step: "write" };
     if (!committed) return { step: "draft" };
-    if (verdict === "FRESH" || verdict === "RESUME") return { step: "proofread" };
+    if (verdict === "FRESH" && !checked) return { step: "check" };
+    if (leadless) return { reason: `the source check could not confirm the lead or any other card it read, so nothing is fit to lead the edition; ${checkPath(date)} has its reasons`, stop: "human" };
+    if (verdict === "FRESH" || verdict === "RESUME" || verdict === "UNRESOLVED") return { step: "proofread" };
     if (verdict === "DONE") return { step: "publish" };
 
     return { reason: `proofread:state says ${verdict ?? "nothing"}; run \`pnpm run proofread:state -- --only=${date}\` for its reason`, stop: "human" };
@@ -217,6 +236,14 @@ export const inTree = (ref, file) => git("cat-file", "-e", `${ref}:${file}`).sta
 export const unpushedSubjects = () => git("log", "--format=%s", "origin/main..HEAD").stdout.split("\n").filter(Boolean);
 const verdictFor = (date) => proofreadVerdict(capture("node", ["scripts/proofread-state.mjs", `--only=${date}`], { echo: false }).output);
 
+/** The committed record of the day's source check, or undefined when HEAD has none. */
+function checkRecord(date)
+{
+    const file = checkPath(date);
+
+    return inTree("HEAD", file) ? YAML.parse(git("show", `HEAD:${file}`).stdout) : undefined;
+}
+
 /** What git says about the day, for `nextStep`. */
 function facts(date, files)
 {
@@ -224,11 +251,17 @@ function facts(date, files)
     if (git("fetch", "--quiet", "origin", "main").status !== 0) throw new Stop("retry", "git fetch failed");
 
     const committed = inTree("HEAD", files.edition);
+    const record = checkRecord(date);
+    const lead = leadAfter(record);
+    /* Once committed, the record is what the proofread answers to: only a commit may change it. */
+    const own = Object.values(files).filter((file) => record === undefined || file !== files.check);
 
     return {
+        checked: record !== undefined,
         committed,
         date,
-        foreign: foreignChanges(status(), Object.values(files)),
+        foreign: foreignChanges(status(), own),
+        leadless: lead.lost && lead.story === undefined,
         published: inTree("origin/main", files.edition),
         unpushed: unpushedSubjects(),
         verdict: committed ? verdictFor(date) : undefined,
@@ -293,12 +326,61 @@ function draft(date, files, before)
     must("git", ["commit", "-m", subjectsFor(date).original], "human", "git commit failed");
 }
 
-/** The proofread step: one proofreader run, then its verdict. */
+/** The check step: one checking run on the committed draft, then a commit of what it came to. */
+function check(date, files, before)
+{
+    const draft = git("show", `HEAD:${files.edition}`).stdout;
+    let record;
+
+    try
+    {
+        record = checkEdition({
+            blob: git("rev-parse", `HEAD:${files.edition}`).stdout.trim(),
+            date,
+            draft,
+            run: (task) => run("node", ["scripts/run-task.mjs", "--report", `--timeout=${EDITION_CHECKER.minutes}`, task]),
+        });
+    }
+    catch (error)
+    {
+        /* Whatever broke, it is the check that broke and not the edition, which goes on without it. */
+        record = { edition: files.edition, problem: `its script failed: ${error.message}` };
+    }
+
+    noStrays(before, [files.check], "the source check");
+    fs.mkdirSync(path.dirname(path.join(ROOT, files.check)), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, files.check), renderRecord(record));
+
+    if (record.problem) log(checkNote(record));
+    for (const { note, result, story } of record.cards ?? []) log(`${story}: ${result}${note ? ` (${note})` : ""}`);
+
+    must("git", ["add", "--", files.check], "human", "git add failed");
+    must("git", ["commit", "-m", subjectsFor(date).check], "human", "git commit failed");
+}
+
+/**
+ * The proofread step: a proofreader run, then its verdict.
+ *
+ * A proofread that finishes with a finding of the source check still open gets one more run,
+ * which is told what is missing. After that a person decides.
+ */
 function proofread(date)
 {
-    run("node", ["scripts/run-task.mjs", "--report", PROOFREADER]);
+    const once = () =>
+    {
+        run("node", ["scripts/run-task.mjs", "--report", PROOFREADER]);
 
-    const verdict = verdictFor(date);
+        return verdictFor(date);
+    };
+    let verdict = once();
+
+    if (verdict === "UNRESOLVED")
+    {
+        log("the proofread left findings of the source check open; running it once more");
+        verdict = once();
+    }
+
+    if (verdict === "UNRESOLVED") throw new Stop("human", `the proofread left findings of the source check open; \`pnpm run proofread:state -- --only=${date}\` lists them`);
 
     if (verdict === "RESUME") throw new Stop("retry", "the proofread was interrupted; running it again resumes it");
     if (verdict !== "DONE") throw new Stop("human", `proofread:state says ${verdict ?? "nothing"} after the proofread`);
@@ -311,7 +393,9 @@ function publish(date, files, before, push)
     noStrays(before, Object.values(files), "the proofread");
     must("pnpm", ["run", "ok"], "human", "pnpm run ok fails after the proofread");
 
-    if (!push) return `checked without pushing. Read \`git diff\` and ${files.review}, commit, then push`;
+    const note = checkNote(checkRecord(date));
+
+    if (!push) return `checked without pushing. Read \`git diff\` and ${files.review}, commit, then push; ${note}`;
 
     const owned = [files.edition, files.page, files.meta, files.review, files.log];
     const dirty = status().filter((file) => owned.includes(file));
@@ -336,7 +420,7 @@ function publish(date, files, before, push)
         if (attempt === 2) throw new Stop("retry", "git push was rejected twice; the commits are local");
     }
 
-    return watchDeploy(`the ${date} edition`);
+    return `${watchDeploy(`the ${date} edition`)}; ${note}`;
 }
 
 /** Wait for the deploy run of the pushed commit and report how it ended; `what` names what was pushed. */
@@ -397,7 +481,9 @@ function main(argv)
         if (next.stop) throw new Stop(next.stop, next.reason);
         if (next.done)
         {
-            console.log(`pipeline: DONE — ${next.done}`);
+            const record = checkRecord(date);
+
+            console.log(`pipeline: DONE — ${next.done}${record ? `; ${checkNote(record)}` : ""}`);
 
             return 0;
         }
@@ -415,6 +501,7 @@ function main(argv)
 
         if (next.step === "write") write(files, before);
         else if (next.step === "draft") draft(date, files, before);
+        else if (next.step === "check") check(date, files, before);
         else if (next.step === "proofread") proofread(date);
         else done = publish(date, files, before, args.push);
 

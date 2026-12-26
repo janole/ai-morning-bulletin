@@ -21,9 +21,10 @@ pnpm run ledger -- --before=<date>  # the story index the bulletin run classifie
 pnpm run doctor:models  # check the model registry in models/ (--only=<id>)
 pnpm run doctor:wire  # check the newest intraday wire file in wire/ (--only=<date> / --all)
 pnpm run wire:verdicts  # what the card check's report would do to today's last wire update (changes nothing)
+pnpm run check:verdicts  # the newest edition's first three cards, and what the source check's report says about them (changes nothing)
 pnpm run evidence -- --only=<date> "phrase"  # what the writing run was told about a phrase (--failed-searches: the searches that failed, which the wire starts from)
 pnpm run feeds  # the morning run's lead list beyond Hacker News, from data/feeds.yaml (--since=<hours>, default 24; network, writes nothing)
-pnpm run edition-stats -- --since=<date>  # per edition: stories by status, cards, finds, words, links, and the run's searches, tokens and minutes (read-only)
+pnpm run edition-stats -- --since=<date>  # per edition: stories by status, cards, finds, words, links, and each run's searches, tokens and minutes (read-only)
 pnpm run snapshot:models  # refresh data/snapshots/ from OpenRouter + models.dev
 pnpm run snapshot:benchmarks  # refresh data/snapshots/terminal-bench.json
 ```
@@ -147,12 +148,17 @@ third task, `tasks/publish-ai-morning-bulletin.md`, run by the same model under 
 its own (`publisher`), and it works by calling `pnpm run bulletin:pipeline`
 (`scripts/publish-bulletin.mjs`) until that says it is done. Each pipeline call reads from
 git where the day stands and runs one step: the writer; the checks on its draft (doctor, a
-green build) and a commit of it as written; the proofread; the final checks (`pnpm run ok`),
+green build) and a commit of it as written; the source check; the proofread; the final checks (`pnpm run ok`),
 a commit of the proofread, the push and the deploy. When the writer's draft fails a check,
 the pipeline stops with `fix` and the agent corrects the draft, logging every fix in
 `reviews/publish/<date>.md`; any later failure stops with `human` and leaves the day local.
 The script is the only thing that commits or pushes; the agent's allowlist has neither.
 `pnpm run bulletin:pipeline -- --status` names the next step without running it.
+
+The source check (`tasks/check-morning-cards.md`, profile `wire-check`) opens the pages behind the first
+three cards in a read-only browser and commits what it found as `reviews/check/<date>.yaml`. The proofread
+has to correct or remove every finding before the pipeline publishes. If the check itself fails, the
+edition is published without it, and the pipeline's last line says so. See `docs/pipelines.md`.
 
 `pnpm run wire:pipeline` (`scripts/publish-wire.mjs`) is the intraday wire, at most two short
 updates a day to an edition that is already published. One call is one update: it runs

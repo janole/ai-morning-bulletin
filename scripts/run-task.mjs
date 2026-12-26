@@ -6,12 +6,15 @@
  *      pnpm run bulletin:proofread
  *      pnpm run bulletin:publish    (tasks/publish-ai-morning-bulletin.md, which runs both)
  *      pnpm run registry:run        (tasks/update-model-registry.md)
- *      node scripts/run-task.mjs [--report] tasks/<task>.md
+ *      node scripts/run-task.mjs [--report] [--timeout=<minutes>] tasks/<task>.md
  *
  * `--report` is for a caller that is itself an agent. boba streams every event of the session
  * to stdout, which in a terminal is the progress display and in a tool result is a whole
  * session's transcript in one reply. With it, the stream goes to `.sessions/<id>.log` and only
  * the run's final answer is printed.
+ *
+ * `--timeout` ends a run that is still going after that many minutes, browser and all, and exits
+ * with `TIMED_OUT`. Without it a run may take as long as it likes.
  *
  * botbandit normally loads `./botbandit.config.yaml` from the working directory, but
  * `BOTBANDIT_CONFIG_PATH` and `BOTBANDIT_HOME` override that. A session of an agent with its
@@ -38,7 +41,7 @@
  * too, because then this check can no longer see, and a botbandit update that drops the option
  * would bring the file back in silence.
  */
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +51,9 @@ const SESSIONS = path.join(ROOT, ".sessions");
 
 /** The variables that point botbandit at a config other than the one in the working directory. */
 export const OVERRIDES = ["BOTBANDIT_CONFIG_PATH", "BOTBANDIT_HOME"];
+
+/** The exit code of a run stopped at its `--timeout`, as `timeout(1)` has it. */
+export const TIMED_OUT = 124;
 
 /** A copy of `env` with every config override removed. */
 export function taskEnv(env)
@@ -155,15 +161,65 @@ function listTranscripts()
     return fs.existsSync(SESSIONS) ? fs.readdirSync(SESSIONS) : [];
 }
 
+/** The process ids below `root` in `ps -axo pid=,ppid=` output, `root` first. */
+export function processTree(ps, root)
+{
+    const pairs = ps.split("\n").map((line) => line.trim().split(/\s+/).map(Number));
+    const tree = [root];
+
+    for (const parent of tree) tree.push(...pairs.filter(([pid, ppid]) => ppid === parent && !tree.includes(pid)).map(([pid]) => pid));
+
+    return tree;
+}
+
+/**
+ * Run a command and resolve to its exit status, `TIMED_OUT` when it had to be stopped.
+ *
+ * `boba` is a launcher that starts the real program, which starts a browser, and killing only the
+ * launcher would leave both at work on the repository. So a timeout kills the whole tree.
+ *
+ * @param {string} command
+ * @param {string[]} args
+ * @param {{ cwd: string, env: NodeJS.ProcessEnv, minutes?: number, stdio: import("node:child_process").StdioOptions }} options
+ * @returns {Promise<{ error?: Error, status: number }>}
+ */
+export function runLimited(command, args, { cwd, env, minutes, stdio })
+{
+    return new Promise((resolve) =>
+    {
+        const child = spawn(command, args, { cwd, env, stdio });
+        let stopped = false;
+        const timer = minutes === undefined ? undefined : setTimeout(() =>
+        {
+            stopped = true;
+
+            for (const pid of processTree(spawnSync("ps", ["-axo", "pid=,ppid="], { encoding: "utf8" }).stdout ?? "", child.pid))
+            {
+                try { process.kill(pid, "SIGKILL"); } catch { /* It ended by itself in the meantime. */ }
+            }
+        }, minutes * 60000);
+        const done = (result) =>
+        {
+            clearTimeout(timer);
+            resolve(result);
+        };
+
+        child.on("error", (error) => done({ error, status: 1 }));
+        child.on("exit", (code) => done({ status: stopped ? TIMED_OUT : code ?? 1 }));
+    });
+}
+
 /** Run one task file and return the process exit code. */
-function main(argv)
+async function main(argv)
 {
     const report = argv.includes("--report");
-    const task = argv.find((arg) => arg !== "--report");
+    const limit = argv.find((arg) => arg.startsWith("--timeout="))?.slice("--timeout=".length);
+    const minutes = limit === undefined ? undefined : Number(limit);
+    const task = argv.find((arg) => arg !== "--report" && !arg.startsWith("--timeout="));
 
-    if (!task || !fs.existsSync(path.join(ROOT, task)))
+    if (!task || !fs.existsSync(path.join(ROOT, task)) || (minutes !== undefined && !(minutes > 0)))
     {
-        console.error(`usage: node scripts/run-task.mjs [--report] tasks/<task>.md (got ${task ?? "nothing"})`);
+        console.error(`usage: node scripts/run-task.mjs [--report] [--timeout=<minutes>] tasks/<task>.md (got ${task ?? "nothing"})`);
 
         return 2;
     }
@@ -179,7 +235,7 @@ function main(argv)
     if (report) fs.mkdirSync(SESSIONS, { recursive: true });
 
     const logFd = report ? fs.openSync(logPath, "w") : undefined;
-    const run = spawnSync("boba", ["run-task", task], { cwd: ROOT, env: taskEnv(process.env), stdio: report ? ["ignore", logFd, logFd] : "inherit" });
+    const run = await runLimited("boba", ["run-task", task], { cwd: ROOT, env: taskEnv(process.env), minutes, stdio: report ? ["ignore", logFd, logFd] : "inherit" });
 
     if (logFd !== undefined) fs.closeSync(logFd);
 
@@ -189,6 +245,8 @@ function main(argv)
 
         return 1;
     }
+
+    if (run.status === TIMED_OUT) console.error(`run-task: stopped after ${minutes} minutes`);
 
     const written = newTranscripts(before, listTranscripts());
 
@@ -240,12 +298,12 @@ function main(argv)
 
     console.error(`run-task: transcript .sessions/${written.join(", .sessions/")}`);
 
-    return run.status ?? 1;
+    return run.status;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
 {
-    process.exitCode = main(process.argv.slice(2));
+    process.exitCode = await main(process.argv.slice(2));
     /* Always the last line: a caller that started this detached (`boba proc start`) has only
        the log to learn how it ended, and `boba proc list` reports no exit code. */
     console.error(`run-task: exit ${process.exitCode}`);

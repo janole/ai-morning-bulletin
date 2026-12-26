@@ -40,9 +40,10 @@ It reads from git where today stands, runs exactly **one** step, and ends with o
 | `pipeline: STOPPED (human) — …` | a person must decide | change nothing, report, end |
 
 The steps, in order: `write` (the writer agent, about 5–15 minutes), `draft` (checks, then
-the writer's original is committed), `proofread` (the proofread agent, about 5–10 minutes),
-`publish` (checks, the proofread is committed, pushed, and the deploy watched). The writer
-and proofreader are separate agents with their own task files; you do not do their work.
+the writer's original is committed), `check` (an agent opens the sources of the first three
+cards, about 12 minutes and at most 30), `proofread` (the proofread agent, about 5–10 minutes),
+`publish` (checks, the proofread is committed, pushed, and the deploy watched). The writer,
+the checker and the proofreader are separate agents with their own task files; you do not do their work.
 
 **Give every call a `timeout` of 3600000** (one hour). A call killed half way through a
 writer run throws that run away.
@@ -80,12 +81,12 @@ the remaining errors verbatim. A run that publishes nothing is better than one t
 rewriting the writer's work.
 
 Do not touch anything else: not `content/` by hand (the import writes it), not `scripts/`,
-`tasks/`, the config or any other edition, and not `reviews/<date>.md`, which is the
-proofread's journal.
+`tasks/`, the config or any other edition, not `reviews/<date>.md`, which is the
+proofread's journal, and not `reviews/check/`, which is the source check's record.
 
 ## Report
 
-End with at most five lines:
+End with at most six lines:
 
 - the outcome: **published and deployed**, or **stopped**, with the pipeline's last line
   verbatim;
@@ -93,6 +94,8 @@ End with at most five lines:
 - doctor's warning count, and how many fixes you logged in `reviews/publish/<date>.md`;
 - the proofread's change count and every open item under **Questions for the editor** in
   `reviews/<date>.md`, which a human answers after publication;
+- what the pipeline's `DONE` line says about the source check, verbatim, and above all when it
+  says that the check did not run;
 - if it stopped: what a human has to do next.
 
 ## Why it is split this way

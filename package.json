@@ -18,6 +18,7 @@
         "bulletin:run": "node scripts/run-task.mjs tasks/update-ai-morning-bulletin.md",
         "catalogue": "node scripts/catalogue-entry.mjs",
         "registry:run": "node scripts/run-task.mjs tasks/update-model-registry.md",
+        "check:verdicts": "node scripts/edition-check.mjs",
         "clean": "node scripts/clean.mjs",
         "dev": "next dev",
         "doctor": "node scripts/doctor.mjs",

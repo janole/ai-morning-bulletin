@@ -64,7 +64,7 @@ workflow in `.github/workflows/`, or a profile in `botbandit.config.yaml`.
   may. Committing a bulletin is a separate, deliberate act, never a tidy-up.
 - **`pnpm run bulletin:publish` is that act, automated, and it publishes before a human
   reads.** It drives `pnpm run bulletin:pipeline` (`scripts/publish-bulletin.mjs`) one step
-  at a time: writer, checks, commit, proofread, checks, commit, push, deploy. The agent may
+  at a time: writer, checks, commit, source check, proofread, checks, commit, push, deploy. The agent may
   fix a draft; only the script commits or pushes, and only after its checks agree. The human
   read happens afterwards, on the commits, and a correction lands as a `fix:` commit. A
   `human` stop leaves the day local, and the pipeline refuses to go on until a person has

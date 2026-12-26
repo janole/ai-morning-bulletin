@@ -48,13 +48,28 @@ describe("nextStep", () =>
     const subjects = subjectsFor(date);
     const base = { committed: false, date, foreign: [], published: false, unpushed: [], verdict: undefined, written: false };
 
-    it("walks write, draft, proofread, publish", () =>
+    it("walks write, draft, check, proofread, publish", () =>
     {
         expect(nextStep(base)).toEqual({ step: "write" });
         expect(nextStep({ ...base, written: true })).toEqual({ step: "draft" });
-        expect(nextStep({ ...base, committed: true, unpushed: [subjects.original], verdict: "FRESH", written: true })).toEqual({ step: "proofread" });
-        expect(nextStep({ ...base, committed: true, unpushed: [subjects.original], verdict: "RESUME", written: true })).toEqual({ step: "proofread" });
+        expect(nextStep({ ...base, committed: true, unpushed: [subjects.original], verdict: "FRESH", written: true })).toEqual({ step: "check" });
+        expect(nextStep({ ...base, checked: true, committed: true, unpushed: [subjects.original, subjects.check], verdict: "FRESH", written: true })).toEqual({ step: "proofread" });
         expect(nextStep({ ...base, committed: true, unpushed: [subjects.original, subjects.proofread], verdict: "DONE", written: true })).toEqual({ step: "publish" });
+    });
+
+    it("does not check an edition whose proofread is already under way", () =>
+    {
+        expect(nextStep({ ...base, committed: true, unpushed: [subjects.original], verdict: "RESUME", written: true })).toEqual({ step: "proofread" });
+    });
+
+    it("sends open findings back to the proofread and never to publish", () =>
+    {
+        expect(nextStep({ ...base, checked: true, committed: true, verdict: "UNRESOLVED", written: true })).toEqual({ step: "proofread" });
+    });
+
+    it("hands an edition with no confirmed card to lead with to a human", () =>
+    {
+        for (const verdict of ["FRESH", "DONE"]) {expect(nextStep({ ...base, checked: true, committed: true, leadless: true, verdict, written: true }).stop).toBe("human");}
     });
 
     it("is done once the edition is on origin/main", () =>
@@ -115,6 +130,7 @@ describe("proofreadVerdict", () =>
     {
         expect(proofreadVerdict("DONE — 2026-11-26\n  reviews/2026-11-26.md is finished")).toBe("DONE");
         expect(proofreadVerdict("RESUME — 2026-11-26\n")).toBe("RESUME");
+        expect(proofreadVerdict("UNRESOLVED — 2026-11-26\n")).toBe("UNRESOLVED");
     });
 
     it("is undefined for anything else", () =>

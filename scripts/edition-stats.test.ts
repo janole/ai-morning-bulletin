@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { editionStats, formatTable, runKind, runsByDate, runStats } from "./edition-stats.mjs";
+import { editionStats, formatRuns, formatTable, runKind, runsByDate, runStats } from "./edition-stats.mjs";
 
 const DATE = "2026-12-15";
 const FILE = `bulletins/ai-morning-bulletin-${DATE}.md`;
@@ -76,7 +76,28 @@ describe("runKind", () =>
     {
         expect(runKind(transcript("# Update AI Morning Bulletin", [call("fs_read", { path: FILE })]), DATE)).toBeUndefined();
         expect(runKind(writer, "2026-12-14")).toBeUndefined();
-        expect(runKind(transcript("# Update the AI wire", [call("fs_write", { path: FILE })]), DATE)).toBeUndefined();
+        expect(runKind(transcript("# Update the model registry", [call("fs_write", { path: FILE })]), DATE)).toBeUndefined();
+    });
+});
+
+describe("runKind for the runs that write no edition", () =>
+{
+    const check = (...files: string[]) => transcript("# Check the morning's cards — open the sources", files.map((path) => call("fs_read", { path })));
+
+    it("names the source check by the first edition it read", () =>
+    {
+        const older = "bulletins/ai-morning-bulletin-2026-12-14.md";
+
+        expect(runKind(check(FILE, older), DATE)).toBe("check");
+        expect(runKind(check(FILE, older), "2026-12-14")).toBeUndefined();
+        expect(runKind(check(), DATE)).toBeUndefined();
+    });
+
+    it("names a wire run and its card check by the day they ran", () =>
+    {
+        expect(runKind(transcript("# Update the AI wire", []), DATE)).toBe("wire");
+        expect(runKind(transcript("# Check the AI wire's cards", []), DATE)).toBe("wireCheck");
+        expect(runKind(transcript("# Update the AI wire", []), "2026-12-14")).toBeUndefined();
     });
 });
 
@@ -105,6 +126,24 @@ describe("runsByDate", () =>
         expect(runs.get(DATE)?.writer?.input).toBe(8000);
         expect(runs.get(DATE)?.proofread).toBeUndefined();
         expect(runs.get("2026-12-14")?.writers).toBe(0);
+    });
+});
+
+describe("formatRuns", () =>
+{
+    it("has a row for each kind of run a date has, in the order of the day", () =>
+    {
+        const runs = runsByDate([transcript("# Check the morning's cards", [call("fs_read", { path: FILE }), call("web_search")], [{ input: 5000, output: 60 }]), writer], [DATE]);
+
+        expect(formatRuns([{ date: DATE, runs: runs.get(DATE) }]).split("\n").slice(2)).toEqual([
+            `| ${DATE} | Writer | 1 | 4k | 0k | 2 | 7.5 |`,
+            `| ${DATE} | Source check | 1 | 5k | 0k | 1 | 7.5 |`,
+        ]);
+    });
+
+    it("prints nothing for an edition with no transcripts", () =>
+    {
+        expect(formatRuns([{ date: DATE, runs: runsByDate([], [DATE]).get(DATE) }])).toBe("");
     });
 });
 
