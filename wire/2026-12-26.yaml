@@ -1,0 +1,12 @@
+updates:
+  - time: "15:45"
+    items:
+      - story: china-nda-ai-training-data
+        status: new
+        title: China's NDA to fast-track AI training data rules
+        line: China's National Data Administration said it will fast-track rules letting firms use legally obtained data for AI training and inference.
+        url: https://www.zaobao.com.sg/en/news/china/china-fast-track-data-rules-support-ai-training-and-inference
+      - story: meta-entrepreneur-ai-publisher-lawsuit
+        status: escalating
+        line: A court filing in Entrepreneur Media's copyright suit showed Meta spends over $100 million a year licensing news content, including an $11.2 million-a-year deal for real-time AI use.
+        url: https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12
