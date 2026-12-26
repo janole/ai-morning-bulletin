@@ -1,0 +1,59 @@
+name: Hy4.1 flash
+# `hy4.1-flash` is the name Tencent's model card gives a self-hosted server. On Tencent's own
+# API (TokenHub) this model answers to `hy4-flash`, the id Hy4 Flash had until 2026-12-24.
+# That alias stays on models/hy4-flash.yaml: a name that becomes ambiguous stays with the
+# model the archive meant by it.
+aliases: [hy4.1-flash, Hy4.1 Flash]
+maker: tencent
+# The successor to Hy4 Flash, not the next step after Hy4, which the model card still calls
+# "our flagship". The Lines table has no Hy flash line yet.
+line: none
+# The model card compares Hy4.1 flash architecturally to Hy4 ("Compared with Hy4, Hy4.1
+# Flash introduces...") but does not describe it as trained from or distilled from Hy4
+# (the way Hy4 Flash's page said "Self-distillation from Hy4"). Without that, variant_of
+# is none; a future page that states the base would update it.
+variant_of: none
+tier: frontier-lab
+status: ga
+announced: 2026-12-24
+released: 2026-12-24
+open_weights: true
+context: 1048576
+# The model card states a 1M context but no max output length; models.dev gives the figure.
+max_output: 65536
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+# models.dev lists the standard API price; the model card says only "priced the same as
+# Hy4 flash" without printing the numbers.
+pricing: { in: 0.07, out: 0.281, cached: 0.003 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Hy4.1 flash (model card)
+    url: https://github.com/Tencent-Hunyuan/Hy4.1-flash
+    publisher: Tencent
+    kind: primary
+    date: 2026-12-26
+    supports: [name, status, open_weights, context, modalities, tool_use]
+    note: "Read 2026-12-26; the page carries no publication date in its text. \"Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token.\" Natively accepts text and image inputs, generates text; context window 1M (1,048,576 tokens). vLLM recipe uses --tool-call-parser hy_v4 --enable-auto-tool-choice. \"We release Hy4.1 flash and Hy4.1 flash-INT4 as open-weight models on Hugging Face, ModelScope, and AtomGit\" under the Tencent Hy License. \"Hy4.1 flash is priced the same as Hy4 flash\" (no numbers stated). The same README is served at huggingface.co/tencent/Hy4.1-flash."
+  - title: Notice that the Hy4 flash model is upgraded to Hy4.1 flash (in Chinese)
+    url: https://cloud.tencent.com/announce/detail/2636
+    publisher: Tencent Cloud
+    kind: primary
+    date: 2026-12-24
+    supports: [status, announced, released]
+    note: "From 14:00 Beijing time on 2026-12-24, Tencent Cloud's Hy4 flash is replaced by Hy4.1 flash. The API model id stays `hy4-flash`, requests to it are served by Hy4.1 flash, and billing is unchanged. The notice's own page prints no publication time; Tencent Cloud's notice index (https://cloud.tencent.com/announce) lists it at 2026-12-24 10:51:44."
+  - title: Open Source Model (Tencent Hy's model list)
+    url: https://hy.tencent.ai/model/open-source-model
+    publisher: Tencent
+    kind: primary
+    date: 2026-12-26
+    supports: [announced, released, open_weights]
+    note: "Read 2026-12-26. Lists \"Hy4.1 flash, Dec 24, 2026\" among the open-source models."
+  - title: models.dev snapshot
+    url: data/snapshots/models-dev.json
+    publisher: models.dev
+    kind: catalogue
+    date: 2026-12-25
+    supports: [max_output, pricing]
+    note: "Provider tencent-tokenhub, id hy4-flash, name \"Hy4.1 flash\", release_date 2026-12-24; context 1,048,576, output 65,536; cost input $0.07 / output $0.281 / cache_read $0.003 per 1M tokens. It also lists video input, which the model card does not, so `modalities` follows the card."
