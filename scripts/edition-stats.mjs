@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Print one row per edition: what it covered, how long it ran, and what the run cost.
+ * Print one row per edition: what it covered, how long it ran, and what the run cost. A second
+ * table has one row per kind of run on each date, for the two accounts every run draws on: the
+ * model's tokens and the web searches.
  *
  * Run: pnpm run edition-stats -- --since=2026-12-01
  *      pnpm run edition-stats -- --since=2026-12-01 --until=2026-12-15 --json
@@ -20,15 +22,25 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { collectUrls, parseArgv, readEdition } from "./doctor.mjs";
+import { todayIn } from "./publish-bulletin.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "bulletins");
 const FILENAME = /^ai-morning-bulletin-(\d{4}-\d{2}-\d{2})\.md$/;
 
-/* The task heading each run's first prompt opens with: which session wrote an edition and
-   which proofread it. The publisher session also touches the edition, but only relays the
-   other two, so its cost is theirs counted twice. */
-const RUN_KINDS = { proofread: "# Proofread AI Morning Bulletin", writer: "# Update AI Morning Bulletin" };
+/* The task heading each run's first prompt opens with, in the order a day has them. The
+   publisher session also touches the edition, but only relays the others, so its cost is
+   theirs counted twice. */
+const RUN_KINDS = {
+    writer: "# Update AI Morning Bulletin",
+    check: "# Check the morning's cards",
+    proofread: "# Proofread AI Morning Bulletin",
+    wire: "# Update the AI wire",
+    wireCheck: "# Check the AI wire's cards",
+};
+
+/** What the second table calls each kind of run. */
+const RUN_NAMES = { check: "Source check", proofread: "Proofread", wire: "Wire", wireCheck: "Wire card check", writer: "Writer" };
 
 /** Tools that go looking for news, grouped the way the task's procedure names them. */
 export const SEARCH_TOOLS = {
@@ -81,10 +93,12 @@ function records(transcript)
 }
 
 /**
- * Which run a transcript is for an edition: `writer`, `proofread`, or nothing.
+ * Which run a transcript is for an edition's date, as a key of `RUN_KINDS`, or nothing.
  *
- * Decided by the task the session was sent and by whether it wrote the edition's file,
- * so a wire or registry session that only read the edition is never counted.
+ * Decided by the task the session was sent, and by the date. A writer or proofread must have
+ * written the edition's file. A source check is known by the edition it read, so that one cut off
+ * before its report still counts; it may read an older edition too, but reads its own first. A
+ * wire run has only today, and may end without writing, so its start says the date.
  */
 export function runKind(transcript, date)
 {
@@ -92,9 +106,18 @@ export function runKind(transcript, date)
     const prompt = all.find((record) => record.type === "send")?.prompt?.trimStart() ?? "";
     const kind = Object.keys(RUN_KINDS).find((key) => prompt.startsWith(RUN_KINDS[key]));
     const file = `bulletins/ai-morning-bulletin-${date}.md`;
-    const wrote = toolCalls(all).some((call) => ["fs_patch", "fs_write"].includes(call.toolName) && String(call.input?.path ?? "").endsWith(file));
+    const touched = (tools) => toolCalls(all).filter((call) => tools.includes(call.toolName)).map((call) => String(call.input?.path ?? ""));
 
-    return kind && wrote ? kind : undefined;
+    if (kind === "wire" || kind === "wireCheck")
+    {
+        const started = Date.parse(all.find((record) => record.type === "loop_start")?.timestamp);
+
+        return !Number.isNaN(started) && todayIn(new Date(started)) === date ? kind : undefined;
+    }
+
+    if (kind === "check") return touched(["fs_read"]).find((name) => name.includes("bulletins/ai-morning-bulletin-"))?.endsWith(file) ? kind : undefined;
+
+    return kind && touched(["fs_patch", "fs_write"]).some((name) => name.endsWith(file)) ? kind : undefined;
 }
 
 /** Every tool call an assistant message made. */
@@ -172,16 +195,19 @@ export function addRuns(a, b)
     };
 }
 
-/** The writer and proofread runs of every date in `dates`, with how many sessions each took. */
+/** The runs of every date in `dates` by kind, with how many sessions each took under `<kind>s`. */
 export function runsByDate(transcripts, dates)
 {
-    const out = new Map(dates.map((date) => [date, { proofread: undefined, proofreads: 0, writer: undefined, writers: 0 }]));
+    const kinds = Object.keys(RUN_KINDS);
+    /** @type {Map<string, Record<string, any>>} */
+    const out = new Map(dates.map((date) => [date, Object.fromEntries(kinds.flatMap((kind) => [[kind, undefined], [`${kind}s`, 0]]))]));
 
     for (const transcript of transcripts)
     {
         for (const date of dates)
         {
-            if (!transcript.includes(`ai-morning-bulletin-${date}.md`)) continue;
+            /* A wire run names the edition only if it had to read it, but always its own date. */
+            if (!transcript.includes(date)) continue;
 
             const kind = runKind(transcript, date);
 
@@ -229,6 +255,19 @@ export function formatTable(rows)
     return lines.join("\n");
 }
 
+/** One row per date and kind of run that left a transcript, as a markdown table; empty when none did. */
+export function formatRuns(rows)
+{
+    const lines = rows.flatMap(({ date, runs }) => Object.keys(RUN_KINDS).filter((kind) => runs?.[kind]).map((kind) =>
+    {
+        const { input, ms, output, searches } = runs[kind];
+
+        return `| ${[date, RUN_NAMES[kind], runs[`${kind}s`], thousands(input), thousands(output), searches.web, minutes(ms)].join(" | ")} |`;
+    }));
+
+    return lines.length === 0 ? "" : ["| Date | Run | Sessions | Input | Output | Web searches | Minutes |", "|---|---|--:|--:|--:|--:|--:|", ...lines].join("\n");
+}
+
 /** Every edition date in `bulletins/` inside the inclusive range. */
 function editionDates(since, until)
 {
@@ -272,6 +311,10 @@ function main(argv)
     }
 
     console.log(formatTable(rows));
+
+    const used = formatRuns(rows);
+
+    if (used) console.log(`\n${used}`);
 
     const retried = rows.filter(({ runs: entry }) => entry.writers > 1 || entry.proofreads > 1).map(({ date }) => date);
 

@@ -15,14 +15,22 @@
  * - FRESH   committed, untouched, no journal: start from step 1.
  * - RESUME  a journal marked in progress: every edit on disk is listed, logged or not.
  * - DONE    the journal is finished: only the checks are left to run.
+ * - UNRESOLVED  the journal is finished, but the source check has findings the edition still carries.
  * - STOP    something a run must not proofread on top of; a human decides.
+ *
+ * The findings are those of `reviews/check/<date>.yaml`, which the pipeline commits before the
+ * proofread (`scripts/edition-check.mjs`). They are read from HEAD, so an edit to the file on
+ * disk closes nothing. An edition without that record, or whose check failed, has none.
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import YAML from "yaml";
+
 import { parseArgv, readEdition } from "./doctor.mjs";
+import { checkPath, describeFinding, leadAfter, openFindings } from "./edition-check.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -43,7 +51,7 @@ export function journalStatus(review)
     return status === undefined ? "done" : String(status);
 }
 
-/** Every logged change as `{ before, after }`, verbatim from the journal's bold labels. */
+/** Every logged change as `{ before, after, findings }`, verbatim from the journal's bold labels; `findings` are the source check's ids it closes. */
 export function loggedChanges(review)
 {
     const changes = [];
@@ -52,7 +60,9 @@ export function loggedChanges(review)
     {
         const field = (label) => new RegExp(`^\\*\\*${label}:\\*\\*\\s*(.+)$`, "m").exec(section)?.[1].trim();
 
-        changes.push({ after: field("After"), before: field("Before") });
+        const findings = field("Finding")?.match(/\bF\d+\b/g);
+
+        changes.push({ after: field("After"), before: field("Before"), ...findings ? { findings } : {} });
     }
 
     return changes;
@@ -122,8 +132,22 @@ function accounts(change, hunk)
 /**
  * The verdict for one edition, from its committed text (undefined when it was never
  * committed), its text on disk, and its journal (undefined when there is none).
+ *
+ * `record` is the committed record of the source check, if there is one, and `checked` the draft
+ * that check read. `committed` is not that draft once the proofread itself is committed.
+ *
+ * @param {{ checked?: string, committed?: string, current: string, record?: Record<string, any>, review?: string }} edition
+ * @returns {{
+ *   changes?: { after?: string, applied?: boolean, before?: string, findings?: string[] }[],
+ *   hunks?: ReturnType<typeof lineHunks>,
+ *   lead?: ReturnType<typeof leadAfter>,
+ *   open?: ReturnType<typeof openFindings>,
+ *   reason?: string,
+ *   state: string,
+ *   unlogged?: ReturnType<typeof lineHunks>,
+ * }}
  */
-export function proofreadState({ committed, current, review })
+export function proofreadState({ checked, committed, current, record, review })
 {
     if (committed === undefined)
     {
@@ -134,11 +158,14 @@ export function proofreadState({ committed, current, review })
     }
 
     const hunks = lineHunks(committed, current);
+    const changes = review === undefined ? [] : loggedChanges(review);
+    const open = record === undefined ? [] : openFindings(record, { changes, current, draft: checked ?? committed });
+    const found = open.length > 0 ? { lead: leadAfter(record), open } : {};
 
     if (review === undefined)
     {
         return hunks.length === 0
-            ? { state: "FRESH" }
+            ? { ...found, state: "FRESH" }
             : {
                 hunks,
                 reason: "the edition differs from its commit and there is no journal, so these edits were made outside this task. Do not proofread on top of them; a human decides whether to commit or discard them.",
@@ -147,11 +174,10 @@ export function proofreadState({ committed, current, review })
     }
 
     const status = journalStatus(review);
-    const changes = loggedChanges(review);
 
     if (status === "done")
     {
-        return { changes, state: "DONE" };
+        return { changes, ...found, state: open.length > 0 ? "UNRESOLVED" : "DONE" };
     }
 
     if (status !== "in_progress")
@@ -161,6 +187,7 @@ export function proofreadState({ committed, current, review })
 
     return {
         changes: changes.map((change) => ({ ...change, applied: hunks.some((hunk) => accounts(change, hunk)) })),
+        ...found,
         state: "RESUME",
         unlogged: hunks.filter((hunk) => !changes.some((change) => accounts(change, hunk))),
     };
@@ -208,6 +235,10 @@ export function render(date, verdict)
             out.push("  The edition is as committed and has no journal. Start at step 1.");
             break;
 
+        case "UNRESOLVED":
+            out.push(`  ${review} is marked done, and the findings below are still open. Set its status back to in_progress, close them, and set it to done again.`);
+            break;
+
         case "DONE":
             out.push(`  ${review} is finished with ${verdict.changes.length} logged change${verdict.changes.length === 1 ? "" : "s"}. Do not proofread again; run only the checks in step 9.`);
             break;
@@ -231,15 +262,27 @@ export function render(date, verdict)
             break;
     }
 
+    if (verdict.open)
+    {
+        out.push(`  The source check has ${verdict.open.length} open finding${verdict.open.length === 1 ? "" : "s"}. The edition is published only when each is corrected or removed everywhere it stands:`);
+
+        for (const { finding, why } of verdict.open)
+        {
+            out.push(...describeFinding(finding).map((line) => `    ${line}`), ...verdict.state === "FRESH" ? [] : why.map((reason) => `        ✖ ${reason}`));
+        }
+
+        if (verdict.lead.lost) out.push(`  The lead lost its card. The edition now leads with \`${verdict.lead.story}\`.`);
+    }
+
     return out.join("\n");
 }
 
-/** The edition's text at HEAD, or undefined when git has never seen it. */
-function committedText(file)
+/** What git holds under `name` (`HEAD:<path>` or a blob's id), or undefined when it holds nothing. */
+function gitText(name)
 {
     try
     {
-        return execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+        return execFileSync("git", ["show", name], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
     }
     catch
     {
@@ -267,7 +310,9 @@ function main(argv)
         process.exit(2);
     }
 
-    const verdict = proofreadState({ committed: committedText(edition), current, review: read(review) });
+    const recorded = gitText(`HEAD:${checkPath(args.only)}`);
+    const record = recorded === undefined ? undefined : YAML.parse(recorded);
+    const verdict = proofreadState({ checked: record?.draft ? gitText(record.draft) : undefined, committed: gitText(`HEAD:${edition}`), current, record, review: read(review) });
 
     console.log(render(args.only, verdict));
     process.exit(verdict.state === "STOP" ? 1 : 0);

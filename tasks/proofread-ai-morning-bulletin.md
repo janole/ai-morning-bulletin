@@ -44,6 +44,9 @@ The flow the operator uses:
 3. This task runs and corrects it.
 4. The operator reads `reviews/<date>.md` and the diff, then commits both.
 
+In the scheduled morning, `pnpm run bulletin:pipeline` does steps 2 and 4 itself, and between 2
+and 3 it runs the source check, whose findings you correct (see **The source check's findings**).
+
 Step 2 is required, not a courtesy. The committed edition is the writer's original, and
 it is the only way to tell an original sentence from a correction once the file has been
 edited. Without it this task stops at step 2.
@@ -73,7 +76,63 @@ The approval policy is the writer's: see **Approval / unattended execution** in
 classifies against, and changing one breaks a serial. You may correct a `line`, but only
 when the same fact is corrected in the body, or to fix a typo or grammar slip under item 6.
 A `title` is the story's stable name, which the next run reuses as printed: fix a typo in
-one, never rename a story.
+one, never rename a story. A finding of the source check is the exception, and only as far as it
+says: a wrong claim in a `line` or `title` is corrected, and a `drop` removes the whole entry.
+
+**Never touch `reviews/check/`.** It is the source check's record, and only its committed version counts.
+
+## The source check's findings
+
+Before you, another run opened the pages that the first three cards cite. What it found is printed by
+`pnpm run proofread:state`: each finding has a number (`F1`), the claim, what the source says,
+and the passages where the claim stands. **Deal with these first, before item 1 below.** The
+edition is published only when every finding is closed, so none may be left as a question for the editor.
+
+The run that found them read the page. You have only the writer's search results, which is where
+the error came from. So **`pnpm run evidence` cannot overrule a finding**, and a finding's `source:` line
+is evidence enough for the right value. A link is different: add one only from your own tool results.
+
+What closes a finding depends on the word after its number:
+
+- **`correct`**: make the claim say what the source says. If the finding gives no right value, or
+  the source is silent, cut the claim.
+- **`post`**: nobody could read or confirm that post. Remove its link and every claim that rests on it.
+- **`line`**: nobody could confirm the story. Remove its card from `cards`, its bullet from the
+  TL;DR, and what the headline, the teaser, the description and the summaries say about it. Keep its
+  `coverage` entry and its section in the body, cut to what the cited outlet reports and attributed to that
+  outlet by name in each sentence that states a fact ("The Financial Times reports that…").
+- **`drop`**: the story is untrue, old, or told by another card. Remove its card, its `coverage`
+  entry, its section and every mention and link.
+
+**When the lead loses its card,** the output says which story leads now: the next one whose sources were
+confirmed. Move that card to the first place if another stands before it, and write the edition's
+`headline` and the start of the `teaser` from that card's own `headline`, `why` and `line`, with no new
+claim. The body keeps its order. This is more than the smallest edit, and it is the only place where you
+may write that much.
+
+**A claim stands in more places than the finding lists.** Search the whole file for its names, numbers
+and key words, and correct every place, also where the wording differs: `headline`, `teaser`,
+`description`, each `coverage` `line` and `title`, each card's `headline`, `why` and `analysis`, the
+quote under the title, the TL;DR, the strategic read, the Big Picture, the section, the insider takes and
+What to watch. An argument that rested on a wrong claim goes with it.
+
+**Log each place as a change of its own,** with one more line that names the finding:
+
+```markdown
+### 1. source check — TL;DR
+
+**Finding:** F1
+
+**Before:** <the original sentence, verbatim>
+
+**After:** <the new sentence, verbatim, or (removed)>
+
+**Why:** <one sentence: what the source says>
+```
+
+When you remove several lines at once, such as a card, quote one of them under **Before** and write
+`(removed)` under **After**. Then run `pnpm run proofread:state -- --only=<date>`: it lists each finding
+that is still open and what is missing. Go on to the rest of the proofread when it lists none.
 
 ## What you are looking for
 
@@ -200,7 +259,7 @@ under **Questions for the editor** rather than supplying a title.
 
 ## How to edit
 
-- **The smallest edit that makes the sentence true.** Not the best sentence you could
+- **The smallest edit that makes the sentence true.** (**The source check's findings** say where more is needed.) Not the best sentence you could
   write. If a correction wants more than a sentence or two, flag it rather than rewrite.
 - **Never remove a qualifier.** *Reportedly*, *per*, *alleged*, *according to*, *claims* —
   every one in the original survives your edit unless the fact it hedges was cut entirely.
@@ -276,7 +335,7 @@ record is how anyone can tell this task ran.
 1. **Get the date** from the session's current-date context.
 2. **Find out where this proofread stands:** `pnpm run proofread:state -- --only=<date>`.
    The first word is the verdict, and it decides your path:
-   - **`FRESH`**: start at step 3.
+   - **`FRESH`**: start at step 3. If it lists findings of the source check, they are your first work in step 5.
    - **`RESUME`**: an earlier run was interrupted. Read the journal, then deal with what the
      check lists, in this order. An edit marked **not in the journal** was made by the
      run that died, before it could log it: log it now from the was/now lines the check
@@ -285,20 +344,23 @@ record is how anyone can tell this task ran.
      removed from the journal. Then run the check again and continue at step 3. Logged
      changes are re-read like every other sentence and may be reversed, logging the
      reversal as a change of its own.
+   - **`UNRESOLVED`**: the proofread finished, and findings of the source check are still open. Set
+     the journal back to `status: in_progress`, close the listed findings, logging each change, and go to step 7.
    - **`DONE`**: the proofread finished in an earlier run. Change nothing; skip to step 9.
    - **`STOP`**: do nothing else. Report the check's output verbatim and end the run.
 3. **Read the edition**, `bulletins/ai-morning-bulletin-<date>.md`, in full. Do not read
    `content/<date>.mdx` or the writer's transcript.
 4. **Read `reviews/2026-09-23.md`** for the shape of the output, and, unless you are
    resuming, **create the journal** as described in **The review file**.
-5. **Check** in the order of **What you are looking for**, running `pnpm run evidence` for
+5. **Close the source check's findings** first, if there are any. Then **check** in the order of
+   **What you are looking for**, running `pnpm run evidence` for
    every named-party claim in the summary layers and every one you doubt below them. Items
    6 and 7 are one read of the whole file, top to bottom, after items 1–5.
 6. **Edit** with `fs_patch`, one hunk per change, and **log each change in the journal
    before moving on**.
 7. **Re-read your changes for lost qualifiers.** Then
-   `pnpm run proofread:state -- --only=<date>` once more: it must list no unlogged edit
-   and no change missing from the edition.
+   `pnpm run proofread:state -- --only=<date>` once more: it must list no unlogged edit,
+   no change missing from the edition and no open finding.
 8. **Finish the journal:** questions, the checked-and-left-alone line, final counts, and
    `status: done`.
 9. **Check it:** `pnpm run doctor -- --only=<date>`. Errors fail the run. You should not
@@ -309,5 +371,5 @@ record is how anyone can tell this task ran.
 ## Post-run
 
 - Do **not** commit or push. The operator commits the edition and the review together.
-- **Report** the verdict `proofread:state` gave at the start, the number of changes and
-  questions, and whether doctor, import and build passed.
+- **Report** the verdict `proofread:state` gave at the start, how each finding of the source check
+  was closed, the number of changes and questions, and whether doctor, import and build passed.

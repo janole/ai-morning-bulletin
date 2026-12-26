@@ -274,6 +274,9 @@ The operator's rule for one card (2026-12-25):
 4. If the link does not come back, or no readable page confirms the facts, the item is published
    as a plain line without any card field, `lead` included.
 
+The morning's cards are checked by the same rule and the same code (`scripts/source-check.mjs`); see
+**The source check**.
+
 - **The run judges, and a script acts.** The run writes one verdict per card to
   `reviews/wire/<date>-<HHMM>.yaml` and may not write to `wire/`. `scripts/wire-check.mjs` applies the
   verdicts: `keep`, `correct` (exact replacements in the card's own text), `line` or `drop`. So a
@@ -417,6 +420,32 @@ fresh context is most of the gain. The article review pipeline, retired on 2026-
 (`docs/articles-plan.md`; git holds its `docs/newsroom-pipeline.md`), had evidence that a
 second *model* catches more. That is a one-line change in the task's frontmatter once there is a
 provider for it in `botbandit.config.yaml`.
+
+## The source check
+
+The proofread looks a claim up in what the writer's tools returned. For a web search that is a
+summary written by a model, so an error in the summary passes both. On 2026-12-25 the lead gave a wrong
+date, and on 2026-12-26 it turned replayed video into AI-made calls and 900 seized videos into 900
+victims. Nobody had opened the cited pages.
+
+So `tasks/check-morning-cards.md` runs between the writer and the proofread. It opens the sources of the
+**lead and the next two cards**, the operator's choice of 2026-12-26: they carry the front page, and a run
+on three wire cards took about twelve minutes. The rule for one source is the wire's, above.
+
+- **It reports, and the proofread corrects.** A wire card's claim stands in one card, so a script can
+  replace it. A morning claim also stands in the headline, the teaser, `coverage`, the TL;DR and the
+  body, in different words, and correcting that takes a writer. The proofread is one already, with a journal.
+- **It never overwrites the draft.** The report is committed beside the edition, so the draft, the
+  findings and the corrections stay three separate commits that can be compared.
+- **The findings quote.** Each lists the exact passages where its claim stands, and a script holds the
+  proofread to them. What that proves and what it cannot is in `docs/pipelines.md`.
+- **An unconfirmed story is treated as in the wire:** the card goes and the plain report stays, attributed
+  to the outlet. If it was the lead, the next confirmed card leads.
+- **Posts count as sources.** A post on X that a checked card's section links to is opened too. If it cannot be
+  read or confirmed, the link goes with whatever rests on it. The script knows only the posts the
+  section links to, so a claim about a post cited through a Hacker News thread is the agent's to find.
+- **A failed check does not stop the morning.** The edition is then as good as it was before this check
+  existed, and the pipeline's last line says that nobody opened its sources.
 
 ## Deliberately absent
 

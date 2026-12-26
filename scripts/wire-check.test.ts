@@ -6,8 +6,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import YAML from "yaml";
 
 import { NO_EVIDENCE_PROFILES, transcriptProfile } from "./doctor.mjs";
+import { checkFacts } from "./source-check.mjs";
 import { parseWire } from "./wire.mjs";
-import { applyOutcomes, checkCards, CHECKER, checkFacts, reportPath, settle } from "./wire-check.mjs";
+import { applyOutcomes, checkCards, CHECKER, reportPath, settle } from "./wire-check.mjs";
 
 /* Everything here is invented: no story, page or update below exists. */
 const CITED = "https://news.example.com/astra";

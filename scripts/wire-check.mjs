@@ -35,46 +35,17 @@ import { fileURLToPath } from "node:url";
 
 import YAML from "yaml";
 
-import { transcriptProfile, urlKey } from "./doctor.mjs";
 import { todayIn } from "./publish-bulletin.mjs";
-import { newTranscripts } from "./run-task.mjs";
+import { CHECK_PROFILE, flat, malformedEntry, newestCheckFacts, nonEmpty, readReport, runChecker, unconfirmed, VERDICTS } from "./source-check.mjs";
 import { isCard, parseWire, WIRE_CARD_KEYS, wirePath } from "./wire.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SESSIONS = ".sessions";
 
 /** The task that checks an update's cards, and the profile it runs under. */
-export const CHECKER = { profile: "wire-check", task: "tasks/check-wire-cards.md" };
-
-/** What a checking run may say about a card. */
-export const VERDICTS = ["keep", "correct", "line", "drop"];
+export const CHECKER = { profile: CHECK_PROFILE, task: "tasks/check-wire-cards.md" };
 
 /** The fields a correction may touch. Never `url`: every link stays the writer's, from the writer's transcript. */
 const CORRECTABLE = ["title", "line", "headline", "why", "analysis"];
-
-/**
- * The fewest characters a page's text may have to count as read. A backstop for the run's own
- * judgement: in a browser on 2026-12-25, Bloomberg's robot check gave 665 characters and The
- * Information's paywall page 1254, while an article is thousands. A genuine page shorter than
- * this counts as blocked, so its card needs a second source or becomes a plain line.
- */
-const PAGE_MIN = 1500;
-
-/**
- * Query parameters that say how a reader reached a page, never which page it is. A search returns
- * NYT and WSJ articles with `?eafs_enabled=false`. Only names with no other known use belong here:
- * `ref`, `source` or `id` can pick the page, so they stay part of the address.
- */
-const TRACKING = /^(?:utm_\w+|eafs_enabled|fbclid|gclid|gclsrc|dclid|gbraid|wbraid|msclkid|twclid|ttclid|yclid|igshid|mc_cid|mc_eid|mkt_tok|_ga|_gl|_hsenc|_hsmi|srsltid|smid|cmpid|reflink)$/i;
-
-/** `urlKey` without tracking parameters. For this check only: `doctor` compares links as they were written. */
-function pageKey(url)
-{
-    const [address, query] = String(url).split("#")[0].split(/\?(.*)/s);
-    const kept = (query ?? "").split("&").filter((pair) => pair !== "" && !TRACKING.test(pair.split("=")[0]));
-
-    return urlKey(kept.length > 0 ? `${address}?${kept.join("&")}` : address);
-}
 
 /** The repository-relative path of the report on one update's cards. */
 export function reportPath(date, time)
@@ -82,137 +53,15 @@ export function reportPath(date, time)
     return `reviews/wire/${date}-${time.replace(":", "")}.yaml`;
 }
 
-/** Text as the site prints it: runs of whitespace are one space. */
-const flat = (text) => String(text).replace(/\s+/g, " ");
-
-const nonEmpty = (value) => typeof value === "string" && value.trim() !== "";
-
-/** A URL's host without `www.`, or undefined when it is not a URL. */
-function host(url)
-{
-    try { return new URL(url).hostname.replace(/^www\./, "").toLowerCase(); } catch { return undefined; }
-}
-
-/** Whether two URLs are on one site: the same host, or one a subdomain of the other. */
-function sameSite(a, b)
-{
-    const [x, y] = [host(a), host(b)];
-
-    return x === undefined || y === undefined || x === y || x.endsWith(`.${y}`) || y.endsWith(`.${x}`);
-}
-
-/**
- * What a checking run's transcript proves it did, as sets of `pageKey`s.
- *
- * `read`: pages opened with `browser_navigate` whose text a later `browser_scrape` or
- * `browser_snapshot` returned. A redirect counts for both addresses, except one that ends on a
- * site's front page, where the article was not. `linked`: the links a `web_search` returned in
- * its `Sources:` list, which comes from the search engine. The prose above that list is a
- * model's, and a link in it proves nothing.
- *
- * @param {string} transcript
- * @returns {{ linked: Set<string>, read: Set<string> }}
- */
-export function checkFacts(transcript)
-{
-    const calls = [];
-    const results = new Map();
-
-    for (const raw of transcript.split("\n"))
-    {
-        if (!raw.includes("\"tool-call\"") && !raw.includes("\"tool-result\"")) continue;
-
-        let record;
-        try { record = JSON.parse(raw); } catch { continue; }
-
-        if (record?.type !== "message" || !Array.isArray(record.message?.content)) continue;
-
-        for (const part of record.message.content)
-        {
-            if (part?.type === "tool-call")
-            {
-                /* `tool_call` is botbandit's wrapper around a tool it did not load up front. */
-                const wrapped = part.toolName === "tool_call";
-
-                calls.push({ id: part.toolCallId, input: (wrapped ? part.input?.input : part.input) ?? {}, name: wrapped ? part.input?.name : part.toolName });
-            }
-            else if (part?.type === "tool-result" && record.message.role === "tool" && part.output?.type === "text" && typeof part.output.value === "string")
-            {
-                results.set(part.toolCallId, part.output.value);
-            }
-        }
-    }
-
-    const read = new Set();
-    const linked = new Set();
-    let open = [];
-
-    for (const { id, input, name } of calls)
-    {
-        const text = results.get(id) ?? "";
-        const failed = text === "" || /^error\b/i.test(text);
-
-        if (name === "browser_navigate")
-        {
-            const landed = /^url: (\S+)$/m.exec(text)?.[1];
-
-            open = [];
-
-            if (!failed && landed && typeof input.url === "string")
-            {
-                const frontPage = (url) => { try { return new URL(url).pathname === "/"; } catch { return false; } };
-
-                open = frontPage(landed) && !frontPage(input.url) ? [landed] : [input.url, landed];
-            }
-        }
-        else if ((name === "browser_scrape" && input.format !== "html") || name === "browser_snapshot")
-        {
-            if (!failed && text.trim().length >= PAGE_MIN) for (const url of open) read.add(pageKey(url));
-        }
-        else if (name === "web_search" && !failed)
-        {
-            const sources = text.split(/^Sources:$/m);
-
-            if (sources.length > 1) for (const [, url] of sources.at(-1).matchAll(/^- (https?:\/\/\S+)$/gm)) linked.add(pageKey(url));
-        }
-    }
-
-    return { linked, read };
-}
-
-/** Why a card's facts are not confirmed by the pages its check opened, or nothing when they are. */
-function unconfirmed(item, entry, facts)
-{
-    const cited = pageKey(item.url);
-
-    if (entry.source === "read")
-    {
-        return facts.read.has(cited) ? undefined : `the check says it read the cited page, and its transcript does not show ${PAGE_MIN} characters of that page's text`;
-    }
-
-    if (!facts.linked.has(cited)) return "the cited page is blocked and no search returned its exact link";
-
-    return entry.pages.some((page) => !sameSite(page.url, item.url) && facts.read.has(pageKey(page.url)))
-        ? undefined
-        : `the cited page is blocked and the transcript shows no page on another site with ${PAGE_MIN} characters of text`;
-}
-
 /** What is wrong with the shape of one report entry, or nothing. */
 function malformed(entry)
 {
-    if (!VERDICTS.includes(entry.verdict)) return `its verdict is not one of ${VERDICTS.join(", ")}`;
-    if (entry.verdict !== "keep" && !nonEmpty(entry.reason)) return "it gives no `reason`";
-
     const changes = entry.changes ?? [];
 
     if (!Array.isArray(changes)) return "`changes` is not a list";
-    if (entry.verdict !== "correct" && changes.length > 0) return `a \`${entry.verdict}\` verdict carries changes; only \`correct\` may`;
-    if (entry.verdict === "line" || entry.verdict === "drop") return undefined;
-    if (entry.source !== "read" && entry.source !== "blocked") return "`source` is not `read` or `blocked`";
-    if (!Array.isArray(entry.pages) || entry.pages.length === 0 || !entry.pages.every((page) => nonEmpty(page?.url) && nonEmpty(page?.shows))) return "`pages` does not list what was read, each with a `url` and what it `shows`";
-    if (entry.verdict === "correct" && changes.length === 0) return "it is a correction with no `changes`";
+    if (VERDICTS.includes(entry.verdict) && entry.verdict !== "correct" && changes.length > 0) return `a \`${entry.verdict}\` verdict carries changes; only \`correct\` may`;
 
-    return undefined;
+    return malformedEntry(entry) ?? (entry.verdict === "correct" && changes.length === 0 ? "it is a correction with no `changes`" : undefined);
 }
 
 /** The card with every change applied, or why one does not fit. */
@@ -323,7 +172,7 @@ function record({ date, outcomes, problem, time, transcript })
     return YAML.stringify({
         wire: wirePath(date),
         update: time,
-        run: transcript ? `${SESSIONS}/${transcript}` : "no transcript",
+        run: transcript ?? "no transcript",
         ...problem ? { problem } : {},
         cards: outcomes.filter(({ outcome }) => outcome !== "plain").map(({ entry, item, note, outcome }) => ({
             story: item.story,
@@ -334,16 +183,6 @@ function record({ date, outcomes, problem, time, transcript })
             ...outcome === "kept" ? {} : { draft: item },
         })),
     }, { lineWidth: 0 });
-}
-
-/** A report's parsed value, or undefined with the reason there is none. */
-function readReport(file)
-{
-    if (!fs.existsSync(file)) return { problem: "the run left no report" };
-
-    const { error, value } = parseWire(fs.readFileSync(file, "utf8"));
-
-    return error ? { problem: `the report is ${error}` } : { value };
 }
 
 /**
@@ -359,26 +198,7 @@ export function checkCards({ date, draft, root = ROOT, run })
 {
     const update = parseWire(draft).value.updates.at(-1);
     const report = reportPath(date, update.time);
-    const wire = path.join(root, wirePath(date));
-    const sessions = path.join(root, SESSIONS);
-    const list = () => (fs.existsSync(sessions) ? fs.readdirSync(sessions) : []);
-    const before = list();
-
-    fs.mkdirSync(path.join(root, path.dirname(report)), { recursive: true });
-
-    const code = run(CHECKER.task);
-    const read = (name) => fs.readFileSync(path.join(sessions, name), "utf8");
-    const transcript = newTranscripts(before, list()).find((name) => transcriptProfile(read(name)) === CHECKER.profile);
-    const { problem: unread, value } = readReport(path.join(root, report));
-    let problem = code !== 0 ? `the run exited ${code}` : transcript === undefined ? `the run left no \`${CHECKER.profile}\` transcript` : unread;
-
-    if (!fs.existsSync(wire) || fs.readFileSync(wire, "utf8") !== draft)
-    {
-        problem = `the run changed ${wirePath(date)}, which was put back`;
-        fs.writeFileSync(wire, draft);
-    }
-
-    const facts = transcript === undefined ? { linked: new Set(), read: new Set() } : checkFacts(read(transcript));
+    const { facts, problem, transcript, value } = runChecker({ report, root, run, source: wirePath(date), task: CHECKER.task, text: draft });
     const outcomes = settle(update, value, { ...facts, failed: problem !== undefined });
 
     fs.writeFileSync(path.join(root, report), record({ date, outcomes, problem, time: update.time, transcript }));
@@ -418,15 +238,7 @@ function main()
         return 1;
     }
 
-    const sessions = path.join(ROOT, SESSIONS);
-    /* Transcript names are ULIDs, so the last is the newest: the run that is asking. */
-    const own = (fs.existsSync(sessions) ? fs.readdirSync(sessions) : [])
-        .filter((name) => name.endsWith(".jsonl"))
-        .sort()
-        .reverse()
-        .map((name) => fs.readFileSync(path.join(sessions, name), "utf8"))
-        .find((text) => transcriptProfile(text) === CHECKER.profile);
-    const outcomes = settle(update, value, checkFacts(own ?? ""));
+    const outcomes = settle(update, value, newestCheckFacts(ROOT));
 
     console.log(`${file}, as it stands:\n${describeOutcomes(outcomes).map((entry) => `  ${entry}`).join("\n")}`);
 

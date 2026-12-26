@@ -1720,7 +1720,9 @@ export function collectUrls(source)
  * edition under check, this script's own output, which names every URL it could not
  * find, and anything touching the proofread journal `reviews/<date>.md` — which quotes the
  * edition, and whose reasons a later `evidence` search would otherwise return as a source
- * (2026-10-05: six of thirteen hits for one phrase were the proofreader's own notes). With a
+ * (2026-10-05: six of thirteen hits for one phrase were the proofreader's own notes). The
+ * record of the source check, `reviews/check/<date>.yaml`, is one more: it lists links another
+ * agent opened, and `browser_navigate` repeats any address it is given. With a
  * `date`, those results are dropped. Without it, one `fs_read` of the finished
  * file would evidence every link in it — and a proofreading session, which reads the whole
  * edition by design, would launder the lot.
@@ -1741,6 +1743,7 @@ export function toolResults(transcript, date)
         /* The day's wire file is the wire run's own output, read back exactly as the
            edition is by the morning run. */
         const wire = `wire/${date}.yaml`;
+        const check = `reviews/check/${date}.yaml`;
 
         for (const line of lines)
         {
@@ -1753,7 +1756,7 @@ export function toolResults(transcript, date)
             {
                 const input = JSON.stringify(part?.input ?? "");
 
-                if (part?.type === "tool-call" && (input.includes(self) || input.includes(journal) || input.includes(wire) || /pnpm run (doctor|evidence|proofread)/.test(input)))
+                if (part?.type === "tool-call" && (input.includes(self) || input.includes(journal) || input.includes(wire) || input.includes(check) || /pnpm run (doctor|evidence|proofread)/.test(input)))
                 {
                     echoes.add(part.toolCallId);
                 }
@@ -1821,7 +1824,8 @@ export function urlTokens(url)
  * wire's writer cited, and `browser_navigate` repeats the address it was given even when the page
  * does not exist. Read as evidence, opening an invented link would vouch for it. Leaving the run
  * out costs a good card nothing: it may not add or change a link, so every one in the file is
- * the writer's and has the writer's transcript behind it.
+ * the writer's and has the writer's transcript behind it. The morning's source check
+ * (tasks/check-morning-cards.md) runs under the same profile and is left out for the same reason.
  */
 export const NO_EVIDENCE_PROFILES = ["publisher", "wire-check"];
 

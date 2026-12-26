@@ -37,8 +37,8 @@ bulletin is a separate, deliberate act, never a tidy-up.
 **`pnpm run bulletin:publish` is that act, automated, and it publishes before a human
 reads.** It is what the scheduled morning run calls: a task (`tasks/publish-ai-morning-bulletin.md`,
 profile `publisher`) that drives `pnpm run bulletin:pipeline` (`scripts/publish-bulletin.mjs`)
-one step at a time — writer, checks, a commit of the edition as written, proofread, checks, a
-commit of the proofread, push, deploy — and fixes the writer's draft when the pipeline says it
+one step at a time — writer, checks, a commit of the edition as written, the source check and a
+commit of its record, proofread, checks, a commit of the proofread, push, deploy — and fixes the writer's draft when the pipeline says it
 may. The split is the point: the agent can make a draft pass doctor, but only the script
 commits or pushes, and only after its checks agree. Neither `git commit` nor `git push` is on
 any agent's allowlist; do not add them. That ordering is the operator's decision, and its
@@ -47,6 +47,51 @@ relaxed to get a push through. The human read happens afterwards, on the commits
 `git show HEAD` is exactly what the proofread changed, and a correction lands as a `fix:`
 commit. A `human` stop leaves the day's work local, and the pipeline refuses to go on until
 a person has dealt with it.
+
+**The source check runs between the draft's commit and the proofread.** The step `check` runs
+`tasks/check-morning-cards.md`, which opens the sources of the lead and the next two cards.
+`scripts/edition-check.mjs` turns its report into numbered findings and the pipeline commits them as
+`reviews/check/<date>.yaml`. The proofread corrects them, and the pipeline does not reach `publish`
+while one is open. How a morning ends:
+
+| What happened | What the pipeline does |
+| --- | --- |
+| No findings | proofreads and publishes; the report says the check ran |
+| Findings, all closed by the proofread | publishes; the report says how many |
+| A finding still open after the proofread | runs the proofread once more, then stops for a human |
+| The lead not confirmed, another checked card confirmed | publishes with that card as the lead |
+| The lead not confirmed, and none of the other checked cards | stops for a human |
+| The check crashed, ran longer than 30 minutes, or left no usable report | publishes as if there were no check; the report says it did not run, and why |
+| One card's entry missing or unusable | publishes that card as written; the report names it |
+| The check changed any file but its report | puts back the edition and counts the check as not run; stops for a human on any other file |
+
+**What counts as closed.** `openFindings` compares the edition with the draft that was checked. Every
+passage the check quoted must be gone from the whole file, and the proofread's journal must log a change
+that names the finding and quotes draft text that is gone. A story that lost its card must be out of
+`cards` and the TL;DR, and a dropped one out of `coverage` and every link. An unconfirmed lead must
+also have cost the edition its `headline`. The script cannot tell whether a new sentence is true, and it
+does not see a paraphrase the check did not quote.
+
+**To overrule a finding,** a person adds `waived: "<reason>"` to it in `reviews/check/<date>.yaml`,
+commits that (`git commit --amend --no-edit` while the check's commit is the newest) and runs the
+pipeline again. Only the committed record counts, and an uncommitted edit to it stops the pipeline. The
+pipeline refuses to push a local commit whose subject is not one of its own, which is why it is an amend.
+
+**To try the check without publishing,** use a separate clone. Its only remote is a local bare
+repository, so nothing in it can reach GitHub:
+
+```bash
+git clone --bare <this repository> /tmp/trial/origin.git
+git clone /tmp/trial/origin.git /tmp/trial/site && cd /tmp/trial/site && pnpm install
+# Make an old draft the newest edition. a8490c9 is the draft of 2026-12-25, 46c0fac that of 2026-12-26.
+git rm -q bulletins/ai-morning-bulletin-2026-12-26.md reviews/2026-12-26.md reviews/2026-12-25.md
+git checkout a8490c9 -- bulletins/ai-morning-bulletin-2026-12-25.md
+git commit -qm "trial"
+node scripts/run-task.mjs --report --timeout=30 tasks/check-morning-cards.md
+pnpm run check:verdicts
+```
+
+That uses real tokens and searches. The report is `reviews/check/<date>.yaml` in the clone.
 
 **`pnpm run wire:pipeline` is the same act for the intraday wire,** and runs with no agent
 in front of it. One call writes one update (`tasks/update-ai-wire.md`), checks it with
@@ -79,7 +124,7 @@ and the result goes through the append-only check, `doctor:wire` and the build. 
 
 An update of plain lines skips the second run. `pnpm run wire:verdicts` prints what the report on
 today's last update would do. The checking run calls it before it ends, and it changes nothing.
-`docs/bulletin-task.md` (**Cards in the wire**) has the reasoning. Neither run has a time limit, so
+`docs/bulletin-task.md` (**Cards in the wire**) has the reasoning. Neither wire run has a time limit, so
 one that hangs holds the pipeline, and killing it leaves the draft in `wire/` for a human.
 
 **A `publisher` session can never evidence a URL.** `doctor` checks an edition's links
@@ -88,7 +133,7 @@ doctor's own list of unevidenced URLs. `transcriptsFor` therefore skips that pro
 (`NO_EVIDENCE_PROFILES`); a new profile that edits editions without search tools belongs on
 the same list. So does one that opens links another run cited: `wire-check` is there because
 `browser_navigate` repeats any address it is given, so its transcript would vouch for a link the
-writer invented.
+writer invented. The morning's source check runs under that profile too.
 
 **One automated commit lands on `main` every day, and it is data.**
 `.github/workflows/snapshot.yml` takes the models catalogue snapshot each morning and

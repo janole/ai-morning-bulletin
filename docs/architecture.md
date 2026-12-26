@@ -75,6 +75,13 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   believes a verdict only if that run's transcript shows the pages were read. The wire pipeline
   calls it; `pnpm run wire:verdicts` prints what today's report would do and changes nothing.
   `reviews/wire/<date>-<HHMM>.yaml` is the record of each check. See `docs/pipelines.md`.
+- `scripts/edition-check.mjs` — settles the morning's source check (`tasks/check-morning-cards.md`): turns
+  the report on the first three cards into numbered findings, and says which of them the edition still
+  has open. The morning pipeline and `proofread-state.mjs` use it; `pnpm run check:verdicts` prints the
+  cards to check and what the report says, and changes nothing. `reviews/check/<date>.yaml` is the
+  record of each check. See `docs/pipelines.md`.
+- `scripts/source-check.mjs` — what both card checks share: which pages a run's transcript shows it
+  read, the operator's rule for a blocked page, and the run itself.
 - `scripts/ledger.mjs` — `pnpm run ledger -- --before=<date>`: prints the story index, every
   `coverage` id the archive has recorded folded into one entry per story, which the bulletin
   run classifies against. `scripts/story-index.mjs` is its pure half, shared with `doctor`.
@@ -96,20 +103,21 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   `bash(pnpm run feeds*)` and cites the primary page, never the feed line.
 - `scripts/edition-stats.mjs` — `pnpm run edition-stats -- --since=<date>`: one row per edition,
   its stories by status, cards, finds, prose words and links, and from `.sessions/` the writer's
-  and proofread's searches, tokens and minutes. Read-only. It is the baseline a change to how many
+  and proofread's searches, tokens and minutes. A second table has the tokens, web searches and minutes
+  of every kind of run a date had, source check and wire included. Read-only. It is the baseline a change to how many
   stories a morning covers is reviewed against; a worktree passes `--sessions=` to read the main checkout's transcripts.
 - `scripts/publish-bulletin.mjs` — `pnpm run bulletin:pipeline`: one step of the morning per
-  call (write, draft, proofread, publish), resumed from git, and the only code that commits
+  call (write, draft, check, proofread, publish), resumed from git, and the only code that commits
   or pushes an edition. `tasks/publish-ai-morning-bulletin.md` (`pnpm run bulletin:publish`)
   drives it. See `docs/pipelines.md`.
 - `scripts/run-task.mjs` — `pnpm run bulletin:run` / `bulletin:proofread`: runs a task under
   the root `botbandit.config.yaml` whatever the caller's environment, and fails unless the
   run's transcript landed in `.sessions/`, started in this repository and shows no `AGENTS.md`
-  in its system prompt. See `docs/pipelines.md`, **The agent config**.
+  in its system prompt. `--timeout=<minutes>` stops a run that hangs. See `docs/pipelines.md`, **The agent config**.
 - `scripts/proofread-state.mjs` — `pnpm run proofread:state -- --only=<date>`: the proofread
   task's first step. Compares the committed edition, the edited one and the journal in
   `reviews/<date>.md`, and says whether a run starts, resumes or stops — which is what
-  makes an interrupted proofread safe to run again.
+  makes an interrupted proofread safe to run again. It also lists the source check's open findings.
 - `scripts/doctor-models.mjs` — `pnpm run doctor:models`: checks `models/*.yaml` against
   `docs/model-registry-contract.md`, whose "What `doctor:models` checks" section is its spec.
 - `scripts/model-names.mjs` — the pure half of reading model names out of a bulletin table
