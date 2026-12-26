@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-25",
-  "fetched": "2026-12-25T11:28:46.802Z",
+  "date": "2026-12-26",
+  "fetched": "2026-12-26T10:56:04.204Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -392,6 +392,37 @@
           }
         },
         {
+          "id": "mindlab/macaron-v1.1-venti-max",
+          "name": "Macaron V1.1 Venti Max",
+          "family": "macaron-venti",
+          "canonical_model_id": "mindlab/macaron-v1.1-venti",
+          "release_date": "2026-09-22",
+          "last_updated": "2026-09-22",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.2,
+            "cache_write": 0.2
+          }
+        },
+        {
           "id": "mindlab/macaron-v1.1-venti-pro",
           "name": "Macaron V1.1 Venti Pro",
           "family": "macaron-venti",
@@ -419,6 +450,37 @@
             "output": 10,
             "cache_read": 0.1,
             "cache_write": 0.1
+          }
+        },
+        {
+          "id": "mindlab/macaron-v1.1-venti-ultra",
+          "name": "Macaron V1.1 Venti Ultra",
+          "family": "macaron-venti",
+          "canonical_model_id": "mindlab/macaron-v1.1-venti",
+          "release_date": "2026-09-22",
+          "last_updated": "2026-09-22",
+          "open_weights": true,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.2,
+            "cache_write": 0.2
           }
         },
         {
@@ -3271,7 +3333,7 @@
           },
           "limit": {
             "context": 1048576,
-            "output": 32768
+            "output": 65536
           },
           "cost": {
             "input": 4,
