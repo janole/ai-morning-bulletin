@@ -10,3 +10,19 @@ updates:
         headline: "AI-powered hack hits over 50 Chinese payment firms"
         why: "AI-assisted attacks reach Chinese financial infrastructure, with real losses, on a holiday weekend."
         analysis: "Caixin reported that hackers used AI tools to breach settlement accounts tied to more than 50 Chinese third-party payment institutions on Christmas Eve, with one company losing several million yuan, carried by Reuters and Bloomberg on December 27. The attack extends a month of AI-assisted intrusions the archive has tracked across government and financial targets, from the agent tool that probed 51 US government organizations to a suspected AI hack of South Korea's customs agency. The holiday timing mirrors the December surge Cloudflare reported in incident-response calls, and the mainland-China target adds a new geography to a threat that has moved through US and Korean systems in December."
+  - time: "18:05"
+    items:
+      - story: google-deepmind-gemini-cryptanalysis-safeguards
+        status: new
+        title: "Google DeepMind's cryptanalysis safeguards for Gemini"
+        line: "Google DeepMind rolled out safeguards on Gemini Carbon and Neon to stop them helping break widely used cryptography, and will update its prohibited-use policy to ban such use."
+        url: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+        kind: security
+        headline: "Google DeepMind gates Gemini against breaking widely used cryptography"
+        why: "A frontier lab voluntarily walls off a cryptanalysis capability as AI's crypto-breaking risk accelerates."
+        analysis: "The safeguards target three specific moves — breaking cryptographic schemes, weakening their hardness assumptions, and narrowing the complexity-class gaps that keep encryption hard — and pair them with an explicit ban in Google's Generative AI Prohibited Use Policy, while leaving academic study and defensive security work open. A frontier lab voluntarily walling off a capability whose risk DeepMind says is accelerating is the notable act, and it lands amid a week of joint government-and-lab statements on AI and cryptography. Read beside the export-control arc in this edition: where Washington gates the chips, DeepMind gates what frontier models will do with the mathematics those chips chase."
+      - story: epoch-nvidia-euv-capacity
+        status: new
+        title: "Epoch AI: Nvidia's AI chips use 6-9% of world EUV capacity"
+        line: "Epoch AI estimated Nvidia's AI chips now use 6 to 9 percent of global EUV lithography capacity, up from about 1 percent in 2023."
+        url: https://epoch.ai/data-insights/nvidia-euv-capacity-share

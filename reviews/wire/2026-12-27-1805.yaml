@@ -1,0 +1,29 @@
+wire: wire/2026-12-27.yaml
+update: 18:05
+run: .sessions/01MAW7EF38T0B5E9FQ6WPJKHHW.jsonl
+cards:
+  - story: google-deepmind-gemini-cryptanalysis-safeguards
+    url: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+    published: corrected
+    check:
+      story: google-deepmind-gemini-cryptanalysis-safeguards
+      verdict: correct
+      source: read
+      pages:
+        - url: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+          shows: Dated December 27, 2026. Says DeepMind has started rolling out safeguards on its latest Gemini models (presently Carbon and Neon) to prevent using Gemini to break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography. Says it 'will be updating' its Generative AI Prohibited Use Policy to make it 'even more explicit' that using models to reduce the security of widely used cryptography is prohibited — future tense, not yet done. Says defenders can still use Gemini for cybersecurity work and Gemini continues to support educational and textbook study of cryptography and cryptanalysis algorithms. Says 'the use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography.' Mentions a December 2 advisory from NSA, CISA and ONCD on post-quantum encryption, and that DeepMind joined seven other AI labs and internet companies in pledging to support the transition.
+      changes:
+        - field: line
+          before: and updated its prohibited-use policy
+          after: and will update its prohibited-use policy
+      reason: The page says DeepMind 'will be updating' its Generative AI Prohibited Use Policy (future tense), not that it has already updated it.
+    draft:
+      story: google-deepmind-gemini-cryptanalysis-safeguards
+      status: new
+      title: Google DeepMind's cryptanalysis safeguards for Gemini
+      line: Google DeepMind rolled out safeguards on Gemini Carbon and Neon to stop them helping break widely used cryptography, and updated its prohibited-use policy to ban such use.
+      url: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+      kind: security
+      headline: Google DeepMind gates Gemini against breaking widely used cryptography
+      why: A frontier lab voluntarily walls off a cryptanalysis capability as AI's crypto-breaking risk accelerates.
+      analysis: "The safeguards target three specific moves — breaking cryptographic schemes, weakening their hardness assumptions, and narrowing the complexity-class gaps that keep encryption hard — and pair them with an explicit ban in Google's Generative AI Prohibited Use Policy, while leaving academic study and defensive security work open. A frontier lab voluntarily walling off a capability whose risk DeepMind says is accelerating is the notable act, and it lands amid a week of joint government-and-lab statements on AI and cryptography. Read beside the export-control arc in this edition: where Washington gates the chips, DeepMind gates what frontier models will do with the mathematics those chips chase."
