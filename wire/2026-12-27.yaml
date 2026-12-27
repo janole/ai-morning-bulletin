@@ -1,0 +1,12 @@
+updates:
+  - time: "13:03"
+    items:
+      - story: china-payment-ai-hack
+        status: new
+        title: "AI-powered hack hits over 50 Chinese payment firms"
+        line: "AI-powered attacks hit settlement accounts linked to over 50 Chinese third-party payment institutions on Christmas Eve, with one firm losing several million yuan, Caixin reported."
+        url: https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/
+        kind: security
+        headline: "AI-powered hack hits over 50 Chinese payment firms"
+        why: "AI-assisted attacks reach Chinese financial infrastructure, with real losses, on a holiday weekend."
+        analysis: "Caixin reported that hackers used AI tools to breach settlement accounts tied to more than 50 Chinese third-party payment institutions on Christmas Eve, with one company losing several million yuan, carried by Reuters and Bloomberg on December 27. The attack extends a month of AI-assisted intrusions the archive has tracked across government and financial targets, from the agent tool that probed 51 US government organizations to a suspected AI hack of South Korea's customs agency. The holiday timing mirrors the December surge Cloudflare reported in incident-response calls, and the mainland-China target adds a new geography to a threat that has moved through US and Korean systems in December."

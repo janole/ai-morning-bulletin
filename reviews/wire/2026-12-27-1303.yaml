@@ -1,0 +1,35 @@
+wire: wire/2026-12-27.yaml
+update: 13:03
+run: .sessions/01MAVP5G16BA5757P7K3K52XXG.jsonl
+cards:
+  - story: china-payment-ai-hack
+    url: https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/
+    published: corrected
+    check:
+      story: china-payment-ai-hack
+      verdict: correct
+      source: blocked
+      pages:
+        - url: https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/
+          shows: "Blocked: the Reuters page returned an empty scrape and a snapshot showing only an iframe, consistent with a robot check. A web search returned the article's exact link in its Sources list, confirming it exists."
+        - url: https://www.channelnewsasia.com/east-asia/ai-hack-50-chinese-payment-firms-6738096
+          shows: "A Reuters reprint (marked Source: Reuters/as). Confirms hackers using AI breached settlement accounts at more than 50 third-party payment firms in China, with one company losing millions of yuan, Caixin reported Saturday Dec 26; the latest wave of attacks took place Thursday night (Dec 24, Christmas Eve). Says it is the first such case in mainland China. Same source as the cited Reuters page, so not an independent confirmation."
+        - url: https://www.businesstimes.com.sg/companies-markets/banking-finance/ai-powered-hack-hits-over-50-chinese-payment-firms-report
+          shows: Bloomberg-sourced report, published Dec 27. Confirms hackers using AI tools attacked settlement accounts linked to more than 50 third-party payment institutions in China, with one company losing several million yuan, Caixin reported on Saturday Dec 26. The latest wave of attacks occurred on the night of Dec 24 (Christmas Eve). Says the incidents mark the first reported cases in mainland China in a global AI-assisted attack wave since late September, affecting entities across Europe, the US, Japan, South Korea, Australia, Latin America and Hong Kong. Ends with BLOOMBERG, an independent source from the cited Reuters.
+        - url: https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/
+          shows: TechCrunch article on Cloudflare's incident-response data. Says calls to Cloudflare's cyberattack response team increased 3,000% since December 1 as hackers use autonomous AI tools, including nation-states targeting government systems. Does NOT mention a 'weekend' surge anywhere — it is a month-long increase since December 1, not a weekend phenomenon. The analysis claim of 'the weekend surge Cloudflare reported' is not supported.
+      changes:
+        - field: analysis
+          before: the weekend surge Cloudflare reported
+          after: the December surge Cloudflare reported
+      reason: "The cited Reuters page is blocked (robot check); a web search confirmed the article exists. The Business Times (Bloomberg-sourced, independent of Reuters) confirms every main claim: over 50 Chinese third-party payment institutions, settlement accounts, Christmas Eve (Dec 24), several million yuan lost by one firm, Caixin as the source, and carried by Bloomberg on Dec 27. The background claims are confirmed by earlier bulletins: the ARTEX agent tool probing 51 US government organizations (Dec 25 bulletin) and the suspected AI hack of South Korea's customs agency (Dec 26 bulletin). The one error is in the analysis: Cloudflare reported a 3,000% increase in incident-response calls since December 1, not a 'weekend surge' — the TechCrunch article mentions no weekend — so 'weekend' is corrected to 'December'."
+    draft:
+      story: china-payment-ai-hack
+      status: new
+      title: AI-powered hack hits over 50 Chinese payment firms
+      line: AI-powered attacks hit settlement accounts linked to over 50 Chinese third-party payment institutions on Christmas Eve, with one firm losing several million yuan, Caixin reported.
+      url: https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/
+      kind: security
+      headline: AI-powered hack hits over 50 Chinese payment firms
+      why: AI-assisted attacks reach Chinese financial infrastructure, with real losses, on a holiday weekend.
+      analysis: Caixin reported that hackers used AI tools to breach settlement accounts tied to more than 50 Chinese third-party payment institutions on Christmas Eve, with one company losing several million yuan, carried by Reuters and Bloomberg on December 27. The attack extends a month of AI-assisted intrusions the archive has tracked across government and financial targets, from the agent tool that probed 51 US government organizations to a suspected AI hack of South Korea's customs agency. The holiday timing mirrors the weekend surge Cloudflare reported in incident-response calls, and the mainland-China target adds a new geography to a threat that has moved through US and Korean systems in December.
