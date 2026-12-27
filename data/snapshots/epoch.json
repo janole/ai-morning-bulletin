@@ -2,8 +2,8 @@
   "source": "https://epoch.ai/data/benchmark_data.zip",
   "license": "CC-BY-4.0",
   "attribution": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai.",
-  "date": "2026-12-26",
-  "fetched": "2026-12-26T10:56:06.094Z",
+  "date": "2026-12-27",
+  "fetched": "2026-12-27T11:07:28.744Z",
   "benchmarks": [
     {
       "key": "eci",
