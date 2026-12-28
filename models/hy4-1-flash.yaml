@@ -3,7 +3,7 @@ name: Hy4.1 flash
 # API (TokenHub) this model answers to `hy4-flash`, the id Hy4 Flash had until 2026-12-24.
 # That alias stays on models/hy4-flash.yaml: a name that becomes ambiguous stays with the
 # model the archive meant by it.
-aliases: [hy4.1-flash, Hy4.1 Flash]
+aliases: [hy4.1-flash, Hy4.1 Flash, Tencent Hy4.1 Flash]
 maker: tencent
 # The successor to Hy4 Flash, not the next step after Hy4, which the model card still calls
 # "our flagship". The Lines table has no Hy flash line yet.
