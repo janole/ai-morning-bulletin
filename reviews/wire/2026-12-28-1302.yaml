@@ -1,0 +1,32 @@
+wire: wire/2026-12-28.yaml
+update: 13:02
+run: .sessions/01MAY8GBVBGER655D8TVHSCFMX.jsonl
+cards:
+  - story: china-payment-ai-hack
+    url: https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/
+    published: as a plain line
+    check:
+      story: china-payment-ai-hack
+      verdict: line
+      source: blocked
+      pages:
+        - url: https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/
+          shows: "Blocked: empty scrape, only an iframe returned on two attempts. Search confirmed the article exists at this exact URL; its headline is 'Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say.'"
+        - url: https://ca.finance.yahoo.com/news/china-banks-boost-cybersecurity-budgets-095412874.html
+          shows: An Investing.com article republished on Yahoo Finance that says 'Reuters reported' throughout — a reprint of the cited Reuters article. Confirms ICBC, Agricultural Bank of China and China Construction Bank plan to raise 2027 cybersecurity budgets by about 10% to 15% to guard against AI-assisted hacking, with quantum-resistant encryption trials. One bank plans roughly 15% after less than 5% in 2026. Mentions a cyberattack this month involving third-party software and 10 million yuan in fixes. Does not mention 'payment controls,' '50-plus payment firms,' 'Christmas-Eve attacks,' or 'unplugging internet links.' Same source as the cited Reuters article.
+        - url: https://mlq.ai/news/chinas-biggest-state-banks-plan-10-15-cybersecurity-budget-hike-in-2027-over-ai-hacking-and-quantum-risks/
+          shows: A rewrite of the Reuters article (its sole source [1] is the Reuters link). Confirms the 10-15% budget increase, AI-assisted hacking, and quantum encryption trials. Adds that the Reuters article references the Caixin report of AI tools breaching settlement accounts tied to more than 50 Chinese payment firms, and that banks told staff not to use foreign AI models. Does not mention 'payment controls' or 'firms unplugging internet links to bank payment systems.' Same source as the cited Reuters article.
+        - url: https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report
+          shows: SCMP's own reporting, citing Caixin. Independently confirms AI-powered attacks hit settlement accounts linked to more than 50 third-party payment providers on Christmas Eve, with at least one company losing millions of yuan. Says Kingdee advised customers to introduce an additional bank-side approval process, set transaction limits, restrict authorised recipients and suspend direct payment services where necessary. Calls it the first reported case in mainland China since a wave of AI-assisted cyberattacks began in late September. Does not mention the banks' cybersecurity budget increase. Independent of Reuters.
+        - url: https://www.techinasia.com/news/chinas-state-banks-step-defenses-ai-quantum-threats
+          shows: "A reprint of the Reuters article (says 'Source: Reuters'). Confirms the 10-15% budget increase, AI-assisted hacking, and quantum-resistant encryption trials. Same source as the cited Reuters article."
+      reason: "The cited Reuters article is blocked. Every outlet reporting the banks' budget increase (Yahoo, MLQ, TechInAsia) is a reprint of the same Reuters exclusive, so the card's main fact — banks raising 2027 cybersecurity budgets by up to 15% — is not confirmed by any independent source. The SCMP article independently confirms the Christmas-Eve attacks on 50-plus payment firms and that Kingdee advised firms to suspend direct payment services and tighten transaction controls, but it does not cover the banks' budget increase. The analysis also contains unconfirmed claims: 'first quantified measure' is a superlative no source makes; 'some firms unplugging internet links to bank payment systems' is not in any source read (SCMP says 'suspend direct payment services where necessary,' not unplugging links); and 'the December surge Cloudflare and SOCRadar tracked across government and financial targets' is not found in the 2026-12-27 or 2026-12-28 editions or any source read."
+    draft:
+      story: china-payment-ai-hack
+      status: escalating
+      line: China's largest state-owned banks plan to raise 2027 cybersecurity budgets by up to 15% to counter AI-assisted hacking, Reuters reported, as firms tightened payment controls after the attacks.
+      url: https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/
+      kind: security
+      headline: China's state banks lift cybersecurity budgets after AI payment attacks
+      why: The attacks on 50-plus payment firms now force a systemic defense spend across China's banks.
+      analysis: "The 15% budget lift is the first quantified measure of what the Christmas-Eve attacks on 50-plus payment institutions cost the targets, and the control-tightening — some firms unplugging internet links to bank payment systems — marks a structural reorganization of Chinese financial defenses rather than a one-off holiday incident. The response pairs with the December surge Cloudflare and SOCRadar tracked across government and financial targets, and with the ARTEX hospital takedown in this edition: the same AI offense toolchain is reaching both civilian infrastructure and financial rails. Read beside the export-control arc — Washington gates the chips while Beijing's banks now gate the payment systems those chips' rivals build on."

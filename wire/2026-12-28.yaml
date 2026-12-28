@@ -1,0 +1,11 @@
+updates:
+  - time: "13:02"
+    items:
+      - story: nvidia-chip-smuggling-china
+        status: escalating
+        line: Singapore prosecutors charged Megaspeed International with conspiring to illegally transfer 576 Nvidia H800-equipped servers worth about $162 million, Reuters reported.
+        url: https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/
+      - story: china-payment-ai-hack
+        status: escalating
+        line: China's largest state-owned banks plan to raise 2027 cybersecurity budgets by up to 15% to counter AI-assisted hacking, Reuters reported, as firms tightened payment controls after the attacks.
+        url: https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/
