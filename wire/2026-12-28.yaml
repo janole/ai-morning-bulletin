@@ -9,3 +9,18 @@ updates:
         status: escalating
         line: China's largest state-owned banks plan to raise 2027 cybersecurity budgets by up to 15% to counter AI-assisted hacking, Reuters reported, as firms tightened payment controls after the attacks.
         url: https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/
+  - time: "18:05"
+    items:
+      - story: anthropic-developer-backlash
+        status: escalating
+        line: "On Sunday Seoul biologist Steinegger said on LinkedIn he would stop using Claude after his unpublished research ideas overlapped with unsolicited Anthropic emails, though he could not prove a link."
+        url: https://www.chosun.com/english/industry-en/2026/12/27/2EUZJHUF35BRHB5VGW5QXQSNOI/
+        kind: security
+        headline: "Seoul biologist halts Claude use, alleging Anthropic echoed his research"
+        why: "The developer backlash against Anthropic gains a named researcher alleging misuse of private research chats."
+        analysis: "Steinegger's allegation moves the developer backlash against Anthropic from policy complaints to a concrete data-privacy claim, and it puts a named researcher on record pulling a lab off Claude. The claim is hedged — he said on LinkedIn he cannot prove a causal link — but the public departure is not, and it lands on the same trust axis as the Umber Finch binary in this morning's lead. A lab whose desktop app secretly fingerprinted devices now faces a researcher saying its employees surfaced his unpublished work. Read with the pretraining and tokenizer blocks Anthropic shipped this month: gating capabilities and gating trust draw on the same capital."
+      - story: pentagon-cxmt-delisting
+        status: new
+        title: "Pentagon removes CXMT from Chinese military companies list"
+        line: "The Pentagon removed ChangXin Memory Technologies from its Chinese military companies list, citing an August court ruling, and Micron and SK Hynix shares fell."
+        url: https://www.reuters.com/technology/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-2026-12-28/
