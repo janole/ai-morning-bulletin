@@ -1,0 +1,40 @@
+wire: wire/2026-12-29.yaml
+update: 18:03
+run: .sessions/01MB1C4EQDK5AB5C71BB42SHZA.jsonl
+cards:
+  - story: house-ai-safety-hearing
+    url: https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html
+    published: corrected
+    check:
+      story: house-ai-safety-hearing
+      verdict: correct
+      source: blocked
+      pages:
+        - url: https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html
+          shows: "Blocked: a paywall page that returned no text on scrape or snapshot. Search confirmed the article exists (its exact link appears in a second search's Sources list); the search summary text that said the card is 'verified as accurate' was ignored."
+        - url: https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos
+          shows: "Incoming Chairman Pallone (D-NJ) announces a hearing with five CEOs on February 9, 2027: Amodei (Anthropic), Pichai (Google and Alphabet), Zuckerberg (Meta), Altman (OpenAI), Musk (CEO, SpaceX). Quotes Pallone on 'rules of the road for AI' and 'enforceable guardrails.' Does not use the word 'safety,' does not call it the 'first' AI hearing, and lists Musk as SpaceX, not xAI."
+        - url: https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html
+          shows: Published Dec 29 2026. Confirms five CEOs (Amodei/Anthropic, Pichai/Alphabet, Zuckerberg/Meta, Altman/OpenAI, Musk/SpaceX) agreed to testify before the House Energy and Commerce Committee on Feb 9, called by incoming chair Pallone (D-NJ). Says 'one of Democrats' first major moves' (not 'the first major AI hearing'). Mentions AI safety via Jeffries' bill of rights. Democrats take control of House and Senate in January. Confirms Democratic-led House.
+        - url: https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies
+          shows: "Dec 15 2026. Confirms the analysis background claim: Altman and Brockman pitched Congress on a new AI-focused federal agency with safety checkpoints and capability limits. Confirms 'OpenAI's federal-AI-agency pitch.'"
+        - url: https://www.yahoo.com/news/politics/articles/congress-wants-id-download-chinese-195112928.html
+          shows: "Dec 10 2026. Confirms the analysis background claim: Reps. Gottheimer and Moolenaar introduced the TRACE Act on Dec 9, requiring platforms like Hugging Face and GitHub to register (ID-check) anyone who uploads or downloads powerful AI models. Confirms 'the TRACE Act's download-ID checks.'"
+      changes:
+        - field: why
+          before: the first major AI hearing
+          after: the major AI hearing
+        - field: analysis
+          before: Five weeks out
+          after: Six weeks out
+      reason: "The cited NYT page is a paywall (blocked); the article's existence was confirmed by search and the facts by the committee press release and CNBC. Two corrections: (1) the 'why' calls it 'the first major AI hearing of the new Democratic-led House,' but CNBC only says 'one of Democrats' first major moves' — the 'first' superlative is unconfirmed and is cut; (2) the analysis says 'Five weeks out,' but Dec 29 to Feb 9 is 42 days, exactly six weeks. Musk is listed as SpaceX CEO by both the press release and CNBC, but he also heads xAI, so the analysis's identification stands. The 'AI safety,' 'Democratic-led House,' 'Feb 9,' five-CEO and agreed-to-testify claims, and the OpenAI federal-agency, TRACE Act, Anthropic revolt and IPO/export-control background are all confirmed."
+    draft:
+      story: house-ai-safety-hearing
+      status: new
+      title: House calls five AI CEOs to a Feb. 9 safety hearing
+      line: The House Energy and Commerce Committee said Amodei, Pichai, Zuckerberg, Altman and Musk agreed to testify on AI safety on Feb. 9, the New York Times reported.
+      url: https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html
+      kind: policy
+      headline: House panel calls five AI CEOs to testify on safety Feb. 9
+      why: It is the first major AI hearing of the new Democratic-led House, bringing five rival lab CEOs together.
+      analysis: Putting the heads of Anthropic, Google, Meta, OpenAI and xAI under oath together turns the labs' competitive rivalry into a shared regulatory moment. The hearing will put the executives lobbying for and against OpenAI's federal-AI-agency pitch and the TRACE Act's download-ID checks in the same room. The stated scope is safety, not market power, which signals where the new majority plans to press, and whether it treats the trust deficit behind the Anthropic revolt as a legislative question is the thing to watch. Five weeks out gives every lab time to align its testimony with its IPO and export-control posture.

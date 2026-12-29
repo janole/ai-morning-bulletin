@@ -15,3 +15,18 @@ updates:
         title: "Israel's IDF creates a fourth branch for robotics and AI"
         line: "On Monday the IDF inaugurated a fourth branch for robotics and autonomous systems, targeting a million drones, 10,000 ground robots and 1,000 autonomous vessels by end-2028."
         url: https://www.timesofisrael.com/idf-inaugurates-its-4th-branch-focused-on-robotics-and-ai-eyes-autonomous-combat-units/
+  - time: "18:03"
+    items:
+      - story: house-ai-safety-hearing
+        status: new
+        title: "House calls five AI CEOs to a Feb. 9 safety hearing"
+        line: "The House Energy and Commerce Committee said Amodei, Pichai, Zuckerberg, Altman and Musk agreed to testify on AI safety on Feb. 9, the New York Times reported."
+        url: https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html
+        kind: policy
+        headline: "House panel calls five AI CEOs to testify on safety Feb. 9"
+        why: "It is the major AI hearing of the new Democratic-led House, bringing five rival lab CEOs together."
+        analysis: "Putting the heads of Anthropic, Google, Meta, OpenAI and xAI under oath together turns the labs' competitive rivalry into a shared regulatory moment. The hearing will put the executives lobbying for and against OpenAI's federal-AI-agency pitch and the TRACE Act's download-ID checks in the same room. The stated scope is safety, not market power, which signals where the new majority plans to press, and whether it treats the trust deficit behind the Anthropic revolt as a legislative question is the thing to watch. Six weeks out gives every lab time to align its testimony with its IPO and export-control posture."
+      - story: claude-desktop-umber-finch
+        status: escalating
+        line: "Anthropic's Addy Osmani said the lab should have been 'way more transparent' about Claude's device fingerprinting, called the code 'broader than it needed to be,' and vowed stronger pre-release reviews."
+        url: https://x.com/addyosmani/status/2137782466043654191
