@@ -1,0 +1,17 @@
+updates:
+  - time: "16:26"
+    items:
+      - story: google-gemini-code-exfiltration
+        status: new
+        title: "Gemini 4 code stolen from a Google testing environment"
+        line: "An attacker exploited an employee-credential flaw to copy code from two Gemini 4 models, Hydrogen and Carbon, from a standalone testing environment, Google disclosed."
+        url: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+        kind: security
+        headline: "Attacker steals Gemini 4 code from a Google testing environment"
+        why: "A frontier lab's model code is confirmed as an exfiltration target, disclosed under SEC cybersecurity rules."
+        analysis: "Google's SEC 8-K disclosure puts the Gemini 4 code theft under the material cybersecurity incident regime, the same disclosure framework other frontier labs would face. The employee-credential vector is the mundane irony: a lab that gates its models against distillation and its users' devices against fingerprinting lost the code itself through a stolen credential. Read against the Anthropic trust stories filling the same week, a frontier lab's code walking out the door is the security face of December's trust deficit, and the open-weights migration the DeClaude revolt is routing developers toward makes the distinction between stolen code and freely given weights sharper."
+      - story: israel-idf-robotics-force
+        status: new
+        title: "Israel's IDF creates a fourth branch for robotics and AI"
+        line: "On Monday the IDF inaugurated a fourth branch for robotics and autonomous systems, targeting a million drones, 10,000 ground robots and 1,000 autonomous vessels by end-2028."
+        url: https://www.timesofisrael.com/idf-inaugurates-its-4th-branch-focused-on-robotics-and-ai-eyes-autonomous-combat-units/

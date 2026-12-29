@@ -1,0 +1,17 @@
+wire: wire/2026-12-29.yaml
+update: 16:26
+run: .sessions/01MB16K11907EZJ254XQHYH1GQ.jsonl
+cards:
+  - story: google-gemini-code-exfiltration
+    url: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+    published: kept
+    check:
+      story: google-gemini-code-exfiltration
+      verdict: keep
+      source: read
+      pages:
+        - url: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+          shows: "Google blog post dated Dec 29, 2026, by Heather Adkins (VP Security Engineering) and Chris Betz (CISO Google Cloud). Confirms: a cyber intrusion on Dec 24-25, 2026 into a standalone cloud testing environment hosting Gemini models; the attacker exploited a vulnerability involving an employee credential to obtain copies of code from Gemini 4 Hydrogen and Gemini 4 Carbon; no signs of model tampering, insider involvement, or unauthorized access to customer/user/training data; working with law enforcement. Does not mention SEC, 8-K, or cybersecurity rules."
+        - url: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm
+          shows: Alphabet Inc. Form 8-K filed Dec 29, 2026, under Item 1.05 'Material Cybersecurity Incidents.' Confirms the same incident details (employee credential, Gemini 4 Hydrogen and Carbon, standalone cloud testing environment) and confirms the disclosure was made under SEC cybersecurity disclosure rules. Signed by Kent Walker, Corporate Secretary.
+      reason: Every claim confirmed. The line, title, headline, why and analysis all match the Google blog post and the SEC 8-K filing. The SEC 8-K claim in why and analysis is confirmed by the actual SEC filing (Item 1.05 Material Cybersecurity Incidents). Background references to Anthropic trust stories, the DeClaude revolt, and the open-weights migration are confirmed by today's morning bulletin (2026-12-29).
