@@ -113,16 +113,15 @@ cards:
       skeptics kept the IP-theft claim from hardening into fact, but the migration chatter
       naming Mistral, DeepSeek and local models is the part that sticks regardless of whether
       the allegation holds. A lab that gated its users' research is watching those users price
-      the switch to the open stack at a fifth of the subscription, and the revolt is the
+      the switch to the open stack, and the revolt is the
       distribution event the open-weights movement had been waiting for.
   - story: nvidia-chip-smuggling-china
     kind: policy
     headline: "Singapore charges Megaspeed over $162M in Nvidia servers smuggled to China"
-    why: "The first criminal charges under the new export law land on a $162M server-transfer conspiracy."
+    why: "Criminal charges under the new export law land on a $162M server-transfer conspiracy."
     analysis: >-
-      The Singapore charges are the first criminal enforcement of the Export Controls
-      Modernization Act, landing on a $162M conspiracy to move 576 H800-equipped servers the
-      day after the act took effect. The case gives the curb its first measurable consequence,
+      The Singapore charges land on a $162M conspiracy to move 576 H800-equipped servers the
+      day after the act became law. The case gives the curb its first measurable consequence,
       and it pairs with the Pentagon's CXMT delisting in the same window to show the gate
       running in both directions: a smuggling route prosecuted while a memory-maker is eased
       off the military-companies list. The enforcement is the part of the regime that bites,
@@ -146,7 +145,7 @@ cards:
     analysis: >-
       Robbyant's $840M Series A is one of China's largest, landing on a two-year-old Ant Group
       spinoff building embodied-AI foundation models for humanoids, and it arrives the same
-      week the export act took effect and Huawei doubled its chip target. The round is the
+      week the export act became law and Huawei doubled its chip target. The round is the
       capital side of a physical-AI buildout the chip gate cannot reach, and a humanoid lab
       spun out of a fintech giant shows where China's AI ambition is clustering: below the
       model-card frontier the US gates, in the robotics stack the US export rules do not cover.
@@ -184,8 +183,7 @@ cards:
       consumer-facing regulator putting AI agents on the far side of the trust line from the
       labs. It lands the same week the Anthropic trust stories put agent trust in question from
       the lab side, and a consumer watchdog warning about bank-data sharing is the regulator
-      side of the same deficit. The warning is the first of its kind aimed at consumers rather
-      than providers, and it foreshadows the liability question the FTC and the state AGs
+      side of the same deficit. The warning foreshadows the liability question the FTC and the state AGs
       have been pressing.
   - story: rein-security-amazon-health-ai
     kind: security
@@ -315,7 +313,7 @@ Beyond the model table, two compute and robotics targets moved the chip axis. Hu
 
 The carryover models held their ground: Anthropic's Opus 5.6 and Sonnet 5.6 still ship with the research-block safeguards, and Opus 5.6 tops Artificial Analysis's Intelligence Index at max effort; DeepSeek's V4.1 Flash, Tencent's Hy4.1 Flash and Moonshot's Kimi K3.2 Flash held the efficient tier.
 
-> 💡 **Insider take — China is building the substitute the export gate assumes it slows.** Huawei's 2M-chip 2027 target and Robbyant's $840M humanoid round land the same week the export act took effect, and DeepSeek's V4.1 Flash already trains on Huawei's Ascend. The curb is pushing demand to a US-made Intel substitute and a domestic Huawei substitute at once, and a robotics buildout capitalised by Ant Group's spinoff is the physical-AI layer the gate cannot reach. Cross-reference the chip arc above: the gate is manufacturing the alternative it was meant to suppress.
+> 💡 **Insider take — China is building the substitute the export gate assumes it slows.** Huawei's 2M-chip 2027 target and Robbyant's $840M humanoid round land the same week the export act became law, and DeepSeek's V4.1 Flash already trains on Huawei's Ascend. The curb is pushing demand to a US-made Intel substitute and a domestic Huawei substitute at once, and a robotics buildout capitalised by Ant Group's spinoff is the physical-AI layer the gate cannot reach. Cross-reference the chip arc above: the gate is manufacturing the alternative it was meant to suppress.
 
 ---
 
@@ -333,7 +331,7 @@ On a separate axis, researchers at Rein Security, a Tel Aviv cybersecurity start
 
 Investors say OpenAI must boost revenue substantially to justify a $1T+ IPO next year, and sources say OpenAI plans to grow revenue including by selling custom chips, the FT reported ([FT](https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a)). The reporting extends the compute-bill picture the Information sketched last week, a $90B 2027 compute bill against $130B in cash, into a silicon-layer revenue plan.
 
-Separately, a UK watchdog told consumers not to share bank logins or details with AI agents, the first consumer-facing warning of its kind, on Dec 29 ([Reuters](https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/)).
+Separately, a UK watchdog told consumers not to share bank logins or details with AI agents on Dec 29 ([Reuters](https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/)).
 
 > 💡 **Insider take — the IPO math turns OpenAI into a chip vendor.** A $90B 2027 compute bill against $130B cash forces the revenue question the Information flagged last week, and the FT's custom-chip-sales plan is OpenAI monetising the silicon layer its model runs on. Read against Nvidia's own frontier-model ambition: the lab and its chip supplier are converging on the same revenue surface, and an OpenAI selling chips is a new competitor to its supplier.
 
