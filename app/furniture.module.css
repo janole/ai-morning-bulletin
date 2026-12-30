@@ -104,6 +104,62 @@
     position: relative;
 }
 
+/* The wordmark and the AI label beside it. The full label does not fit on a phone's line with
+   the menu button, so there the EU's round "AI" icon takes its place. The phone sizes just fit
+   a 360px screen: anything wider pushes the menu button onto a second line. */
+.brand
+{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.aiLabel
+{
+    display: block;
+    flex: none;
+    height: 1.25rem;
+    aspect-ratio: 1385 / 267;
+}
+
+.aiLabelBasic
+{
+    display: none;
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+}
+
+/* The colours of the EU's own black and white files, so not `--ink` and `--paper`, which are
+   slightly off both. */
+.aiLabelGround
+{
+    fill: light-dark(#000, #fff);
+}
+
+.aiLabelLetters
+{
+    fill: light-dark(#fff, #1d1d1b);
+}
+
+@media (max-width: 44rem)
+{
+    .brand
+    {
+        gap: 0.5rem;
+    }
+
+    .aiLabel
+    {
+        display: none;
+    }
+
+    .aiLabelBasic
+    {
+        display: block;
+    }
+}
+
 /* The AI disclosure, on a line of its own above the colophon's row. A sentence, so it takes
    back the caps, tracking and weight it would inherit from the label around it. */
 .disclosure
