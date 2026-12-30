@@ -38,6 +38,8 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   index, the tag row, the dated listing, the masthead's narrow-width menu. It sits at the
   root of `app/` because a route group owns its layout, not its vocabulary, and the
   shared pieces beside it use it too.
+- `app/ai-label.tsx` — the EU's official "AI generated" label, drawn beside the wordmark;
+  below 44rem it is the EU's round "AI" icon instead.
 - `app/masthead.tsx` — the wordmark and navigation band. A server component, because it
   counts the editions. It lives at the root of `app/` for the reason `furniture.module.css`
   does: any route group's layout may render it.

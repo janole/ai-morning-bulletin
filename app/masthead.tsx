@@ -3,11 +3,12 @@ import Link from "next/link";
 import { site } from "../site.config";
 import bands from "../theme/swiss/bands.module.css";
 import { listBulletins } from "./(site)/bulletin-list";
+import { AiLabel } from "./ai-label";
 import styles from "./furniture.module.css";
 import { NavMenu } from "./nav-menu";
 
 /**
- * The masthead: wordmark, section links, narrow-width menu.
+ * The masthead: wordmark, the EU's "AI generated" label, section links, narrow-width menu.
  *
  * It sits at the root of `app/` for the same reason `furniture.module.css` does — a route
  * group owns its layout, not its vocabulary, so a second group (a design competition) would
@@ -24,7 +25,10 @@ export async function Masthead()
 
     return (
         <nav className={`${bands.masthead} ${styles.mastheadShell}`}>
-            <Link className={bands.wordmark} href="/">{site.name}</Link>
+            <span className={styles.brand}>
+                <Link className={bands.wordmark} href="/">{site.name}</Link>
+                <AiLabel />
+            </span>
             <span className={`${bands.metaLabel} ${bands.mastheadLinks} ${styles.wideNav}`}>
                 <Link href="/archive/">Archive</Link>
                 <Link href="/finds/">Finds</Link>
