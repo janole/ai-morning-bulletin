@@ -11,7 +11,10 @@ export const site = {
     name: "AI Morning Bulletin",
     /** Default `<title>` for the landing page. */
     title: "AI Morning Bulletin",
-    description: "A daily, machine-written digest of what happened in AI.",
+    /** The tagline: page metadata, the social card, the feed's subtitle and the app manifest. */
+    description: "Daily AI news, written by AI, loosely supervised by a human.",
+    /** The AI disclosure the colophon prints on every page. */
+    disclosure: "This whole site is AI-generated: AI agents gather the news, write it and publish it, under loose human supervision.",
     /** Repository behind the "edit this page" and project links. */
     repository: "https://github.com/janole/ai-morning-bulletin",
     /** Footer line; keep it short. */

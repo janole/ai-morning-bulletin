@@ -104,6 +104,19 @@
     position: relative;
 }
 
+/* The AI disclosure, on a line of its own above the colophon's row. A sentence, so it takes
+   back the caps, tracking and weight it would inherit from the label around it. */
+.disclosure
+{
+    flex-basis: 100%;
+    margin: 0 0 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    text-wrap: pretty;
+}
+
 /* The colophon's links: the feed now, `llms.txt` beside it next (Plan 014). Stated in ink
    against the muted label, as the masthead's links are, so the one row reads as navigation
    beside two lines of record. */
