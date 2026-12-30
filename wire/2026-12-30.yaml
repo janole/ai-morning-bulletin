@@ -7,3 +7,10 @@ updates:
         url: https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html
         headline: "NYT: Trump warned twice of Huang's affair with a suspected spy, did not act"
         why: "The Nvidia smuggling case now reaches the White House, elevating a corporate scandal into a presidential national-security question."
+  - time: "18:03"
+    items:
+      - story: spacex-anthropic-grok-distillation
+        status: new
+        title: "SpaceX covertly distilled Anthropic's Claude to train Grok"
+        line: "The New York Times reported SpaceX engineers covertly used Anthropic's Claude models to train Grok for over a year until Anthropic complained and SpaceX cut access last month."
+        url: https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html

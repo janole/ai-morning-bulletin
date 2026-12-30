@@ -1,0 +1,31 @@
+wire: wire/2026-12-30.yaml
+update: 18:03
+run: .sessions/01MB3YH32N7A2CZAN5JME1Q6W3.jsonl
+cards:
+  - story: spacex-anthropic-grok-distillation
+    url: https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html
+    published: as a plain line
+    check:
+      story: spacex-anthropic-grok-distillation
+      verdict: line
+      source: blocked
+      pages:
+        - url: https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html
+          shows: Cited page. Returned an empty scrape and an iframe-only snapshot, and stayed empty after a scroll and second scrape; paywalled or robot-checked, so the article could not be read. A search returned this exact link in its Sources list, confirming the article exists.
+        - url: https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/
+          shows: Returned an empty scrape and an iframe-only snapshot; blocked, nothing to read.
+        - url: https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation
+          shows: "Readable, but a relay of the Times: 'Engineers at Elon Musk's SpaceX secretly used Anthropic's Claude models to train their own chatbot, Grok, The New York Times reported.' Confirms the line's facts as what the NYT reported — more than a year, Anthropic complained last month, SpaceX cut its engineers' access — and that access was cut in November. Says 'TNW has not independently verified the report', so it is the same source twice. States as its own knowledge that Anthropic's terms ban using Claude to train competing models without approval, which matches the analysis."
+        - url: https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/
+          shows: "Readable, but a relay of the Times throughout ('according to a new report from The New York Times', 'The Times reports, citing current and former employees'); same source twice. Corroborates the line: SpaceX used Anthropic's models to improve Grok for more than a year, Anthropic's leaders complained last month, SpaceX shut off access, and the access was cut in November. Does not know the facts for itself."
+      reason: The cited New York Times page is a paywall/robot check and could not be read; Reuters was blocked too. A search returned the NYT article's exact link, so it exists, and two readable pages (TNW, Electrek) corroborate its content — but both only relay what the Times reported and say so ('The New York Times reported', 'TNW has not independently verified'), so neither knows the facts for itself. No independent page confirms the facts, and there is no original document to check, so the card is published as its line alone.
+    draft:
+      story: spacex-anthropic-grok-distillation
+      status: new
+      title: SpaceX covertly distilled Anthropic's Claude to train Grok
+      line: The New York Times reported SpaceX engineers covertly used Anthropic's Claude models to train Grok for over a year until Anthropic complained and SpaceX cut access last month.
+      url: https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html
+      kind: security
+      headline: SpaceX covertly distilled Anthropic's Claude to train Grok, NYT reports
+      why: Distillation of a rival's model via its API is confirmed at scale; the frontier IP war is now inter-lab.
+      analysis: The Times report that SpaceX used Anthropic's Claude to train Grok for over a year, through hundreds of engineers, until Anthropic complained and cut access in November, is the first confirmed large-scale distillation between two US frontier labs rather than a nation-state exfiltration. It lands the same week Google's Gemini 4 code walked out a testing environment and Nvidia chips leaked to China, completing a frontier leaking from every side — by theft, by diversion, and now by a rival's API distillation. Anthropic's terms ban training competing models on its outputs, but enforcement is complaint-driven, and the access cut came only after a year of use, raising the question of what distillation is still running undetected.
