@@ -1,0 +1,25 @@
+wire: wire/2026-12-30.yaml
+update: 13:04
+run: .sessions/01MB3DD27Y7FW0A9WZSAY7Y6XP.jsonl
+cards:
+  - story: nvidia-chip-smuggling-china
+    url: https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html
+    published: kept
+    check:
+      story: nvidia-chip-smuggling-china
+      verdict: keep
+      source: blocked
+      pages:
+        - url: https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html
+          shows: "Cited page; paywall — scrape and snapshot returned only an iframe, no article text. The article exists: its exact link appears in the Sources list of two separate web searches."
+        - url: https://www.britannica.com/event/NVIDIA-scandal
+          shows: Independent encyclopedia entry, updated Dec. 28, 2026. Confirms Trump was first briefed on Alice Huang's suspected Chinese-intelligence ties in fall 2025, and Rubio briefed Trump a second time aboard Air Force One on May 12, 2026 — twice, including by Rubio. Confirms Alice Huang was suspected by U.S. intelligence of working for Chinese intelligence, and that Jensen Huang had an extramarital affair with her. Confirms Trump publicly defended Huang and influenced the board to reinstate him, i.e. did not act on the warnings. Says the NYT reported the relationship and espionage allegations beginning Oct. 29, 2026.
+        - url: https://nymag.com/intelligencer/article/trump-was-twice-warned-about-jensen-huangs-spy-lover.html
+          shows: "New York Magazine, Nov. 10, 2026. Cites the NYT: Rubio briefed Trump aboard Air Force One (the second warning) about Huang's affair with a suspected spy; Trump defended Huang and 'it either didn't register or didn't matter.' A commentary on NYT reporting, so the same source twice, but it corroborates the framing."
+        - url: https://aiweekly.co/alerts/nyt-megaspeeds-alice-huang-became-nvidias-china-chip-conduit-with-jensen-huangs
+          shows: "Summary of the Dec. 30 NYT article (published Dec. 29, 21:29 UTC): an NYT investigation built on internal documents on how Alice Huang became Nvidia's China chip conduit with Jensen Huang's personal backing; meetings correlated with chip transactions. Does not mention the Trump-warning angle — consistent with the article covering multiple facets including the spy-trump dimension its URL names."
+        - url: https://bsky.app/profile/emptywheel.bsky.social/post/3n5v26khe6c2s
+          shows: "emptywheel Bluesky analysis of both NYT stories. Says the Dec. 30 article is the second, 'focuses more on how they broke this story,' and includes a passage on Trump's personal interest. A reply references a 'defensive briefing' in the article, confirming it covers the intelligence-briefing / Trump-warning angle. Quoted article passage: 'Some were skeptical that Nvidia's Chief, whose intellect was unquestionable, could have been oblivious to Ms. Huang's ties to Beijing.'"
+        - url: https://politifact.com/article/2026/dec/30/ai-2026-rogue-agents-data-centers-nvidia/
+          shows: PolitiFact year-in-review, Dec. 30, 2026. Confirms the NYT reported Huang's affair with Alice Huang and her Chinese-intelligence communications in October 2026, and that Trump said he influenced the board to keep Huang, assuring them he was not a national-security threat. Its sources list NYT articles from Oct. 29 and Nov. 11, not the Dec. 30 article specifically.
+      reason: "Cited NYT page is a paywall (only an iframe). The article exists — its exact link is in the Sources list of two searches. Britannica, an independent source, confirms every claim: Trump was warned twice (fall 2025, then by Rubio on May 12, 2026) about Huang's affair with Alice Huang, a suspected Chinese-intelligence asset, and Trump defended Huang rather than acting. emptywheel confirms the Dec. 30 article covers the spy/Trump/briefing angle. No error found in line, headline or why."

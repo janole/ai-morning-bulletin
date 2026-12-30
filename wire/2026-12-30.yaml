@@ -1,0 +1,9 @@
+updates:
+  - time: "13:04"
+    items:
+      - story: nvidia-chip-smuggling-china
+        status: escalating
+        line: "The New York Times reported Trump was warned twice, including by Rubio, that Jensen Huang had an affair with a suspected Chinese spy and did not act."
+        url: https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html
+        headline: "NYT: Trump warned twice of Huang's affair with a suspected spy, did not act"
+        why: "The Nvidia smuggling case now reaches the White House, elevating a corporate scandal into a presidential national-security question."
