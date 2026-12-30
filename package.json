@@ -2,7 +2,7 @@
     "name": "ai-morning-bulletin",
     "private": true,
     "version": "0.1.0",
-    "description": "A daily, machine-written digest of what happened in AI.",
+    "description": "Daily AI news, written by AI, loosely supervised by a human.",
     "license": "MIT",
     "author": "Jan Ole Suhr",
     "type": "module",

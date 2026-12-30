@@ -34,7 +34,7 @@ export function GET()
                 <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: "-0.03em" }}>
                     {site.name}
                 </div>
-                <div style={{ marginTop: 28, fontSize: 34, lineHeight: 1.35, color: "#a8a6a0", maxWidth: 880 }}>
+                <div style={{ marginTop: 28, fontSize: 34, lineHeight: 1.35, color: "#a8a6a0" }}>
                     {site.description}
                 </div>
             </div>

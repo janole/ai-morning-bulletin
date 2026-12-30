@@ -1,6 +1,6 @@
 # AI Morning Bulletin
 
-A daily, machine-written digest of what happened in AI. One bulletin per morning,
+Daily AI news, written by AI, loosely supervised by a human. One bulletin per morning,
 published as a static archive: `/` lists every edition, `/YYYY-MM-DD/` is one of them.
 
 **This site is not published yet.** It builds and deploys, but `noindex` in
