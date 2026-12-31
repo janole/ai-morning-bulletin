@@ -44,7 +44,7 @@ let stories: Promise<Thread[]> | undefined;
 /** The motif and shade each carded story has on the latest deck it stands in, filled by `readStories`. */
 const deckLooks = new Map<string, StoryLook>();
 
-/** How a story is drawn: which of its topic's three motifs, and which of its three shades. */
+/** How a story is drawn: which of its topic's motifs, and which of its three shades. */
 export type StoryLook = { motif: number; tone: number };
 
 /** The look a story's page takes: that of the latest card that opens it, else its own motif in the plain shade. */
