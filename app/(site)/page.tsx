@@ -4,6 +4,8 @@ import bands from "../../theme/swiss/bands.module.css";
 import primitives from "../../theme/swiss/primitives.module.css";
 import styles from "../furniture.module.css";
 import { Hero } from "../hero";
+import { linksToYear } from "./2026/year";
+import { YearLink } from "./2026/year-link";
 import { listBulletins, listFinds, splitBulletinDate } from "./bulletin-list";
 import { EditionFront } from "./deck";
 import { Stamp } from "./stamp";
@@ -83,6 +85,8 @@ export default async function HomePage()
             )}
 
             {latest && !deck && wire && <WireBand date={latest.date} {...wire} />}
+
+            {latest && linksToYear(latest.date) && <YearLink />}
 
             <section className={styles.indexSection}>
                 <h2 className={`${primitives.headline} ${styles.columnHead}`}>Bulletins</h2>

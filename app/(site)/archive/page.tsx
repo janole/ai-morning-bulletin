@@ -49,6 +49,7 @@ export default async function ArchivePage()
                     brings its own 2px top border, and the two land a hundred pixels apart
                     with nothing between them. One rule, doing both jobs. */}
                 <h1 className={primitives.title}>Archive</h1>
+                <p className={`${bands.metaLabel} ${styles.yearLink}`}><Link href="/2026/">The year in AI: 2026 ›</Link></p>
             </header>
 
             <section className={styles.indexSection}>

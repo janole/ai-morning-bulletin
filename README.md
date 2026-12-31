@@ -71,6 +71,7 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | --- | --- |
 | `/` | The front page: the latest bulletin (as its deck of story cards when it carries `cards`, from 2026-12-13), then the six editions before it |
 | `/archive/` | Every edition, newest first |
+| `/2026/` | The year in AI, a one-off page: what the editions from 8 July to 31 December 2026 add up to. Counted from the archive and closed to later editions. The front page links to it until 7 January 2027, `/archive/` for good |
 | `/finds/` | Every edition's 🔗 Finds as a directory: posts, repos and tools worth a reader's time, newest first, filtered by shelf (`category`), kind, subject (`tags`) and a search box, with the filter in the query string. Read from each edition's `finds` frontmatter, which starts with 2026-10-10; finds before 2026-12-15 take their shelf and subjects from `data/find-facets.json`. The switch at the bottom right shows another design under comparison, one colour per shelf; see `docs/story-looks.md` |
 | `/YYYY-MM-DD/` | One morning's bulletin: its deck of story cards when it carries `cards`, the day's wire when it has one (`wire/<date>.yaml`: "Since this morning", newest update first, an "Updated" mark on each card it moved, and any card it added, rewrote or gave the lead), then the written edition, then the previous and next edition. `/` shows the latest day's wire the same way |
 | `/search/` | Full-text search over every edition (Pagefind, built after the export) |

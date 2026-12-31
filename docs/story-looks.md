@@ -74,10 +74,16 @@ its place in the list, so it follows the filters. Only two of the shades are use
 added to `FIND_CATEGORIES` in `scripts/find-facets.mjs` needs a colour and three motifs, and a
 test fails until it has them.
 
+`/2026/`, "The year in AI", and the front page's link to it are not part of the comparison. They
+wear design B's colours and drawings whatever the switch says, through `data-look="new"`, which
+the colour rules in `story-look.css` accept beside the switch's attribute. The rest of their
+styling is their own, in `app/(site)/2026/year.module.css`.
+
 ## Ending the comparison
 
-- **Old stays:** delete `story-look.tsx`, `story-look.css`, `story-look.module.css`,
-  `story-art.tsx` and `finds/find-look.ts` with their tests, the "looks A and B" rules of the four
+- **Old stays:** `/2026/` still needs `story-art.tsx` and the topic colours of `story-look.css`,
+  so keep those two, less the rules only the switch reaches. Delete `story-look.tsx`,
+  `story-look.module.css` and `finds/find-look.ts` with their tests, the "looks A and B" rules of the four
   stylesheets, the day's number and the drawings in the deck and on the finds page, and the
   `newOnly` parts of the story page.
 - **A or B stays:** fold its rules into the base rules, delete the other's and the `oldOnly`

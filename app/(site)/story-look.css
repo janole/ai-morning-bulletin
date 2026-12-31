@@ -5,8 +5,10 @@
 /* A topic is two colours that clash on purpose: its ground, and `--second` for the one part
    of a motif that stands out. `--on` is text on the ground. `--mark` is the ground's hue
    darkened or lifted until small text in it passes contrast on paper. The finds page's shelves
-   are topics here too, and share a story topic's colours where the two are close. */
-:root[data-story-look] [data-topic]
+   are topics here too, and share a story topic's colours where the two are close.
+   `data-look="new"` marks a block that wears them whatever the switch says: `/2026/` and the
+   link to it. */
+:is(:root[data-story-look], [data-look="new"]) [data-topic]
 {
     --ground: #dccbff;
     --second: #ff4b1f;
@@ -15,7 +17,7 @@
     --accent: var(--mark);
 }
 
-:root[data-story-look] [data-topic="security"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="security"]
 {
     --ground: #dd350c;
     --second: #ffc2e2;
@@ -23,7 +25,7 @@
     --mark: light-dark(#c93208, #ff6a45);
 }
 
-:root[data-story-look] :is([data-topic="policy"], [data-topic="math"])
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="policy"], [data-topic="math"])
 {
     --ground: #2b4bff;
     --second: #d4ff3a;
@@ -31,28 +33,28 @@
     --mark: light-dark(#2b4bff, #8b9bff);
 }
 
-:root[data-story-look] [data-topic="research"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="research"]
 {
     --ground: #2fc98c;
     --second: #5a22d6;
     --mark: light-dark(#127a50, #2fc98c);
 }
 
-:root[data-story-look] :is([data-topic="business"], [data-topic="local"])
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="business"], [data-topic="local"])
 {
     --ground: #ffc21a;
     --second: #ff2e93;
     --mark: light-dark(#8a6100, #ffc21a);
 }
 
-:root[data-story-look] :is([data-topic="launch"], [data-topic="learn"])
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="launch"], [data-topic="learn"])
 {
     --ground: #ff5fae;
     --second: #ffe600;
     --mark: light-dark(#bd1a70, #ff7fbe);
 }
 
-:root[data-story-look] :is([data-topic="coding"], [data-topic="agents"])
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="coding"], [data-topic="agents"])
 {
     --ground: #12c4e6;
     --second: #ff5a1f;
@@ -63,40 +65,40 @@
    neighbours differ while the colour still names the topic. Black text stands on pale grounds
    and white on deep ones; the shades between them carry neither well. `--bar` is for the
    history bars, which stand on black, where a deep shade would sink. */
-:root[data-story-look] [data-topic="security"][data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="security"][data-tone="1"]
 {
     --ground: #ffc4b0;
     --second: #ff4b1f;
     --on: #0a0a0a;
 }
 
-:root[data-story-look] [data-topic="security"][data-tone="2"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="security"][data-tone="2"]
 {
     --ground: #a82205;
     --on: #fff;
     --bar: #dd350c;
 }
 
-:root[data-story-look] :is([data-topic="policy"], [data-topic="math"])[data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="policy"], [data-topic="math"])[data-tone="1"]
 {
     --ground: #bfd3ff;
     --on: #0a0a0a;
 }
 
-:root[data-story-look] :is([data-topic="policy"], [data-topic="math"])[data-tone="2"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="policy"], [data-topic="math"])[data-tone="2"]
 {
     --ground: #1b2fb8;
     --on: #fff;
     --bar: #4f68ff;
 }
 
-:root[data-story-look] [data-topic="research"][data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="research"][data-tone="1"]
 {
     --ground: #aeeed2;
     --on: #0a0a0a;
 }
 
-:root[data-story-look] [data-topic="research"][data-tone="2"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="research"][data-tone="2"]
 {
     --ground: #0b6b48;
     --second: #ffc2e2;
@@ -104,39 +106,39 @@
     --bar: #2fc98c;
 }
 
-:root[data-story-look] :is([data-topic="business"], [data-topic="local"])[data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="business"], [data-topic="local"])[data-tone="1"]
 {
     --ground: #ffe9ab;
     --on: #0a0a0a;
 }
 
-:root[data-story-look] :is([data-topic="business"], [data-topic="local"])[data-tone="2"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="business"], [data-topic="local"])[data-tone="2"]
 {
     --ground: #f29a00;
     --on: #0a0a0a;
 }
 
-:root[data-story-look] :is([data-topic="launch"], [data-topic="learn"])[data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="launch"], [data-topic="learn"])[data-tone="1"]
 {
     --ground: #ffc9e4;
     --second: #ff2e93;
     --on: #0a0a0a;
 }
 
-:root[data-story-look] :is([data-topic="launch"], [data-topic="learn"])[data-tone="2"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="launch"], [data-topic="learn"])[data-tone="2"]
 {
     --ground: #b01367;
     --on: #fff;
     --bar: #ff5fae;
 }
 
-:root[data-story-look] :is([data-topic="coding"], [data-topic="agents"])[data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="coding"], [data-topic="agents"])[data-tone="1"]
 {
     --ground: #b3effb;
     --on: #0a0a0a;
 }
 
-:root[data-story-look] :is([data-topic="coding"], [data-topic="agents"])[data-tone="2"]
+:is(:root[data-story-look], [data-look="new"]) :is([data-topic="coding"], [data-topic="agents"])[data-tone="2"]
 {
     --ground: #06607a;
     --on: #fff;
@@ -144,37 +146,37 @@
 }
 
 /* The three shelves without a story topic to share with. */
-:root[data-story-look] [data-topic="inference"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="inference"]
 {
     --ground: #ff8a1f;
     --second: #5a22d6;
     --mark: light-dark(#a84d00, #ff8a1f);
 }
 
-:root[data-story-look] [data-topic="essays"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="essays"]
 {
     --ground: #b597ff;
     --mark: light-dark(#6a4cc4, #c7b2ff);
 }
 
-:root[data-story-look] [data-topic="apps"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="apps"]
 {
     --ground: #d4ff3a;
     --second: #ff2e93;
     --mark: light-dark(#5f7800, #d4ff3a);
 }
 
-:root[data-story-look] [data-topic="inference"][data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="inference"][data-tone="1"]
 {
     --ground: #ffd9b3;
 }
 
-:root[data-story-look] [data-topic="essays"][data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="essays"][data-tone="1"]
 {
     --ground: #dccbff;
 }
 
-:root[data-story-look] [data-topic="apps"][data-tone="1"]
+:is(:root[data-story-look], [data-look="new"]) [data-topic="apps"][data-tone="1"]
 {
     --ground: #ecffa6;
 }
@@ -217,7 +219,8 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference)
 {
-    :root[data-story-look] :is([data-story], [data-story-hero], [data-find], [data-topic] > a):hover .mv
+    :root[data-story-look] :is([data-story], [data-story-hero], [data-find], [data-topic] > a):hover .mv,
+    [data-look="new"] [data-topic] > a:hover .mv
     {
         transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
     }
