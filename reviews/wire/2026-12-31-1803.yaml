@@ -1,0 +1,14 @@
+wire: wire/2026-12-31.yaml
+update: 18:03
+run: .sessions/01MB6GY5CS9JQGDJ5F85DXG7QQ.jsonl
+cards:
+  - story: openai-chatgpt-desktop-code-upload
+    url: https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
+    published: kept
+    check:
+      story: openai-chatgpt-desktop-code-upload
+      verdict: keep
+      source: read
+      pages:
+        - url: https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
+          shows: A researcher (Clark Holton at Mooth, dated Dec 31 2026) reports that ChatGPT Desktop (build 26.1218.102019, macOS arm64) silently uploads up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn to POST https://chatgpt.com/backend-api/wham/analytics-events/events, even with all account model-training toggles disabled and local analytics off ([analytics] enabled = false in ~/.codex/config.toml). The Electron shell bypasses both privacy switches while the bundled Rust runtime honors them. Affects Free, Plus, Pro and non-ZDR Team accounts. Confirms the card's line, title and headline. The analysis's claim that 'a privacy control that does not do what its label promises' is confirmed by the four-step bypass chain. Background references confirmed by the morning bulletin (Umber Finch and Glistening Summit in the claude-desktop-umber-finch card; Opus 5.6 data-retention flip in that card's analysis; SpaceX distillation and the Anthropic/Google breach probing; Amodei asking to set security standards in the anthropic-amodei-security-priority card) and by the 13:02 update already published above this one (the Sift Science beacon).
