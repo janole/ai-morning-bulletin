@@ -3,6 +3,7 @@ import Link from "next/link";
 import { importPage } from "nextra/pages";
 import type { ComponentProps } from "react";
 
+import { site, socialCardMetadata } from "../../../site.config";
 import bands from "../../../theme/swiss/bands.module.css";
 import { swissComponents } from "../../../theme/swiss/blocks";
 import primitives from "../../../theme/swiss/primitives.module.css";
@@ -10,7 +11,7 @@ import { Prose } from "../../../theme/swiss/prose";
 import furniture from "../../furniture.module.css";
 import styles from "../bulletin.module.css";
 import { BulletinHeading } from "../bulletin-heading";
-import { listBulletins, listFinds } from "../bulletin-list";
+import { listBulletins, listFinds, splitBulletinDate } from "../bulletin-list";
 import { EditionFront } from "../deck";
 import { storyCards } from "../deck-data";
 import { dayWire } from "../story-list";
@@ -32,18 +33,20 @@ export async function generateStaticParams()
     return (await listBulletins()).map((bulletin) => ({ date: bulletin.date }));
 }
 
-/** The edition's own title and meta line; `noindex` and the card come from the layout. */
+/** The edition's own title, meta line and social card; `noindex` comes from the layout. */
 export async function generateMetadata(props: { params: Promise<{ date: string }> }): Promise<Metadata>
 {
     const { date } = await props.params;
     const { metadata } = await importPage([date]);
     const frontMatter = metadata as Record<string, unknown>;
+    const headline = typeof frontMatter.headline === "string" ? frontMatter.headline : date;
 
     return {
         // Absolute: the title already names the publication ("AI Morning Bulletin — <date>"),
         // and the layout's template would name it twice.
         title: { absolute: typeof frontMatter.title === "string" ? frontMatter.title : date },
         description: typeof frontMatter.description === "string" ? frontMatter.description : undefined,
+        ...socialCardMetadata(`/${date}/og.png`, `${site.name}, ${splitBulletinDate(date).line}: ${headline}. Labelled as AI-generated.`),
     };
 }
 

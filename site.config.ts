@@ -62,26 +62,31 @@ export const sharedViewport: Viewport = {
 };
 
 /**
- * Metadata shared by both root layouts.
+ * The metadata that gives a page its social card: the image at `imagePath`, described by `alt`.
  *
- * The card is drawn at build time by `app/og.png/route.tsx` and referenced by an
- * absolute URL: a relative one would resolve against `metadataBase` and drop the
+ * Next replaces `openGraph` and `twitter` whole when a page sets its own, so a page with its
+ * own card spreads this rather than naming only the image, which would drop the site name.
+ *
+ * The URL is absolute: a relative one would resolve against `metadataBase` and drop the
  * GitHub Pages basePath, and scrapers reject relative image URLs outright.
  */
+export function socialCardMetadata(imagePath: string, alt: string): Pick<Metadata, "openGraph" | "twitter">
+{
+    const image = { url: `${siteUrl}${imagePath}`, width: 1200, height: 630, alt };
+
+    return {
+        openGraph: { siteName: site.name, type: "website", images: [image] },
+        twitter: { card: "summary_large_image", images: [image] },
+    };
+}
+
+/** Metadata shared by both root layouts, with the site's own card (`app/og.png/route.tsx`). */
 export const sharedMetadata: Metadata = {
     metadataBase: new URL(siteUrl),
     // A `robots.txt` cannot do this job: under a project-page basePath it would be
     // served at /<repo>/robots.txt, and crawlers only read the one at the origin root.
     robots: noindex ? { index: false, follow: false } : undefined,
-    openGraph: {
-        siteName: site.name,
-        type: "website",
-        images: [{ url: `${siteUrl}/og.png`, width: 1200, height: 630 }],
-    },
-    twitter: {
-        card: "summary_large_image",
-        images: [`${siteUrl}/og.png`],
-    },
+    ...socialCardMetadata("/og.png", `${site.name}. ${site.description} Labelled as AI-generated.`),
     // Feed discovery on every page (Plan 014). Absolute for the reason the card is. A page
     // that sets `alternates` of its own replaces this whole key, so it must restate `types`.
     alternates: {
