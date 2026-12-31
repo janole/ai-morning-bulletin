@@ -56,8 +56,9 @@ the motif its latest card has; on an older edition the same story may stand with
 of the drawings shows data.
 
 A topic also has three shades. In a deck the first story of a topic is set in the plain colour,
-the second in a lighter shade and the third in a deeper one (`spreadTones`), and the story page
-takes the shade of its latest card. The hue always names the topic.
+the second in a pale shade and the third in a deep one (`spreadTones`), and the story page
+takes the shade of its latest card. The hue always names the topic. Text on a shade is black or
+white, and `story-look.test.ts` holds each pair to a contrast of at least 4.5 to 1.
 
 ## Ending the comparison
 
