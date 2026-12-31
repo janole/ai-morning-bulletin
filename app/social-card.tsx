@@ -4,10 +4,11 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 
 import { site } from "../site.config";
+import { type ArtTopic, storyMotif } from "./(site)/story-art";
 import { AI_PILL } from "./ai-label";
 
 const SIZE = { width: 1200, height: 630 };
-const PADDING = 72;
+const PADDING = 64;
 
 /* The dark side of the theme's tokens (`theme/swiss/tokens.css`), which the renderer cannot read. */
 const GROUND = "#0a0a0c";
@@ -15,29 +16,65 @@ const INK = "#f4f3f0";
 const INK_SOFT = "#b9b7b2";
 const ACCENT = "#f2542d";
 
+/** Where the drawings' colours are: in the page's stylesheet, which is read as text because the renderer has no CSS. */
+const COLOUR_FILE = "app/(site)/story-look.css";
+
 /**
  * The site's display face as one static file. The renderer reads neither the variable font
  * nor the woff2 that `next/font` gives the pages.
  */
 const FONT_FILE = "theme/swiss/inter-tight-600.ttf";
 
-let font: Buffer | undefined;
+const font = fs.readFileSync(path.join(process.cwd(), FONT_FILE));
+const colours = fs.readFileSync(path.join(process.cwd(), COLOUR_FILE), "utf8");
 
 /** The most characters a headline may take: what fits four lines at the smallest size. */
 const HEADLINE_MAX = 120;
 
-/** What a card shows: the site itself, or one edition's date and headline. */
-export type SocialCard = { kind: "site" } | { kind: "edition"; date: string; headline: string };
+/** What a card shows: the site itself, or one edition's date and headline with the drawing of its lead story, if it has one. */
+export type SocialCard = { kind: "site" } | { kind: "edition"; date: string; headline: string; lead?: { topic: ArtTopic; story: string } };
 
-/** The headline's size in px: three steps, the smallest of which fits 117 characters, the archive's longest, in four lines. */
-export function headlineSize(headline: string): number
+/** A topic's colours: its ground, its second colour, and the ground's hue as small text on black. */
+type TopicColours = { ground: string; second: string; mark: string };
+
+/** The row along the foot of the site's card: one drawing per story topic, by its place among the topic's motifs. */
+const SITE_DRAWINGS: { topic: ArtTopic; motif: number }[] = [
+    { topic: "business", motif: 0 },
+    { topic: "security", motif: 1 },
+    { topic: "research", motif: 0 },
+    { topic: "launch", motif: 1 },
+    { topic: "policy", motif: 0 },
+    { topic: "coding", motif: 1 },
+];
+
+/** A topic's plain shade out of `story-look.css`. Throws when it is not there, so that a renamed rule fails the build. */
+export function topicColours(css: string, topic: ArtTopic): TopicColours
 {
-    if (headline.length <= 55)
+    const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    const body = rules.find(([, selector = ""]) => selector.includes(`[data-topic="${topic}"]`) && !selector.includes("data-tone"))?.[2] ?? "";
+    const ground = /--ground: (#\w+)/.exec(body)?.[1];
+    const second = /--second: (#\w+)/.exec(body)?.[1];
+    const mark = /--mark: light-dark\(#\w+, (#\w+)\)/.exec(body)?.[1];
+
+    if (!ground || !second || !mark)
     {
-        return 96;
+        throw new Error(`${COLOUR_FILE} has no colours for the topic "${topic}"`);
     }
 
-    return headline.length <= 85 ? 82 : 70;
+    return { ground, second, mark };
+}
+
+/** The headline's size in px. Beside a drawing it has half the card, and the step for 85 characters still fits five lines. */
+export function headlineSize(headline: string, beside: boolean): number
+{
+    const [large, medium, small] = beside ? [74, 64, 54] : [96, 82, 70];
+
+    if (headline.length <= (beside ? 50 : 55))
+    {
+        return large;
+    }
+
+    return headline.length <= 85 ? medium : small;
 }
 
 /**
@@ -66,6 +103,75 @@ function Pill({ height }: { height: number })
     );
 }
 
+/** A drawing as the lead card's disc shows it, but square: the middle of its field, its colours written in. */
+function drawing(topic: ArtTopic, story: string, motif?: number)
+{
+    const { ground, second } = topicColours(colours, topic);
+    const shapes = `<rect width="400" height="220" fill="${ground}"/>${storyMotif(topic, story, motif, true)}`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 0 220 220">${shapes}</svg>`
+        .replaceAll("var(--ground)", ground)
+        .replaceAll("var(--second)", second);
+
+    return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+
+/** The site's card: its name, its tagline, and a row of the drawings. */
+function siteCard()
+{
+    const width = SIZE.width / SITE_DRAWINGS.length;
+
+    return (
+        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", flexDirection: "column", padding: `${PADDING}px ${PADDING}px 0` }}>
+                <Pill height={44} />
+                <div style={{ marginTop: 44, fontSize: 112, letterSpacing: "-0.045em", lineHeight: 1 }}>{site.name}</div>
+                <div style={{ marginTop: 20, fontSize: 34, color: INK_SOFT }}>{site.description}</div>
+            </div>
+            <div style={{ display: "flex" }}>
+                {SITE_DRAWINGS.map(({ topic, motif }) => <img alt="" height={width} key={topic} src={drawing(topic, topic, motif)} width={width} />)}
+            </div>
+        </div>
+    );
+}
+
+/** An edition's card: the words on the left, and its lead story's drawing in a disc that runs off the right edge. */
+function editionCard({ date, headline, lead }: Extract<SocialCard, { kind: "edition" }>)
+{
+    return (
+        <div style={{ position: "relative", width: "100%", height: "100%", display: "flex" }}>
+            {lead && <img alt="" height={570} src={drawing(lead.topic, lead.story)} style={{ position: "absolute", top: 30, right: -66, borderRadius: "50%" }} width={570} />}
+            <div
+                style={{
+                    width: lead ? 740 : "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    padding: PADDING,
+                }}
+            >
+                <div style={{ display: "flex", alignItems: "center" }}>
+                    <div style={{ marginRight: 20, fontSize: 36, letterSpacing: "-0.02em" }}>{site.name}</div>
+                    <Pill height={42} />
+                </div>
+                <div style={{ display: "flex", flexDirection: "column" }}>
+                    <div style={{ fontSize: 30, color: lead ? topicColours(colours, lead.topic).mark : ACCENT }}>{date}</div>
+                    <div
+                        style={{
+                            marginTop: 18,
+                            fontSize: headlineSize(headline, lead !== undefined),
+                            letterSpacing: "-0.035em",
+                            lineHeight: 1.02,
+                            textWrap: "balance",
+                        }}
+                    >
+                        {fitHeadline(headline)}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
 /**
  * A 1200 × 630 social card, drawn at build time. The site's card and the editions' share this
  * one template, and both carry the AI label inside the picture, so that it is still there when
@@ -73,50 +179,10 @@ function Pill({ height }: { height: number })
  */
 export function socialCard(card: SocialCard): ImageResponse
 {
-    font ??= fs.readFileSync(path.join(process.cwd(), FONT_FILE));
-
     return new ImageResponse(
         (
-            <div
-                style={{
-                    width: "100%",
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    padding: PADDING,
-                    background: GROUND,
-                    color: INK,
-                    fontFamily: "Inter Tight",
-                }}
-            >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <div style={{ fontSize: 36, letterSpacing: "-0.02em" }}>{card.kind === "edition" ? site.name : ""}</div>
-                    <Pill height={48} />
-                </div>
-                {card.kind === "edition"
-                    ? (
-                        <div style={{ display: "flex", flexDirection: "column" }}>
-                            <div style={{ fontSize: 32, color: ACCENT }}>{card.date}</div>
-                            <div
-                                style={{
-                                    marginTop: 20,
-                                    fontSize: headlineSize(card.headline),
-                                    letterSpacing: "-0.035em",
-                                    lineHeight: 1.02,
-                                    textWrap: "balance",
-                                }}
-                            >
-                                {fitHeadline(card.headline)}
-                            </div>
-                        </div>
-                    )
-                    : (
-                        <div style={{ display: "flex", flexDirection: "column" }}>
-                            <div style={{ fontSize: 112, letterSpacing: "-0.045em", lineHeight: 1 }}>{site.name}</div>
-                            <div style={{ marginTop: 28, fontSize: 36, lineHeight: 1.35, color: INK_SOFT }}>{site.description}</div>
-                        </div>
-                    )}
+            <div style={{ width: "100%", height: "100%", display: "flex", background: GROUND, color: INK, fontFamily: "Inter Tight" }}>
+                {card.kind === "site" ? siteCard() : editionCard(card)}
             </div>
         ),
         { ...SIZE, fonts: [{ name: "Inter Tight", data: font, weight: 600, style: "normal" }] },

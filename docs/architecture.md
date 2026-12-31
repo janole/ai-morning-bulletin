@@ -53,7 +53,9 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   below 44rem it is the EU's round "AI" icon instead.
 - `app/social-card.tsx` — the one template behind both social cards, the pictures an app shows
   for a shared link: the site's own at `app/og.png/route.tsx`, and one per edition with its date
-  and headline at `app/(site)/[date]/og.png/route.tsx`. Both carry the EU's label inside the
+  and headline at `app/(site)/[date]/og.png/route.tsx`. An edition with story cards (from
+  2026-12-09) also shows its lead story's drawing, as the front page's lead card does; the site's
+  card has a row of six. Their colours are read out of `story-look.css` at build time. Both carry the EU's label inside the
   picture, so it survives a reshare. `/` keeps the site's card, because apps cache a preview and
   would go on showing an old headline; story pages keep it because hundreds more images are not
   worth the build time. The renderer cannot read the pages' web fonts, so it uses

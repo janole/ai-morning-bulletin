@@ -86,7 +86,7 @@ styling is their own, in `app/(site)/2026/year.module.css`.
 
 ## Ending the comparison
 
-- **Old stays:** `/2026/` still needs `story-art.tsx` and the topic colours of `story-look.css`,
+- **Old stays:** `/2026/` and the social cards (`app/social-card.tsx`) still need `story-art.tsx` and the topic colours of `story-look.css`,
   so keep those two, less the rules only the switch reaches. Delete `story-look.tsx`,
   `story-look.module.css` and `finds/find-look.ts` with their tests, the "looks A and B" rules of the four
   stylesheets, the day's number and the drawings in the deck and on the finds page, and the
