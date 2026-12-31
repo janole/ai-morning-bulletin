@@ -27,6 +27,9 @@ const DISC_LETTERS = [
     "M328.11,353.74c-1.48,0-2.69-.47-3.63-1.41-.94-.94-1.41-2.15-1.41-3.63v-130.93c0-1.48.47-2.68,1.41-3.63s2.15-1.41,3.63-1.41h26.99c1.48,0,2.68.47,3.63,1.41.94.94,1.41,2.15,1.41,3.63v130.93c0,1.48-.47,2.69-1.41,3.63-.94.94-2.15,1.41-3.63,1.41h-26.99Z",
 ];
 
+/** The full pill's artwork, for the social cards, which are drawn without the page's CSS. */
+export const AI_PILL = { viewBox: "207 144 1385 267", aspect: 1385 / 267, ground: PILL, letters: LETTERS } as const;
+
 /**
  * The EU's label for AI-generated content: the full "AI generated" pill, and on a phone the
  * basic round "AI" icon, which fits on one line with the wordmark and the menu button.
@@ -43,7 +46,7 @@ export function AiLabel()
 {
     return (
         <>
-            <svg aria-label="AI-generated" className={styles.aiLabel} role="img" viewBox="207 144 1385 267">
+            <svg aria-label="AI-generated" className={styles.aiLabel} role="img" viewBox={AI_PILL.viewBox}>
                 <path className={styles.aiLabelGround} d={PILL} />
                 {LETTERS.map((letter) => <path className={styles.aiLabelLetters} d={letter} key={letter} />)}
             </svg>

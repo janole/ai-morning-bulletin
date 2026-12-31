@@ -51,6 +51,13 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   shared pieces beside it use it too.
 - `app/ai-label.tsx` — the EU's official "AI generated" label, drawn beside the wordmark;
   below 44rem it is the EU's round "AI" icon instead.
+- `app/social-card.tsx` — the one template behind both social cards, the pictures an app shows
+  for a shared link: the site's own at `app/og.png/route.tsx`, and one per edition with its date
+  and headline at `app/(site)/[date]/og.png/route.tsx`. Both carry the EU's label inside the
+  picture, so it survives a reshare. `/` keeps the site's card, because apps cache a preview and
+  would go on showing an old headline; story pages keep it because hundreds more images are not
+  worth the build time. The renderer cannot read the pages' web fonts, so it uses
+  `theme/swiss/inter-tight-600.ttf`, a static copy of the display face under the licence beside it.
 - `app/masthead.tsx` — the wordmark and navigation band. A server component, because it
   counts the editions. It lives at the root of `app/` for the reason `furniture.module.css`
   does: any route group's layout may render it.
