@@ -224,7 +224,7 @@ export function FindsDirectory({ categories, finds }: FindsDirectoryProps)
                                             <span className={styles.host}>{find.host ? `${find.host} ↗` : "Open ↗"}</span>
                                             <Link className={styles.edition} href={find.route}>{find.dateLabel}</Link>
                                         </p>
-                                        {motif !== undefined && <StoryArt className={styles.art} id={key} motif={motif} topic={topic} />}
+                                        {motif !== undefined && <StoryArt className={styles.art} disc={role === "lead"} id={key} motif={motif} topic={topic} />}
                                     </li>
                                 );
                             })}

@@ -113,7 +113,7 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
                                 {card.url ? <a className={styles.source} href={card.url}>{hostOf(card.url) ?? "Source"} ↗</a> : <span />}
                                 <span aria-hidden="true" className={styles.more}>Story ›</span>
                             </p>
-                            <StoryArt className={styles.art} id={card.story} motif={motifs.get(card.story)} topic={card.kind} />
+                            <StoryArt className={styles.art} disc={index === 0} id={card.story} motif={motifs.get(card.story)} topic={card.kind} />
                         </li>
                     ))}
 
