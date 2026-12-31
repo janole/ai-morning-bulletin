@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
 import styles from "./story-look.module.css";
+import { DEFAULT_LOOK } from "./story-look-default";
 
 const KEY = "amb:story-look";
 const LOOKS = { old: "Old", a: "A", b: "B" };
@@ -11,16 +12,17 @@ const LOOKS = { old: "Old", a: "A", b: "B" };
 type Look = keyof typeof LOOKS;
 
 /**
- * Sets the stored look on `<html>` before the first paint of a full page load, so a reader who
- * chose A or B never sees the old page flash. The stylesheets read the attribute; with none, or
- * without JavaScript, the page is the old one.
+ * Puts the stored look on `<html>` before the first paint of a full page load, so a reader who
+ * chose another one never sees the default flash. The root layout sets `DEFAULT_LOOK` there, which
+ * is also what a page without JavaScript shows. The stylesheets read the attribute; the old look
+ * is the page with none.
  */
-const BEFORE_PAINT = `try{var l=localStorage.getItem("${KEY}");if(l==="a"||l==="b")document.documentElement.dataset.storyLook=l}catch(e){}`;
+const BEFORE_PAINT = `try{var l=localStorage.getItem("${KEY}");var d=document.documentElement;if(l==="old")delete d.dataset.storyLook;else if(l==="a"||l==="b")d.dataset.storyLook=l}catch(e){}`;
 
 const listeners = new Set<() => void>();
 
 /** The choice of a reader whose browser has storage switched off; it lasts until the next full load. */
-let unstored: Look = "old";
+let unstored: Look = DEFAULT_LOOK;
 
 function readLook(): Look
 {
@@ -28,7 +30,7 @@ function readLook(): Look
     {
         const stored = localStorage.getItem(KEY);
 
-        return stored === "a" || stored === "b" ? stored : "old";
+        return stored === "old" || stored === "a" || stored === "b" ? stored : DEFAULT_LOOK;
     }
     catch
     {
@@ -102,7 +104,7 @@ function isPlainClick(event: MouseEvent)
 export function StoryLookSwitch()
 {
     const router = useRouter();
-    const look = useSyncExternalStore<Look>(subscribe, readLook, () => "old");
+    const look = useSyncExternalStore<Look>(subscribe, readLook, () => DEFAULT_LOOK);
 
     // A click from another page runs no inline script, so the attribute is set here too.
     useLayoutEffect(() =>

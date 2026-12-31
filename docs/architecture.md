@@ -22,7 +22,7 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   nowhere else yet. A story page also prints what the editions wrote about it: the card's
   `analysis`, and the passages of each edition's body in `bulletins/` that cite the story's
   link, found by `scripts/story-passages.mjs` (`docs/bulletin-task.md`, **A story's depth**). A switch on story
-  pages, on `/finds/` and on every page with a deck (`app/(site)/story-look.tsx`) shows them in two other designs
+  pages, on `/finds/` and on every page with a deck (`app/(site)/story-look.tsx`) shows them in design B, the default, or in one of two others
   under comparison, with drawings from `app/(site)/story-art.tsx`; `docs/story-looks.md` says what they are and how to end the
   comparison. The group's layout owns the colophon and renders the shared masthead; every page
   in the group wants the same ones.

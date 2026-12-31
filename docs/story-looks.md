@@ -1,12 +1,13 @@
 # The designs under comparison: Old, A and B
 
-The site can be read in three designs while the operator decides which one stays. They cover the
+The site can be read in three designs, of which B is the one chosen to stay. They cover the
 pages that open with a deck of story cards (the front page `/` and each edition since
 2026-12-13), the story pages (`/stories/<id>/`, one page per news story with its history) and the
 finds page (`/finds/`, the directory of posts, repos and tools that are not news). A
-small switch at the bottom right of those pages, "Design: Old, A, B", changes between them. Old
-is the default, so a reader who never touches the switch sees the site as it was before the
-comparison began on 2026-12-31.
+small switch at the bottom right of those pages, "Design: Old, A, B", changes between them. B is
+the default (`DEFAULT_LOOK` in `app/(site)/story-look-default.ts`): the operator chose it on
+2026-12-31, the day the comparison began. Old is the site as it was before that day. Old, A and
+the switch are still there; **Ending the comparison** below says how to remove them.
 
 This is a comparison by eye, not a measured experiment. Nobody is assigned a design, and the
 site has no analytics to say which one readers prefer.
@@ -48,8 +49,10 @@ Going back is always the plain change.
 ## How it works
 
 All three are one set of markup, in `app/(site)/deck.tsx` and
-`app/(site)/stories/[id]/page.tsx`. The switch, `app/(site)/story-look.tsx`, stores the choice in
-the browser and sets `data-story-look="a"` or `"b"` on `<html>`. The section "looks A and B" of
+`app/(site)/stories/[id]/page.tsx`. The root layout puts
+`data-story-look="b"` on `<html>`, so B needs no JavaScript. The switch,
+`app/(site)/story-look.tsx`, stores a reader's choice in the browser and sets the attribute to it,
+or removes it for Old. The section "looks A and B" of
 `deck.module.css`, `story.module.css` and `finds/finds.module.css`, and a few rules at the end of `wire.module.css`, do
 the rest; `story-look.css` holds the topic colours and the card's transition. A change to the
 markup therefore changes all three designs.

@@ -10,6 +10,7 @@ import primitives from "../../theme/swiss/primitives.module.css";
 import { Colophon } from "../colophon";
 import { Masthead } from "../masthead";
 import { ScrollKeeper } from "../scroll-keeper";
+import { DEFAULT_LOOK } from "./story-look-default";
 
 /** The toolbar tint, per scheme; see `sharedViewport`. */
 export const viewport: Viewport = sharedViewport;
@@ -35,13 +36,14 @@ export const metadata: Metadata = {
  * are in scope for anything a portal renders outside the body subtree, and so the token
  * `--paper` paints the canvas rather than only the body box.
  *
- * `suppressHydrationWarning` is for `story-look.tsx`, which sets `data-story-look` on
- * `<html>` before React hydrates. It covers this element's attributes only.
+ * `data-story-look` is the default design; `suppressHydrationWarning` is for `story-look.tsx`,
+ * which changes it to the reader's own choice before React hydrates. It covers this element's
+ * attributes only.
  */
 export default function SiteLayout({ children }: { children: ReactNode })
 {
     return (
-        <html className={fontVariables} data-theme="swiss" dir="ltr" lang="en" suppressHydrationWarning>
+        <html className={fontVariables} data-story-look={DEFAULT_LOOK} data-theme="swiss" dir="ltr" lang="en" suppressHydrationWarning>
             <body className={primitives.body}>
                 <main className={primitives.page}>
                     <Masthead />
