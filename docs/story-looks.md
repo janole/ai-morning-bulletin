@@ -56,7 +56,7 @@ markup therefore changes all three designs.
 
 The topic is the `kind` of the story's latest card. A story that never had a card has no topic
 and gets a neutral lilac; most stories from before the cards are in that group. The drawings
-are in `app/(site)/story-art.tsx`: three motifs per topic, varied by the story's id. Each story
+are in `app/(site)/story-art.tsx`: three motifs per topic (Business has four), varied by the story's id. Each story
 has a motif of its own, but `spreadMotifs` gives it another where an earlier card of the same
 deck already took it, so two neighbours of one topic never show the same one. A story page shows
 the motif its latest card has; on an older edition the same story may stand with another. None
@@ -71,7 +71,7 @@ The finds page's shelves are topics of `story-look.css` too: Research and Securi
 topics of that name, four more share a story topic's colours, and three have their own. Which find
 is the poster, a wide card or a coloured one is worked out in `app/(site)/finds/find-look.ts` from
 its place in the list, so it follows the filters. Only two of the shades are used there. A shelf
-added to `FIND_CATEGORIES` in `scripts/find-facets.mjs` needs a colour and three motifs, and a
+added to `FIND_CATEGORIES` in `scripts/find-facets.mjs` needs a colour and three or four motifs, and a
 test fails until it has them.
 
 ## Ending the comparison

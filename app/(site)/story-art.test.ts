@@ -30,11 +30,12 @@ describe("spreadMotifs", () =>
 {
     const deck = (topics: StoryTopic[]) => topics.map((topic, index) => ({ id: `card-${index}`, topic }));
 
-    it("gives three stories of one topic three motifs, and never the same one twice in a row", () =>
+    it.each([["policy", 3], ["business", 4]] as const)("uses all of the %s motifs, %i of them, before one comes back, and never the same one twice in a row", (topic, count) =>
     {
-        const motifs = [...spreadMotifs(deck(Array.from({ length: 9 }, () => "policy" as const)), () => 1).values()];
+        const motifs = [...spreadMotifs(deck(Array.from({ length: 9 }, () => topic)), () => 1).values()];
 
-        expect(new Set(motifs.slice(0, 3)).size).toBe(3);
+        expect(new Set(motifs.slice(0, count)).size).toBe(count);
+        expect(new Set(motifs).size).toBe(count);
         motifs.slice(1).forEach((motif, index) => expect(motif).not.toBe(motifs[index]));
     });
 
@@ -42,7 +43,7 @@ describe("spreadMotifs", () =>
     {
         const cards = deck(["policy", "security", "launch"]);
 
-        expect([...spreadMotifs(cards)]).toEqual(cards.map(({ id }) => [id, ownMotif(id)]));
+        expect([...spreadMotifs(cards)]).toEqual(cards.map(({ id }) => [id, ownMotif(id) % 3]));
     });
 });
 

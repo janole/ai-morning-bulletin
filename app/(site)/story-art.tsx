@@ -18,6 +18,9 @@ const CREAM = "#f4ead8";
 /** The topic's second colour, set beside its ground in `story.module.css`. */
 const SECOND = "var(--second)";
 
+/** The topic's colour, for a hole in a shape. */
+const GROUND = "var(--ground)";
+
 const round = (value: number) => Math.round(value * 10) / 10;
 
 /** Shapes joined into one string, `draw` called once per index. */
@@ -256,20 +259,105 @@ const indents: Motif = (random) =>
     });
 };
 
-const brackets: Motif = (random) =>
-{
-    const gap = round(8 + random() * 26);
-
-    return stroke(`M${132 - gap} -14L${16 - gap} 110L${132 - gap} 234M${268 + gap} -14L${384 + gap} 110L${268 + gap} 234`, INK, 42)
-        + moving(stroke("M236 -20L164 240", SECOND, 42));
-};
-
 const tiles: Motif = (random) => repeat(28, (index) =>
 {
     const fill = random() < 0.16 ? SECOND : INK;
 
     return `<path transform="translate(${(index % 7) * 60 - 10} ${Math.floor(index / 7) * 60 - 10}) rotate(${Math.floor(random() * 4) * 90} 30 30)" d="M0 0h60a60 60 0 0 1 -60 60z" fill="${fill}"/>`;
 });
+
+const piggyBank: Motif = (random) => moving(circle(181 + random() * 28, 44, 23, SECOND), 0, 16, 0)
+    + `<ellipse cx="195" cy="126" rx="85" ry="54" fill="${INK}"/>`
+    + rect(142, 158, 26, 38, INK)
+    + rect(220, 158, 26, 38, INK)
+    + rect(261, 110, 38, 38, INK, " rx=\"8\"")
+    + `<path d="M225 87L261 61L265 110z" fill="${INK}"/>`
+    + stroke("M114 118C93 118 89 94 106 89", INK, 10)
+    + circle(250, 113, 7, GROUND);
+
+const briefcase: Motif = (random) => turned((random() - 0.5) * 16, 200, 110,
+    stroke("M154 74V36H246V74", INK, 20)
+    + rect(82, 66, 236, 140, INK, " rx=\"18\"")
+    + rect(82, 124, 236, 9, GROUND)
+    + moving(rect(176, 104, 48, 48, SECOND, " rx=\"6\""), 0, -10, 10));
+
+const shopfront: Motif = (random) =>
+{
+    const doorLeft = random() < 0.5;
+
+    return rect(88, 60, 224, 170, INK)
+        + rect(doorLeft ? 112 : 226, 142, 62, 90, CREAM)
+        + rect(doorLeft ? 194 : 108, 142, 98, 52, GROUND)
+        + moving(repeat(6, (index) =>
+        {
+            const fill = index % 2 ? CREAM : SECOND;
+
+            return rect(68 + index * 44, 24, 44, 84, fill) + circle(90 + index * 44, 108, 22, fill);
+        }), 0, -8, 0);
+};
+
+const priceTag: Motif = (random) => turned(-26 + random() * 16, 200, 110,
+    stroke("M136 110C90 60 40 150 -60 90", INK, 9)
+    + `<path d="M96 110L156 44H330V176H156z" fill="${INK}"/>`
+    + circle(146, 110, 14, GROUND)
+    + moving(circle(214, 86, 19, SECOND) + circle(276, 134, 19, SECOND) + stroke("M284 72L206 148", SECOND, 15), 0, 0, 16));
+
+const prompt: Motif = (random) => stroke("M112 42L184 110L112 178", INK, 38)
+    + moving(rect(200, 158, 84 + random() * 40, 34, SECOND), 26, 0, 0);
+
+const bug: Motif = (random) => turned(-28 + random() * 56, 200, 110, moving(
+    stroke("M150 84L98 54M146 122H82M150 158L98 194M250 84L302 54M254 122H318M250 158L302 194M184 22L164 -6M216 22L236 -6", INK, 13)
+    + circle(200, 40, 32, INK)
+    + `<ellipse cx="200" cy="124" rx="66" ry="82" fill="${INK}"/>`
+    + stroke("M200 62V206", GROUND, 7)
+    + circle(170, 100, 15, SECOND)
+    + circle(230, 100, 15, SECOND)
+    + circle(172, 152, 12, SECOND)
+    + circle(228, 152, 12, SECOND),
+    10, -10, 9));
+
+/** A lane that leaves the lane at height `from` for the height `to`, and either merges back at `end` or runs off the edge. */
+type Lane = { start: number; end?: number; from: number; to: number };
+
+/** Lanes of a code history with their commits, one lane in the second colour. */
+function history(main: number, lanes: Lane[], commits: [x: number, y: number][], marked: Lane | undefined)
+{
+    const line = ({ start, end, from, to }: Lane, color: string) => stroke(
+        `M${round(start)} ${from}C${round(start + 28)} ${from} ${round(start + 18)} ${to} ${round(start + 46)} ${to}`
+        + (end === undefined ? "H470" : `H${round(end - 46)}C${round(end - 18)} ${to} ${round(end - 28)} ${from} ${round(end)} ${from}`),
+        color, 12);
+    const dots = (onMarked: boolean, color: string) => commits
+        .filter(([, y]) => (y === marked?.to) === onMarked)
+        .map(([x, y]) => circle(x, y, 15, color) + circle(x, y, 6, GROUND))
+        .join("");
+
+    // The marked lane goes first, so the lane it leaves covers its end.
+    return (marked ? line(marked, SECOND) : "")
+        + stroke(`M-60 ${main}H470`, INK, 12)
+        + lanes.filter((lane) => lane !== marked).map((lane) => line(lane, INK)).join("")
+        + dots(false, INK)
+        + moving(dots(true, SECOND), 14, 0, 0);
+}
+
+/** One motif in two versions, level or tilted, so that a deck shows both only once a topic starts repeating itself. */
+const branches: Motif = (random) =>
+{
+    const near = (x: number) => x + (random() - 0.5) * 20;
+    const shift = near(0);
+
+    if (random() < 0.5)
+    {
+        const [first, merge, upper, lower] = [62 + shift, near(330), near(150), near(176)];
+        const lanes = [{ start: first, end: merge, from: 136, to: 82 }, { start: upper, from: 82, to: 30 }, { start: lower, from: 136, to: 190 }];
+
+        return history(136, lanes, [[first, 136], [lower, 136], [merge, 136], [upper, 82], [near(236), 82], [near(250), 30], [near(262), 190], [near(336), 190]], lanes[Math.floor(random() * 3)]);
+    }
+
+    const [first, merge, upper, lower, lowest] = [66 + shift, near(330), near(150), near(110), near(196)];
+    const lanes = [{ start: first, end: merge, from: 112, to: 62 }, { start: upper, from: 62, to: 12 }, { start: lower, from: 112, to: 162 }, { start: lowest, from: 162, to: 212 }];
+
+    return turned(-16, 200, 110, history(112, lanes, [[first, 112], [lower, 112], [near(216), 112], [merge, 112], [upper, 62], [near(232), 62], [near(260), 12], [lowest, 162], [near(276), 162], [near(288), 212]], lanes[Math.floor(random() * 4)]));
+};
 
 /* The finds page's own. A wide card there shows only the middle half of the field, so these keep to it. */
 
@@ -340,16 +428,31 @@ const toggle: Motif = (random) =>
     return rect(108, y - 50, 184, 100, INK, " rx=\"50\"") + moving(circle(242, y, 37, SECOND), -84, 0, 0);
 };
 
-const MOTIFS: Record<ArtTopic, [Motif, Motif, Motif]> = {
+const click: Motif = (random) =>
+{
+    const ray = (index: number, reach: number) =>
+    {
+        const angle = (125 + index * 50) * Math.PI / 180;
+
+        return `${round(158 + Math.cos(angle) * reach)} ${round(76 + Math.sin(angle) * reach)}`;
+    };
+
+    return turned(random() * 20 - 10, 200, 110,
+        moving(repeat(5, (index) => stroke(`M${ray(index, 26)}L${ray(index, 66)}`, SECOND, 17)), -8, -8, 0)
+        + `<path d="M158 76V214L192 184L216 236L250 220L226 170H272z" fill="${INK}"/>`);
+};
+
+/** Three motifs a topic, or four: `OWN_MOTIFS` has to be a multiple of each count. */
+const MOTIFS: Record<ArtTopic, [Motif, Motif, Motif, Motif?]> = {
     security: [looseBlock, keyhole, brokenFence],
     policy: [chamber, columns, seal],
     research: [rings, orbits, overlap],
-    business: [stacks, zigzag, handover],
+    business: [piggyBank, briefcase, shopfront, priceTag],
     launch: [sunburst, rocket, chevrons],
-    coding: [indents, brackets, tiles],
+    coding: [prompt, bug, branches],
     story: [overlap, tiles, rings],
     agents: [codeTag, indents, handover],
-    apps: [appGrid, toggle, tiles],
+    apps: [appGrid, toggle, click],
     essays: [quoteMarks, indents, overlap],
     inference: [chip, stacks, chevrons],
     learn: [stairs, sunburst, orbits],
@@ -386,15 +489,18 @@ function seeded(seed: number): Random
     };
 }
 
-/** Which of its topic's three motifs a story takes when nothing around it has taken the same one. */
+/** What `ownMotif` counts to: divisible by three and by four, so that every motif of a topic comes up equally often. */
+const OWN_MOTIFS = 12;
+
+/** The motif a story takes when nothing around it has taken the same one; a topic counts it round its own motifs. */
 export function ownMotif(id: string)
 {
-    return hash(id) % 3;
+    return hash(id) % OWN_MOTIFS;
 }
 
 /**
  * A motif for each story of one deck or list, so that no topic repeats one before it has used
- * all three, nor twice in a row after that.
+ * all it has, nor twice in a row after that.
  *
  * Each story keeps its `preferred` motif where it can, in list order.
  */
@@ -409,7 +515,7 @@ export function spreadMotifs(stories: readonly { id: string; topic: ArtTopic }[]
         const uses = (motif: number) => before.filter((other) => other === motif).length + (before.at(-1) === motif ? 0.5 : 0);
         const wish = preferred(id);
         // A stable sort: of the motifs used least, the first one counting on from the wish.
-        const [motif = wish] = [wish, (wish + 1) % 3, (wish + 2) % 3].sort((one, other) => uses(one) - uses(other));
+        const [motif = wish] = MOTIFS[topic].map((_, index) => (wish + index) % MOTIFS[topic].length).sort((one, other) => uses(one) - uses(other));
 
         taken.set(topic, [...before, motif]);
         out.set(id, motif);
@@ -428,12 +534,12 @@ export function spreadTones(stories: readonly { id: string; topic: ArtTopic }[],
     return new Map(stories.map(({ id, topic }, index) => [id, stories.slice(0, index).filter((other) => other.topic === topic).length % shades]));
 }
 
-/** The shapes of a story's motif: one of its topic's three, varied by the story's id. */
+/** The shapes of a story's motif: one of its topic's, varied by the story's id. */
 export function storyMotif(topic: ArtTopic, id: string, motif = ownMotif(id))
 {
-    const [first, second, third] = MOTIFS[topic];
+    const motifs = MOTIFS[topic];
 
-    return ([second, third][motif - 1] ?? first)(seeded(hash(id)));
+    return (motifs[motif % motifs.length] ?? motifs[0])(seeded(hash(id)));
 }
 
 /**
@@ -444,5 +550,5 @@ export function storyMotif(topic: ArtTopic, id: string, motif = ownMotif(id))
  */
 export function StoryArt({ className, id, motif, topic }: { className?: string; id: string; motif?: number; topic: ArtTopic })
 {
-    return <span aria-hidden="true" className={className}><svg dangerouslySetInnerHTML={{ __html: rect(0, 0, 400, 220, "var(--ground)") + storyMotif(topic, id, motif) }} preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 220" /></span>;
+    return <span aria-hidden="true" className={className}><svg dangerouslySetInnerHTML={{ __html: rect(0, 0, 400, 220, GROUND) + storyMotif(topic, id, motif) }} preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 220" /></span>;
 }
