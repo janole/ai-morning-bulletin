@@ -7,7 +7,7 @@
    darkened or lifted until small text in it passes contrast on paper. */
 :root[data-story-look] [data-topic]
 {
-    --ground: #c7b2ff;
+    --ground: #dccbff;
     --second: #ff4b1f;
     --on: #0a0a0a;
     --mark: light-dark(#6a4cc4, #c7b2ff);
@@ -16,8 +16,9 @@
 
 :root[data-story-look] [data-topic="security"]
 {
-    --ground: #ff4b1f;
+    --ground: #dd350c;
     --second: #ffc2e2;
+    --on: #fff;
     --mark: light-dark(#c93208, #ff6a45);
 }
 
@@ -57,24 +58,27 @@
     --mark: light-dark(#08708a, #2fd0ee);
 }
 
-/* A deck's second story of a topic is set in a lighter shade and its third in a deeper one, so
-   neighbours differ while the colour still names the topic. */
+/* A deck's second story of a topic is set in a pale shade and its third in a deep one, so
+   neighbours differ while the colour still names the topic. Black text stands on pale grounds
+   and white on deep ones; the shades between them carry neither well. `--bar` is for the
+   history bars, which stand on black, where a deep shade would sink. */
 :root[data-story-look] [data-topic="security"][data-tone="1"]
 {
-    --ground: #ff9573;
-    --second: #fff;
+    --ground: #ffc4b0;
+    --second: #ff4b1f;
     --on: #0a0a0a;
 }
 
 :root[data-story-look] [data-topic="security"][data-tone="2"]
 {
-    --ground: #cf2d09;
+    --ground: #a82205;
     --on: #fff;
+    --bar: #dd350c;
 }
 
 :root[data-story-look] [data-topic="policy"][data-tone="1"]
 {
-    --ground: #93a5ff;
+    --ground: #bfd3ff;
     --on: #0a0a0a;
 }
 
@@ -82,25 +86,26 @@
 {
     --ground: #1b2fb8;
     --on: #fff;
-    /* The history bars stand on black, where this shade would sink. */
     --bar: #4f68ff;
 }
 
 :root[data-story-look] [data-topic="research"][data-tone="1"]
 {
-    --ground: #93e6c2;
+    --ground: #aeeed2;
     --on: #0a0a0a;
 }
 
 :root[data-story-look] [data-topic="research"][data-tone="2"]
 {
-    --ground: #15a06f;
-    --on: #0a0a0a;
+    --ground: #0b6b48;
+    --second: #ffc2e2;
+    --on: #fff;
+    --bar: #2fc98c;
 }
 
 :root[data-story-look] [data-topic="business"][data-tone="1"]
 {
-    --ground: #ffe08a;
+    --ground: #ffe9ab;
     --on: #0a0a0a;
 }
 
@@ -112,27 +117,29 @@
 
 :root[data-story-look] [data-topic="launch"][data-tone="1"]
 {
-    --ground: #ffa6d2;
-    --second: #fff34d;
+    --ground: #ffc9e4;
+    --second: #ff2e93;
     --on: #0a0a0a;
 }
 
 :root[data-story-look] [data-topic="launch"][data-tone="2"]
 {
-    --ground: #e63d94;
-    --on: #0a0a0a;
+    --ground: #b01367;
+    --on: #fff;
+    --bar: #ff5fae;
 }
 
 :root[data-story-look] [data-topic="coding"][data-tone="1"]
 {
-    --ground: #8fe6f7;
+    --ground: #b3effb;
     --on: #0a0a0a;
 }
 
 :root[data-story-look] [data-topic="coding"][data-tone="2"]
 {
-    --ground: #0ba0c8;
-    --on: #0a0a0a;
+    --ground: #06607a;
+    --on: #fff;
+    --bar: #12c4e6;
 }
 
 /* A bleeding block measures itself in vw, which counts the scrollbar. */
