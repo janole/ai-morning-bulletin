@@ -84,6 +84,24 @@
     color: var(--accent);
 }
 
+/* The archive's way to a year's own page, under its title. */
+.yearLink
+{
+    margin-top: 1.25rem;
+}
+
+.yearLink a
+{
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+}
+
+.yearLink a:hover
+{
+    color: var(--accent);
+}
+
 /* ---- masthead navigation ------------------------------------------------- */
 
 /* TWO NAVIGATIONS, ONE BREAKPOINT. The masthead's own links and the narrow-width menu are
