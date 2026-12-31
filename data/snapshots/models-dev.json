@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-30",
-  "fetched": "2026-12-30T11:49:02.121Z",
+  "date": "2026-12-31",
+  "fetched": "2026-12-31T12:14:20.531Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -227,7 +227,8 @@
           "modalities": {
             "input": [
               "text",
-              "image"
+              "image",
+              "video"
             ],
             "output": [
               "text"
@@ -257,7 +258,8 @@
           "modalities": {
             "input": [
               "text",
-              "image"
+              "image",
+              "video"
             ],
             "output": [
               "text"
@@ -7915,6 +7917,33 @@
           }
         },
         {
+          "id": "crux-alpha-free",
+          "name": "Crux-Alpha Free",
+          "release_date": "2026-12-30",
+          "last_updated": "2026-12-30",
+          "open_weights": false,
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0
+          }
+        },
+        {
           "id": "deepseek-v4-flash",
           "name": "DeepSeek V4 Flash",
           "family": "deepseek-flash",
@@ -8981,6 +9010,7 @@
           "name": "GLM-5.3 Fast",
           "family": "glm",
           "canonical_model_id": "zhipuai/glm-5.3",
+          "status": "deprecated",
           "release_date": "2026-12-19",
           "last_updated": "2026-12-19",
           "open_weights": true,
@@ -10741,6 +10771,7 @@
           "name": "Kimi K3.1 Pro Fast",
           "family": "kimi-pro",
           "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+          "status": "deprecated",
           "release_date": "2026-12-19",
           "last_updated": "2026-12-19",
           "open_weights": true,
