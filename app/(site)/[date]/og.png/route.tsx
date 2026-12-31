@@ -10,11 +10,18 @@ export async function generateStaticParams()
     return (await listBulletins()).map((bulletin) => ({ date: bulletin.date }));
 }
 
-/** The edition's social card: its date and headline. */
+/** The edition's social card: its date, its headline and, from 2026-12-09, the drawing of its lead story card. */
 export async function GET(_request: Request, props: { params: Promise<{ date: string }> })
 {
     const { date } = await props.params;
     const edition = (await listBulletins()).find((bulletin) => bulletin.date === date);
 
-    return socialCard({ kind: "edition", date: splitBulletinDate(date).line, headline: edition?.headline ?? date });
+    const lead = edition?.cards[0];
+
+    return socialCard({
+        kind: "edition",
+        date: splitBulletinDate(date).line,
+        headline: edition?.headline ?? date,
+        lead: lead && { topic: lead.kind, story: lead.story },
+    });
 }
