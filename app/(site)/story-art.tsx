@@ -442,6 +442,56 @@ const click: Motif = (random) =>
         + `<path d="M158 76V214L192 184L216 236L250 220L226 170H272z" fill="${INK}"/>`);
 };
 
+/* The lead card shows only a disc of the field, 110 around its centre, on a card as black as `INK`:
+   where black meets the disc's edge, the disc loses its outline. These four single objects do that
+   when they are cut to a disc, so each has a second drawing for it, smaller and whole, that keeps
+   its black within 100 of the centre. Elsewhere the first drawings stay, being the bolder ones. */
+
+const briefcaseInDisc: Motif = (random) => turned((random() - 0.5) * 16, 190, 114,
+    stroke("M161 78V48H219V78", INK, 14)
+    + rect(119, 72, 142, 98, INK, " rx=\"14\"")
+    + rect(140, 72, 13, 98, CREAM)
+    + rect(227, 72, 13, 98, CREAM)
+    + rect(153, 112, 74, 7, GROUND)
+    + moving(rect(173, 98, 34, 34, SECOND, " rx=\"5\""), 0, -8, 10));
+
+const overlapInDisc: Motif = (random) =>
+{
+    const radius = 64;
+    const offset = 28 + random() * 10;
+    const reach = Math.sqrt(radius ** 2 - offset ** 2);
+    const top = round(110 - reach);
+    const bottom = round(110 + reach);
+
+    return moving(circle(194 - offset, 110, radius, INK), -8, 0, 0)
+        + circle(194 + offset, 110, radius, SECOND)
+        + `<path d="M194 ${top}A${radius} ${radius} 0 0 1 194 ${bottom}A${radius} ${radius} 0 0 1 194 ${top}z" fill="${CREAM}"/>`;
+};
+
+const rocketInDisc: Motif = (random) => turned(24 + random() * 28, 195, 110, moving(
+    `<path d="M158 146C158 88 172 52 195 22C218 52 232 88 232 146zM164 100v58h-38zM226 100l38 58h-38z" fill="${INK}"/>`
+    + circle(195, 88, 15, CREAM)
+    + `<path d="M164 153h62l-11 44l-10 -18l-10 27l-10 -27l-10 18z" fill="${SECOND}"/>`,
+    0, -14, 0));
+
+const shopfrontInDisc: Motif = (random) =>
+{
+    const doorLeft = random() < 0.5;
+
+    return rect(129, 70, 126, 104, INK)
+        + rect(doorLeft ? 142 : 204, 118, 38, 56, CREAM)
+        + rect(doorLeft ? 192 : 141, 118, 51, 32, GROUND)
+        + moving(repeat(6, (index) =>
+        {
+            const fill = index % 2 ? CREAM : SECOND;
+
+            return rect(117 + index * 25, 46, 25, 46, fill) + circle(129.5 + index * 25, 92, 12.5, fill);
+        }), 0, -6, 0);
+};
+
+/** The motifs with a drawing of their own for the lead card's disc. */
+const IN_DISC = new Map<Motif, Motif>([[briefcase, briefcaseInDisc], [overlap, overlapInDisc], [rocket, rocketInDisc], [shopfront, shopfrontInDisc]]);
+
 /** Three motifs a topic, or four: `OWN_MOTIFS` has to be a multiple of each count. */
 const MOTIFS: Record<ArtTopic, [Motif, Motif, Motif, Motif?]> = {
     security: [looseBlock, keyhole, brokenFence],
@@ -534,21 +584,22 @@ export function spreadTones(stories: readonly { id: string; topic: ArtTopic }[],
     return new Map(stories.map(({ id, topic }, index) => [id, stories.slice(0, index).filter((other) => other.topic === topic).length % shades]));
 }
 
-/** The shapes of a story's motif: one of its topic's, varied by the story's id. */
-export function storyMotif(topic: ArtTopic, id: string, motif = ownMotif(id))
+/** The shapes of a story's motif: one of its topic's, varied by the story's id, and drawn whole where a `disc` crops it. */
+export function storyMotif(topic: ArtTopic, id: string, motif = ownMotif(id), disc = false)
 {
     const motifs = MOTIFS[topic];
+    const drawn = motifs[motif % motifs.length] ?? motifs[0];
 
-    return (motifs[motif % motifs.length] ?? motifs[0])(seeded(hash(id)));
+    return (disc && IN_DISC.get(drawn) || drawn)(seeded(hash(id)));
 }
 
 /**
  * A story's motif as decoration. None of them shows data, so nothing is announced for it.
  *
  * The ground is drawn in the picture rather than behind it: clipped to a disc, a ground behind
- * would show as a thin ring around the shapes.
+ * would show as a thin ring around the shapes. `disc` is for a card that clips it to one.
  */
-export function StoryArt({ className, id, motif, topic }: { className?: string; id: string; motif?: number; topic: ArtTopic })
+export function StoryArt({ className, disc, id, motif, topic }: { className?: string; disc?: boolean; id: string; motif?: number; topic: ArtTopic })
 {
-    return <span aria-hidden="true" className={className}><svg dangerouslySetInnerHTML={{ __html: rect(0, 0, 400, 220, GROUND) + storyMotif(topic, id, motif) }} preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 220" /></span>;
+    return <span aria-hidden="true" className={className}><svg dangerouslySetInnerHTML={{ __html: rect(0, 0, 400, 220, GROUND) + storyMotif(topic, id, motif, disc) }} preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 220" /></span>;
 }

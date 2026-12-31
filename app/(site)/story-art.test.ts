@@ -26,6 +26,17 @@ describe("storyMotif", () =>
     });
 });
 
+describe("storyMotif for a disc", () =>
+{
+    it("draws an object that a disc would cut whole, and any other motif as it always is", () =>
+    {
+        const [piggyBank, briefcase] = [0, 1].map((motif) => [false, true].map((disc) => storyMotif("business", "story", motif, disc)));
+
+        expect(piggyBank?.[1]).toBe(piggyBank?.[0]);
+        expect(briefcase?.[1]).not.toBe(briefcase?.[0]);
+    });
+});
+
 describe("spreadMotifs", () =>
 {
     const deck = (topics: StoryTopic[]) => topics.map((topic, index) => ({ id: `card-${index}`, topic }));
