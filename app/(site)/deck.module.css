@@ -667,11 +667,13 @@
     display: none;
 }
 
+/* The header keeps the first design's height. The day's number is centred on the whole strip
+   between the masthead's rule and the cards, so it reaches past `.top` over the meter's row. */
 :root[data-story-look] .top
 {
+    --meter-row: 2.8rem;
+
     position: relative;
-    padding: clamp(1.75rem, 4.5vw, 3.25rem) 0 clamp(1rem, 2.5vw, 2rem);
-    overflow: hidden;
 }
 
 :root[data-story-look] .top > :not(.day)
@@ -682,22 +684,27 @@
 :root[data-story-look] .day
 {
     position: absolute;
+    top: 0;
     right: 0.04em;
-    bottom: -0.23em;
-    display: block;
+    bottom: calc(-1 * var(--meter-row));
+    display: flex;
+    align-items: center;
     font-family: var(--display);
-    font-size: clamp(6.5rem, 23vw, 19rem);
+    font-size: clamp(6rem, 16vw, 10rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.07em;
     color: var(--ground);
+    pointer-events: none;
 }
 
-:root[data-story-look] .date
+/* A phone has no room for the date and the number side by side on one line. */
+@media (max-width: 36rem)
 {
-    max-width: 8em;
-    font-size: clamp(2.375rem, 6.5vw, 5rem);
-    line-height: 0.95;
+    :root[data-story-look] .date
+    {
+        max-width: 7em;
+    }
 }
 
 /* The hairline is an inset shadow rather than a border: a drawing covers it where it runs to
@@ -811,6 +818,7 @@
 
 :root[data-story-look] .lead .foot
 {
+    order: 1;
     margin: auto -1.1875rem -1.1875rem;
     padding: 0.875rem 1.1875rem 1.1875rem;
     border-radius: 0 0 4px 4px;
@@ -819,11 +827,9 @@
 
 :root[data-story-look] .lead .art
 {
-    position: absolute;
-    inset: 0;
-    min-height: 0;
-    margin: 0;
-    border-radius: 4px;
+    min-height: 13rem;
+    margin: 0 -1.1875rem;
+    border-radius: 0;
     background: none;
 }
 
@@ -831,8 +837,8 @@
 :root[data-story-look] .lead .art svg,
 :root[data-story-look] .lead .art::after
 {
-    inset: auto -14% -4% auto;
-    width: 88%;
+    inset: 0 -12% auto auto;
+    width: min(88%, 19rem);
     height: auto;
     aspect-ratio: 1;
     border-radius: 50%;
@@ -890,6 +896,15 @@
     :root[data-story-look] .lead .why
     {
         max-width: 38%;
+    }
+
+    /* From here the words keep to the left half, and the disc stands beside them. */
+    :root[data-story-look] .lead .art
+    {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        border-radius: 4px;
     }
 
     :root[data-story-look] .lead .art svg,
