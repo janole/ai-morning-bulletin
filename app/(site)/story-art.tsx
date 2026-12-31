@@ -3,6 +3,12 @@ import type { StoryCard } from "./deck-data";
 /** What a story page is coloured and drawn by: its latest card's kind, or "story" when it was never carded. */
 export type StoryTopic = StoryCard["kind"] | "story";
 
+/** The finds page's shelves that no story topic shares a name with; Research and Security are drawn as the topics are. */
+type FindShelf = "agents" | "apps" | "essays" | "inference" | "learn" | "local" | "math";
+
+/** Everything that has a colour in `story-look.css` and motifs here. */
+export type ArtTopic = StoryTopic | FindShelf;
+
 type Random = () => number;
 type Motif = (random: Random) => string;
 
@@ -265,7 +271,76 @@ const tiles: Motif = (random) => repeat(28, (index) =>
     return `<path transform="translate(${(index % 7) * 60 - 10} ${Math.floor(index / 7) * 60 - 10}) rotate(${Math.floor(random() * 4) * 90} 30 30)" d="M0 0h60a60 60 0 0 1 -60 60z" fill="${fill}"/>`;
 });
 
-const MOTIFS: Record<StoryTopic, [Motif, Motif, Motif]> = {
+/* The finds page's own. A wide card there shows only the middle half of the field, so these keep to it. */
+
+const codeTag: Motif = (random) =>
+{
+    const gap = round(random() * 10);
+
+    return stroke(`M${168 - gap} 38L${122 - gap} 110L${168 - gap} 182M${232 + gap} 38L${278 + gap} 110L${232 + gap} 182`, INK, 24)
+        + moving(stroke("M216 30L184 190", SECOND, 24));
+};
+
+const house: Motif = (random) =>
+{
+    const x = round(158 + (random() - 0.5) * 60);
+
+    return `<path d="M200 -20L380 116H330V240H70V116H20z" fill="${INK}"/>` + moving(rect(x, 104, 84, 84, SECOND), 0, -10, 8);
+};
+
+const chip: Motif = (random) =>
+{
+    const size = 84 + random() * 40;
+
+    return repeat(6, (index) => rect(98 + index * 37, -10, 18, 240, INK) + rect(80, 6 + index * 37, 240, 18, INK))
+        + rect(100, 10, 200, 200, INK, " rx=\"12\"")
+        + moving(rect(200 - size / 2, 110 - size / 2, size, size, SECOND), 0, 0, 45);
+};
+
+const triangles: Motif = (random) =>
+{
+    const x = round(200 + (random() - 0.5) * 70);
+
+    return `<path d="M40 214L200 -40L360 214z" fill="${INK}"/>`
+        + moving(`<path d="M${x - 72} 208L${x} 98L${x + 72} 208z" fill="${SECOND}"/>`, 0, -22, 0)
+        + rect(-10, 206, 420, 30, INK);
+};
+
+const stairs: Motif = (random) =>
+{
+    const step = 1 + Math.floor(random() * 3);
+
+    return repeat(6, (index) => rect(20 + index * 62, 190 - index * 33, 440, 60, INK))
+        + moving(circle(51 + step * 62, 156 - step * 33, 34, SECOND), 40, -26, 0);
+};
+
+const quoteMarks: Motif = (random) =>
+{
+    const mark = (x: number, fill: string) => `<path d="M${x} 46h79v69c0 35-21 56-59 62v-30c16-4 23-13 23-27h-43z" fill="${fill}"/>`;
+    const x = round(108 + random() * 8);
+
+    return mark(x, INK) + moving(mark(x + 102, SECOND), 10, -14, 6);
+};
+
+const appGrid: Motif = (random) =>
+{
+    const column = 1 + Math.floor(random() * 3);
+    const line = Math.floor(random() * 3);
+    const x = column * 84 - 4;
+    const y = line * 80 - 6;
+
+    return repeat(15, (index) => index === line * 5 + column ? "" : rect((index % 5) * 84 - 4, Math.floor(index / 5) * 80 - 6, 70, 70, INK, " rx=\"16\""))
+        + turned(10 + random() * 12, x + 35, y + 35, moving(rect(x, y, 70, 70, SECOND, " rx=\"16\""), 8, -8, 20));
+};
+
+const toggle: Motif = (random) =>
+{
+    const y = round(110 + (random() - 0.5) * 50);
+
+    return rect(108, y - 50, 184, 100, INK, " rx=\"50\"") + moving(circle(242, y, 37, SECOND), -84, 0, 0);
+};
+
+const MOTIFS: Record<ArtTopic, [Motif, Motif, Motif]> = {
     security: [looseBlock, keyhole, brokenFence],
     policy: [chamber, columns, seal],
     research: [rings, orbits, overlap],
@@ -273,7 +348,20 @@ const MOTIFS: Record<StoryTopic, [Motif, Motif, Motif]> = {
     launch: [sunburst, rocket, chevrons],
     coding: [indents, brackets, tiles],
     story: [overlap, tiles, rings],
+    agents: [codeTag, indents, handover],
+    apps: [appGrid, toggle, tiles],
+    essays: [quoteMarks, indents, overlap],
+    inference: [chip, stacks, chevrons],
+    learn: [stairs, sunburst, orbits],
+    local: [house, chip, rings],
+    math: [triangles, zigzag, overlap],
 };
+
+/** What a find's shelf is coloured and drawn by; an unfiled find, or a shelf without a colour yet, takes the neutral lilac. */
+export function findTopic(shelf: string | undefined): ArtTopic
+{
+    return shelf && Object.hasOwn(MOTIFS, shelf) ? shelf as ArtTopic : "story";
+}
 
 /** FNV-1a: a story id as the number its drawing is seeded with. */
 function hash(text: string)
@@ -310,9 +398,9 @@ export function ownMotif(id: string)
  *
  * Each story keeps its `preferred` motif where it can, in list order.
  */
-export function spreadMotifs(stories: readonly { id: string; topic: StoryTopic }[], preferred: (id: string) => number = ownMotif): Map<string, number>
+export function spreadMotifs(stories: readonly { id: string; topic: ArtTopic }[], preferred: (id: string) => number = ownMotif): Map<string, number>
 {
-    const taken = new Map<StoryTopic, number[]>();
+    const taken = new Map<ArtTopic, number[]>();
     const out = new Map<string, number>();
 
     for (const { id, topic } of stories)
@@ -332,15 +420,16 @@ export function spreadMotifs(stories: readonly { id: string; topic: StoryTopic }
 
 /**
  * Which of its topic's three shades each story of one deck is set in: the plain colour for the
- * first of a topic, then a lighter and a deeper one (`data-tone` in `story-look.css`).
+ * first of a topic, then a lighter and a deeper one (`data-tone` in `story-look.css`). The finds
+ * page uses only the first two of its `shades`.
  */
-export function spreadTones(stories: readonly { id: string; topic: StoryTopic }[]): Map<string, number>
+export function spreadTones(stories: readonly { id: string; topic: ArtTopic }[], shades = 3): Map<string, number>
 {
-    return new Map(stories.map(({ id, topic }, index) => [id, stories.slice(0, index).filter((other) => other.topic === topic).length % 3]));
+    return new Map(stories.map(({ id, topic }, index) => [id, stories.slice(0, index).filter((other) => other.topic === topic).length % shades]));
 }
 
 /** The shapes of a story's motif: one of its topic's three, varied by the story's id. */
-export function storyMotif(topic: StoryTopic, id: string, motif = ownMotif(id))
+export function storyMotif(topic: ArtTopic, id: string, motif = ownMotif(id))
 {
     const [first, second, third] = MOTIFS[topic];
 
@@ -353,7 +442,7 @@ export function storyMotif(topic: StoryTopic, id: string, motif = ownMotif(id))
  * The ground is drawn in the picture rather than behind it: clipped to a disc, a ground behind
  * would show as a thin ring around the shapes.
  */
-export function StoryArt({ className, id, motif, topic }: { className?: string; id: string; motif?: number; topic: StoryTopic })
+export function StoryArt({ className, id, motif, topic }: { className?: string; id: string; motif?: number; topic: ArtTopic })
 {
     return <span aria-hidden="true" className={className}><svg dangerouslySetInnerHTML={{ __html: rect(0, 0, 400, 220, "var(--ground)") + storyMotif(topic, id, motif) }} preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 220" /></span>;
 }

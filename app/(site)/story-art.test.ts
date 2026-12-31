@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { ownMotif, spreadMotifs, spreadTones, storyMotif,type StoryTopic } from "./story-art";
+import { FIND_CATEGORIES } from "../../scripts/find-facets.mjs";
+import { type ArtTopic, findTopic, ownMotif, spreadMotifs, spreadTones, storyMotif, type StoryTopic } from "./story-art";
 
-const TOPICS: StoryTopic[] = ["launch", "coding", "research", "policy", "business", "security", "story"];
+const TOPICS: ArtTopic[] = ["launch", "coding", "research", "policy", "business", "security", "story", ...FIND_CATEGORIES.map(({ id }) => findTopic(id))];
 const IDS = Array.from({ length: 40 }, (_, index) => `story-${index}`);
 
 describe("storyMotif", () =>
@@ -52,5 +53,18 @@ describe("spreadTones", () =>
         const cards = (["policy", "security", "policy", "policy", "policy"] as const).map((topic, index) => ({ id: `card-${index}`, topic }));
 
         expect([...spreadTones(cards).values()]).toEqual([0, 0, 1, 2, 0]);
+    });
+});
+
+describe("findTopic", () =>
+{
+    it("gives every shelf of the finds page a look of its own, and an unfiled find the neutral one", () =>
+    {
+        const topics = FIND_CATEGORIES.map(({ id }) => findTopic(id));
+
+        expect(new Set(topics).size).toBe(FIND_CATEGORIES.length);
+        expect(topics).not.toContain("story");
+        expect(findTopic(undefined)).toBe("story");
+        expect(findTopic("toString")).toBe("story");
     });
 });
