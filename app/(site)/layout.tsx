@@ -1,4 +1,5 @@
 import "../../theme/swiss/tokens.css";
+import "./story-look.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -33,11 +34,14 @@ export const metadata: Metadata = {
  * The font variables and `data-theme` sit on `<html>` rather than `<body>` so the tokens
  * are in scope for anything a portal renders outside the body subtree, and so the token
  * `--paper` paints the canvas rather than only the body box.
+ *
+ * `suppressHydrationWarning` is for `story-look.tsx`, which sets `data-story-look` on
+ * `<html>` before React hydrates. It covers this element's attributes only.
  */
 export default function SiteLayout({ children }: { children: ReactNode })
 {
     return (
-        <html className={fontVariables} data-theme="swiss" dir="ltr" lang="en">
+        <html className={fontVariables} data-theme="swiss" dir="ltr" lang="en" suppressHydrationWarning>
             <body className={primitives.body}>
                 <main className={primitives.page}>
                     <Masthead />

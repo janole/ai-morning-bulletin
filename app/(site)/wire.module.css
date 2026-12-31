@@ -182,3 +182,48 @@
         border-top: 0;
     }
 }
+
+/* Looks A and B, under a deck in its lead story's colour; see `docs/story-looks.md`. */
+:root[data-story-look] [data-topic] .wire
+{
+    border-top: 6px solid var(--ground);
+}
+
+:root[data-story-look] [data-topic] :is(.title, .itemHead)
+{
+    font-weight: 700;
+}
+
+:root[data-story-look] .pointer a
+{
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    color: var(--ink);
+}
+
+:root[data-story-look] .pointer a::before
+{
+    content: "";
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
+    background: var(--ground);
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+    :root[data-story-look] .pointer a::before
+    {
+        animation: pulse 1.8s infinite;
+    }
+}
+
+@keyframes pulse
+{
+    50%
+    {
+        opacity: 0.25;
+        scale: 0.7;
+    }
+}
