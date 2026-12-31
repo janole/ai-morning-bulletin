@@ -33,6 +33,14 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   always was. `/` leads with the same deck when the newest edition has one, and with the hero
   otherwise. `app/(site)/deck-wire.ts` merges the day's wire cards into that deck. Previous and
   next edition close the page.
+- `app/(site)/2026/` — `/2026/`, "The year in AI": a one-off page, counted at build time by
+  `yearInAi` in `year.ts`, which drops every edition after 2026-12-31 before it counts, so the
+  page never changes and needs no upkeep. Each figure states the date it counts from: the
+  editions start on 2026-07-08, their `coverage` and `topics` on 2026-09-19, and only from
+  2026-11-04 does `coverage` say what really moved. The company ranking is the second reader of
+  `topics`, after the edition page. The six month headlines are picked by hand in
+  `MONTH_LEADS`. `year-link.tsx` is the front page's link, shown while the newest edition is
+  dated 2027-01-07 or earlier; from 2027-01-08 it is dead code and can go, with `linksToYear`.
 - `app/(site)/search/` — `/search/`, the Pagefind search the docs shell's box used to be. The
   index is written by `postbuild` and only covers what sits inside `data-pagefind-body`: an
   edition's `<article>`.

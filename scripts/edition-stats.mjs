@@ -20,6 +20,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { collectUrls, parseArgv, readEdition } from "./doctor.mjs";
+import { proseWords } from "./prose-words.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "bulletins");
@@ -40,18 +41,14 @@ export const SEARCH_TOOLS = {
 /**
  * What an edition carries, read from its source.
  *
- * Words are the body's prose: a markdown link counts its text, never its URL, so a story
- * with five citations does not read as longer than one with one. Links are the distinct
- * URLs in the body, which is where every citation sits.
+ * Words are the body's prose, as `proseWords` counts it. Links are the distinct URLs in the
+ * body, which is where every citation sits.
  */
 export function editionStats(source)
 {
     const { body, meta = {} } = readEdition(source);
     const coverage = Array.isArray(meta.coverage) ? meta.coverage : [];
     const count = (status) => coverage.filter((entry) => entry?.status === status).length;
-    const prose = body
-        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-        .replace(/https?:\/\/\S+/g, " ");
 
     return {
         cards: Array.isArray(meta.cards) ? meta.cards.length : 0,
@@ -60,7 +57,7 @@ export function editionStats(source)
         finds: Array.isArray(meta.finds) ? meta.finds.length : 0,
         links: collectUrls(body).length,
         new: count("new"),
-        words: (prose.match(/[\p{L}\p{N}][\p{L}\p{N}'’.,%$-]*/gu) ?? []).length,
+        words: proseWords(body),
     };
 }
 
