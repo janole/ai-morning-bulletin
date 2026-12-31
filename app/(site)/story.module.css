@@ -1044,12 +1044,12 @@ summary.fold::after
 
 :root[data-story-look] .strip .tick[data-kind="move"]
 {
-    background: var(--ground);
+    background: var(--bar, var(--ground));
 }
 
 :root[data-story-look] .strip .tick[data-kind="carried"]
 {
-    background: color-mix(in srgb, var(--ground) 55%, transparent);
+    background: color-mix(in srgb, var(--bar, var(--ground)) 55%, transparent);
 }
 
 :root[data-story-look] .strip a.tick:hover

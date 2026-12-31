@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ownMotif, spreadMotifs, storyMotif,type StoryTopic } from "./story-art";
+import { ownMotif, spreadMotifs, spreadTones, storyMotif,type StoryTopic } from "./story-art";
 
 const TOPICS: StoryTopic[] = ["launch", "coding", "research", "policy", "business", "security", "story"];
 const IDS = Array.from({ length: 40 }, (_, index) => `story-${index}`);
@@ -42,5 +42,15 @@ describe("spreadMotifs", () =>
         const cards = deck(["policy", "security", "launch"]);
 
         expect([...spreadMotifs(cards)]).toEqual(cards.map(({ id }) => [id, ownMotif(id)]));
+    });
+});
+
+describe("spreadTones", () =>
+{
+    it("counts each topic's stories through its three shades", () =>
+    {
+        const cards = (["policy", "security", "policy", "policy", "policy"] as const).map((topic, index) => ({ id: `card-${index}`, topic }));
+
+        expect([...spreadTones(cards).values()]).toEqual([0, 0, 1, 2, 0]);
     });
 });

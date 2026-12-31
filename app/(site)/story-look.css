@@ -57,6 +57,84 @@
     --mark: light-dark(#08708a, #2fd0ee);
 }
 
+/* A deck's second story of a topic is set in a lighter shade and its third in a deeper one, so
+   neighbours differ while the colour still names the topic. */
+:root[data-story-look] [data-topic="security"][data-tone="1"]
+{
+    --ground: #ff9573;
+    --second: #fff;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="security"][data-tone="2"]
+{
+    --ground: #cf2d09;
+    --on: #fff;
+}
+
+:root[data-story-look] [data-topic="policy"][data-tone="1"]
+{
+    --ground: #93a5ff;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="policy"][data-tone="2"]
+{
+    --ground: #1b2fb8;
+    --on: #fff;
+    /* The history bars stand on black, where this shade would sink. */
+    --bar: #4f68ff;
+}
+
+:root[data-story-look] [data-topic="research"][data-tone="1"]
+{
+    --ground: #93e6c2;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="research"][data-tone="2"]
+{
+    --ground: #15a06f;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="business"][data-tone="1"]
+{
+    --ground: #ffe08a;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="business"][data-tone="2"]
+{
+    --ground: #f29a00;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="launch"][data-tone="1"]
+{
+    --ground: #ffa6d2;
+    --second: #fff34d;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="launch"][data-tone="2"]
+{
+    --ground: #e63d94;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="coding"][data-tone="1"]
+{
+    --ground: #8fe6f7;
+    --on: #0a0a0a;
+}
+
+:root[data-story-look] [data-topic="coding"][data-tone="2"]
+{
+    --ground: #0ba0c8;
+    --on: #0a0a0a;
+}
+
 /* A bleeding block measures itself in vw, which counts the scrollbar. */
 :root[data-story-look]:has([data-topic])
 {

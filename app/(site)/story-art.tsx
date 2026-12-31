@@ -330,6 +330,15 @@ export function spreadMotifs(stories: readonly { id: string; topic: StoryTopic }
     return out;
 }
 
+/**
+ * Which of its topic's three shades each story of one deck is set in: the plain colour for the
+ * first of a topic, then a lighter and a deeper one (`data-tone` in `story-look.css`).
+ */
+export function spreadTones(stories: readonly { id: string; topic: StoryTopic }[]): Map<string, number>
+{
+    return new Map(stories.map(({ id, topic }, index) => [id, stories.slice(0, index).filter((other) => other.topic === topic).length % 3]));
+}
+
 /** The shapes of a story's motif: one of its topic's three, varied by the story's id. */
 export function storyMotif(topic: StoryTopic, id: string, motif = ownMotif(id))
 {

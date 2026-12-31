@@ -10,7 +10,7 @@ import { restoreScript } from "./deck-position";
 import { DeckReader } from "./deck-reader";
 import { seenId } from "./deck-seen";
 import { mergeWire } from "./deck-wire";
-import { spreadMotifs, StoryArt } from "./story-art";
+import { spreadMotifs, spreadTones, StoryArt } from "./story-art";
 import { StoryLookSwitch } from "./story-look";
 import { WireBand, type WireBandProps, WireNote } from "./wire";
 
@@ -65,7 +65,9 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
 {
     const cards = mergeWire(morning, wire?.updates ?? []);
     const changed = cards.some((card) => card.changedAt);
-    const motifs = spreadMotifs(cards.map((card) => ({ id: card.story, topic: card.kind })));
+    const drawn = cards.map((card) => ({ id: card.story, topic: card.kind }));
+    const motifs = spreadMotifs(drawn);
+    const tones = spreadTones(drawn);
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
     const marks = [...cards.map((card) => seenId(card.story, card.changedAt)), ...(finds.length > 0 ? [FINDS_ID] : [])];
@@ -92,7 +94,7 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
             <DeckReader date={date} ids={ids} marks={marks} tally={tally}>
                 <ol className={styles.deck}>
                     {cards.map((card, index) => (
-                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-mark={seenId(card.story, card.changedAt)} data-story={card.story} data-topic={card.kind} key={card.story}>
+                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-mark={seenId(card.story, card.changedAt)} data-story={card.story} data-tone={tones.get(card.story)} data-topic={card.kind} key={card.story}>
                             <p className={styles.kicker}>
                                 <span className={styles.kind}>{CARD_KIND_LABELS[card.kind]}</span>
                                 <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{CARD_STATUS_LABELS[card.status]}</span>

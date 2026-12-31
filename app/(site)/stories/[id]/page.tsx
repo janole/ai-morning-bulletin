@@ -9,7 +9,7 @@ import { CARD_KIND_LABELS, type StoryCard } from "../../deck-data";
 import { Inline } from "../../inline-markdown";
 import styles from "../../story.module.css";
 import { spreadMotifs, StoryArt, type StoryTopic } from "../../story-art";
-import { listStories, motifOf,type Passage, relatedStories, type Report, storyReports, type Thread } from "../../story-list";
+import { listStories, type Passage, relatedStories, type Report, type StoryLook, storyLooks,storyReports, type Thread } from "../../story-list";
 import { StoryLookSwitch } from "../../story-look";
 import { beatAnchor, dayMonth, editionCount, storyFacts, storySources, storyState, storyStrip, storyTimeline, type Tick, type TimelineRow, weekday } from "../../story-view";
 
@@ -182,7 +182,7 @@ function Row({ hed, report, row }: { hed: string; report?: Report; row: Timeline
 }
 
 /** The rail beside the story from 64rem, and after it below: its sources and where to read on. */
-function Side({ motifs, related, sources, story }: { motifs: Map<string, number>; related: Thread[]; sources: { url: string; date: string }[]; story: Thread })
+function Side({ lookOf, motifs, related, sources, story }: { lookOf: (id: string) => StoryLook; motifs: Map<string, number>; related: Thread[]; sources: { url: string; date: string }[]; story: Thread })
 {
     return (
         <aside className={styles.side}>
@@ -205,7 +205,7 @@ function Side({ motifs, related, sources, story }: { motifs: Map<string, number>
                     <h2 className={styles.sectionHead}>{`Also in the ${dayMonth(story.last)} edition`}</h2>
                     <ul className={styles.more}>
                         {related.map((other) => (
-                            <li data-topic={topicOf(other)} key={other.id}>
+                            <li data-tone={lookOf(other.id).tone} data-topic={topicOf(other)} key={other.id}>
                                 <Link className={styles.moreCard} href={`/stories/${other.id}/`}>
                                     <span className={deck.kind}>{kindOf(other)}</span>
                                     <b>{other.card?.headline ?? other.title ?? other.line}</b>
@@ -259,10 +259,11 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
     const state = storyState(story, today);
     const related = relatedStories(story, all);
     const reports = await storyReports(story);
-    const motifs = spreadMotifs([story, ...related].map((entry) => ({ id: entry.id, topic: topicOf(entry) })), await motifOf());
+    const lookOf = await storyLooks();
+    const motifs = spreadMotifs([story, ...related].map((entry) => ({ id: entry.id, topic: topicOf(entry) })), (entry) => lookOf(entry).motif);
 
     return (
-        <article className={styles.story} data-topic={topicOf(story)}>
+        <article className={styles.story} data-tone={lookOf(story.id).tone} data-topic={topicOf(story)}>
             <StoryLookSwitch />
 
             <div className={styles.hero} data-story-hero>
@@ -282,7 +283,7 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
 
             <div className={styles.layout}>
                 {story.beats.length <= 1 ? <Once hed={hed} reports={reports} story={story} /> : <ThreadBody editions={editions} hed={hed} reports={reports} story={story} today={today} />}
-                <Side motifs={motifs} related={related} sources={story.beats.length <= 1 ? [] : storySources(story)} story={story} />
+                <Side lookOf={lookOf} motifs={motifs} related={related} sources={story.beats.length <= 1 ? [] : storySources(story)} story={story} />
             </div>
         </article>
     );

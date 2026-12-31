@@ -790,6 +790,16 @@
     text-decoration: underline;
 }
 
+/* Rounded like the status beside it, because it is one: the square tag is the topic's. */
+:root[data-story-look] .seenMark
+{
+    padding: 0.125rem 0.5rem;
+    border-radius: 99px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    font-size: 0.625rem;
+    font-weight: 600;
+}
+
 /* The lead is black in both schemes; in the dark one the hairline is what sets it off. */
 :root[data-story-look] .lead
 {
@@ -809,6 +819,12 @@
 :root[data-story-look] .lead .cardHeadline
 {
     line-height: 0.98;
+}
+
+/* It can stand on the disc, so it brings its own dark. */
+:root[data-story-look] .lead .seenMark
+{
+    background: rgb(11 10 9 / 72%);
 }
 
 :root[data-story-look] .lead .why
