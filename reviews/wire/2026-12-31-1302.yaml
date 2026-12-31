@@ -1,0 +1,14 @@
+wire: wire/2026-12-31.yaml
+update: 13:02
+run: .sessions/01MB5ZP6DN3DYBVTH400Q2S484.jsonl
+cards:
+  - story: claude-desktop-sift-beacon
+    url: https://github.com/DavidBellamy/claude-sift-beacon-evidence
+    published: kept
+    check:
+      story: claude-desktop-sift-beacon
+      verdict: keep
+      source: read
+      pages:
+        - url: https://github.com/DavidBellamy/claude-sift-beacon-evidence
+          shows: "Repository by researcher DavidBellamy published Dec 31, 2026. README describes raw Chromium Simple Cache files from macOS Claude Desktop showing 'third-party fraud tracker Sift Science loaded via CNAME cloaking (s-cdn.anthropic.com → b-0.hexagon-cdn.com) and receiving plaintext private chat titles alongside account UUIDs and device fingerprints.' States Sift's page-view beacon received plaintext private conversation titles including a personal health query (example title 'B12 and pins and needles relief - Claude'), tied to a Claude account UUID, chat URL and ~75 fingerprint params, with a 1x1 GIF body and Sift Science TLS cert. Notes Anthropic lists Sift on its public Subprocessor List for 'Fraud and abuse detection', while the CNAME cloaking and plaintext titles are not part of that disclosure. Says message body text was not in the beacon. Confirms every claim in line, title, headline, why and analysis. The analysis background references are confirmed by the bulletins: 'Umber Finch and Glistening Summit fingerprinted hardware' in the 2026-12-31 claude-desktop-umber-finch card; the 'Opus 5.6 data-retention flip' in the 2026-12-30 anthropic-opus56-data-retention story; and Amodei's security pivot and a lab asking to set security standards in the 2026-12-31 anthropic-amodei-security-priority card."

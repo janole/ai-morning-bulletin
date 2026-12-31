@@ -1,0 +1,13 @@
+updates:
+  - time: "13:02"
+    items:
+      - story: claude-desktop-sift-beacon
+        status: new
+        title: "Claude Desktop sent plaintext chat titles to Sift Science"
+        line: "A researcher published evidence that Claude Desktop sent plaintext private chat titles to third-party fraud firm Sift Science, tied to account UUIDs and device fingerprints, via a cloaked Anthropic domain."
+        url: https://github.com/DavidBellamy/claude-sift-beacon-evidence
+        kind: security
+        headline: "Researcher finds Claude Desktop sent plaintext chat titles to Sift Science"
+        why: "The Anthropic trust saga extends from device fingerprinting to plaintext chat titles reaching a third party."
+        analysis: >-
+          The Sift Science finding extends the Claude Desktop trust saga from the device layer, where Umber Finch and Glistening Summit fingerprinted hardware, to the content layer, where a third-party fraud tracker received plaintext conversation titles including a personal health query, tied to a Claude account UUID. The CNAME cloaking, routing s-cdn.anthropic.com through a third-party CDN, distinguishes it from Anthropic's published subprocessor listing: Sift is disclosed for fraud detection, but the cloaking and plaintext titles are not. Read with the Opus 5.6 data-retention flip and Amodei's security pivot, a lab asking to set the industry's security standards is the lab whose desktop client shipped chat metadata to a third party.
