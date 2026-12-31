@@ -40,6 +40,12 @@ function turned(degrees: number, x: number, y: number, shapes: string)
     return `<g transform="rotate(${round(degrees)} ${round(x)} ${round(y)})">${shapes}</g>`;
 }
 
+/** The part of a motif that moves while its card is pointed at: how far, and how far it turns (`story-look.css`). */
+function moving(shapes: string, x = 18, y = -12, degrees = 12)
+{
+    return `<g class="mv" style="--dx:${x}px;--dy:${y}px;--turn:${degrees}deg">${shapes}</g>`;
+}
+
 /* Drawn on a 400 by 220 field that a page crops to its own shape, so shapes may run off the
    edge but the one part in the second colour stays near the middle. */
 
@@ -51,14 +57,14 @@ const looseBlock: Motif = (random) =>
     const y = line * 48 - 8;
 
     return repeat(45, (index) => index % 9 === column && Math.floor(index / 9) === line ? "" : rect((index % 9) * 48 - 12, Math.floor(index / 9) * 48 - 10, 41, 41, INK))
-        + turned(12 + random() * 14, x + 28, y + 28, rect(x, y, 56, 56, SECOND));
+        + turned(12 + random() * 14, x + 28, y + 28, moving(rect(x, y, 56, 56, SECOND)));
 };
 
 const keyhole: Motif = (random) =>
 {
     const x = 130 + random() * 140;
 
-    return circle(x + 34, 104, 140, SECOND) + circle(x, 76, 62, INK) + `<path d="M${round(x - 24)} 110h48l34 140h-116z" fill="${INK}"/>`;
+    return circle(x + 24, 108, 100, SECOND) + moving(circle(x, 76, 62, INK) + `<path d="M${round(x - 24)} 110h48l34 140h-116z" fill="${INK}"/>`, -14, 0, 0);
 };
 
 const brokenFence: Motif = (random) =>
@@ -68,7 +74,7 @@ const brokenFence: Motif = (random) =>
     return repeat(9, (index) => index === broken ? "" : rect(index * 48 - 6, -20, 26, 270, INK))
         + rect(-10, 52, broken * 48 - 8, 20, INK)
         + rect(broken * 48 + 74, 52, 400, 20, INK)
-        + turned(16 + random() * 12, broken * 48, 230, rect(broken * 48 - 6, -60, 26, 320, SECOND));
+        + turned(16 + random() * 12, broken * 48, 230, moving(rect(broken * 48 - 6, -60, 26, 320, SECOND)));
 };
 
 /** Rows of seats, one of them standing out. Dots are zero-length strokes, which keeps ninety of them small. */
@@ -91,7 +97,7 @@ const chamber: Motif = (random) =>
 
             if (row === 2 && index === chosen)
             {
-                marked = circle(x, y, 19, SECOND);
+                marked = moving(circle(x, y, 19, SECOND), 0, -20);
             }
             else
             {
@@ -110,7 +116,7 @@ const columns: Motif = (random) =>
 
     return rect(-10, -20, 430, 28, INK)
         + repeat(5, (index) => index === tilted ? "" : column(index * 100 - 20, INK))
-        + turned(9 + random() * 8, tilted * 100 + 20, 220, column(tilted * 100 - 20, SECOND));
+        + turned(9 + random() * 8, tilted * 100 + 20, 220, moving(column(tilted * 100 - 20, SECOND), 18, -12, 5));
 };
 
 const seal: Motif = (random) =>
@@ -124,7 +130,7 @@ const seal: Motif = (random) =>
         return `${round(x + Math.cos(angle) * reach)},${round(118 + Math.sin(angle) * reach)}`;
     });
 
-    return `<polygon points="${points.join(" ")}" fill="${INK}"/>`
+    return moving(`<polygon points="${points.join(" ")}" fill="${INK}"/>`, 0, 0, 24)
         + circle(x, 118, 98, SECOND)
         + circle(x, 118, 78, "none", ` stroke="${INK}" stroke-width="9"`)
         + rect(x - 46, 96, 92, 15, INK)
@@ -141,7 +147,7 @@ const rings: Motif = (random) =>
             const angle = random() * Math.PI * 2;
             const radius = 54 + index * 34;
 
-            return circle(x + Math.cos(angle) * radius, 118 + Math.sin(angle) * radius * 0.75, 20, SECOND);
+            return moving(circle(x + Math.cos(angle) * radius, 118 + Math.sin(angle) * radius * 0.75, 20, SECOND));
         });
 };
 
@@ -151,7 +157,7 @@ const orbits: Motif = (random) =>
     const turn = random() * 60;
 
     return repeat(3, (index) => turned(turn + index * 60, x, 110, `<ellipse cx="${x}" cy="110" rx="210" ry="66" fill="none" stroke="${INK}" stroke-width="17"/>`))
-        + circle(x, 110, 40, SECOND);
+        + moving(circle(x, 110, 40, SECOND));
 };
 
 const overlap: Motif = (random) =>
@@ -161,14 +167,20 @@ const overlap: Motif = (random) =>
     const top = round(110 - reach);
     const bottom = round(110 + reach);
 
-    return circle(200 - offset, 110, 132, INK)
+    return moving(circle(200 - offset, 110, 132, INK), -12, 0, 0)
         + circle(200 + offset, 110, 132, SECOND)
         + `<path d="M200 ${top}A132 132 0 0 1 200 ${bottom}A132 132 0 0 1 200 ${top}z" fill="${CREAM}"/>`;
 };
 
 const stacks: Motif = (random) =>
 {
-    const stack = (x: number, count: number) => repeat(count, (index) => rect(x - 62 + (random() - 0.5) * 24, 196 - index * 31, 124, 25, index === count - 1 ? SECOND : INK, " rx=\"8\""));
+    const stack = (x: number, count: number) => repeat(count, (index) =>
+    {
+        const top = index === count - 1;
+        const slab = rect(x - 62 + (random() - 0.5) * 24, 196 - index * 31, 124, 25, top ? SECOND : INK, " rx=\"8\"");
+
+        return top ? moving(slab, 0, -20, -7) : slab;
+    });
 
     return stack(60, 3 + Math.floor(random() * 4)) + stack(210, 4 + Math.floor(random() * 3)) + stack(362, 2 + Math.floor(random() * 5));
 };
@@ -178,14 +190,16 @@ const zigzag: Motif = (random) =>
     const shift = round(random() * 90);
     const path = `M${shift - 120} 165${repeat(8, (index) => `L${round(shift - 40 + index * 80)} ${index % 2 ? 165 : 45}`)}`;
 
-    return stroke(path, INK, 44, " transform=\"translate(13 17)\"") + stroke(path, SECOND, 44);
+    return stroke(path, INK, 44, " transform=\"translate(13 17)\"") + moving(stroke(path, SECOND, 44), -8, -8, 0);
 };
 
 const handover: Motif = (random) => repeat(6, (index) =>
 {
     const width = 170 + random() * 130;
 
-    return rect(index % 2 ? 420 - width : -20, index * 41 - 14, width, 30, index === 2 ? SECOND : INK);
+    const bar = rect(index % 2 ? 420 - width : -20, index * 41 - 14, width, 30, index === 2 ? SECOND : INK);
+
+    return index === 2 ? moving(bar, 26, 0, 0) : bar;
 });
 
 const sunburst: Motif = (random) =>
@@ -199,20 +213,26 @@ const sunburst: Motif = (random) =>
         const angle = (turn + index * 30) * Math.PI / 180;
 
         return `<path d="M${x} 224L${tip(angle)}L${tip(angle + 0.26)}z" fill="${INK}"/>`;
-    }) + circle(x, 224, 92, SECOND);
+    }) + moving(circle(x, 224, 92, SECOND), 0, -18, 0);
 };
 
-const rocket: Motif = (random) => turned(24 + random() * 28, 200, 120,
+const rocket: Motif = (random) => turned(24 + random() * 28, 200, 120, moving(
     `<path d="M148 150C148 60 170 10 200 -34C230 10 252 60 252 150zM149 96l-47 78h47zM251 96l47 78h-47z" fill="${INK}"/>`
     + circle(200, 76, 21, CREAM)
-    + `<path d="M156 160h88l-16 74l-14 -28l-14 58l-14 -58l-14 28z" fill="${SECOND}"/>`);
+    + `<path d="M156 160h88l-16 74l-14 -28l-14 58l-14 -58l-14 28z" fill="${SECOND}"/>`,
+    0, -26, 0));
 
 const chevrons: Motif = (random) =>
 {
     const marked = 1 + Math.floor(random() * 3);
     const x = round(150 + random() * 100);
 
-    return repeat(5, (index) => stroke(`M${x - 300} ${210 + index * 58}L${x} ${index * 58 - 10}L${x + 300} ${210 + index * 58}`, index === marked ? SECOND : INK, 30));
+    return repeat(5, (index) =>
+    {
+        const path = `M${x - 300} ${210 + index * 58}L${x} ${index * 58 - 10}L${x + 300} ${210 + index * 58}`;
+
+        return index === marked ? moving(stroke(path, SECOND, 30), 0, -16, 0) : stroke(path, INK, 30);
+    });
 };
 
 const indents: Motif = (random) =>
@@ -224,7 +244,9 @@ const indents: Motif = (random) =>
     {
         depth = Math.max(0, Math.min(3, depth + (random() > 0.4 ? 1 : -1)));
 
-        return rect(depth * 52 - 14, index * 41 - 14, 110 + random() * 190, 30, index === marked ? SECOND : INK);
+        const line = rect(depth * 52 - 14, index * 41 - 14, 110 + random() * 190, 30, index === marked ? SECOND : INK);
+
+        return index === marked ? moving(line, 30, 0, 0) : line;
     });
 };
 
@@ -233,7 +255,7 @@ const brackets: Motif = (random) =>
     const gap = round(8 + random() * 26);
 
     return stroke(`M${132 - gap} -14L${16 - gap} 110L${132 - gap} 234M${268 + gap} -14L${384 + gap} 110L${268 + gap} 234`, INK, 42)
-        + stroke("M236 -20L164 240", SECOND, 42);
+        + moving(stroke("M236 -20L164 240", SECOND, 42));
 };
 
 const tiles: Motif = (random) => repeat(28, (index) =>
@@ -276,18 +298,53 @@ function seeded(seed: number): Random
     };
 }
 
-/** The shapes of a story's motif: one of its topic's three, picked and varied by the story's id. */
-export function storyMotif(topic: StoryTopic, id: string)
+/** Which of its topic's three motifs a story takes when nothing around it has taken the same one. */
+export function ownMotif(id: string)
 {
-    const seed = hash(id);
-    const [first, second, third] = MOTIFS[topic];
-    const motif = [second, third][seed % 3 - 1] ?? first;
-
-    return motif(seeded(seed));
+    return hash(id) % 3;
 }
 
-/** A story's motif as decoration. None of them shows data, so nothing is announced for it. */
-export function StoryArt({ className, id, topic }: { className?: string; id: string; topic: StoryTopic })
+/**
+ * A motif for each story of one deck or list, so that no topic repeats one before it has used
+ * all three, nor twice in a row after that.
+ *
+ * Each story keeps its `preferred` motif where it can, in list order.
+ */
+export function spreadMotifs(stories: readonly { id: string; topic: StoryTopic }[], preferred: (id: string) => number = ownMotif): Map<string, number>
 {
-    return <span aria-hidden="true" className={className}><svg dangerouslySetInnerHTML={{ __html: storyMotif(topic, id) }} preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 220" /></span>;
+    const taken = new Map<StoryTopic, number[]>();
+    const out = new Map<string, number>();
+
+    for (const { id, topic } of stories)
+    {
+        const before = taken.get(topic) ?? [];
+        const uses = (motif: number) => before.filter((other) => other === motif).length + (before.at(-1) === motif ? 0.5 : 0);
+        const wish = preferred(id);
+        // A stable sort: of the motifs used least, the first one counting on from the wish.
+        const [motif = wish] = [wish, (wish + 1) % 3, (wish + 2) % 3].sort((one, other) => uses(one) - uses(other));
+
+        taken.set(topic, [...before, motif]);
+        out.set(id, motif);
+    }
+
+    return out;
+}
+
+/** The shapes of a story's motif: one of its topic's three, varied by the story's id. */
+export function storyMotif(topic: StoryTopic, id: string, motif = ownMotif(id))
+{
+    const [first, second, third] = MOTIFS[topic];
+
+    return ([second, third][motif - 1] ?? first)(seeded(hash(id)));
+}
+
+/**
+ * A story's motif as decoration. None of them shows data, so nothing is announced for it.
+ *
+ * The ground is drawn in the picture rather than behind it: clipped to a disc, a ground behind
+ * would show as a thin ring around the shapes.
+ */
+export function StoryArt({ className, id, motif, topic }: { className?: string; id: string; motif?: number; topic: StoryTopic })
+{
+    return <span aria-hidden="true" className={className}><svg dangerouslySetInnerHTML={{ __html: rect(0, 0, 400, 220, "var(--ground)") + storyMotif(topic, id, motif) }} preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 220" /></span>;
 }

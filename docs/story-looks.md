@@ -12,9 +12,10 @@ site has no analytics to say which one readers prefer.
 
 ## What each design is
 
-On the front page and an edition there is only one new design, which both A and B show. Each
-card wears its topic: the lead story, some of the other cards and the finds are set on a full
-colour, the rest carry the colour in a drawing at their foot. The day's number stands large
+On the front page and an edition there is only one new design, which both A and B show. The
+lead story is a black poster with its drawing in a disc of its topic's colour. Some of the other
+cards and the finds are set on a full colour, the rest carry the colour in a drawing at their
+foot. A card that is pointed at lifts and tilts as a whole, and one part of its drawing moves. The day's number stands large
 beside the date, in the lead story's colour. The archive, the finds and the search page, and
 the written edition under a deck, look the same in all three.
 
@@ -48,8 +49,11 @@ markup therefore changes all three designs.
 
 The topic is the `kind` of the story's latest card. A story that never had a card has no topic
 and gets a neutral lilac; most stories from before the cards are in that group. The drawings
-are in `app/(site)/story-art.tsx`: three motifs per topic, one picked and varied by the story's
-id, so a story keeps its drawing in every build. None of them shows data.
+are in `app/(site)/story-art.tsx`: three motifs per topic, varied by the story's id. Each story
+has a motif of its own, but `spreadMotifs` gives it another where an earlier card of the same
+deck already took it, so two neighbours of one topic never show the same one. A story page shows
+the motif its latest card has; on an older edition the same story may stand with another. None
+of the drawings shows data.
 
 ## Ending the comparison
 

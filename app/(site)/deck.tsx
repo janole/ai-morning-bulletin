@@ -10,7 +10,7 @@ import { restoreScript } from "./deck-position";
 import { DeckReader } from "./deck-reader";
 import { seenId } from "./deck-seen";
 import { mergeWire } from "./deck-wire";
-import { StoryArt } from "./story-art";
+import { spreadMotifs, StoryArt } from "./story-art";
 import { StoryLookSwitch } from "./story-look";
 import { WireBand, type WireBandProps, WireNote } from "./wire";
 
@@ -65,6 +65,7 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
 {
     const cards = mergeWire(morning, wire?.updates ?? []);
     const changed = cards.some((card) => card.changedAt);
+    const motifs = spreadMotifs(cards.map((card) => ({ id: card.story, topic: card.kind })));
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
     const marks = [...cards.map((card) => seenId(card.story, card.changedAt)), ...(finds.length > 0 ? [FINDS_ID] : [])];
@@ -110,7 +111,7 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
                                 {card.url ? <a className={styles.source} href={card.url}>{hostOf(card.url) ?? "Source"} ↗</a> : <span />}
                                 <span aria-hidden="true" className={styles.more}>Story ›</span>
                             </p>
-                            <StoryArt className={styles.art} id={card.story} topic={card.kind} />
+                            <StoryArt className={styles.art} id={card.story} motif={motifs.get(card.story)} topic={card.kind} />
                         </li>
                     ))}
 

@@ -9,6 +9,7 @@ import { wireLedgers } from "../../scripts/wire.mjs";
 import { splitBulletinDate } from "./bulletin-list";
 import { type StoryCard, storyCards } from "./deck-data";
 import { mergeWire } from "./deck-wire";
+import { ownMotif, spreadMotifs } from "./story-art";
 import { listWire, type WireUpdate } from "./wire-source";
 
 export type { Passage, Thread };
@@ -39,6 +40,17 @@ export function listStories(): Promise<Thread[]>
 }
 
 let stories: Promise<Thread[]> | undefined;
+
+/** The motif each carded story has on the latest deck it stands in, filled by `readStories`. */
+const deckMotifs = new Map<string, number>();
+
+/** Which of its topic's motifs a story's page shows: the one on the latest card that opens it. */
+export async function motifOf(): Promise<(id: string) => number>
+{
+    await listStories();
+
+    return (id) => deckMotifs.get(id) ?? ownMotif(id);
+}
 
 async function readStories(): Promise<Thread[]>
 {
@@ -72,6 +84,15 @@ async function readStories(): Promise<Thread[]>
                 ledgers.push({ date, time: card.changedAt, coverage: [], cards: [card] });
             }
         }
+    }
+
+    const wire = listWire();
+
+    for (const [date, cards] of [...decks].sort(([one], [other]) => one.localeCompare(other)))
+    {
+        const deck = mergeWire(cards, wire.get(date) ?? []).map((card) => ({ id: card.story, topic: card.kind }));
+
+        spreadMotifs(deck).forEach((motif, id) => deckMotifs.set(id, motif));
     }
 
     const backfill = JSON.parse(fs.readFileSync(path.join(process.cwd(), STORY_TITLES_FILE), "utf8")) as Record<string, string>;

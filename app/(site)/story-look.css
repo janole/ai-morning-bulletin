@@ -84,3 +84,19 @@
     object-fit: cover;
     object-position: 0 0;
 }
+
+/* Pointing at a card or a story's opening block nudges the one loose part of its drawing. */
+.mv
+{
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    :root[data-story-look] :is([data-story], [data-story-hero], [data-topic] > a):hover .mv
+    {
+        transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
+    }
+}

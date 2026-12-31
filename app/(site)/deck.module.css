@@ -657,8 +657,9 @@
 
 /* A second design of the deck, on whenever `data-story-look` is set on `<html>`; A and B differ
  * only on the story page. `docs/story-looks.md` has the brief, `story-look.css` the colours.
- * Every card wears its topic: the lead and some others are set on its colour, the rest carry
- * it in the drawing at their foot. */
+ * The lead is a black poster with its drawing in a disc of the topic's colour. Of the other
+ * cards some are set on their topic's colour, and the rest carry it in the drawing at their
+ * foot. */
 
 .day,
 .art
@@ -685,7 +686,7 @@
     bottom: -0.23em;
     display: block;
     font-family: var(--display);
-    font-size: clamp(9rem, 23vw, 19rem);
+    font-size: clamp(6.5rem, 23vw, 19rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.07em;
@@ -696,13 +697,20 @@
 {
     max-width: 8em;
     font-size: clamp(2.375rem, 6.5vw, 5rem);
-    font-weight: 700;
     line-height: 0.95;
 }
 
+/* The hairline is an inset shadow rather than a border: a drawing covers it where it runs to
+   the card's edge, so no frame is left standing around the picture. `isolation` keeps the
+   drawing, at `z-index: -1`, above the card's ground and under the link that covers it all. */
 :root[data-story-look] .card
 {
-    border-radius: 0;
+    --frame: inset 0 0 0 1px var(--rule);
+
+    isolation: isolate;
+    padding: 1.1875rem;
+    border: 0;
+    box-shadow: var(--frame);
 }
 
 :root[data-story-look] .card:has(.open:focus-visible)
@@ -717,11 +725,6 @@
     color: var(--on);
 }
 
-:root[data-story-look] .cardHeadline
-{
-    font-weight: 700;
-}
-
 :root[data-story-look] .card .foot
 {
     padding-top: 0.75rem;
@@ -730,11 +733,13 @@
 :root[data-story-look] .art
 {
     position: relative;
+    z-index: -1;
     display: block;
     flex: 1;
     min-height: 11rem;
-    margin: 1.125rem -1.125rem -1.125rem;
+    margin: 1.1875rem -1.1875rem -1.1875rem;
     overflow: hidden;
+    border-radius: 0 0 4px 4px;
     background: var(--ground);
 }
 
@@ -744,38 +749,54 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    transition: scale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
 /* On the topic's colour every grey becomes the one colour that reads on it. */
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n))
+:root[data-story-look] :is(.findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard)
 {
-    border-color: var(--ground);
+    --frame: 0 0 #0000;
+
     background: var(--ground);
     color: var(--on);
 }
 
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) :is(.why, .foot, .more, .chip, .seenMark, .ledMark, .findKind, .findLine, .findTitle)
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.why, .foot, .more, .chip, .seenMark, .ledMark, .findKind, .findLine, .findTitle)
 {
     color: inherit;
 }
 
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) :is(.foot, .findList li)
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.foot, .findList li)
 {
     border-color: color-mix(in srgb, currentColor 28%, transparent);
 }
 
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) :is(.kind, .chipWire)
+:root[data-story-look] :is(.findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.kind, .chipWire)
 {
     border-color: var(--on);
     background: var(--on);
     color: var(--ground);
 }
 
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) .source:hover
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)) .source:hover
 {
     color: inherit;
     text-decoration: underline;
+}
+
+/* The lead is black in both schemes; in the dark one the hairline is what sets it off. */
+:root[data-story-look] .lead
+{
+    --frame: inset 0 0 0 1px light-dark(#0b0a09, var(--rule));
+
+    background: #0b0a09;
+    color: #f4ead8;
+}
+
+:root[data-story-look] .lead .chipWire
+{
+    border-color: var(--ground);
+    background: var(--ground);
+    color: var(--on);
 }
 
 :root[data-story-look] .lead .cardHeadline
@@ -783,52 +804,100 @@
     line-height: 0.98;
 }
 
-:root[data-story-look] .endCard
+:root[data-story-look] .lead .why
 {
-    border-color: var(--ink);
-    background: none;
-    color: inherit;
+    opacity: 0.82;
 }
 
+:root[data-story-look] .lead .foot
+{
+    margin: auto -1.1875rem -1.1875rem;
+    padding: 0.875rem 1.1875rem 1.1875rem;
+    border-radius: 0 0 4px 4px;
+    background: #0b0a09;
+}
+
+:root[data-story-look] .lead .art
+{
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    margin: 0;
+    border-radius: 4px;
+    background: none;
+}
+
+/* The disc, and the paper grain printed over it. */
+:root[data-story-look] .lead .art svg,
+:root[data-story-look] .lead .art::after
+{
+    inset: auto -14% -4% auto;
+    width: 88%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+:root[data-story-look] .lead .art::after
+{
+    content: "";
+    position: absolute;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .04 0 0 0 0 .04 0 0 0 -9 4.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+    opacity: 0.2;
+}
+
+:root[data-story-look] .endCard
+{
+    border: var(--hairline) dashed var(--ink);
+    box-shadow: none;
+}
+
+/* The mockup's hover: the whole card lifts and tilts, whichever part of it is pointed at. The
+   link reaches under the lifted card, or a pointer at its lower edge would drop it again. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference)
 {
-    :root[data-story-look] .card
+    :root[data-story-look] .card:not(.endCard)
     {
-        transition: translate 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s;
+        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s;
     }
 
-    :root[data-story-look] .card:has(.open:hover)
+    :root[data-story-look] .card:not(.endCard):hover
     {
-        z-index: 1;
-        translate: 0 -6px;
-        box-shadow: 0 7px 0 var(--ink);
+        z-index: 3;
+        transform: translateY(-6px) rotate(-0.35deg);
+        box-shadow: var(--frame), 0 7px 0 var(--ink);
     }
 
-    :root[data-story-look] .card:hover .art svg
+    :root[data-story-look] .card:hover .open::after
     {
-        scale: 1.07;
+        bottom: -10px;
     }
 }
 
 @media (min-width: 44rem)
 {
-    /* The lead's drawing stands beside its words, as on the story page it opens. */
     :root[data-story-look] .lead
     {
-        min-height: 26rem;
-        padding-right: calc(50% + 1.125rem);
-    }
-
-    :root[data-story-look] .lead .art
-    {
-        position: absolute;
-        inset: 0 0 0 50%;
-        margin: 0;
+        min-height: 27rem;
     }
 
     :root[data-story-look] .lead .cardHeadline
     {
-        font-size: clamp(2.25rem, 3.7vw, 3.375rem);
+        max-width: 47%;
+        font-size: clamp(2.1rem, 3.7vw, 3.375rem);
+    }
+
+    :root[data-story-look] .lead .why
+    {
+        max-width: 38%;
+    }
+
+    :root[data-story-look] .lead .art svg,
+    :root[data-story-look] .lead .art::after
+    {
+        inset: 46% -9% auto auto;
+        width: 60%;
+        translate: 0 -50%;
     }
 }
 
