@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
+import { findTopic, StoryArt } from "../story-art";
 import { facetCounts, type FindFilter, isFiltered, matches, NO_FILTER, readFilter, tagFacetCounts, writeFilter } from "./find-filter";
+import { findKey, findLooks } from "./find-look";
 import styles from "./finds.module.css";
 
 /** One find as the directory prints it: the edition's entry, filed and dated. */
@@ -102,6 +104,7 @@ export function FindsDirectory({ categories, finds }: FindsDirectoryProps)
     const tags = useMemo(() => tagFacetCounts(finds, applied), [finds, applied]);
     const labels = useMemo(() => new Map(categories.map((category) => [category.id, category.label])), [categories]);
     const leads = !isFiltered(applied);
+    const looks = useMemo(() => findLooks(months.map(([, entries]) => entries), leads), [months, leads]);
 
     const update = (change: Partial<FindFilter>) => setFilter((current) => ({ ...current, ...change }));
     const toggle = (key: "category" | "kind" | "tag", value: string) => setFilter((current) => ({ ...current, [key]: current[key] === value ? undefined : value }));
@@ -135,6 +138,7 @@ export function FindsDirectory({ categories, finds }: FindsDirectoryProps)
                         <button
                             aria-pressed={filter.category === category.id}
                             className={styles.shelf}
+                            data-topic={findTopic(category.id)}
                             disabled={!byCategory.get(category.id) && filter.category !== category.id}
                             key={category.id}
                             onClick={() => toggle("category", category.id)}
@@ -183,39 +187,47 @@ export function FindsDirectory({ categories, finds }: FindsDirectoryProps)
                         <button className={styles.clear} onClick={() => setFilter(NO_FILTER)} type="button">Clear filters</button>
                     </div>
                 )
-                : months.map(([month, entries], monthIndex) => (
-                    <section className={styles.month} key={month}>
+                : months.map(([month, entries]) => (
+                    <section className={styles.month} data-topic={findTopic(entries[0]?.category)} key={month}>
                         <h2 className={styles.monthHeading}>
                             {month}
                             <span className={styles.monthCount}>{entries.length}</span>
                         </h2>
                         <ol className={styles.grid}>
-                            {entries.map((find, index) => (
-                                <li className={`${styles.card} ${leads && monthIndex === 0 && index === 0 ? styles.lead : ""}`} key={`${find.date}-${find.id}`}>
-                                    <p className={styles.kicker}>
-                                        {find.category && <span className={styles.category}>{labels.get(find.category) ?? find.category}</span>}
-                                        <span className={styles.chip}>{KIND_NOUNS[find.kind]}{find.release ? ` ${find.release}` : ""}</span>
-                                    </p>
-                                    <h3 className={styles.title}>
-                                        {/* Stretched over the card, as on the deck: the card is one
-                                            target, and the tags and the edition link sit above it. */}
-                                        <a className={styles.open} href={find.url}>{find.title}</a>
-                                    </h3>
-                                    <p className={styles.line}>{find.line}</p>
-                                    {find.tags.length > 0 && (
-                                        <p className={styles.tags}>
-                                            {/* Plain labels until the filter can act on a press. */}
-                                            {find.tags.map((tag) => ready
-                                                ? <button aria-pressed={filter.tag === tag} className={styles.tag} key={tag} onClick={() => toggle("tag", tag)} type="button">#{tag}</button>
-                                                : <span className={styles.tag} key={tag}>#{tag}</span>)}
+                            {entries.map((find) =>
+                            {
+                                const { motif, role, tone } = looks.get(find) ?? {};
+                                const topic = findTopic(find.category);
+                                const key = findKey(find);
+
+                                return (
+                                    <li className={`${styles.card} ${role ? styles[role] : ""}`} data-find="" data-tone={tone} data-topic={topic} key={key}>
+                                        <p className={styles.kicker}>
+                                            {find.category && <span className={styles.category}>{labels.get(find.category) ?? find.category}</span>}
+                                            <span className={styles.chip}>{KIND_NOUNS[find.kind]}{find.release ? ` ${find.release}` : ""}</span>
                                         </p>
-                                    )}
-                                    <p className={styles.foot}>
-                                        <span className={styles.host}>{find.host ? `${find.host} ↗` : "Open ↗"}</span>
-                                        <Link className={styles.edition} href={find.route}>{find.dateLabel}</Link>
-                                    </p>
-                                </li>
-                            ))}
+                                        <h3 className={styles.title}>
+                                            {/* Stretched over the card, as on the deck: the card is one
+                                            target, and the tags and the edition link sit above it. */}
+                                            <a className={styles.open} href={find.url}>{find.title}</a>
+                                        </h3>
+                                        <p className={styles.line}>{find.line}</p>
+                                        {find.tags.length > 0 && (
+                                            <p className={styles.tags}>
+                                                {/* Plain labels until the filter can act on a press. */}
+                                                {find.tags.map((tag) => ready
+                                                    ? <button aria-pressed={filter.tag === tag} className={styles.tag} key={tag} onClick={() => toggle("tag", tag)} type="button">#{tag}</button>
+                                                    : <span className={styles.tag} key={tag}>#{tag}</span>)}
+                                            </p>
+                                        )}
+                                        <p className={styles.foot}>
+                                            <span className={styles.host}>{find.host ? `${find.host} ↗` : "Open ↗"}</span>
+                                            <Link className={styles.edition} href={find.route}>{find.dateLabel}</Link>
+                                        </p>
+                                        {motif !== undefined && <StoryArt className={styles.art} id={key} motif={motif} topic={topic} />}
+                                    </li>
+                                );
+                            })}
                         </ol>
                     </section>
                 ))}

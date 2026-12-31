@@ -94,7 +94,7 @@ function isPlainClick(event: MouseEvent)
 
 /**
  * The switch between the designs under comparison: the old one, A and B. It sits on every page
- * that opens with a deck and on every story page.
+ * that opens with a deck, on every story page and on the finds page.
  *
  * The designs are the same markup and differ only in the stylesheets, so switching keeps the
  * reader's place in the page. The choice is this browser's and holds for the whole site.

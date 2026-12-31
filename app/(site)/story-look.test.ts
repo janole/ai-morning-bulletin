@@ -33,9 +33,9 @@ describe("the topic colours", () =>
         selector: selector.trim(),
     }));
 
-    it("finds every topic in its three shades, and the neutral one", () =>
+    it("finds six story topics in three shades, three shelves in two, and the neutral one", () =>
     {
-        expect(grounds).toHaveLength(19);
+        expect(grounds).toHaveLength(25);
     });
 
     it.each(grounds)("keeps text readable on $selector", ({ ground, on }) =>

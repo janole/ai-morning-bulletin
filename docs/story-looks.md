@@ -2,7 +2,8 @@
 
 The site can be read in three designs while the operator decides which one stays. They cover the
 pages that open with a deck of story cards (the front page `/` and each edition since
-2026-12-13) and the story pages (`/stories/<id>/`, one page per news story with its history). A
+2026-12-13), the story pages (`/stories/<id>/`, one page per news story with its history) and the
+finds page (`/finds/`, the directory of posts, repos and tools that are not news). A
 small switch at the bottom right of those pages, "Design: Old, A, B", changes between them. Old
 is the default, so a reader who never touches the switch sees the site as it was before the
 comparison began on 2026-12-31.
@@ -16,8 +17,14 @@ On the front page and an edition there is only one new design, which both A and 
 lead story is a black poster with its drawing in a disc of its topic's colour. Some of the other
 cards and the finds are set on a full colour, the rest carry the colour in a drawing at their
 foot. A card that is pointed at lifts and tilts as a whole, and one part of its drawing moves. The day's number stands large
-beside the date, in the lead story's colour. The archive, the finds and the search page, and
-the written edition under a deck, look the same in all three.
+beside the date, in the lead story's colour. The archive and the search page, and the written
+edition under a deck, look the same in all three.
+
+The finds page also has one new design for both A and B: a colour per shelf (Agent tooling,
+Local AI, …). The shelf tiles wear it and so are the key to the cards. The newest find is the
+black poster, a wide card with a drawing stands at every ninth place, every third card is set on
+its colour and the rest carry it in their tag. The header and the search field stay as they are
+in Old.
 
 On a story page:
 
@@ -43,7 +50,7 @@ Going back is always the plain change.
 All three are one set of markup, in `app/(site)/deck.tsx` and
 `app/(site)/stories/[id]/page.tsx`. The switch, `app/(site)/story-look.tsx`, stores the choice in
 the browser and sets `data-story-look="a"` or `"b"` on `<html>`. The section "looks A and B" of
-`deck.module.css` and of `story.module.css`, and a few rules at the end of `wire.module.css`, do
+`deck.module.css`, `story.module.css` and `finds/finds.module.css`, and a few rules at the end of `wire.module.css`, do
 the rest; `story-look.css` holds the topic colours and the card's transition. A change to the
 markup therefore changes all three designs.
 
@@ -60,11 +67,19 @@ the second in a pale shade and the third in a deep one (`spreadTones`), and the 
 takes the shade of its latest card. The hue always names the topic. Text on a shade is black or
 white, and `story-look.test.ts` holds each pair to a contrast of at least 4.5 to 1.
 
+The finds page's shelves are topics of `story-look.css` too: Research and Security are the story
+topics of that name, four more share a story topic's colours, and three have their own. Which find
+is the poster, a wide card or a coloured one is worked out in `app/(site)/finds/find-look.ts` from
+its place in the list, so it follows the filters. Only two of the shades are used there. A shelf
+added to `FIND_CATEGORIES` in `scripts/find-facets.mjs` needs a colour and three motifs, and a
+test fails until it has them.
+
 ## Ending the comparison
 
 - **Old stays:** delete `story-look.tsx`, `story-look.css`, `story-look.module.css`,
-  `story-art.tsx` and its test, the "looks A and B" rules of the three stylesheets, the day's
-  number and the drawings in the deck, and the `newOnly` parts of the story page.
+  `story-art.tsx` and `finds/find-look.ts` with their tests, the "looks A and B" rules of the four
+  stylesheets, the day's number and the drawings in the deck and on the finds page, and the
+  `newOnly` parts of the story page.
 - **A or B stays:** fold its rules into the base rules, delete the other's and the `oldOnly`
   parts, and delete the switch from `story-look.tsx`, keeping the card's transition.
 
