@@ -850,7 +850,8 @@ summary.fold::after
 /* == looks A and B ======================================================================= */
 
 /* Two other designs of this page, picked by `story-look.tsx` through `data-story-look` on
- * `<html>`; without the attribute nothing below applies. `docs/story-looks.md` has the brief.
+ * `<html>`; without the attribute nothing below applies. The topic colours are in
+ * `story-look.css`. `docs/story-looks.md` has the brief.
  *
  * Both open on a block of the topic's colour with its motif, and set every section under a
  * thick rule in that colour. A keeps the page bold: a large "Where it stands" and a short
@@ -861,61 +862,6 @@ summary.fold::after
 .thumb
 {
     display: none;
-}
-
-/* A topic is two colours that clash on purpose: its ground, and `--second` for the one part
-   of a motif that stands out. `--on` is text on the ground. `--mark` is the ground's hue
-   darkened or lifted until small text in it passes contrast on paper. */
-:root[data-story-look] [data-topic]
-{
-    --ground: #c7b2ff;
-    --second: #ff4b1f;
-    --on: #0a0a0a;
-    --mark: light-dark(#6a4cc4, #c7b2ff);
-    --accent: var(--mark);
-}
-
-:root[data-story-look] [data-topic="security"]
-{
-    --ground: #ff4b1f;
-    --second: #ffc2e2;
-    --mark: light-dark(#c93208, #ff6a45);
-}
-
-:root[data-story-look] [data-topic="policy"]
-{
-    --ground: #2b4bff;
-    --second: #d4ff3a;
-    --on: #fff;
-    --mark: light-dark(#2b4bff, #8b9bff);
-}
-
-:root[data-story-look] [data-topic="research"]
-{
-    --ground: #2fc98c;
-    --second: #5a22d6;
-    --mark: light-dark(#127a50, #2fc98c);
-}
-
-:root[data-story-look] [data-topic="business"]
-{
-    --ground: #ffc21a;
-    --second: #ff2e93;
-    --mark: light-dark(#8a6100, #ffc21a);
-}
-
-:root[data-story-look] [data-topic="launch"]
-{
-    --ground: #ff5fae;
-    --second: #ffe600;
-    --mark: light-dark(#bd1a70, #ff7fbe);
-}
-
-:root[data-story-look] [data-topic="coding"]
-{
-    --ground: #12c4e6;
-    --second: #ff5a1f;
-    --mark: light-dark(#08708a, #2fd0ee);
 }
 
 :root[data-story-look] .oldOnly
@@ -1386,15 +1332,10 @@ summary.fold::after
         grid-area: 1 / 2 / span 2;
         min-height: 0;
 
-        /* The page stops at 88rem; on a wider window the drawing goes on to the edge. */
+        /* The page stops at 88rem; on a wider window the drawing goes on to the edge.
+           100vw counts the scrollbar; `story-look.css` clips what that adds. */
         margin-right: calc(var(--page-gutter) * -1 - max(0px, (100vw - 88rem) / 2));
         margin-left: 1.5rem;
-    }
-
-    /* 100vw counts the scrollbar, so the drawing can overshoot by its width. */
-    :root[data-story-look]:has(.story)
-    {
-        overflow-x: clip;
     }
 }
 
@@ -1457,57 +1398,5 @@ summary.fold::after
     :root[data-story-look="a"] .side
     {
         grid-row: 3 / span 3;
-    }
-}
-
-/* -- the switch --------------------------------------------------------------------------- */
-
-.looks
-{
-    position: fixed;
-    right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-    z-index: 20;
-    display: flex;
-    gap: 0.25rem;
-    align-items: center;
-    padding: 0.3125rem 0.375rem 0.3125rem 0.875rem;
-    border: var(--hairline) solid var(--paper);
-    border-radius: 99px;
-    background: var(--ink);
-    font-size: 0.8125rem;
-    color: var(--paper);
-}
-
-.looks span
-{
-    margin-right: 0.25rem;
-}
-
-.looks button
-{
-    min-width: 2.125rem;
-    height: 2.125rem;
-    padding: 0 0.625rem;
-    border: 0;
-    border-radius: 99px;
-    background: none;
-    font: inherit;
-    font-weight: 700;
-    color: inherit;
-    cursor: pointer;
-}
-
-.looks button[aria-pressed="true"]
-{
-    background: var(--paper);
-    color: var(--ink);
-}
-
-@media print
-{
-    .looks
-    {
-        display: none;
     }
 }

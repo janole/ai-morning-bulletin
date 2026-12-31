@@ -1,8 +1,9 @@
 "use client";
 
-import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
-import styles from "./story.module.css";
+import styles from "./story-look.module.css";
 
 const KEY = "amb:story-look";
 const LOOKS = { old: "Old", a: "A", b: "B" };
@@ -11,8 +12,8 @@ type Look = keyof typeof LOOKS;
 
 /**
  * Sets the stored look on `<html>` before the first paint of a full page load, so a reader who
- * chose A or B never sees the old page flash. `story.module.css` reads the attribute; with none,
- * or without JavaScript, the page is the old one.
+ * chose A or B never sees the old page flash. The stylesheets read the attribute; with none, or
+ * without JavaScript, the page is the old one.
  */
 const BEFORE_PAINT = `try{var l=localStorage.getItem("${KEY}");if(l==="a"||l==="b")document.documentElement.dataset.storyLook=l}catch(e){}`;
 
@@ -58,14 +59,49 @@ function subscribe(listener: () => void)
     return () => void listeners.delete(listener);
 }
 
+/** How long the old page may stay on screen, frozen, while a story page is fetched. */
+const FREEZE_MS = 800;
+
+/** Set while a card is opening: tells the transition that the story page is in place. */
+let arrived: (() => void) | undefined;
+
+/** Opens a story from its card, the card growing into the page's opening block. */
+function growInto(card: HTMLElement, open: () => void)
+{
+    card.style.setProperty("view-transition-name", "opened-story");
+
+    const transition = document.startViewTransition(() => new Promise<void>((resolve) =>
+    {
+        arrived = resolve;
+        window.setTimeout(resolve, FREEZE_MS);
+        open();
+    }));
+
+    // Rejected when the browser skips the transition; the page has changed all the same.
+    transition.ready.catch(() => undefined);
+    void transition.finished.finally(() =>
+    {
+        arrived = undefined;
+        card.style.removeProperty("view-transition-name");
+    });
+}
+
+/** Whether a click should follow its link in place, rather than open a tab or a window. */
+function isPlainClick(event: MouseEvent)
+{
+    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
 /**
- * The switch between the three designs of a story page under comparison: the old one, A and B.
+ * The switch between the designs under comparison: the old one, A and B. It sits on every page
+ * that opens with a deck and on every story page.
  *
- * All three are the same markup and differ only in `story.module.css`, so switching keeps the
- * reader's place in the page. The choice is this browser's and holds for every story.
+ * The designs are the same markup and differ only in the stylesheets, so switching keeps the
+ * reader's place in the page. The choice is this browser's and holds for the whole site.
  */
 export function StoryLookSwitch()
 {
+    const router = useRouter();
     const look = useSyncExternalStore<Look>(subscribe, readLook, () => "old");
 
     // A click from another page runs no inline script, so the attribute is set here too.
@@ -83,10 +119,39 @@ export function StoryLookSwitch()
         }
     }, [look]);
 
+    useLayoutEffect(() => arrived?.(), []);
+
+    useEffect(() =>
+    {
+        if (look === "old" || !("startViewTransition" in document))
+        {
+            return;
+        }
+
+        const onClick = (event: MouseEvent) =>
+        {
+            const link = (event.target as Element | null)?.closest<HTMLElement>("a[data-opens]");
+            const card = link?.closest("li");
+
+            if (!link || !card || !isPlainClick(event) || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+            {
+                return;
+            }
+
+            // The link's own handler leaves a prevented click alone; the seen mark still counts it.
+            event.preventDefault();
+            growInto(card, () => router.push(`/stories/${link.dataset.opens}/`));
+        };
+
+        document.addEventListener("click", onClick, { capture: true });
+
+        return () => document.removeEventListener("click", onClick, { capture: true });
+    }, [look, router]);
+
     return (
         <>
             <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
-            <div aria-label="Story page design" className={styles.looks} role="group">
+            <div aria-label="Page design" className={styles.looks} role="group">
                 <span>Design</span>
                 {(Object.keys(LOOKS) as Look[]).map((key) => <button aria-pressed={look === key} key={key} onClick={() => chooseLook(key)} type="button">{LOOKS[key]}</button>)}
             </div>

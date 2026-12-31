@@ -1,0 +1,86 @@
+/* What looks A and B share between the deck and the story page it opens: the topic colours and
+ * the move from a card to its story. Global rather than a module, because two stylesheets read
+ * the colours and a module would rename the transition. `docs/story-looks.md` has the brief. */
+
+/* A topic is two colours that clash on purpose: its ground, and `--second` for the one part
+   of a motif that stands out. `--on` is text on the ground. `--mark` is the ground's hue
+   darkened or lifted until small text in it passes contrast on paper. */
+:root[data-story-look] [data-topic]
+{
+    --ground: #c7b2ff;
+    --second: #ff4b1f;
+    --on: #0a0a0a;
+    --mark: light-dark(#6a4cc4, #c7b2ff);
+    --accent: var(--mark);
+}
+
+:root[data-story-look] [data-topic="security"]
+{
+    --ground: #ff4b1f;
+    --second: #ffc2e2;
+    --mark: light-dark(#c93208, #ff6a45);
+}
+
+:root[data-story-look] [data-topic="policy"]
+{
+    --ground: #2b4bff;
+    --second: #d4ff3a;
+    --on: #fff;
+    --mark: light-dark(#2b4bff, #8b9bff);
+}
+
+:root[data-story-look] [data-topic="research"]
+{
+    --ground: #2fc98c;
+    --second: #5a22d6;
+    --mark: light-dark(#127a50, #2fc98c);
+}
+
+:root[data-story-look] [data-topic="business"]
+{
+    --ground: #ffc21a;
+    --second: #ff2e93;
+    --mark: light-dark(#8a6100, #ffc21a);
+}
+
+:root[data-story-look] [data-topic="launch"]
+{
+    --ground: #ff5fae;
+    --second: #ffe600;
+    --mark: light-dark(#bd1a70, #ff7fbe);
+}
+
+:root[data-story-look] [data-topic="coding"]
+{
+    --ground: #12c4e6;
+    --second: #ff5a1f;
+    --mark: light-dark(#08708a, #2fd0ee);
+}
+
+/* A bleeding block measures itself in vw, which counts the scrollbar. */
+:root[data-story-look]:has([data-topic])
+{
+    overflow-x: clip;
+}
+
+/* The card that was opened grows into the top of its story page: `story-look.tsx` gives the
+   card this name when it is clicked, and the story page's opening block always has it. Both
+   pictures are cropped to the moving box rather than stretched by it. */
+:root[data-story-look] [data-story-hero]
+{
+    view-transition-name: opened-story;
+}
+
+::view-transition-group(opened-story)
+{
+    animation-duration: 0.42s;
+    animation-timing-function: cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+::view-transition-old(opened-story),
+::view-transition-new(opened-story)
+{
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+}

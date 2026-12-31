@@ -1,14 +1,24 @@
-# The three story-page designs
+# The designs under comparison: Old, A and B
 
-A story page (`/stories/<id>/`, one page per news story with its history) can be read in three
-designs while the operator decides which one stays. A small switch at the bottom right of every
-story page, "Design: Old, A, B", changes between them. Old is the default, so a reader who never
-touches the switch sees the page as it was before the comparison began on 2026-12-31.
+The site can be read in three designs while the operator decides which one stays. They cover the
+pages that open with a deck of story cards (the front page `/` and each edition since
+2026-12-13) and the story pages (`/stories/<id>/`, one page per news story with its history). A
+small switch at the bottom right of those pages, "Design: Old, A, B", changes between them. Old
+is the default, so a reader who never touches the switch sees the site as it was before the
+comparison began on 2026-12-31.
 
 This is a comparison by eye, not a measured experiment. Nobody is assigned a design, and the
 site has no analytics to say which one readers prefer.
 
 ## What each design is
+
+On the front page and an edition there is only one new design, which both A and B show. Each
+card wears its topic: the lead story, some of the other cards and the finds are set on a full
+colour, the rest carry the colour in a drawing at their foot. The day's number stands large
+beside the date, in the lead story's colour. The archive, the finds and the search page, and
+the written edition under a deck, look the same in all three.
+
+On a story page:
 
 - **Old** is the quiet page: small labels, hairline rules, a thin history strip, and "Where it
   stands" in a black box.
@@ -23,12 +33,18 @@ site has no analytics to say which one readers prefer.
 A history of fewer than five editions has no bars in A and B, where they would be a few huge
 blocks.
 
+In A and B a card that is opened grows into the top of its story page. Browsers without view
+transitions, and readers who ask for reduced motion, get the plain page change, as Old does.
+Going back is always the plain change.
+
 ## How it works
 
-All three are one set of markup in `app/(site)/stories/[id]/page.tsx`. The switch,
-`app/(site)/story-look.tsx`, stores the choice in the browser and sets `data-story-look="a"` or
-`"b"` on `<html>`; the section "looks A and B" of `app/(site)/story.module.css` does the rest.
-A change to the markup therefore changes all three designs.
+All three are one set of markup, in `app/(site)/deck.tsx` and
+`app/(site)/stories/[id]/page.tsx`. The switch, `app/(site)/story-look.tsx`, stores the choice in
+the browser and sets `data-story-look="a"` or `"b"` on `<html>`. The section "looks A and B" of
+`deck.module.css` and of `story.module.css`, and a few rules at the end of `wire.module.css`, do
+the rest; `story-look.css` holds the topic colours and the card's transition. A change to the
+markup therefore changes all three designs.
 
 The topic is the `kind` of the story's latest card. A story that never had a card has no topic
 and gets a neutral lilac; most stories from before the cards are in that group. The drawings
@@ -37,10 +53,11 @@ id, so a story keeps its drawing in every build. None of them shows data.
 
 ## Ending the comparison
 
-- **Old stays:** delete `story-look.tsx`, `story-art.tsx` and its test, the "looks A and B" and
-  "the switch" sections of the stylesheet, and the `newOnly` parts of the page.
+- **Old stays:** delete `story-look.tsx`, `story-look.css`, `story-look.module.css`,
+  `story-art.tsx` and its test, the "looks A and B" rules of the three stylesheets, the day's
+  number and the drawings in the deck, and the `newOnly` parts of the story page.
 - **A or B stays:** fold its rules into the base rules, delete the other's and the `oldOnly`
-  parts, and delete `story-look.tsx`.
+  parts, and delete the switch from `story-look.tsx`, keeping the card's transition.
 
 In both cases remove `suppressHydrationWarning` from `app/(site)/layout.tsx`, which is there
 only for the attribute, and this file.

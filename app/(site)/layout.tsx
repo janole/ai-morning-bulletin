@@ -1,4 +1,5 @@
 import "../../theme/swiss/tokens.css";
+import "./story-look.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";

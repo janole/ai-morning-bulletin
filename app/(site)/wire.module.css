@@ -182,3 +182,14 @@
         border-top: 0;
     }
 }
+
+/* Looks A and B, under a deck in its lead story's colour; see `docs/story-looks.md`. */
+:root[data-story-look] [data-topic] .wire
+{
+    border-top: 6px solid var(--ground);
+}
+
+:root[data-story-look] [data-topic] :is(.title, .itemHead)
+{
+    font-weight: 700;
+}

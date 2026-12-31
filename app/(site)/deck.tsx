@@ -10,6 +10,8 @@ import { restoreScript } from "./deck-position";
 import { DeckReader } from "./deck-reader";
 import { seenId } from "./deck-seen";
 import { mergeWire } from "./deck-wire";
+import { StoryArt } from "./story-art";
+import { StoryLookSwitch } from "./story-look";
 import { WireBand, type WireBandProps, WireNote } from "./wire";
 
 /** The finds card shows the first few; the rest are one tap away on `/finds/`. */
@@ -54,6 +56,10 @@ export type EditionFrontProps = {
  *
  * The deck changes during the day: `mergeWire` adds, rewrites and reorders cards from the
  * day's wire. The date over it and the edition's headline stay the morning's.
+ *
+ * `StoryLookSwitch` offers a second design of all of this while the site's look is being
+ * decided (`docs/story-looks.md`). The day's number, the drawings and `data-topic` are for
+ * that one and do nothing in the first.
  */
 export function EditionFront({ cards: morning, date, finds, fullEdition, headline, kicker, level = "h1", wire }: EditionFrontProps)
 {
@@ -67,8 +73,11 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
     const tally = finds.length > 0 ? `${plural(cards.length, "story", "stories")} and ${plural(Math.min(finds.length, FINDS_ON_CARD), "find", "finds")}` : plural(cards.length, "story", "stories");
 
     return (
-        <section className={styles.front}>
+        <section className={styles.front} data-topic={cards[0]?.kind}>
+            <StoryLookSwitch />
+
             <header className={styles.top}>
+                <span aria-hidden="true" className={styles.day}>{Number(date.slice(-2))}</span>
                 <p className={`${bands.metaLabel} ${bands.kicker}`}>{kicker}</p>
                 {/* The headline rides along for search and screen readers, which announce the
                     page by its h1; on screen the date is the whole heading. */}
@@ -82,7 +91,7 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
             <DeckReader date={date} ids={ids} marks={marks} tally={tally}>
                 <ol className={styles.deck}>
                     {cards.map((card, index) => (
-                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-mark={seenId(card.story, card.changedAt)} data-story={card.story} key={card.story}>
+                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-mark={seenId(card.story, card.changedAt)} data-story={card.story} data-topic={card.kind} key={card.story}>
                             <p className={styles.kicker}>
                                 <span className={styles.kind}>{CARD_KIND_LABELS[card.kind]}</span>
                                 <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{CARD_STATUS_LABELS[card.status]}</span>
@@ -94,18 +103,19 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
                                 {/* The headline's link covers the whole card (see `.open` in the
                                 stylesheet), so the card is one target without nesting the
                                 source link inside another link. */}
-                                <Link className={styles.open} href={`/stories/${card.story}/`}>{card.headline}</Link>
+                                <Link className={styles.open} data-opens={card.story} href={`/stories/${card.story}/`}>{card.headline}</Link>
                             </h3>
                             <p className={styles.why}>{card.why}</p>
                             <p className={styles.foot}>
                                 {card.url ? <a className={styles.source} href={card.url}>{hostOf(card.url) ?? "Source"} ↗</a> : <span />}
                                 <span aria-hidden="true" className={styles.more}>Story ›</span>
                             </p>
+                            <StoryArt className={styles.art} id={card.story} topic={card.kind} />
                         </li>
                     ))}
 
                     {finds.length > 0 && (
-                        <li className={`${styles.card} ${styles.findsCard} ${findsSpan.three === 3 ? styles.findsWide : ""}`} data-mark={FINDS_ID} data-story={FINDS_ID} style={{ "--finds-span-three": findsSpan.three, "--finds-span-two": findsSpan.two } as CSSProperties}>
+                        <li className={`${styles.card} ${styles.findsCard} ${findsSpan.three === 3 ? styles.findsWide : ""}`} data-mark={FINDS_ID} data-story={FINDS_ID} data-topic="finds" style={{ "--finds-span-three": findsSpan.three, "--finds-span-two": findsSpan.two } as CSSProperties}>
                             <p className={styles.kicker}><span className={styles.kind}>Finds</span><SeenMark /></p>
                             <h3 className={styles.cardHeadline}>Worth a look</h3>
                             <ul className={styles.findList}>

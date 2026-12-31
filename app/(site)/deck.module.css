@@ -652,3 +652,191 @@
         font-size: 3.75rem;
     }
 }
+
+/* == looks A and B ======================================================================= */
+
+/* A second design of the deck, on whenever `data-story-look` is set on `<html>`; A and B differ
+ * only on the story page. `docs/story-looks.md` has the brief, `story-look.css` the colours.
+ * Every card wears its topic: the lead and some others are set on its colour, the rest carry
+ * it in the drawing at their foot. */
+
+.day,
+.art
+{
+    display: none;
+}
+
+:root[data-story-look] .top
+{
+    position: relative;
+    padding: clamp(1.75rem, 4.5vw, 3.25rem) 0 clamp(1rem, 2.5vw, 2rem);
+    overflow: hidden;
+}
+
+:root[data-story-look] .top > :not(.day)
+{
+    position: relative;
+}
+
+:root[data-story-look] .day
+{
+    position: absolute;
+    right: 0.04em;
+    bottom: -0.23em;
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(9rem, 23vw, 19rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    color: var(--ground);
+}
+
+:root[data-story-look] .date
+{
+    max-width: 8em;
+    font-size: clamp(2.375rem, 6.5vw, 5rem);
+    font-weight: 700;
+    line-height: 0.95;
+}
+
+:root[data-story-look] .card
+{
+    border-radius: 0;
+}
+
+:root[data-story-look] .card:has(.open:focus-visible)
+{
+    outline: 3px solid var(--ink);
+}
+
+:root[data-story-look] .kind
+{
+    padding: 0.1875rem 0.5rem;
+    background: var(--ground);
+    color: var(--on);
+}
+
+:root[data-story-look] .cardHeadline
+{
+    font-weight: 700;
+}
+
+:root[data-story-look] .card .foot
+{
+    padding-top: 0.75rem;
+}
+
+:root[data-story-look] .art
+{
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 11rem;
+    margin: 1.125rem -1.125rem -1.125rem;
+    overflow: hidden;
+    background: var(--ground);
+}
+
+.art svg
+{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: scale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* On the topic's colour every grey becomes the one colour that reads on it. */
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n))
+{
+    border-color: var(--ground);
+    background: var(--ground);
+    color: var(--on);
+}
+
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) :is(.why, .foot, .more, .chip, .seenMark, .ledMark, .findKind, .findLine, .findTitle)
+{
+    color: inherit;
+}
+
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) :is(.foot, .findList li)
+{
+    border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) :is(.kind, .chipWire)
+{
+    border-color: var(--on);
+    background: var(--on);
+    color: var(--ground);
+}
+
+:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3n)) .source:hover
+{
+    color: inherit;
+    text-decoration: underline;
+}
+
+:root[data-story-look] .lead .cardHeadline
+{
+    line-height: 0.98;
+}
+
+:root[data-story-look] .endCard
+{
+    border-color: var(--ink);
+    background: none;
+    color: inherit;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    :root[data-story-look] .card
+    {
+        transition: translate 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s;
+    }
+
+    :root[data-story-look] .card:has(.open:hover)
+    {
+        z-index: 1;
+        translate: 0 -6px;
+        box-shadow: 0 7px 0 var(--ink);
+    }
+
+    :root[data-story-look] .card:hover .art svg
+    {
+        scale: 1.07;
+    }
+}
+
+@media (min-width: 44rem)
+{
+    /* The lead's drawing stands beside its words, as on the story page it opens. */
+    :root[data-story-look] .lead
+    {
+        min-height: 26rem;
+        padding-right: calc(50% + 1.125rem);
+    }
+
+    :root[data-story-look] .lead .art
+    {
+        position: absolute;
+        inset: 0 0 0 50%;
+        margin: 0;
+    }
+
+    :root[data-story-look] .lead .cardHeadline
+    {
+        font-size: clamp(2.25rem, 3.7vw, 3.375rem);
+    }
+}
+
+@media (min-width: 64rem)
+{
+    /* The two cards beside the lead go without a drawing, or they would stretch it past its own. */
+    :root[data-story-look] .card:is(:nth-child(2), :nth-child(3)) .art
+    {
+        display: none;
+    }
+}

@@ -264,7 +264,7 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
         <article className={styles.story} data-topic={topicOf(story)}>
             <StoryLookSwitch />
 
-            <div className={styles.hero}>
+            <div className={styles.hero} data-story-hero>
                 <Back story={story} />
 
                 <header className={styles.head}>
