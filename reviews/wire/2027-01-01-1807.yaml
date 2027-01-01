@@ -1,0 +1,30 @@
+wire: wire/2027-01-01.yaml
+update: 18:07
+run: .sessions/01MB93J0BFH2YJWKRZKH1463J2.jsonl
+cards:
+  - story: jeffries-ai-pause-call
+    url: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38
+    published: as a plain line
+    note: the cited page is blocked and no search returned its exact link
+    check:
+      story: jeffries-ai-pause-call
+      verdict: keep
+      source: blocked
+      pages:
+        - url: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38
+          shows: "Paywall page. Only the headline is visible: 'Hakeem Jeffries calls for pause of advanced AI models'. No article text. Three web_search calls each returned the FT URL https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38?syn-25a6b1a6=1 in their Sources list, matching the cited URL apart from the syn-25a6b1a6 tracking parameter."
+        - url: https://mlq.ai/news/incoming-house-speaker-hakeem-jeffries-calls-for-pause-on-advanced-ai-model-development/
+          shows: "Confirms the line: incoming House Speaker Hakeem Jeffries told the FT he wants to 'pause them until we can center the safety of the American people and humanity.' Published Jan 1, 2027. Confirms the AI Bill of Rights framework was released December 16, 2026 and calls for mandatory federal pre-deployment reviews of frontier models. Says Democrats prepare to take control of the House in the 120th Congress. Does not mention a Feb. 9 hearing."
+        - url: https://www.nbcnews.com/business/corporations/musk-altman-zuckerberg-amodei-testify-house-ai-hearing-rcna616915
+          shows: "Confirms the Feb. 9, 2027 House Energy and Commerce Committee hearing. Names the five witnesses: Elon Musk (SpaceX), Dario Amodei (Anthropic), Sundar Pichai (Alphabet), Sam Altman (OpenAI) and Mark Zuckerberg (Meta). Published Dec. 29, 2026."
+      reason: "The cited FT page is a paywall (blocked). web_search confirmed the FT article exists with the exact link. The mlq.ai page independently confirms every claim in line, title, headline and why: Jeffries as incoming House Speaker, the pause call, the quoted 'safety of the American people and humanity,' and the FT as source. The analysis's reference to December's AI Bill of Rights framework (released Dec 16, 2026, calling for mandatory pre-deployment reviews) is confirmed by mlq.ai. Its reference to the Export Controls Modernization Act and 44 state AI laws going live the same day is confirmed by today's morning bulletin. Its reference to the Feb. 9 House hearing with Amodei, Altman, Musk, Pichai and Zuckerberg is confirmed by NBC News. Its reference to Amodei's call to tie rivals' compute to security milestones is confirmed by today's morning bulletin."
+    draft:
+      story: jeffries-ai-pause-call
+      status: new
+      title: Jeffries calls for a pause on advanced AI development
+      line: Incoming House Speaker Hakeem Jeffries called for a pause on advanced AI development 'until we can center the safety of the American people and humanity,' the FT reported.
+      url: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38
+      kind: policy
+      headline: Incoming House Speaker Jeffries calls for an AI development pause
+      why: The incoming Speaker's pause call sets the Democratic House against rapid frontier deployment before the Feb. 9 hearing.
+      analysis: Jeffries escalates the Democratic AI position from December's AI Bill of Rights framework, which called for mandatory safety tests, to an explicit pause on advanced model development. The call lands the same day the Export Controls Modernization Act and 44 state AI laws went live, and weeks before the Feb. 9 House hearing where Amodei, Altman, Musk, Pichai and Zuckerberg are set to testify. Read with Amodei's call to tie rivals' compute to security milestones, a lab seeking regulation and a Speaker seeking a pause put the safety argument on both sides of the frontier's politics, with the terms of any slowdown now the question.

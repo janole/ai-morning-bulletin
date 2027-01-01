@@ -9,3 +9,14 @@ updates:
         headline: "China publishes draft AI law, placing 'critical AI' under state control"
         why: "Beijing's first comprehensive AI law text defines the systems it can shut down, starting a public comment period."
         analysis: "The draft's 'critical AI' tier — systems with a foundational role across industries — is China's answer to the risk-graded frameworks the EU and US have built, and it lands the same day the US Export Controls Modernization Act took effect. Its countermeasures provision, letting Beijing retaliate against foreign tech curbs, is the legislative counterpart to the chip ban that became statute hours earlier. The comment period through January 29 gives industry and foreign providers a window to shape a law. Read with the US state-law cluster and Greece's child-safety ban, three regulatory fronts went live in one morning, and the Chinese draft is the one whose terms are still open."
+  - time: "18:07"
+    items:
+      - story: jeffries-ai-pause-call
+        status: new
+        title: "Jeffries calls for a pause on advanced AI development"
+        line: "Incoming House Speaker Hakeem Jeffries called for a pause on advanced AI development 'until we can center the safety of the American people and humanity,' the FT reported."
+        url: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38
+      - story: claude-desktop-sift-beacon
+        status: escalating
+        line: "Anthropic's official support page said Claude Desktop erroneously shared users' location data as well as chat titles with fraud-prevention vendor Sift."
+        url: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
