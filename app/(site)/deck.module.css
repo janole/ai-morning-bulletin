@@ -620,7 +620,7 @@
     color: var(--on);
 }
 
-:is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.why, .foot, .more, .chip, .seenMark, .ledMark)
+:is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.why, .foot, .more, .chip:not(.chipWire), .seenMark, .ledMark)
 {
     color: inherit;
 }
