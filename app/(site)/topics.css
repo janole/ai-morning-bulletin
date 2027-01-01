@@ -1,14 +1,13 @@
-/* What looks A and B share between the deck, the story page it opens and the finds page: the
- * colours, and the move from a card to its story. Global rather than a module, because several
- * stylesheets read the colours and a module would rename the transition. `docs/story-looks.md` has the brief. */
+/* What the deck, the story page it opens, the finds page and `/2026/` share: the topic colours,
+ * and the move from a card to its story. Global rather than a module, because several
+ * stylesheets read the colours and a module would rename the transition. `docs/story-design.md`
+ * has the brief. */
 
 /* A topic is two colours that clash on purpose: its ground, and `--second` for the one part
    of a motif that stands out. `--on` is text on the ground. `--mark` is the ground's hue
    darkened or lifted until small text in it passes contrast on paper. The finds page's shelves
-   are topics here too, and share a story topic's colours where the two are close.
-   `data-look="new"` marks a block that wears them whatever the switch says: `/2026/` and the
-   link to it. */
-:is(:root[data-story-look], [data-look="new"]) [data-topic]
+   are topics here too, and share a story topic's colours where the two are close. */
+[data-topic]
 {
     --ground: #dccbff;
     --second: #ff4b1f;
@@ -17,7 +16,7 @@
     --accent: var(--mark);
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="security"]
+[data-topic="security"]
 {
     --ground: #dd350c;
     --second: #ffc2e2;
@@ -25,7 +24,7 @@
     --mark: light-dark(#c93208, #ff6a45);
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="policy"], [data-topic="math"])
+:is([data-topic="policy"], [data-topic="math"])
 {
     --ground: #2b4bff;
     --second: #d4ff3a;
@@ -33,28 +32,28 @@
     --mark: light-dark(#2b4bff, #8b9bff);
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="research"]
+[data-topic="research"]
 {
     --ground: #2fc98c;
     --second: #5a22d6;
     --mark: light-dark(#127a50, #2fc98c);
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="business"], [data-topic="local"])
+:is([data-topic="business"], [data-topic="local"])
 {
     --ground: #ffc21a;
     --second: #ff2e93;
     --mark: light-dark(#8a6100, #ffc21a);
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="launch"], [data-topic="learn"])
+:is([data-topic="launch"], [data-topic="learn"])
 {
     --ground: #ff5fae;
     --second: #ffe600;
     --mark: light-dark(#bd1a70, #ff7fbe);
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="coding"], [data-topic="agents"])
+:is([data-topic="coding"], [data-topic="agents"])
 {
     --ground: #12c4e6;
     --second: #ff5a1f;
@@ -65,40 +64,40 @@
    neighbours differ while the colour still names the topic. Black text stands on pale grounds
    and white on deep ones; the shades between them carry neither well. `--bar` is for the
    history bars, which stand on black, where a deep shade would sink. */
-:is(:root[data-story-look], [data-look="new"]) [data-topic="security"][data-tone="1"]
+[data-topic="security"][data-tone="1"]
 {
     --ground: #ffc4b0;
     --second: #ff4b1f;
     --on: #0a0a0a;
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="security"][data-tone="2"]
+[data-topic="security"][data-tone="2"]
 {
     --ground: #a82205;
     --on: #fff;
     --bar: #dd350c;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="policy"], [data-topic="math"])[data-tone="1"]
+:is([data-topic="policy"], [data-topic="math"])[data-tone="1"]
 {
     --ground: #bfd3ff;
     --on: #0a0a0a;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="policy"], [data-topic="math"])[data-tone="2"]
+:is([data-topic="policy"], [data-topic="math"])[data-tone="2"]
 {
     --ground: #1b2fb8;
     --on: #fff;
     --bar: #4f68ff;
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="research"][data-tone="1"]
+[data-topic="research"][data-tone="1"]
 {
     --ground: #aeeed2;
     --on: #0a0a0a;
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="research"][data-tone="2"]
+[data-topic="research"][data-tone="2"]
 {
     --ground: #0b6b48;
     --second: #ffc2e2;
@@ -106,39 +105,39 @@
     --bar: #2fc98c;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="business"], [data-topic="local"])[data-tone="1"]
+:is([data-topic="business"], [data-topic="local"])[data-tone="1"]
 {
     --ground: #ffe9ab;
     --on: #0a0a0a;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="business"], [data-topic="local"])[data-tone="2"]
+:is([data-topic="business"], [data-topic="local"])[data-tone="2"]
 {
     --ground: #f29a00;
     --on: #0a0a0a;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="launch"], [data-topic="learn"])[data-tone="1"]
+:is([data-topic="launch"], [data-topic="learn"])[data-tone="1"]
 {
     --ground: #ffc9e4;
     --second: #ff2e93;
     --on: #0a0a0a;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="launch"], [data-topic="learn"])[data-tone="2"]
+:is([data-topic="launch"], [data-topic="learn"])[data-tone="2"]
 {
     --ground: #b01367;
     --on: #fff;
     --bar: #ff5fae;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="coding"], [data-topic="agents"])[data-tone="1"]
+:is([data-topic="coding"], [data-topic="agents"])[data-tone="1"]
 {
     --ground: #b3effb;
     --on: #0a0a0a;
 }
 
-:is(:root[data-story-look], [data-look="new"]) :is([data-topic="coding"], [data-topic="agents"])[data-tone="2"]
+:is([data-topic="coding"], [data-topic="agents"])[data-tone="2"]
 {
     --ground: #06607a;
     --on: #fff;
@@ -146,51 +145,51 @@
 }
 
 /* The three shelves without a story topic to share with. */
-:is(:root[data-story-look], [data-look="new"]) [data-topic="inference"]
+[data-topic="inference"]
 {
     --ground: #ff8a1f;
     --second: #5a22d6;
     --mark: light-dark(#a84d00, #ff8a1f);
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="essays"]
+[data-topic="essays"]
 {
     --ground: #b597ff;
     --mark: light-dark(#6a4cc4, #c7b2ff);
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="apps"]
+[data-topic="apps"]
 {
     --ground: #d4ff3a;
     --second: #ff2e93;
     --mark: light-dark(#5f7800, #d4ff3a);
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="inference"][data-tone="1"]
+[data-topic="inference"][data-tone="1"]
 {
     --ground: #ffd9b3;
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="essays"][data-tone="1"]
+[data-topic="essays"][data-tone="1"]
 {
     --ground: #dccbff;
 }
 
-:is(:root[data-story-look], [data-look="new"]) [data-topic="apps"][data-tone="1"]
+[data-topic="apps"][data-tone="1"]
 {
     --ground: #ecffa6;
 }
 
 /* A bleeding block measures itself in vw, which counts the scrollbar. */
-:root[data-story-look]:has([data-topic])
+:root:has([data-topic])
 {
     overflow-x: clip;
 }
 
-/* The card that was opened grows into the top of its story page: `story-look.tsx` gives the
+/* The card that was opened grows into the top of its story page: `story-opening.tsx` gives the
    card this name when it is clicked, and the story page's opening block always has it. Both
    pictures are cropped to the moving box rather than stretched by it. */
-:root[data-story-look] [data-story-hero]
+[data-story-hero]
 {
     view-transition-name: opened-story;
 }
@@ -219,8 +218,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference)
 {
-    :root[data-story-look] :is([data-story], [data-story-hero], [data-find], [data-topic] > a):hover .mv,
-    [data-look="new"] [data-topic] > a:hover .mv
+    :is([data-story], [data-story-hero], [data-find], [data-topic] > a):hover .mv
     {
         transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
     }

@@ -39,8 +39,7 @@ function Since({ children }: { children: string })
  * which stops at 31 December, so the page needs no upkeep. Each figure says which date it
  * counts from, because the archive's records start on three different ones.
  *
- * It wears design B's colours, black band and drawings (`docs/story-looks.md`) whatever the
- * design switch says, through `data-look="new"`, and so carries no switch.
+ * It wears a story page's colours, black band and drawings (`docs/story-design.md`).
  */
 export default async function YearPage()
 {
@@ -49,7 +48,7 @@ export default async function YearPage()
     const most = companies[0]?.editions ?? 1;
 
     return (
-        <article className={styles.year} data-look="new">
+        <article className={styles.year}>
             <header className={styles.hero} data-topic="story">
                 <div className={styles.head}>
                     <p className={styles.tags}><span>2026</span><span>{`${longDate(YEAR_FIRST)} – ${longDate(YEAR_LAST)}`}</span></p>

@@ -1,8 +1,8 @@
 /* `/2026/`, and the front page's link to it.
  *
- * Design B's story page (`docs/story-looks.md`) as a page of its own: a coloured opening
+ * A story page's design (`docs/story-design.md`) as a page of its own: a coloured opening
  * block with drawings, large numbers, a black band of bars, then calm white sections. The
- * colours come from `story-look.css` through `data-topic`. Phone first. */
+ * colours come from `topics.css` through `data-topic`. Phone first. */
 
 .year
 {

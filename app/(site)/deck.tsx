@@ -11,7 +11,7 @@ import { DeckReader } from "./deck-reader";
 import { seenId } from "./deck-seen";
 import { mergeWire } from "./deck-wire";
 import { spreadMotifs, spreadTones, StoryArt } from "./story-art";
-import { StoryLookSwitch } from "./story-look";
+import { StoryOpening } from "./story-opening";
 import { WireBand, type WireBandProps, WireNote } from "./wire";
 
 /** The finds card shows the first few; the rest are one tap away on `/finds/`. */
@@ -57,9 +57,8 @@ export type EditionFrontProps = {
  * The deck changes during the day: `mergeWire` adds, rewrites and reorders cards from the
  * day's wire. The date over it and the edition's headline stay the morning's.
  *
- * `StoryLookSwitch` offers a second design of all of this while the site's look is being
- * decided (`docs/story-looks.md`). The day's number, the drawings and `data-topic` are for
- * that one and do nothing in the first.
+ * `data-topic` and `data-tone` give a card its colour and its drawing; `docs/story-design.md`
+ * says how they are dealt out.
  */
 export function EditionFront({ cards: morning, date, finds, fullEdition, headline, kicker, level = "h1", wire }: EditionFrontProps)
 {
@@ -77,7 +76,7 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
 
     return (
         <section className={styles.front} data-topic={cards[0]?.kind}>
-            <StoryLookSwitch />
+            <StoryOpening />
 
             <header className={styles.top}>
                 <span aria-hidden="true" className={styles.day}>{Number(date.slice(-2))}</span>

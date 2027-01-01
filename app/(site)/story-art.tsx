@@ -6,7 +6,7 @@ export type StoryTopic = StoryCard["kind"] | "story";
 /** The finds page's shelves that no story topic shares a name with; Research and Security are drawn as the topics are. */
 type FindShelf = "agents" | "apps" | "essays" | "inference" | "learn" | "local" | "math";
 
-/** Everything that has a colour in `story-look.css` and motifs here. */
+/** Everything that has a colour in `topics.css` and motifs here. */
 export type ArtTopic = StoryTopic | FindShelf;
 
 type Random = () => number;
@@ -49,7 +49,7 @@ function turned(degrees: number, x: number, y: number, shapes: string)
     return `<g transform="rotate(${round(degrees)} ${round(x)} ${round(y)})">${shapes}</g>`;
 }
 
-/** The part of a motif that moves while its card is pointed at: how far, and how far it turns (`story-look.css`). */
+/** The part of a motif that moves while its card is pointed at: how far, and how far it turns (`topics.css`). */
 function moving(shapes: string, x = 18, y = -12, degrees = 12)
 {
     return `<g class="mv" style="--dx:${x}px;--dy:${y}px;--turn:${degrees}deg">${shapes}</g>`;
@@ -593,7 +593,7 @@ export function spreadMotifs(stories: readonly { id: string; topic: ArtTopic }[]
 
 /**
  * Which of its topic's three shades each story of one deck is set in: the plain colour for the
- * first of a topic, then a lighter and a deeper one (`data-tone` in `story-look.css`). The finds
+ * first of a topic, then a lighter and a deeper one (`data-tone` in `topics.css`). The finds
  * page uses only the first two of its `shades`.
  */
 export function spreadTones(stories: readonly { id: string; topic: ArtTopic }[], shades = 3): Map<string, number>

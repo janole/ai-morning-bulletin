@@ -21,10 +21,11 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   folded by `storyThreads` in `scripts/story-index.mjs`, reached from the story cards and from
   nowhere else yet. A story page also prints what the editions wrote about it: the card's
   `analysis`, and the passages of each edition's body in `bulletins/` that cite the story's
-  link, found by `scripts/story-passages.mjs` (`docs/bulletin-task.md`, **A story's depth**). A switch on story
-  pages, on `/finds/` and on every page with a deck (`app/(site)/story-look.tsx`) shows them in design B, the default, or in one of two others
-  under comparison, with drawings from `app/(site)/story-art.tsx`; `docs/story-looks.md` says what they are and how to end the
-  comparison. The group's layout owns the colophon and renders the shared masthead; every page
+  link, found by `scripts/story-passages.mjs` (`docs/bulletin-task.md`, **A story's depth**). The
+  topic colours of the cards, the story pages, the finds and `/2026/` are in
+  `app/(site)/topics.css` and their drawings in `app/(site)/story-art.tsx`;
+  `app/(site)/story-opening.tsx` lets a card grow into its story page. Read
+  `docs/story-design.md` before changing any of them. The group's layout owns the colophon and renders the shared masthead; every page
   in the group wants the same ones.
 - `app/(site)/[date]/` — one edition at `/YYYY-MM-DD/`, since Plan 011's `new-shell` outside
   the Nextra docs theme (no sidebar, TOC or theme switch; the scheme follows the system, as
@@ -61,7 +62,7 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   on showing an old headline; stories without a card keep it because they have no topic to draw.
   Each file is cut to 256 colours (`sharp`), about 27 KB, because the stories add several a day and
   GitHub Pages allows a site 1 GB. The renderer has no CSS and cannot read the pages' web fonts,
-  so the colours are read out of `story-look.css` and the type is
+  so the colours are read out of `topics.css` and the type is
   `theme/swiss/inter-tight-600.ttf`, a static copy of the display face, its licence beside it.
 - `app/masthead.tsx` — the wordmark and navigation band. A server component, because it
   counts the editions. It lives at the root of `app/` for the reason `furniture.module.css`

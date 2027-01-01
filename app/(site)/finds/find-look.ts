@@ -1,7 +1,7 @@
 import { findTopic, spreadMotifs, spreadTones } from "../story-art";
 import type { DirectoryFind } from "./finds-directory";
 
-/** How looks A and B set a find: the poster, a wide card with a drawing, a coloured one, or (none) a white one. */
+/** How a find is set: the poster, a wide card with a drawing, a coloured one, or (none) a white one. */
 export type FindLook = {
     role?: "lead" | "wide" | "full";
     /** Which of its shelf's drawings it shows, if it shows one. */

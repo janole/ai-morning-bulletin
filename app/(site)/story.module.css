@@ -4,11 +4,43 @@
  * story page and the card that opened it cannot drift apart. What is here is what only a
  * story page has: the fact row, the strip, the "where it stands" block, the timeline with
  * its rail, and the sources-and-more rail, which sits beside the story from 64rem and after
- * it below. Phone first, as the deck is. */
+ * it below. Phone first, as the deck is.
+ *
+ * It opens on a block of the topic's colour with the story's drawing. A thread's history and
+ * "Where it stands" follow in a black band, and every section stands under a thick rule in the
+ * topic's colour. `docs/story-design.md` has the brief, `topics.css` the colours. */
 
 .story
 {
     padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Colour to both edges of the window. The spread shadow paints it and the clip keeps it to
+   this block's height; unlike a 100vw child, neither can add a horizontal scrollbar. */
+.hero,
+.band,
+.once
+{
+    background: var(--bleed);
+    box-shadow: 0 0 0 100vmax var(--bleed);
+    clip-path: inset(0 -100vmax);
+}
+
+.hero
+{
+    --bleed: var(--ground);
+
+    display: grid;
+    color: var(--on);
+}
+
+/* Black in both schemes, so its colours are fixed rather than tokens. */
+.band,
+.once
+{
+    --bleed: #0b0a09;
+
+    color: #f4ead8;
 }
 
 .back
@@ -16,24 +48,25 @@
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+    margin: 1rem 0 0;
     font-size: 0.8125rem;
+    font-weight: 600;
 }
 
 .back a
 {
-    color: var(--ink-muted);
+    color: inherit;
     text-decoration: none;
 }
 
 .back a:hover
 {
-    color: var(--ink);
+    text-decoration: underline;
 }
 
 .head
 {
-    padding: clamp(1.25rem, 3vw, 2rem) 0 0.25rem;
+    padding: 1.5rem 0 2rem;
 }
 
 .head > p:first-child
@@ -41,9 +74,16 @@
     flex-wrap: wrap;
 }
 
-.chipQuiet
+.head > p:first-child > span:first-child
 {
-    border-style: dashed;
+    padding: 0.1875rem 0.5rem;
+    background: var(--on);
+    color: var(--ground);
+}
+
+.head > p:first-child > span + span
+{
+    color: inherit;
 }
 
 /* The deck's card headline grown into a page's: the same face, weight and tracking, one
@@ -51,12 +91,12 @@
 .hed
 {
     max-width: 44rem;
-    margin: 0.875rem 0 0.75rem;
+    margin: 1rem 0 1.125rem;
     font-family: var(--display);
-    font-size: clamp(2.125rem, 5.2vw, 4rem);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.375rem, 5.2vw, 4.75rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
     text-wrap: balance;
 }
 
@@ -65,19 +105,37 @@
 .hedLine
 {
     max-width: 46rem;
-    font-size: clamp(1.3125rem, 2.6vw, 1.875rem);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.5rem, 2.8vw, 2.375rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
     text-wrap: pretty;
 }
 
 .why
 {
-    max-width: 38rem;
+    max-width: 32rem;
     margin: 0;
-    font-size: clamp(1rem, 1.6vw, 1.1875rem);
-    line-height: 1.45;
-    color: var(--ink-soft);
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.art
+{
+    position: relative;
+    display: block;
+    min-height: 15rem;
+    margin-inline: calc(var(--page-gutter) * -1);
+    overflow: hidden;
+}
+
+.art svg,
+.thumb svg
+{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
 }
 
 .label
@@ -92,13 +150,21 @@
 
 .sectionHead
 {
-    margin: 2rem 0 0.25rem;
-    padding-bottom: 0.375rem;
-    border-bottom: 2px solid var(--ink);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    margin: 2.75rem 0 0.875rem;
+    padding: 0.75rem 0 0;
+    border-top: 6px solid var(--ground);
+    font-family: var(--display);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.side .sectionHead
+{
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
 }
 
 /* -- fact row --------------------------------------------------------------------------- */
@@ -107,9 +173,7 @@
 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 1.375rem 0 0;
-    border-top: 2px solid var(--ink);
-    border-bottom: var(--hairline) solid var(--rule);
+    margin: 0;
 }
 
 .facts > div
@@ -117,18 +181,14 @@
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    padding: 0.5625rem 0.5rem 0.5625rem 0;
-}
-
-.facts > div + div
-{
-    padding-left: 0.5rem;
-    border-left: var(--hairline) solid var(--rule);
+    padding: 1.125rem 0.5rem 1rem 0;
 }
 
 .facts dt
 {
-    font-size: 0.625rem;
+    margin-top: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -138,10 +198,10 @@
 {
     margin: 0;
     font-family: var(--display);
-    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.625rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
 }
 
@@ -149,16 +209,32 @@
 
 .strip
 {
-    max-width: var(--strip-width);
-    margin: 1.125rem 0 0.375rem;
+    padding: 1.5rem 0 1.25rem;
+}
+
+.strip[data-short]
+{
+    display: none;
+}
+
+/* A short history with no line of its own to print leaves nothing to put in the band. */
+.band:not(:has(.stands)):has([data-short])
+{
+    display: none;
+}
+
+.strip .label
+{
+    color: inherit;
 }
 
 .ticks
 {
     display: flex;
     align-items: flex-end;
-    gap: 2px;
-    height: 2.125rem;
+    gap: clamp(1px, 0.3vw, 5px);
+    height: clamp(6rem, 15vw, 11rem);
+    margin-top: 0.875rem;
 }
 
 .ticks .tick
@@ -167,46 +243,43 @@
     min-width: 2px;
 }
 
-/* One shape, four weights: a move stands tall in ink or accent, a carry is a short grey
-   stub, an edition without the story a hairline, and one the archive cannot speak for a
-   dotted hairline. */
+/* One shape, three weights: the first report and a move stand tall, a carry is a short stub,
+   and an edition without the story, or one the archive cannot speak for, a thin line. */
 .tick
 {
     display: inline-block;
-    border-radius: 1px;
-    background: var(--rule);
+    background: color-mix(in srgb, #f4ead8 40%, transparent);
 }
 
 .tick[data-kind="first"]
 {
     height: 100%;
-    background: var(--ink);
+    background: #f4ead8;
 }
 
 .tick[data-kind="move"]
 {
     height: 100%;
-    background: var(--accent);
+    background: var(--bar, var(--ground));
 }
 
 .tick[data-kind="carried"]
 {
     height: 35%;
-    background: color-mix(in srgb, var(--ink-muted) 45%, transparent);
+    background: color-mix(in srgb, var(--bar, var(--ground)) 55%, transparent);
 }
 
-.tick[data-kind="absent"]
-{
-    height: 3px;
-}
-
+.tick[data-kind="absent"],
 .tick[data-kind="unrecorded"]
 {
     height: 3px;
-    background: repeating-linear-gradient(90deg, var(--ink-muted) 0 1px, transparent 1px 3px);
 }
 
-a.tick:hover,
+a.tick:hover
+{
+    background: var(--second);
+}
+
 a.tick:focus-visible
 {
     outline: 2px solid var(--accent);
@@ -219,7 +292,6 @@ a.tick:focus-visible
     justify-content: space-between;
     margin: 0.3125rem 0 0;
     font-size: 0.6875rem;
-    color: var(--ink-muted);
 }
 
 .legend
@@ -232,7 +304,6 @@ a.tick:focus-visible
     width: max-content;
     max-width: 100%;
     font-size: 0.6875rem;
-    color: var(--ink-muted);
     list-style: none;
 }
 
@@ -253,35 +324,37 @@ a.tick:focus-visible
 
 /* -- where it stands -------------------------------------------------------------------- */
 
-/* The deck's lead card, inverted the same way and with its greys restated for the same
-   reason: the muted tokens are drawn for ink on paper. */
-.stands
+.stands,
+.once
 {
-    margin: 1.125rem 0 0;
-    padding: 1.125rem;
-    border-radius: 4px;
-    background: var(--ink);
-    color: var(--paper);
+    padding: 1.5rem 0 1.625rem;
 }
 
-.stands .label
+.strip:not([data-short]) + .stands
 {
-    color: color-mix(in srgb, var(--paper) 68%, transparent);
+    border-top: var(--hairline) solid color-mix(in srgb, #f4ead8 28%, transparent);
 }
 
-.standsLine
+.stands .label,
+.once .label
 {
-    max-width: 40rem;
-    margin: 0.5rem 0 0.75rem;
-    font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+    color: color-mix(in srgb, #f4ead8 68%, transparent);
+}
+
+.standsLine,
+.onceLine
+{
+    max-width: 46rem;
+    margin: 0.75rem 0 0.875rem;
+    font-size: clamp(1.1875rem, 2vw, 1.5625rem);
+    line-height: 1.38;
+    letter-spacing: -0.012em;
 }
 
 .stands a
 {
     font-size: 0.8125rem;
-    color: var(--paper);
+    color: inherit;
 }
 
 /* -- timeline --------------------------------------------------------------------------- */
@@ -359,12 +432,12 @@ a.tick:focus-visible
     height: 12px;
     border: 2px solid var(--paper);
     border-radius: 99px;
-    background: var(--ink);
+    background: var(--ground);
 }
 
-.event[data-kind="moving"] .pip
+.event[data-kind="first"] .pip
 {
-    background: var(--accent);
+    background: var(--ink);
 }
 
 .event[data-kind="carried"] .pip,
@@ -521,20 +594,14 @@ summary.fold::after
 
 /* -- one entry: an opened card, not a one-row timeline ---------------------------------- */
 
-.once
+.once .pills a
 {
-    margin-top: 1.125rem;
-    padding: 1.25rem 1.125rem;
-    border: var(--hairline) solid var(--rule);
-    border-radius: 4px;
+    color: inherit;
+    border-color: color-mix(in srgb, #f4ead8 40%, transparent);
 }
 
 .onceLine
 {
-    max-width: 40rem;
-    margin: 0.5rem 0 0.875rem;
-    font-size: clamp(0.96875rem, 1.6vw, 1.0625rem);
-    line-height: 1.55;
     text-wrap: pretty;
 }
 
@@ -555,6 +622,8 @@ summary.fold::after
     width: 10px;
     height: 1.625rem;
     margin-top: 2px;
+    border-radius: 1px;
+    background: var(--ink);
 }
 
 /* -- depth: what the edition wrote ------------------------------------------------------ */
@@ -562,8 +631,8 @@ summary.fold::after
 /* The edition's own prose, lifted out of it: set as the edition sets its body, in the text
    face at reading size and measure, so a passage reads as the page it came from. The
    insider take keeps the edition's role for it, commentary beside the reporting, marked by
-   an accent rule rather than a quote mark. The section's rule spans the column as every
-   other section's does; only the words keep to the measure. */
+   a rule in the topic's colour rather than a quote mark. The section's rule spans the column
+   as every other section's does; only the words keep to the measure. */
 .analysis,
 .passage
 {
@@ -583,6 +652,19 @@ summary.fold::after
 {
     font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
     line-height: 1.55;
+}
+
+.analysis::first-letter
+{
+    float: left;
+    margin: 0.3rem 0.7rem 0 0;
+    padding: 0.5rem 0.5rem 0.42rem;
+    background: var(--ground);
+    font-family: var(--display);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 0.8;
+    color: var(--on);
 }
 
 .passage
@@ -629,7 +711,7 @@ summary.fold::after
 {
     margin: 1rem 0 0;
     padding: 0.125rem 0 0.125rem 1rem;
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--ground);
     color: var(--ink-soft);
 }
 
@@ -704,46 +786,29 @@ summary.fold::after
 
 .more
 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.625rem;
-    margin: 0.75rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .moreCard
 {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    height: 100%;
-    min-height: 7.5rem;
-    padding: 0.75rem;
-    border: var(--hairline) solid var(--rule);
-    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.25rem 0.875rem;
+    padding: 0.75rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
     color: inherit;
     text-decoration: none;
-}
-
-.moreCard:hover
-{
-    border-color: var(--ink);
-}
-
-.moreCard > span:first-child
-{
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .moreCard b
 {
     display: -webkit-box;
+    grid-area: 1 / 2;
+    align-self: end;
     overflow: hidden;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.015em;
@@ -753,18 +818,29 @@ summary.fold::after
 
 .moreNote
 {
-    margin-top: auto;
+    grid-area: 2 / 2;
     font-size: 0.6875rem;
     color: var(--ink-muted);
 }
 
+.moreCard:hover b
+{
+    text-decoration: underline;
+}
+
+.thumb
+{
+    position: relative;
+    display: block;
+    grid-area: 1 / 1 / span 2;
+    align-self: center;
+    height: 5rem;
+    overflow: hidden;
+    background: var(--ground);
+}
+
 @media (min-width: 44rem)
 {
-    .ticks
-    {
-        height: 2.75rem;
-    }
-
     .event
     {
         grid-template-columns: 4.375rem 0.875rem minmax(0, 1fr);
@@ -779,19 +855,31 @@ summary.fold::after
     {
         font-size: 1rem;
     }
+}
 
-    .stands
+@media (min-width: 54rem)
+{
+    .hero
     {
-        padding: 1.375rem 1.625rem;
+        grid-template-columns: 56% minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        min-height: 32rem;
     }
 
-    .once
+    .art
     {
-        padding: 1.625rem 1.875rem;
+        grid-area: 1 / 2 / span 2;
+        min-height: 0;
+
+        /* The page stops at 88rem; on a wider window the drawing goes on to the edge.
+           100vw counts the scrollbar; `topics.css` clips what that adds. */
+        margin-right: calc(var(--page-gutter) * -1 - max(0px, (100vw - 88rem) / 2));
+        margin-left: 1.5rem;
     }
 }
 
-/* From 64rem the rail moves beside the story and stays in view while the timeline scrolls. */
+/* From 64rem the numbers and the band span both columns; the rail starts under them, beside the
+   story, and stays in view while the timeline scrolls. */
 @media (min-width: 64rem)
 {
     .layout
@@ -810,25 +898,15 @@ summary.fold::after
 
     .side
     {
-        grid-row: 1 / span 2;
+        grid-row: 2;
         grid-column: 2;
         position: sticky;
         top: 1rem;
     }
 
-    .side > section:first-child .sectionHead
+    .lead
     {
-        margin-top: 1.5rem;
-    }
-
-    .more
-    {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .moreCard
-    {
-        min-height: 0;
+        grid-column: 1 / -1;
     }
 }
 
@@ -840,563 +918,8 @@ summary.fold::after
         column-gap: 4rem;
     }
 
-    .lead,
     .main
     {
         max-width: 52rem;
-    }
-}
-
-/* == looks A and B ======================================================================= */
-
-/* Two other designs of this page, picked by `story-look.tsx` through `data-story-look` on
- * `<html>`; without the attribute nothing below applies. The topic colours are in
- * `story-look.css`. `docs/story-looks.md` has the brief.
- *
- * Both open on a block of the topic's colour with its motif, and set every section under a
- * thick rule in that colour. A keeps the page bold: a large "Where it stands" and a short
- * timeline. B puts "Where it stands" into the black history band and keeps the old timeline. */
-
-.newOnly,
-.art,
-.thumb
-{
-    display: none;
-}
-
-:root[data-story-look] .oldOnly
-{
-    display: none;
-}
-
-:root[data-story-look] .newOnly
-{
-    display: revert;
-}
-
-/* Colour to both edges of the window. The spread shadow paints it and the clip keeps it to
-   this block's height; unlike a 100vw child, neither can add a horizontal scrollbar. */
-:root[data-story-look] .hero,
-:root[data-story-look] .strip,
-:root[data-story-look="b"] .band,
-:root[data-story-look="b"] .once
-{
-    box-shadow: 0 0 0 100vmax var(--bleed);
-    background: var(--bleed);
-    clip-path: inset(0 -100vmax);
-}
-
-:root[data-story-look] .hero
-{
-    --bleed: var(--ground);
-
-    display: grid;
-    color: var(--on);
-}
-
-:root[data-story-look] .back
-{
-    margin-top: 1rem;
-    font-weight: 600;
-}
-
-:root[data-story-look] .back a
-{
-    color: inherit;
-}
-
-:root[data-story-look] .back a:hover
-{
-    text-decoration: underline;
-}
-
-:root[data-story-look] .head
-{
-    padding: 1.5rem 0 2rem;
-}
-
-:root[data-story-look] .head > p:first-child > span:first-child
-{
-    padding: 0.1875rem 0.5rem;
-    background: var(--on);
-    color: var(--ground);
-}
-
-:root[data-story-look] .head > p:first-child > span + span
-{
-    color: inherit;
-}
-
-:root[data-story-look] .hed
-{
-    margin: 1rem 0 1.125rem;
-    font-size: clamp(2.375rem, 5.2vw, 4.75rem);
-    font-weight: 700;
-    line-height: 0.96;
-    letter-spacing: -0.045em;
-}
-
-:root[data-story-look] .hedLine
-{
-    font-size: clamp(1.5rem, 2.8vw, 2.375rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-}
-
-:root[data-story-look] .why
-{
-    max-width: 32rem;
-    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-    font-weight: 500;
-    line-height: 1.4;
-    color: inherit;
-}
-
-:root[data-story-look] .art
-{
-    position: relative;
-    display: block;
-    min-height: 15rem;
-    margin-inline: calc(var(--page-gutter) * -1);
-    overflow: hidden;
-}
-
-.art svg,
-.thumb svg
-{
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-:root[data-story-look] .facts
-{
-    margin: 0;
-    border: 0;
-}
-
-:root[data-story-look] .facts > div
-{
-    padding: 1.125rem 0.5rem 1rem 0;
-    border: 0;
-}
-
-:root[data-story-look] .facts dt
-{
-    margin-top: 0.25rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-}
-
-:root[data-story-look] .facts dd
-{
-    font-size: clamp(1.625rem, 4vw, 3rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-}
-
-/* The band is black in both schemes, so its colours are fixed rather than tokens. */
-:root[data-story-look] .strip,
-:root[data-story-look="b"] .band,
-:root[data-story-look="b"] .once
-{
-    --bleed: #0b0a09;
-
-    color: #f4ead8;
-}
-
-:root[data-story-look] .strip
-{
-    max-width: none;
-    margin: 0;
-    padding: 1.5rem 0 1.25rem;
-}
-
-:root[data-story-look] .strip[data-short]
-{
-    display: none;
-}
-
-:root[data-story-look] .strip :is(.label, .scale, .legend)
-{
-    color: inherit;
-}
-
-:root[data-story-look] .ticks
-{
-    gap: clamp(1px, 0.3vw, 5px);
-    height: clamp(6rem, 15vw, 11rem);
-    margin-top: 0.875rem;
-}
-
-:root[data-story-look] .strip .tick
-{
-    border-radius: 0;
-    background: color-mix(in srgb, #f4ead8 40%, transparent);
-}
-
-:root[data-story-look] .strip .tick[data-kind="first"]
-{
-    background: #f4ead8;
-}
-
-:root[data-story-look] .strip .tick[data-kind="move"]
-{
-    background: var(--bar, var(--ground));
-}
-
-:root[data-story-look] .strip .tick[data-kind="carried"]
-{
-    background: color-mix(in srgb, var(--bar, var(--ground)) 55%, transparent);
-}
-
-:root[data-story-look] .strip a.tick:hover
-{
-    outline: 0;
-    background: var(--second);
-}
-
-:root[data-story-look] .sectionHead,
-:root[data-story-look="a"] .stands .label,
-:root[data-story-look="a"] .once .label
-{
-    margin: 2.75rem 0 0.875rem;
-    padding: 0.75rem 0 0;
-    border-top: 6px solid var(--ground);
-    border-bottom: 0;
-    font-family: var(--display);
-    font-size: 1.625rem;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    text-transform: none;
-    color: var(--ink);
-}
-
-:root[data-story-look] .side .sectionHead
-{
-    margin-bottom: 0.25rem;
-    font-size: 1.25rem;
-}
-
-:root[data-story-look] .analysis::first-letter
-{
-    float: left;
-    margin: 0.3rem 0.7rem 0 0;
-    padding: 0.5rem 0.5rem 0.42rem;
-    background: var(--ground);
-    font-family: var(--display);
-    font-size: 4rem;
-    font-weight: 800;
-    line-height: 0.8;
-    color: var(--on);
-}
-
-:root[data-story-look] .pip
-{
-    background: var(--ground);
-}
-
-:root[data-story-look] .event[data-kind="first"] .pip
-{
-    background: var(--ink);
-}
-
-:root[data-story-look] .event[data-kind="carried"] .pip
-{
-    background: var(--ink-muted);
-}
-
-:root[data-story-look] .event[data-kind="gap"] .pip
-{
-    background: var(--paper);
-}
-
-:root[data-story-look] .take
-{
-    border-left-color: var(--ground);
-}
-
-:root[data-story-look] .more
-{
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    margin-top: 0;
-}
-
-:root[data-story-look] .moreCard
-{
-    display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: 0.25rem 0.875rem;
-    min-height: 0;
-    padding: 0.75rem 0;
-    border: 0;
-    border-bottom: var(--hairline) solid var(--rule);
-    border-radius: 0;
-}
-
-:root[data-story-look] .moreCard > span:first-child
-{
-    display: none;
-}
-
-:root[data-story-look] .moreCard b
-{
-    grid-area: 1 / 2;
-    align-self: end;
-    font-size: 0.9375rem;
-}
-
-:root[data-story-look] .moreCard:hover b
-{
-    text-decoration: underline;
-}
-
-:root[data-story-look] .moreNote
-{
-    grid-area: 2 / 2;
-    margin: 0;
-}
-
-:root[data-story-look] .thumb
-{
-    position: relative;
-    display: block;
-    grid-area: 1 / 1 / span 2;
-    align-self: center;
-    height: 5rem;
-    overflow: hidden;
-    background: var(--ground);
-}
-
-/* -- A ----------------------------------------------------------------------------------- */
-
-:root[data-story-look="a"] .stands,
-:root[data-story-look="a"] .once
-{
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-}
-
-:root[data-story-look="a"] .standsLine,
-:root[data-story-look="a"] .onceLine
-{
-    margin: 0 0 0.875rem;
-    font-family: var(--display);
-    font-size: clamp(1.375rem, 2.6vw, 1.875rem);
-    font-weight: 600;
-    line-height: 1.22;
-    letter-spacing: -0.025em;
-}
-
-:root[data-story-look="a"] .stands a
-{
-    color: var(--ink);
-}
-
-:root[data-story-look="a"] .take
-{
-    margin: 1.5rem 0;
-    padding: 1.125rem 1.25rem;
-    border-left-width: 10px;
-    background: color-mix(in srgb, var(--ground) 13%, var(--paper));
-}
-
-:root[data-story-look="a"] .event
-{
-    grid-template-columns: 0.875rem minmax(0, 1fr);
-    column-gap: 1rem;
-}
-
-:root[data-story-look="a"] .rail
-{
-    grid-area: 1 / 1 / span 2;
-}
-
-:root[data-story-look="a"] .pip
-{
-    border-radius: 0;
-}
-
-:root[data-story-look="a"] .when
-{
-    grid-area: 1 / 2;
-    display: flex;
-    gap: 0.5rem;
-    align-items: baseline;
-    padding: 0.875rem 0 0;
-}
-
-:root[data-story-look="a"] .what
-{
-    grid-area: 2 / 2;
-    padding: 0 0 0.5rem;
-    border: 0;
-}
-
-:root[data-story-look="a"] .line
-{
-    margin: 0.25rem 0 0;
-}
-
-/* A's timeline is the short one: what moved and when, without labels, sources or fold-outs. */
-:root[data-story-look="a"] .what > :is(span, .pills),
-:root[data-story-look="a"] .run:has(.runReport),
-:root[data-story-look="a"] .event[data-kind="gap"],
-:root[data-story-look="a"] .event[data-kind="carried"] .when
-{
-    display: none;
-}
-
-:root[data-story-look="a"] .event[data-kind="carried"] .what
-{
-    padding-top: 0.75rem;
-}
-
-/* -- B ----------------------------------------------------------------------------------- */
-
-:root[data-story-look="b"] .strip
-{
-    box-shadow: none;
-    clip-path: none;
-}
-
-/* A short history with no line of its own to print leaves nothing to put in the band. */
-:root[data-story-look="b"] .band:not(:has(.stands)):has([data-short])
-{
-    display: none;
-}
-
-:root[data-story-look="b"] .stands,
-:root[data-story-look="b"] .once
-{
-    margin: 0;
-    padding: 1.5rem 0 1.625rem;
-    border: 0;
-    border-radius: 0;
-}
-
-:root[data-story-look="b"] .stands
-{
-    background: none;
-    color: inherit;
-}
-
-:root[data-story-look="b"] .strip:not([data-short]) + .stands
-{
-    border-top: var(--hairline) solid color-mix(in srgb, #f4ead8 28%, transparent);
-}
-
-:root[data-story-look="b"] :is(.stands, .once) .label
-{
-    color: color-mix(in srgb, #f4ead8 68%, transparent);
-}
-
-:root[data-story-look="b"] :is(.standsLine, .onceLine)
-{
-    max-width: 46rem;
-    margin: 0.75rem 0 0.875rem;
-    font-size: clamp(1.1875rem, 2vw, 1.5625rem);
-    line-height: 1.38;
-    letter-spacing: -0.012em;
-}
-
-:root[data-story-look="b"] .stands a,
-:root[data-story-look="b"] .once .pills a
-{
-    color: inherit;
-}
-
-:root[data-story-look="b"] .once .pills a
-{
-    border-color: color-mix(in srgb, #f4ead8 40%, transparent);
-}
-
-@media (min-width: 54rem)
-{
-    :root[data-story-look] .hero
-    {
-        grid-template-columns: 56% minmax(0, 1fr);
-        grid-template-rows: auto 1fr;
-        min-height: 32rem;
-    }
-
-    :root[data-story-look] .art
-    {
-        grid-area: 1 / 2 / span 2;
-        min-height: 0;
-
-        /* The page stops at 88rem; on a wider window the drawing goes on to the edge.
-           100vw counts the scrollbar; `story-look.css` clips what that adds. */
-        margin-right: calc(var(--page-gutter) * -1 - max(0px, (100vw - 88rem) / 2));
-        margin-left: 1.5rem;
-    }
-}
-
-/* From 64rem the numbers and the band span both columns, and the rail starts under them. */
-@media (min-width: 64rem)
-{
-    :root[data-story-look] .lead
-    {
-        grid-column: 1 / -1;
-        max-width: none;
-    }
-
-    :root[data-story-look] .side
-    {
-        grid-row: 2;
-    }
-
-    :root[data-story-look] .side > section:first-child .sectionHead
-    {
-        margin-top: 2.75rem;
-    }
-
-    /* A's "Where it stands" is part of the reading column, so its wrappers step aside. */
-    :root[data-story-look="a"] .layout
-    {
-        grid-template-rows: auto auto auto auto 1fr;
-    }
-
-    :root[data-story-look="a"] :is(.lead, .band)
-    {
-        display: contents;
-    }
-
-    :root[data-story-look="a"] .facts
-    {
-        grid-area: 1 / 1 / auto / -1;
-    }
-
-    :root[data-story-look="a"] .strip
-    {
-        grid-area: 2 / 1 / auto / -1;
-    }
-
-    :root[data-story-look="a"] :is(.stands, .once)
-    {
-        grid-area: 3 / 1;
-        max-width: 52rem;
-    }
-
-    :root[data-story-look="a"] .onceFoot
-    {
-        grid-area: 4 / 1;
-    }
-
-    :root[data-story-look="a"] .main
-    {
-        grid-row: 5;
-    }
-
-    :root[data-story-look="a"] .side
-    {
-        grid-row: 3 / span 3;
     }
 }

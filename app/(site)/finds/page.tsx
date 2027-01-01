@@ -4,7 +4,6 @@ import { FIND_CATEGORIES } from "../../../scripts/find-facets.mjs";
 import { site } from "../../../site.config";
 import bands from "../../../theme/swiss/bands.module.css";
 import { hostOf, listFinds, splitBulletinDate } from "../bulletin-list";
-import { StoryLookSwitch } from "../story-look";
 import styles from "./finds.module.css";
 import { type DirectoryFind, FindsDirectory } from "./finds-directory";
 
@@ -23,8 +22,7 @@ export const metadata: Metadata = {
  * `docs/external-link-icon.md`): on a page where every card leaves the site, an arrow on
  * each would distinguish nothing. The host in the foot says where it goes.
  *
- * `StoryLookSwitch` offers a second design, one colour per shelf, while the site's look is being
- * decided (`docs/story-looks.md`).
+ * Each shelf has one colour, on its tile and on its cards (`docs/story-design.md`).
  *
  * Shelves, kinds, subjects and search are `FindsDirectory`'s, over a list that is complete
  * without them. Unpaged, like the archive, for the archive's reasons.
@@ -56,7 +54,6 @@ export default async function FindsPage()
 
     return (
         <div className={styles.page}>
-            <StoryLookSwitch />
             <header className={styles.top}>
                 <p className={`${bands.metaLabel} ${bands.kicker}`}>Finds</p>
                 <h1 className={styles.heading}>Worth your evening.</h1>
