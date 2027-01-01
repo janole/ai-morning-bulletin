@@ -19,9 +19,9 @@ export async function GET(_request: Request, props: { params: Promise<{ date: st
     const lead = edition?.cards[0];
 
     return socialCard({
-        kind: "edition",
+        kind: "news",
         date: splitBulletinDate(date).line,
         headline: edition?.headline ?? date,
-        lead: lead && { topic: lead.kind, story: lead.story },
+        drawing: lead && { topic: lead.kind, story: lead.story },
     });
 }

@@ -64,7 +64,7 @@ has a motif of its own, but `spreadMotifs` gives it another where an earlier car
 deck already took it, so two neighbours of one topic never show the same one. A story page shows
 the motif its latest card has; on an older edition the same story may stand with another. None
 of the drawings shows data. The lead card crops its drawing to a disc on a black card, where a
-black shape that is cut by the disc's edge eats into its outline; the four motifs in `IN_DISC`
+black shape that is cut by the disc's edge eats into its outline; the five motifs in `IN_DISC`
 have a second, smaller drawing for that place.
 
 A topic also has three shades. In a deck the first story of a topic is set in the plain colour,
