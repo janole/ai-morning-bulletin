@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 /**
  * The site's own social card, emitted by `output: "export"` as a literal `out/og.png`. Every
- * page but an edition uses it.
+ * page uses it but the editions and the stories with a card.
  *
  * A route handler named `og.png` rather than the `app/opengraph-image` file
  * convention: that convention never reaches pages in a route group with no root

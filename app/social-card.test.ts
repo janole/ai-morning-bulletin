@@ -59,6 +59,12 @@ describe("socialCardMetadata", () =>
         expect(twitter?.images).toEqual([image]);
     });
 
+    it("gives an app another title than the page's only when asked to", () =>
+    {
+        expect(socialCardMetadata("/x.png", "", "A headline")).toMatchObject({ openGraph: { title: "A headline" }, twitter: { title: "A headline" } });
+        expect(socialCardMetadata("/x.png", "").openGraph).not.toHaveProperty("title");
+    });
+
     it("restates what the layout's block says, which a page's own block replaces", () =>
     {
         expect(socialCardMetadata("/x.png", "").openGraph).toMatchObject({ siteName: site.name, type: "website" });

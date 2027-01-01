@@ -63,6 +63,7 @@ export const sharedViewport: Viewport = {
 
 /**
  * The metadata that gives a page its social card: the image at `imagePath`, described by `alt`.
+ * `title` is the line an app prints beside the picture, when it should not be the page's own title.
  *
  * Next replaces `openGraph` and `twitter` whole when a page sets its own, so a page with its
  * own card spreads this rather than naming only the image, which would drop the site name.
@@ -70,13 +71,13 @@ export const sharedViewport: Viewport = {
  * The URL is absolute: a relative one would resolve against `metadataBase` and drop the
  * GitHub Pages basePath, and scrapers reject relative image URLs outright.
  */
-export function socialCardMetadata(imagePath: string, alt: string): Pick<Metadata, "openGraph" | "twitter">
+export function socialCardMetadata(imagePath: string, alt: string, title?: string): Pick<Metadata, "openGraph" | "twitter">
 {
     const image = { url: `${siteUrl}${imagePath}`, width: 1200, height: 630, alt };
 
     return {
-        openGraph: { siteName: site.name, type: "website", images: [image] },
-        twitter: { card: "summary_large_image", images: [image] },
+        openGraph: { siteName: site.name, type: "website", images: [image], ...(title && { title }) },
+        twitter: { card: "summary_large_image", images: [image], ...(title && { title }) },
     };
 }
 

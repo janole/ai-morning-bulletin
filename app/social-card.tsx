@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 
 import { site } from "../site.config";
 import { type ArtTopic, storyMotif } from "./(site)/story-art";
@@ -31,8 +32,12 @@ const colours = fs.readFileSync(path.join(process.cwd(), COLOUR_FILE), "utf8");
 /** The most characters a headline may take: what fits four lines at the smallest size. */
 const HEADLINE_MAX = 120;
 
-/** What a card shows: the site itself, or one edition's date and headline with the drawing of its lead story, if it has one. */
-export type SocialCard = { kind: "site" } | { kind: "edition"; date: string; headline: string; lead?: { topic: ArtTopic; story: string } };
+/**
+ * What a card shows: the site itself, or the date and headline of an edition or a story.
+ * `drawing` is the story drawn beside them: an edition's lead, if it has one. Its `motif` is the
+ * one the story stands with elsewhere, when that is not its own.
+ */
+export type SocialCard = { kind: "site" } | { kind: "news"; date: string; headline: string; drawing?: { topic: ArtTopic; story: string; motif?: number } };
 
 /** A topic's colours: its ground, its second colour, and the ground's hue as small text on black. */
 type TopicColours = { ground: string; second: string; mark: string };
@@ -134,15 +139,15 @@ function siteCard()
     );
 }
 
-/** An edition's card: the words on the left, and its lead story's drawing in a disc that runs off the right edge. */
-function editionCard({ date, headline, lead }: Extract<SocialCard, { kind: "edition" }>)
+/** An edition's or a story's card: the words on the left, and the drawing in a disc that runs off the right edge. */
+function newsCard({ date, drawing: drawn, headline }: Extract<SocialCard, { kind: "news" }>)
 {
     return (
         <div style={{ position: "relative", width: "100%", height: "100%", display: "flex" }}>
-            {lead && <img alt="" height={570} src={drawing(lead.topic, lead.story)} style={{ position: "absolute", top: 30, right: -66, borderRadius: "50%" }} width={570} />}
+            {drawn && <img alt="" height={570} src={drawing(drawn.topic, drawn.story, drawn.motif)} style={{ position: "absolute", top: 30, right: -66, borderRadius: "50%" }} width={570} />}
             <div
                 style={{
-                    width: lead ? 740 : "100%",
+                    width: drawn ? 740 : "100%",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -154,11 +159,11 @@ function editionCard({ date, headline, lead }: Extract<SocialCard, { kind: "edit
                     <Pill height={42} />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div style={{ fontSize: 30, color: lead ? topicColours(colours, lead.topic).mark : ACCENT }}>{date}</div>
+                    <div style={{ fontSize: 30, color: drawn ? topicColours(colours, drawn.topic).mark : ACCENT }}>{date}</div>
                     <div
                         style={{
                             marginTop: 18,
-                            fontSize: headlineSize(headline, lead !== undefined),
+                            fontSize: headlineSize(headline, drawn !== undefined),
                             letterSpacing: "-0.035em",
                             lineHeight: 1.02,
                             textWrap: "balance",
@@ -173,18 +178,24 @@ function editionCard({ date, headline, lead }: Extract<SocialCard, { kind: "edit
 }
 
 /**
- * A 1200 × 630 social card, drawn at build time. The site's card and the editions' share this
- * one template, and both carry the AI label inside the picture, so that it is still there when
+ * A 1200 × 630 social card, drawn at build time. Every card comes from this one template, and all
+ * carry the AI label inside the picture, so that it is still there when
  * somebody shares the link again without the page around it.
+ *
+ * The renderer writes full-colour PNGs. A card has a handful of flat colours, so a palette of 256
+ * makes the file about two thirds smaller with no difference to see.
  */
-export function socialCard(card: SocialCard): ImageResponse
+export async function socialCard(card: SocialCard): Promise<Response>
 {
-    return new ImageResponse(
+    const drawn = new ImageResponse(
         (
             <div style={{ width: "100%", height: "100%", display: "flex", background: GROUND, color: INK, fontFamily: "Inter Tight" }}>
-                {card.kind === "site" ? siteCard() : editionCard(card)}
+                {card.kind === "site" ? siteCard() : newsCard(card)}
             </div>
         ),
         { ...SIZE, fonts: [{ name: "Inter Tight", data: font, weight: 600, style: "normal" }] },
     );
+    const png = await sharp(await drawn.arrayBuffer()).png({ palette: true, colours: 256, effort: 7 }).toBuffer();
+
+    return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
 }

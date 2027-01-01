@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 
-import { hostOf, listBulletins } from "../../bulletin-list";
+import { site, socialCardMetadata } from "../../../../site.config";
+import { hostOf, listBulletins, splitBulletinDate } from "../../bulletin-list";
 import deck from "../../deck.module.css";
 import { CARD_KIND_LABELS, type StoryCard } from "../../deck-data";
 import { Inline } from "../../inline-markdown";
@@ -24,7 +25,17 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
     const { id } = await props.params;
     const story = (await listStories()).find((entry) => entry.id === id);
 
-    return story ? { title: story.card?.headline ?? story.title ?? story.id, description: story.card?.why || story.line } : {};
+    if (!story)
+    {
+        return {};
+    }
+
+    return {
+        title: story.card?.headline ?? story.title ?? story.id,
+        description: story.card?.why || story.line,
+        // A story without a card has no social card of its own either, and keeps the site's.
+        ...(story.card && socialCardMetadata(`/stories/${id}/og.png`, `${site.name}, ${splitBulletinDate(story.card.date).line}: ${story.card.headline}. Labelled as AI-generated.`)),
+    };
 }
 
 /** What the strip's legend calls each kind of tick. */

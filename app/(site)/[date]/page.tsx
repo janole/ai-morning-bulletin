@@ -46,7 +46,7 @@ export async function generateMetadata(props: { params: Promise<{ date: string }
         // and the layout's template would name it twice.
         title: { absolute: typeof frontMatter.title === "string" ? frontMatter.title : date },
         description: typeof frontMatter.description === "string" ? frontMatter.description : undefined,
-        ...socialCardMetadata(`/${date}/og.png`, `${site.name}, ${splitBulletinDate(date).line}: ${headline}. Labelled as AI-generated.`),
+        ...socialCardMetadata(`/${date}/og.png`, `${site.name}, ${splitBulletinDate(date).line}: ${headline}. Labelled as AI-generated.`, headline),
     };
 }
 

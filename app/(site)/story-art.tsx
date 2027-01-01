@@ -443,7 +443,7 @@ const click: Motif = (random) =>
 };
 
 /* The lead card shows only a disc of the field, 110 around its centre, on a card as black as `INK`:
-   where black meets the disc's edge, the disc loses its outline. These four single objects do that
+   where black meets the disc's edge, the disc loses its outline. These five single objects do that
    when they are cut to a disc, so each has a second drawing for it, smaller and whole, that keeps
    its black within 100 of the centre. Elsewhere the first drawings stay, being the bolder ones. */
 
@@ -489,8 +489,25 @@ const shopfrontInDisc: Motif = (random) =>
         }), 0, -6, 0);
 };
 
+const sealInDisc: Motif = (random) =>
+{
+    const points = Array.from({ length: 36 }, (_, index) =>
+    {
+        const angle = Math.PI * index / 18;
+        const reach = index % 2 ? 76 : 91;
+
+        return `${round(192 + Math.cos(angle) * reach)},${round(110 + Math.sin(angle) * reach)}`;
+    });
+
+    return moving(`<polygon points="${points.join(" ")}" fill="${INK}"/>`, 0, 0, 24)
+        + circle(192, 110, 63, SECOND)
+        + circle(192, 110, 51, "none", ` stroke="${INK}" stroke-width="6"`)
+        + rect(163, 95, 58, 10, INK)
+        + rect(163, 114, 30 + random() * 26, 10, INK);
+};
+
 /** The motifs with a drawing of their own for the lead card's disc. */
-const IN_DISC = new Map<Motif, Motif>([[briefcase, briefcaseInDisc], [overlap, overlapInDisc], [rocket, rocketInDisc], [shopfront, shopfrontInDisc]]);
+const IN_DISC = new Map<Motif, Motif>([[briefcase, briefcaseInDisc], [overlap, overlapInDisc], [rocket, rocketInDisc], [shopfront, shopfrontInDisc], [seal, sealInDisc]]);
 
 /** Three motifs a topic, or four: `OWN_MOTIFS` has to be a multiple of each count. */
 const MOTIFS: Record<ArtTopic, [Motif, Motif, Motif, Motif?]> = {
