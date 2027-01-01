@@ -1,0 +1,51 @@
+name: Grok 5 Beta
+# The docs call it "Grok 5 Beta" and the API id is grok-5-beta, so "Beta" stays in the name and
+# id, as for Step 5 Preview and Gemini 3.1 Pro Preview. The launch post calls it "Grok 5".
+# The maker is xAI, which joined SpaceX on 2026-02-02 and now signs its pages SpaceX Super
+# Intelligence (SpaceXSI).
+aliases: [grok-5-beta, Grok 5]
+maker: xai
+line: grok
+variant_of: none
+tier: frontier-lab
+# Two doors. The API is limited to selected enterprise teams, but the beta page says "Now
+# available to closed beta and Ultra users", and Ultra is a plan anyone can buy ($200 a month).
+# The contract's `preview` is "usable by anyone who signs up or pays", labelled beta.
+status: preview
+announced: 2026-12-31
+# The day the beta opened. The launch post carries the date; the undated beta page carries the
+# Ultra access.
+released: 2026-12-31
+# No page read mentions weights, offered or not.
+open_weights: unknown
+context: 576000
+# The Grok 5 Beta guide gives "128,000 tokens by default", which is a default and not a
+# maximum; no page read states a maximum.
+max_output: unknown
+modalities: { in: [text, image], out: [text] }
+tool_use: true
+pricing: { in: 2, out: 6, cached: 0.2 }
+benchmarks: []
+strengths: []
+sources:
+  - title: Introducing Grok 5
+    url: https://spacexsi.com/news/grok-5
+    publisher: SpaceXSI
+    kind: primary
+    date: 2026-12-31
+    supports: [announced, released, pricing]
+    note: "Dateline Dec 31, 2026. \"We're launching Grok 5 in beta.\" \"Apply to join the Grok 5 beta\"; enterprise customers are told to contact their account team. The post does not mention the Ultra plan. $2 input, $6 output, $0.20 cached per 1M tokens, 50% off during the beta. A 1M context is promised for after the beta at 3x the standard price."
+  - title: Grok 5 closed beta
+    url: https://grok.com/grok-5-beta
+    publisher: SpaceXSI
+    kind: primary
+    date: 2027-01-01
+    supports: [status, released]
+    note: "Undated page, read 2027-01-01. \"Now available to closed beta and Ultra users\", beside a \"Request beta\" button. Ultra is the $200-a-month plan on grok.com/pricing, open to anyone."
+  - title: Grok 5 Beta model page
+    url: https://docs.grok.com/developers/models/grok-5-beta
+    publisher: SpaceXSI
+    kind: primary
+    date: 2027-01-01
+    supports: [name, context, modalities, tool_use, pricing]
+    note: "Undated page, read 2027-01-01. \"API access is limited to selected enterprise teams during the beta. Teams without access won't see the model.\" Text and image in, text out; 576,000 tokens covering input and output; function calling. List price per 1M tokens under 256k prompt tokens: $2 input, $0.20 cached, $6 output; from 256k, $4 / $0.40 / $12 for the whole request. 50% off list during the beta."
