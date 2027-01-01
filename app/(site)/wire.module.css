@@ -144,26 +144,22 @@
 /* The deck header's pointer down to the band. */
 .pointer
 {
-    margin: -0.25rem 0 0.875rem;
-}
-
-.pointer a
-{
     display: inline-flex;
     gap: 0.5rem;
-    align-items: center;
+    align-items: baseline;
     color: var(--ink);
     text-decoration: none;
 }
 
-.pointer a:hover
+.pointer:hover
 {
     text-decoration: underline;
 }
 
-.pointer a::before
+.pointer::before
 {
     content: "";
+    align-self: center;
     width: 0.5625rem;
     height: 0.5625rem;
     border-radius: 50%;
@@ -172,7 +168,7 @@
 
 @media (prefers-reduced-motion: no-preference)
 {
-    .pointer a::before
+    .pointer::before
     {
         animation: pulse 1.8s infinite;
     }

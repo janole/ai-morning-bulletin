@@ -87,10 +87,9 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
                     <time dateTime={date}>{splitBulletinDate(date).heading}</time>
                     <span className={styles.visuallyHidden}>: {headline}</span>
                 </Headline>
-                {wire && <WireNote updates={wire.updates} />}
             </header>
 
-            <DeckReader date={date} ids={ids} marks={marks} tally={tally}>
+            <DeckReader date={date} ids={ids} marks={marks} note={wire && <WireNote updates={wire.updates} />} tally={tally}>
                 <ol className={styles.deck}>
                     {cards.map((card, index) => (
                         <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-mark={seenId(card.story, card.changedAt)} data-story={card.story} data-tone={tones.get(card.story)} data-topic={card.kind} key={card.story}>

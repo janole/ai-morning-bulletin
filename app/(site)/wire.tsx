@@ -69,12 +69,12 @@ export function WireBand({ date, names, updates }: WireBandProps)
     );
 }
 
-/** The deck header's pointer to the band: "Wire · updated 18:05". */
+/** The deck header's pointer to the band: "Updated 18:05". */
 export function WireNote({ updates }: { updates: WireUpdate[] })
 {
     const latest = updates.at(-1);
 
-    return latest ? <p className={`${bands.metaLabel} ${styles.pointer}`}><a href="#wire">{`Wire · updated ${latest.time} ↓`}</a></p> : null;
+    return latest ? <a className={styles.pointer} href="#wire">{`Updated ${latest.time} ↓`}</a> : null;
 }
 
 /** The time zone the wire's times are in, as that day spells it: CET or CEST. */
