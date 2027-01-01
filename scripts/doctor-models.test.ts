@@ -301,6 +301,8 @@ describe("unresolvedNames", () =>
         expect(isRegistryMaker("TypeSafe")).toBe(false);
         expect(isRegistryMaker("**OpenAI / Broadcom**")).toBe(true);
         expect(isRegistryMaker("Zhipu / z.ai")).toBe(true);
+        expect(isRegistryMaker("SpaceX Super Intelligence")).toBe(true);
+        expect(isRegistryMaker("SpaceX")).toBe(false);
         expect(isRegistryMaker("Metaculus")).toBe(false);
     });
 

@@ -85,6 +85,7 @@ export const LINES = {
     "minimax": "minimax",
     "step": "stepfun",
     "hy": "tencent",
+    "hy-flash": "tencent",
     "mimo": "xiaomi",
 };
 
@@ -138,7 +139,7 @@ export const MAKER_STRINGS = {
     openai: /\bopenai\b/i,
     stepfun: /\bstepfun\b/i,
     tencent: /\btencent\b/i,
-    xai: /\bxai\b/i,
+    xai: /\b(?:xai|spacexsi|spacex super intelligence)\b/i,
     xiaomi: /\bxiaomi\b/i,
     zai: /\b(?:z\.ai|zhipu)(?:\b|$)/i,
 };

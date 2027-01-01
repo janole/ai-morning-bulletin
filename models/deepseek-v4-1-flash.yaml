@@ -1,9 +1,9 @@
 name: DeepSeek-V4.1-Flash
 # The API id is `deepseek-flash`, which normalises to the same key as the archive's
 # "DeepSeek Flash" (2026-07-08, meaning V4-Flash). That alias stays with V4-Flash.
-# "DeepSeek V4.1 Flash 1017" is a dated snapshot (-1017 = Oct 17) listed by Mistral
-# as a host of this maker's model; a dated snapshot is an alias, not a new model.
-aliases: [DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, deepseek-v4-1-flash-1017]
+# 1017 (Oct 17) and 1214 (Dec 14) are upgraded checkpoints with their own weights, served
+# under the same API id. The contract files those as aliases, not as new models.
+aliases: [DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, deepseek-v4-1-flash-1017, DeepSeek V4.1 Flash 1214]
 maker: deepseek
 line: deepseek-flash
 variant_of: none
@@ -46,9 +46,9 @@ sources:
     url: https://api-docs.deepseek.com/quick_start/pricing/
     publisher: DeepSeek
     kind: primary
-    date: 2026-10-04
+    date: 2027-01-01
     supports: [status, context, tool_use, pricing]
-    note: "deepseek-flash = DeepSeek-V4.1-Flash; 1M context, 384K max output; tool calls, vision. Off-peak $0.15 miss / $0.003 hit / $0.6 out per 1M; peak $0.3 / $0.006 / $1.2."
+    note: "Undated page, read 2027-01-01. deepseek-flash \"is now served by DeepSeek-V4.1-Flash-1214\"; specs and prices are the ones it listed for the September release. 1M context, 384K max output; tool calls, vision. Off-peak $0.15 miss / $0.003 hit / $0.6 out per 1M; peak $0.3 / $0.006 / $1.2."
   - title: models.dev snapshot
     url: data/snapshots/models-dev.json
     publisher: models.dev

@@ -27,6 +27,7 @@ describe("modelNames", () =>
     it("carries everything through the version into a single-word part", () =>
     {
         expect(modelNames("**GPT-5.6 Luna / Terra**")).toEqual(["GPT-5.6 Luna", "GPT-5.6 Terra"]);
+        expect(modelNames("Gemini 4 Carbon & Hydrogen")).toEqual(["Gemini 4 Carbon", "Gemini 4 Hydrogen"]);
     });
 
     it("reads an unbolded cell", () =>
