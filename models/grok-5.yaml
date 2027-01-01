@@ -1,9 +1,10 @@
-name: Grok 5 Beta
-# The docs call it "Grok 5 Beta" and the API id is grok-5-beta, so "Beta" stays in the name and
-# id, as for Step 5 Preview and Gemini 3.1 Pro Preview. The launch post calls it "Grok 5".
+name: Grok 5
+# The launch post calls it "Grok 5", launched "in beta"; the docs say "Grok 5 Beta" and the API
+# id is grok-5-beta. Beta is the release stage, which `status` carries, so it is not in the name
+# or the id (decided on GitHub issue #67).
 # The maker is xAI, which joined SpaceX on 2026-02-02 and now signs its pages SpaceX Super
 # Intelligence (SpaceXSI).
-aliases: [grok-5-beta, Grok 5]
+aliases: [grok-5-beta, Grok 5 Beta]
 maker: xai
 line: grok
 variant_of: none
@@ -33,7 +34,7 @@ sources:
     publisher: SpaceXSI
     kind: primary
     date: 2026-12-31
-    supports: [announced, released, pricing]
+    supports: [name, announced, released, pricing]
     note: "Dateline Dec 31, 2026. \"We're launching Grok 5 in beta.\" \"Apply to join the Grok 5 beta\"; enterprise customers are told to contact their account team. The post does not mention the Ultra plan. $2 input, $6 output, $0.20 cached per 1M tokens, 50% off during the beta. A 1M context is promised for after the beta at 3x the standard price."
   - title: Grok 5 closed beta
     url: https://grok.com/grok-5-beta
@@ -47,5 +48,5 @@ sources:
     publisher: SpaceXSI
     kind: primary
     date: 2027-01-01
-    supports: [name, context, modalities, tool_use, pricing]
+    supports: [context, modalities, tool_use, pricing]
     note: "Undated page, read 2027-01-01. \"API access is limited to selected enterprise teams during the beta. Teams without access won't see the model.\" Text and image in, text out; 576,000 tokens covering input and output; function calling. List price per 1M tokens under 256k prompt tokens: $2 input, $0.20 cached, $6 output; from 256k, $4 / $0.40 / $12 for the whole request. 50% off list during the beta."
