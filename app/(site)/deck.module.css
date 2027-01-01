@@ -4,17 +4,48 @@
  * the screen edge, so the next card peeks in and says "there is more this way" without a
  * dot or an arrow. From 44rem it is a two-column grid with the lead across both, and from
  * 64rem three columns with the lead taking a 2×2 block, which is the mockup's iPad
- * landscape and desktop layout. */
+ * landscape and desktop layout.
+ *
+ * The lead is a black poster with its drawing in a disc of the topic's colour. Of the other
+ * cards some are set on their topic's colour, and the rest carry it in the drawing at their
+ * foot. `docs/story-design.md` has the brief, `topics.css` the colours. */
 
 .front
 {
     padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
-/* The front's whole header: the kicker, then the date as the page's heading. */
+/* The front's whole header: the kicker, then the date as the page's heading. The day's number
+   is centred on the whole strip between the masthead's rule and the cards, so it reaches past
+   `.top` over the meter's row. */
 .top
 {
+    --meter-row: 2.8rem;
+
+    position: relative;
     padding-top: clamp(1.25rem, 3.5vw, 2.25rem);
+}
+
+.top > :not(.day)
+{
+    position: relative;
+}
+
+.day
+{
+    position: absolute;
+    top: 0;
+    right: 0.04em;
+    bottom: calc(-1 * var(--meter-row));
+    display: flex;
+    align-items: center;
+    font-family: var(--display);
+    font-size: clamp(6rem, 16vw, 10rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    color: var(--ground);
+    pointer-events: none;
 }
 
 .date
@@ -55,36 +86,33 @@
     display: none;
 }
 
+/* The hairline is an inset shadow rather than a border: a drawing covers it where it runs to
+   the card's edge, so no frame is left standing around the picture. `isolation` keeps the
+   drawing, at `z-index: -1`, above the card's ground and under the link that covers it all. */
 .card
 {
+    --frame: inset 0 0 0 1px var(--rule);
+
     position: relative;
     display: flex;
     flex: 0 0 calc(100% - 2.5rem);
     flex-direction: column;
+    isolation: isolate;
     min-height: min(30rem, 68svh);
-    padding: 1.125rem;
-    border: var(--hairline) solid var(--rule);
+    padding: 1.1875rem;
     border-radius: 4px;
     background: var(--paper);
+    box-shadow: var(--frame);
     scroll-snap-align: start;
 }
 
-.card:has(.open:hover),
-.card:has(.open:focus-visible)
-{
-    border-color: var(--ink);
-}
-
+/* Black in both schemes; in the dark one the hairline is what sets it off. */
 .lead
 {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-}
+    --frame: inset 0 0 0 1px light-dark(#0b0a09, var(--rule));
 
-.findsCard
-{
-    background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+    background: #0b0a09;
+    color: #f4ead8;
 }
 
 .kicker
@@ -101,7 +129,9 @@
 
 .kind
 {
-    color: var(--accent);
+    padding: 0.1875rem 0.5rem;
+    background: var(--ground);
+    color: var(--on);
 }
 
 .chip
@@ -231,7 +261,7 @@
 .lead .cardHeadline
 {
     font-size: 2.25rem;
-    line-height: 1.02;
+    line-height: 0.98;
 }
 
 .open
@@ -256,7 +286,7 @@
 
 .card:has(.open:focus-visible)
 {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
 }
 
@@ -277,7 +307,7 @@
     align-items: center;
     gap: 1rem;
     margin: auto 0 0;
-    padding-top: 1rem;
+    padding-top: 0.75rem;
     border-top: var(--hairline) solid var(--rule);
     font-size: 0.75rem;
     color: var(--ink-muted);
@@ -302,23 +332,13 @@
     color: var(--ink);
 }
 
-/* Inverted, every grey is restated against the lead's own ground: the tokens are drawn for
-   ink on paper and the muted ones fall under contrast on ink. */
-.lead .why,
-.lead .foot,
-.lead .chip:not(.chipWire)
-{
-    color: color-mix(in srgb, var(--paper) 74%, transparent);
-}
-
 .lead .foot
 {
-    border-color: color-mix(in srgb, var(--paper) 25%, transparent);
-}
-
-.lead .more
-{
-    color: var(--paper);
+    order: 1;
+    margin: auto -1.1875rem -1.1875rem;
+    padding: 0.875rem 1.1875rem 1.1875rem;
+    border-radius: 0 0 4px 4px;
+    background: #0b0a09;
 }
 
 .findList
@@ -344,18 +364,12 @@
     text-decoration: none;
 }
 
-.findTitle:hover
-{
-    color: var(--accent);
-}
-
 .findKind
 {
     margin-right: 0.375rem;
     font-size: 0.625rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink-muted);
 }
 
 .findLine
@@ -363,7 +377,6 @@
     display: block;
     font-size: 0.8125rem;
     line-height: 1.35;
-    color: var(--ink-soft);
 }
 
 /* -- reading state (`deck-reader.tsx`) ---------------------------------------------------
@@ -403,12 +416,17 @@
 }
 
 /* A tick rather than a fade: a seen card is still worth going back to, and a faded one
-   reads as switched off. */
+   reads as switched off. Rounded like the status beside it, because it is one: the square tag
+   is the topic's. */
 .seenMark
 {
     display: none;
     margin-left: auto;
-    font-weight: 500;
+    padding: 0.125rem 0.5rem;
+    border-radius: 99px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    font-size: 0.625rem;
+    font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--ink-muted);
 }
@@ -418,9 +436,10 @@
     display: inline;
 }
 
+/* It can stand on the disc, so it brings its own dark. */
 .lead .seenMark
 {
-    color: color-mix(in srgb, var(--paper) 74%, transparent);
+    background: rgb(11 10 9 / 72%);
 }
 
 .rowNav
@@ -494,7 +513,8 @@
 .endCard
 {
     justify-content: center;
-    border-style: dashed;
+    border: var(--hairline) dashed var(--ink);
+    box-shadow: none;
 }
 
 .endHeadline
@@ -526,7 +546,9 @@
     color: var(--accent);
 }
 
-.fullLink
+/* Two classes, because the label class it is composed with resets the margin too, and which of
+   the two stylesheets loads last is the bundler's choice. */
+.front .fullLink
 {
     margin: 1.25rem 0 0;
 }
@@ -556,6 +578,129 @@
     .fullLink
     {
         display: none;
+    }
+}
+
+/* A phone has no room for the date and the number side by side on one line. */
+@media (max-width: 36rem)
+{
+    .date
+    {
+        max-width: 7em;
+    }
+}
+
+.art
+{
+    position: relative;
+    z-index: -1;
+    display: block;
+    flex: 1;
+    min-height: 11rem;
+    margin: 1.1875rem -1.1875rem -1.1875rem;
+    overflow: hidden;
+    border-radius: 0 0 4px 4px;
+    background: var(--ground);
+}
+
+.art svg
+{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* On the topic's colour every grey becomes the one colour that reads on it. */
+:is(.findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard)
+{
+    --frame: 0 0 #0000;
+
+    background: var(--ground);
+    color: var(--on);
+}
+
+:is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.why, .foot, .more, .chip, .seenMark, .ledMark)
+{
+    color: inherit;
+}
+
+:is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.foot, .findList li)
+{
+    border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+:is(.findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.kind, .chipWire)
+{
+    border-color: var(--on);
+    background: var(--on);
+    color: var(--ground);
+}
+
+:is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)) .source:hover
+{
+    color: inherit;
+    text-decoration: underline;
+}
+
+.lead .chipWire
+{
+    border-color: var(--ground);
+    background: var(--ground);
+    color: var(--on);
+}
+
+.lead .why
+{
+    opacity: 0.82;
+}
+
+.lead .art
+{
+    min-height: 13rem;
+    margin: 0 -1.1875rem;
+    border-radius: 0;
+    background: none;
+}
+
+/* The disc, and the paper grain printed over it. */
+.lead .art svg,
+.lead .art::after
+{
+    inset: 0 -12% auto auto;
+    width: min(88%, 19rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.lead .art::after
+{
+    content: "";
+    position: absolute;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .04 0 0 0 0 .04 0 0 0 -9 4.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+    opacity: 0.2;
+}
+
+/* The whole card lifts and tilts, whichever part of it is pointed at. The
+   link reaches under the lifted card, or a pointer at its lower edge would drop it again. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    .card:not(.endCard)
+    {
+        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s;
+    }
+
+    .card:not(.endCard):hover
+    {
+        z-index: 3;
+        transform: translateY(-6px) rotate(-0.35deg);
+        box-shadow: var(--frame), 0 7px 0 var(--ink);
+    }
+
+    .card:hover .open::after
+    {
+        bottom: -10px;
     }
 }
 
@@ -593,18 +738,40 @@
     .lead
     {
         grid-column: span 2;
-        min-height: 17.5rem;
-    }
-
-    .lead .cardHeadline
-    {
-        max-width: 30rem;
-        font-size: 2.75rem;
+        min-height: 27rem;
     }
 
     .cardHeadline
     {
         font-size: 1.625rem;
+    }
+
+    .lead .cardHeadline
+    {
+        max-width: 47%;
+        font-size: clamp(2.1rem, 3.7vw, 3.375rem);
+    }
+
+    .lead .why
+    {
+        max-width: 38%;
+    }
+
+    /* From here the words keep to the left half, and the disc stands beside them. */
+    .lead .art
+    {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        border-radius: 4px;
+    }
+
+    .lead .art svg,
+    .lead .art::after
+    {
+        inset: 46% -9% auto auto;
+        width: 60%;
+        translate: 0 -50%;
     }
 }
 
@@ -634,9 +801,10 @@
         column-gap: var(--gutter);
     }
 
-    .lead .cardHeadline
+    /* The two cards beside the lead go without a drawing, or they would stretch it past its own. */
+    .card:is(:nth-child(2), :nth-child(3)) .art
     {
-        font-size: 3.25rem;
+        display: none;
     }
 }
 
@@ -645,298 +813,5 @@
     .cardHeadline
     {
         font-size: 1.75rem;
-    }
-
-    .lead .cardHeadline
-    {
-        font-size: 3.75rem;
-    }
-}
-
-/* == looks A and B ======================================================================= */
-
-/* A second design of the deck, on whenever `data-story-look` is set on `<html>`; A and B differ
- * only on the story page. `docs/story-looks.md` has the brief, `story-look.css` the colours.
- * The lead is a black poster with its drawing in a disc of the topic's colour. Of the other
- * cards some are set on their topic's colour, and the rest carry it in the drawing at their
- * foot. */
-
-.day,
-.art
-{
-    display: none;
-}
-
-/* The header keeps the first design's height. The day's number is centred on the whole strip
-   between the masthead's rule and the cards, so it reaches past `.top` over the meter's row. */
-:root[data-story-look] .top
-{
-    --meter-row: 2.8rem;
-
-    position: relative;
-}
-
-:root[data-story-look] .top > :not(.day)
-{
-    position: relative;
-}
-
-:root[data-story-look] .day
-{
-    position: absolute;
-    top: 0;
-    right: 0.04em;
-    bottom: calc(-1 * var(--meter-row));
-    display: flex;
-    align-items: center;
-    font-family: var(--display);
-    font-size: clamp(6rem, 16vw, 10rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.07em;
-    color: var(--ground);
-    pointer-events: none;
-}
-
-/* A phone has no room for the date and the number side by side on one line. */
-@media (max-width: 36rem)
-{
-    :root[data-story-look] .date
-    {
-        max-width: 7em;
-    }
-}
-
-/* The hairline is an inset shadow rather than a border: a drawing covers it where it runs to
-   the card's edge, so no frame is left standing around the picture. `isolation` keeps the
-   drawing, at `z-index: -1`, above the card's ground and under the link that covers it all. */
-:root[data-story-look] .card
-{
-    --frame: inset 0 0 0 1px var(--rule);
-
-    isolation: isolate;
-    padding: 1.1875rem;
-    border: 0;
-    box-shadow: var(--frame);
-}
-
-:root[data-story-look] .card:has(.open:focus-visible)
-{
-    outline: 3px solid var(--ink);
-}
-
-:root[data-story-look] .kind
-{
-    padding: 0.1875rem 0.5rem;
-    background: var(--ground);
-    color: var(--on);
-}
-
-:root[data-story-look] .card .foot
-{
-    padding-top: 0.75rem;
-}
-
-:root[data-story-look] .art
-{
-    position: relative;
-    z-index: -1;
-    display: block;
-    flex: 1;
-    min-height: 11rem;
-    margin: 1.1875rem -1.1875rem -1.1875rem;
-    overflow: hidden;
-    border-radius: 0 0 4px 4px;
-    background: var(--ground);
-}
-
-.art svg
-{
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-/* On the topic's colour every grey becomes the one colour that reads on it. */
-:root[data-story-look] :is(.findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard)
-{
-    --frame: 0 0 #0000;
-
-    background: var(--ground);
-    color: var(--on);
-}
-
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.why, .foot, .more, .chip, .seenMark, .ledMark, .findKind, .findLine, .findTitle)
-{
-    color: inherit;
-}
-
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.foot, .findList li)
-{
-    border-color: color-mix(in srgb, currentColor 28%, transparent);
-}
-
-:root[data-story-look] :is(.findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)):not(.endCard) :is(.kind, .chipWire)
-{
-    border-color: var(--on);
-    background: var(--on);
-    color: var(--ground);
-}
-
-:root[data-story-look] :is(.lead, .findsCard, .card:nth-child(2), .card:nth-child(3), .card:nth-child(5), .card:nth-child(8)) .source:hover
-{
-    color: inherit;
-    text-decoration: underline;
-}
-
-/* Rounded like the status beside it, because it is one: the square tag is the topic's. */
-:root[data-story-look] .seenMark
-{
-    padding: 0.125rem 0.5rem;
-    border-radius: 99px;
-    background: color-mix(in srgb, currentColor 12%, transparent);
-    font-size: 0.625rem;
-    font-weight: 600;
-}
-
-/* The lead is black in both schemes; in the dark one the hairline is what sets it off. */
-:root[data-story-look] .lead
-{
-    --frame: inset 0 0 0 1px light-dark(#0b0a09, var(--rule));
-
-    background: #0b0a09;
-    color: #f4ead8;
-}
-
-:root[data-story-look] .lead .chipWire
-{
-    border-color: var(--ground);
-    background: var(--ground);
-    color: var(--on);
-}
-
-:root[data-story-look] .lead .cardHeadline
-{
-    line-height: 0.98;
-}
-
-/* It can stand on the disc, so it brings its own dark. */
-:root[data-story-look] .lead .seenMark
-{
-    background: rgb(11 10 9 / 72%);
-}
-
-:root[data-story-look] .lead .why
-{
-    opacity: 0.82;
-}
-
-:root[data-story-look] .lead .foot
-{
-    order: 1;
-    margin: auto -1.1875rem -1.1875rem;
-    padding: 0.875rem 1.1875rem 1.1875rem;
-    border-radius: 0 0 4px 4px;
-    background: #0b0a09;
-}
-
-:root[data-story-look] .lead .art
-{
-    min-height: 13rem;
-    margin: 0 -1.1875rem;
-    border-radius: 0;
-    background: none;
-}
-
-/* The disc, and the paper grain printed over it. */
-:root[data-story-look] .lead .art svg,
-:root[data-story-look] .lead .art::after
-{
-    inset: 0 -12% auto auto;
-    width: min(88%, 19rem);
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-}
-
-:root[data-story-look] .lead .art::after
-{
-    content: "";
-    position: absolute;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .04 0 0 0 0 .04 0 0 0 -9 4.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
-    opacity: 0.2;
-}
-
-:root[data-story-look] .endCard
-{
-    border: var(--hairline) dashed var(--ink);
-    box-shadow: none;
-}
-
-/* The mockup's hover: the whole card lifts and tilts, whichever part of it is pointed at. The
-   link reaches under the lifted card, or a pointer at its lower edge would drop it again. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference)
-{
-    :root[data-story-look] .card:not(.endCard)
-    {
-        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s;
-    }
-
-    :root[data-story-look] .card:not(.endCard):hover
-    {
-        z-index: 3;
-        transform: translateY(-6px) rotate(-0.35deg);
-        box-shadow: var(--frame), 0 7px 0 var(--ink);
-    }
-
-    :root[data-story-look] .card:hover .open::after
-    {
-        bottom: -10px;
-    }
-}
-
-@media (min-width: 44rem)
-{
-    :root[data-story-look] .lead
-    {
-        min-height: 27rem;
-    }
-
-    :root[data-story-look] .lead .cardHeadline
-    {
-        max-width: 47%;
-        font-size: clamp(2.1rem, 3.7vw, 3.375rem);
-    }
-
-    :root[data-story-look] .lead .why
-    {
-        max-width: 38%;
-    }
-
-    /* From here the words keep to the left half, and the disc stands beside them. */
-    :root[data-story-look] .lead .art
-    {
-        position: absolute;
-        inset: 0;
-        margin: 0;
-        border-radius: 4px;
-    }
-
-    :root[data-story-look] .lead .art svg,
-    :root[data-story-look] .lead .art::after
-    {
-        inset: 46% -9% auto auto;
-        width: 60%;
-        translate: 0 -50%;
-    }
-}
-
-@media (min-width: 64rem)
-{
-    /* The two cards beside the lead go without a drawing, or they would stretch it past its own. */
-    :root[data-story-look] .card:is(:nth-child(2), :nth-child(3)) .art
-    {
-        display: none;
     }
 }

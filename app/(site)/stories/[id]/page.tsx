@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
 
 import { site, socialCardMetadata } from "../../../../site.config";
 import { hostOf, listBulletins, splitBulletinDate } from "../../bulletin-list";
@@ -11,7 +10,7 @@ import { Inline } from "../../inline-markdown";
 import styles from "../../story.module.css";
 import { spreadMotifs, StoryArt, type StoryTopic } from "../../story-art";
 import { listStories, type Passage, relatedStories, type Report, type StoryLook, storyLooks,storyReports, type Thread } from "../../story-list";
-import { StoryLookSwitch } from "../../story-look";
+import { StoryOpening } from "../../story-opening";
 import { beatAnchor, dayMonth, editionCount, storyFacts, storySources, storyState, storyStrip, storyTimeline, type Tick, type TimelineRow, weekday } from "../../story-view";
 
 /** Every story is a build-time page; the site is a static export. */
@@ -53,7 +52,7 @@ function kindOf(story: Thread)
     return CARD_KIND_LABELS[story.card?.kind as StoryCard["kind"]] ?? "Story";
 }
 
-/** The topic whose colours and motifs a story wears in looks A and B. */
+/** The topic whose colours and motifs a story wears. */
 function topicOf(story: Thread): StoryTopic
 {
     const kind = story.card?.kind as StoryCard["kind"];
@@ -61,7 +60,7 @@ function topicOf(story: Thread): StoryTopic
     return kind in CARD_KIND_LABELS ? kind : "story";
 }
 
-/** Fewer editions than this make a history of a few huge blocks, so looks A and B leave it out. */
+/** Fewer editions than this make a history of a few huge blocks, so the strip is left out. */
 const SHORT_STRIP = 5;
 
 /** A source as a pill, labelled by where it goes. */
@@ -90,8 +89,8 @@ function Strip({ ticks }: { ticks: Tick[] })
     const last = ticks.at(-1);
 
     return (
-        <div className={styles.strip} data-short={ticks.length < SHORT_STRIP || undefined} style={{ "--strip-width": `${Math.max(14, ticks.length * 1.375)}rem` } as CSSProperties}>
-            <p className={`${styles.label} ${styles.newOnly}`}>The story so far</p>
+        <div className={styles.strip} data-short={ticks.length < SHORT_STRIP || undefined}>
+            <p className={styles.label}>The story so far</p>
             <div className={styles.ticks}>
                 {ticks.map((tick) => tick.kind === "first" || tick.kind === "move"
                     ? <a aria-label={`${dayMonth(tick.date)}: ${TICK_LABELS[tick.kind]}`} className={styles.tick} data-kind={tick.kind} href={`#${tick.anchor ?? `beat-${tick.date}`}`} key={tick.date} title={`${dayMonth(tick.date)} · ${TICK_LABELS[tick.kind]}`} />
@@ -218,7 +217,6 @@ function Side({ lookOf, motifs, related, sources, story }: { lookOf: (id: string
                         {related.map((other) => (
                             <li data-tone={lookOf(other.id).tone} data-topic={topicOf(other)} key={other.id}>
                                 <Link className={styles.moreCard} href={`/stories/${other.id}/`}>
-                                    <span className={deck.kind}>{kindOf(other)}</span>
                                     <b>{other.card?.headline ?? other.title ?? other.line}</b>
                                     <span className={styles.moreNote}>{other.beats.length === 1 ? "Reported once" : plural(editionCount(other), "edition", "editions")}</span>
                                     <StoryArt className={styles.thumb} id={other.id} motif={motifs.get(other.id)} topic={topicOf(other)} />
@@ -248,9 +246,8 @@ function Side({ lookOf, motifs, related, sources, story }: { lookOf: (id: string
  * fold into their rows. The card's `analysis` is the one thing on the page written for it;
  * everything else is derived from the ledger, the cards and the editions' bodies.
  *
- * Three designs of this page are being compared, and `StoryLookSwitch` picks one in the
- * browser: this one ("old"), A and B. They share this markup, so a change here changes all
- * three; `docs/story-looks.md` says what each is and how to end the comparison.
+ * The page opens on a block of its topic's colour with the story's drawing in it;
+ * `docs/story-design.md` has the colours and the drawings.
  */
 export default async function StoryPage(props: { params: Promise<{ id: string }> })
 {
@@ -275,7 +272,7 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
 
     return (
         <article className={styles.story} data-tone={lookOf(story.id).tone} data-topic={topicOf(story)}>
-            <StoryLookSwitch />
+            <StoryOpening />
 
             <div className={styles.hero} data-story-hero>
                 <Back story={story} />
@@ -283,7 +280,7 @@ export default async function StoryPage(props: { params: Promise<{ id: string }>
                 <header className={styles.head}>
                     <p className={deck.kicker}>
                         <span className={deck.kind}>{kindOf(story)}</span>
-                        <span className={`${deck.chip} ${state.tone === "moving" ? deck.chipMoving : ""} ${state.tone === "quiet" ? styles.chipQuiet : ""}`}>{state.label}</span>
+                        <span className={`${deck.chip} ${state.tone === "moving" ? deck.chipMoving : ""}`}>{state.label}</span>
                     </p>
                     <h1 className={named ? styles.hed : `${styles.hed} ${styles.hedLine}`}>{hed}</h1>
                     {story.card?.why && <p className={styles.why}>{story.card.why}</p>}
@@ -333,8 +330,7 @@ function Once({ hed, reports, story }: { hed: string; reports: Report[]; story: 
             <div className={styles.lead}>
                 <div className={styles.once}>
                     <p className={styles.label}>
-                        <span className={styles.newOnly}>First report · </span>
-                        {`${dayMonth(story.first)} · ${time ? `Wire ${time}` : weekday(story.first)}`}
+                        {`First report · ${dayMonth(story.first)} · ${time ? `Wire ${time}` : weekday(story.first)}`}
                     </p>
                     {story.line !== hed && <p className={styles.onceLine}>{story.line}</p>}
                     <p className={styles.pills}>
@@ -453,10 +449,7 @@ function Depth({ reports, story }: { reports: Report[]; story: Thread })
             )}
             {latest && (
                 <section>
-                    <h2 className={styles.sectionHead}>
-                        <span className={styles.oldOnly}>{`The ${dayMonth(latest.date)} edition’s report`}</span>
-                        <span className={styles.newOnly}>{`What the ${dayMonth(latest.date)} edition wrote`}</span>
-                    </h2>
+                    <h2 className={styles.sectionHead}>{`What the ${dayMonth(latest.date)} edition wrote`}</h2>
                     <Passages passages={latest.passages} />
                     <p className={styles.pills}>
                         <EditionPill date={latest.date} label={`Read the whole ${dayMonth(latest.date)} edition ›`} />

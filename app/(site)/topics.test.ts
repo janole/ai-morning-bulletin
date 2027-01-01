@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-const css = readFileSync(new URL("./story-look.css", import.meta.url), "utf8");
+const css = readFileSync(new URL("./topics.css", import.meta.url), "utf8");
 
 /** WCAG relative luminance of `#rgb` or `#rrggbb`. */
 function luminance(hex: string): number

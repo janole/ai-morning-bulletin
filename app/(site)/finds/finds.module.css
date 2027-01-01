@@ -131,9 +131,30 @@
     cursor: pointer;
 }
 
-.shelf:hover:not(:disabled)
+.shelf[data-topic]
+{
+    border-color: transparent;
+    background: var(--ground);
+    color: var(--on);
+}
+
+.shelf:not([data-topic], [aria-pressed="true"]):hover
 {
     border-color: var(--ink);
+}
+
+/* The picked shelf turns black and keeps its colour as a bar. */
+.shelf[aria-pressed="true"]
+{
+    border-color: light-dark(#0b0a09, var(--ink-muted));
+    background: #0b0a09;
+    color: #f4ead8;
+}
+
+.shelf[data-topic][aria-pressed="true"]
+{
+    border-color: transparent;
+    box-shadow: inset 0 -6px 0 var(--ground);
 }
 
 .shelf:focus-visible,
@@ -145,13 +166,6 @@
 {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-}
-
-.shelf[aria-pressed="true"]
-{
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
 }
 
 .shelf:disabled
@@ -182,6 +196,11 @@
 .shelf:not([aria-pressed="true"]) .shelfLabel
 {
     color: var(--ink-soft);
+}
+
+.shelf[data-topic] .shelfLabel
+{
+    color: inherit;
 }
 
 .filterRow
@@ -311,25 +330,30 @@
 {
     display: flex;
     gap: 0.625rem;
-    align-items: baseline;
+    align-items: center;
     margin: 0 0 0.875rem;
     font-family: var(--display);
-    font-size: clamp(1.625rem, 3.2vw, 2.5rem);
-    font-weight: 600;
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.045em;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 6px solid var(--ground);
 }
 
 .monthCount
 {
-    font-family: var(--text);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-family: var(--display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.07em;
     font-variant-numeric: tabular-nums;
-    color: var(--accent);
+    color: var(--ground);
+    line-height: 0.8;
 }
 
+/* Dense, so a small card fills the gap a wide one leaves at the end of a row. */
 .grid
 {
     display: grid;
@@ -337,74 +361,50 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    grid-auto-flow: dense;
 }
 
 .card
 {
+    --frame: inset 0 0 0 1px var(--rule);
+
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1rem 1.125rem;
-    border: var(--hairline) solid var(--rule);
+    isolation: isolate;
+    padding: 1.1875rem;
     border-radius: 4px;
     background: var(--paper);
-}
-
-.card:has(.open:hover)
-{
-    border-color: var(--ink);
+    box-shadow: var(--frame);
 }
 
 .card:has(.open:focus-visible)
 {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
 }
 
-/* The newest find, unfiltered: the deck's lead, ink and paper turned over. Every grey is
-   restated against the lead's own ground, as the deck does, because the muted tokens are
-   drawn for ink on paper. */
+/* The newest find, unfiltered: the deck's lead. Black in both schemes; in the dark one the
+   hairline is what sets it off. */
 .lead
 {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
+    --frame: inset 0 0 0 1px light-dark(#0b0a09, var(--rule));
+
+    background: #0b0a09;
+    color: #f4ead8;
 }
 
 .lead .title
 {
-    font-size: clamp(1.875rem, 4vw, 2.75rem);
-    line-height: 1.02;
+    font-size: clamp(2.1rem, 3.4vw, 2.875rem);
+    line-height: 0.98;
 }
 
 .lead .line
 {
     max-width: 34rem;
     font-size: 1.0625rem;
-}
-
-.lead .line,
-.lead .foot,
-.lead .chip,
-.lead .tag
-{
-    color: color-mix(in srgb, var(--paper) 74%, transparent);
-}
-
-.lead .foot
-{
-    border-color: color-mix(in srgb, var(--paper) 25%, transparent);
-}
-
-.lead .edition
-{
-    color: var(--paper);
-}
-
-.lead button.tag:hover,
-.lead .edition:hover
-{
-    color: var(--accent);
+    opacity: 0.85;
 }
 
 .kicker
@@ -421,7 +421,9 @@
 
 .category
 {
-    color: var(--accent);
+    padding: 0.1875rem 0.5rem;
+    background: var(--ground);
+    color: var(--on);
 }
 
 .chip
@@ -439,9 +441,9 @@
     margin: 0.625rem 0 0.5rem;
     font-family: var(--display);
     font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
     text-wrap: balance;
 }
 
@@ -599,6 +601,104 @@ button.tag:hover,
     }
 }
 
+/* The one ground too light to read on paper. */
+.month[data-topic="apps"] .monthCount
+{
+    color: var(--mark);
+}
+
+.wide,
+.full
+{
+    --frame: 0 0 #0000;
+
+    background: var(--ground);
+    color: var(--on);
+}
+
+:is(.wide, .full) .category
+{
+    background: var(--on);
+    color: var(--ground);
+}
+
+/* On a colour or on black every grey becomes the one colour that reads on it. */
+:is(.lead, .wide, .full) :is(.line, .chip, .tag, .foot, .edition)
+{
+    color: inherit;
+}
+
+:is(.lead, .wide, .full) .foot
+{
+    border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+:is(.lead, .wide, .full) :is(button.tag:hover, .tag[aria-pressed="true"], .edition:hover)
+{
+    color: inherit;
+    text-decoration: underline;
+}
+
+.wide .title
+{
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1;
+}
+
+.art
+{
+    position: relative;
+    z-index: -1;
+    display: block;
+    min-height: 10rem;
+    margin: 1.1875rem -1.1875rem -1.1875rem;
+    overflow: hidden;
+    border-radius: 0 0 4px 4px;
+}
+
+.art svg
+{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lead .art
+{
+    min-height: 13rem;
+}
+
+.lead .art svg
+{
+    inset: 0 -10% auto auto;
+    width: min(80%, 18rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+/* The deck's hover: the whole card lifts and tilts, and the link reaches under it. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    .card
+    {
+        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s;
+    }
+
+    .card:hover
+    {
+        z-index: 3;
+        transform: translateY(-6px) rotate(-0.35deg);
+        box-shadow: var(--frame), 0 7px 0 var(--ink);
+    }
+
+    .card:hover .open::after
+    {
+        bottom: -10px;
+    }
+}
+
 @media (min-width: 44rem)
 {
     .shelves
@@ -629,6 +729,60 @@ button.tag:hover,
     .lead
     {
         grid-column: span 2;
+        min-height: 23rem;
+    }
+
+    .wide
+    {
+        grid-column: span 2;
+    }
+
+    /* From here the words keep to the left, and the drawing stands beside them. */
+    .lead :is(.title, .line)
+    {
+        max-width: 52%;
+    }
+
+    .wide :is(.title, .line, .tags)
+    {
+        max-width: 50%;
+    }
+
+    .wide .foot
+    {
+        width: 51%;
+    }
+
+    .lead .foot
+    {
+        margin: auto -1.1875rem -1.1875rem;
+        padding: 0.75rem 1.1875rem 1.1875rem;
+        border-radius: 0 0 4px 4px;
+        background: #0b0a09;
+    }
+
+    .wide .art
+    {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 46%;
+        margin: 0;
+        border-radius: 0 4px 4px 0;
+    }
+
+    .lead .art
+    {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        border-radius: 4px;
+    }
+
+    .lead .art svg
+    {
+        inset: 44% -7% auto auto;
+        width: 54%;
+        translate: 0 -50%;
     }
 }
 
@@ -657,276 +811,5 @@ button.tag:hover,
     .grid
     {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-/* == looks A and B ======================================================================= */
-
-/* A second design of this page, on whenever `data-story-look` is set on `<html>`; A and B show the
- * same one. `docs/story-looks.md` has the brief, `story-look.css` the colours. A shelf is one
- * colour everywhere: its tile, its cards' tags, and the whole of some cards, which `find-look.ts`
- * picks. The header and the search field are the first design's. */
-
-.art
-{
-    display: none;
-}
-
-:root[data-story-look] .shelf[data-topic]
-{
-    border-color: transparent;
-    background: var(--ground);
-    color: var(--on);
-}
-
-:root[data-story-look] .shelf[data-topic] .shelfLabel
-{
-    color: inherit;
-}
-
-/* The picked shelf turns black, as in the first design, and keeps its colour as a bar. */
-:root[data-story-look] .shelf[aria-pressed="true"]
-{
-    border-color: light-dark(#0b0a09, var(--ink-muted));
-    background: #0b0a09;
-    color: #f4ead8;
-}
-
-:root[data-story-look] .shelf[data-topic][aria-pressed="true"]
-{
-    border-color: transparent;
-    box-shadow: inset 0 -6px 0 var(--ground);
-}
-
-:root[data-story-look] .monthHeading
-{
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 0.75rem;
-    border-top: 6px solid var(--ground);
-    font-size: clamp(1.875rem, 4vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-}
-
-:root[data-story-look] .monthCount
-{
-    font-family: var(--display);
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    font-weight: 800;
-    line-height: 0.8;
-    letter-spacing: -0.07em;
-    color: var(--ground);
-}
-
-/* The one ground too light to read on paper. */
-:root[data-story-look] .month[data-topic="apps"] .monthCount
-{
-    color: var(--mark);
-}
-
-/* Dense, so a small card fills the gap a wide one leaves at the end of a row. */
-:root[data-story-look] .grid
-{
-    grid-auto-flow: dense;
-}
-
-:root[data-story-look] .card
-{
-    --frame: inset 0 0 0 1px var(--rule);
-
-    isolation: isolate;
-    padding: 1.1875rem;
-    border: 0;
-    box-shadow: var(--frame);
-}
-
-:root[data-story-look] .card:has(.open:focus-visible)
-{
-    outline: 3px solid var(--ink);
-}
-
-:root[data-story-look] .category
-{
-    padding: 0.1875rem 0.5rem;
-    background: var(--ground);
-    color: var(--on);
-}
-
-:root[data-story-look] .title
-{
-    font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.04em;
-}
-
-:root[data-story-look] :is(.wide, .full)
-{
-    --frame: 0 0 #0000;
-
-    background: var(--ground);
-    color: var(--on);
-}
-
-:root[data-story-look] :is(.wide, .full) .category
-{
-    background: var(--on);
-    color: var(--ground);
-}
-
-/* On a colour or on black every grey becomes the one colour that reads on it. */
-:root[data-story-look] :is(.lead, .wide, .full) :is(.line, .chip, .tag, .foot, .edition)
-{
-    color: inherit;
-}
-
-:root[data-story-look] :is(.lead, .wide, .full) .foot
-{
-    border-color: color-mix(in srgb, currentColor 28%, transparent);
-}
-
-:root[data-story-look] :is(.lead, .wide, .full) :is(button.tag:hover, .tag[aria-pressed="true"], .edition:hover)
-{
-    text-decoration: underline;
-}
-
-/* The lead is black in both schemes; in the dark one the hairline is what sets it off. */
-:root[data-story-look] .lead
-{
-    --frame: inset 0 0 0 1px light-dark(#0b0a09, var(--rule));
-
-    background: #0b0a09;
-    color: #f4ead8;
-}
-
-:root[data-story-look] .lead .title
-{
-    font-size: clamp(2.1rem, 3.4vw, 2.875rem);
-    line-height: 0.98;
-}
-
-:root[data-story-look] .lead .line
-{
-    opacity: 0.85;
-}
-
-:root[data-story-look] .wide .title
-{
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-    line-height: 1;
-}
-
-:root[data-story-look] .art
-{
-    position: relative;
-    z-index: -1;
-    display: block;
-    min-height: 10rem;
-    margin: 1.1875rem -1.1875rem -1.1875rem;
-    overflow: hidden;
-    border-radius: 0 0 4px 4px;
-}
-
-.art svg
-{
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-:root[data-story-look] .lead .art
-{
-    min-height: 13rem;
-}
-
-:root[data-story-look] .lead .art svg
-{
-    inset: 0 -10% auto auto;
-    width: min(80%, 18rem);
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-}
-
-/* The deck's hover: the whole card lifts and tilts, and the link reaches under it. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference)
-{
-    :root[data-story-look] .card
-    {
-        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s;
-    }
-
-    :root[data-story-look] .card:hover
-    {
-        z-index: 3;
-        transform: translateY(-6px) rotate(-0.35deg);
-        box-shadow: var(--frame), 0 7px 0 var(--ink);
-    }
-
-    :root[data-story-look] .card:hover .open::after
-    {
-        bottom: -10px;
-    }
-}
-
-@media (min-width: 44rem)
-{
-    :root[data-story-look] .wide
-    {
-        grid-column: span 2;
-    }
-
-    :root[data-story-look] .lead
-    {
-        min-height: 23rem;
-    }
-
-    /* From here the words keep to the left, and the drawing stands beside them. */
-    :root[data-story-look] .lead :is(.title, .line)
-    {
-        max-width: 52%;
-    }
-
-    :root[data-story-look] .wide :is(.title, .line, .tags)
-    {
-        max-width: 50%;
-    }
-
-    :root[data-story-look] .wide .foot
-    {
-        width: 51%;
-    }
-
-    :root[data-story-look] .lead .foot
-    {
-        margin: auto -1.1875rem -1.1875rem;
-        padding: 0.75rem 1.1875rem 1.1875rem;
-        border-radius: 0 0 4px 4px;
-        background: #0b0a09;
-    }
-
-    :root[data-story-look] .wide .art
-    {
-        position: absolute;
-        inset: 0 0 0 auto;
-        width: 46%;
-        margin: 0;
-        border-radius: 0 4px 4px 0;
-    }
-
-    :root[data-story-look] .lead .art
-    {
-        position: absolute;
-        inset: 0;
-        margin: 0;
-        border-radius: 4px;
-    }
-
-    :root[data-story-look] .lead .art svg
-    {
-        inset: 44% -7% auto auto;
-        width: 54%;
-        translate: 0 -50%;
     }
 }

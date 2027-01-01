@@ -30,7 +30,7 @@ describe("fitHeadline", () =>
 
 describe("topicColours", () =>
 {
-    const css = readFileSync(new URL("./(site)/story-look.css", import.meta.url), "utf8");
+    const css = readFileSync(new URL("./(site)/topics.css", import.meta.url), "utf8");
 
     it.each<StoryTopic>(["launch", "coding", "research", "policy", "business", "security"])("finds the plain shade of %s", (topic) =>
     {

@@ -10,7 +10,7 @@ export async function YearLink()
     const { editions, months, stories } = await readYear();
 
     return (
-        <aside className={styles.poster} data-look="new">
+        <aside className={styles.poster}>
             <div data-topic="story">
                 <Link className={styles.posterLink} href="/2026/">
                     <span className={styles.posterText}>

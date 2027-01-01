@@ -18,7 +18,7 @@ const INK_SOFT = "#b9b7b2";
 const ACCENT = "#f2542d";
 
 /** Where the drawings' colours are: in the page's stylesheet, which is read as text because the renderer has no CSS. */
-const COLOUR_FILE = "app/(site)/story-look.css";
+const COLOUR_FILE = "app/(site)/topics.css";
 
 /**
  * The site's display face as one static file. The renderer reads neither the variable font
@@ -52,7 +52,7 @@ const SITE_DRAWINGS: { topic: ArtTopic; motif: number }[] = [
     { topic: "coding", motif: 1 },
 ];
 
-/** A topic's plain shade out of `story-look.css`. Throws when it is not there, so that a renamed rule fails the build. */
+/** A topic's plain shade out of `topics.css`. Throws when it is not there, so that a renamed rule fails the build. */
 export function topicColours(css: string, topic: ArtTopic): TopicColours
 {
     const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
