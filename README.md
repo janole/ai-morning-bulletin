@@ -85,7 +85,7 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | `/manifest.webmanifest` | The web app manifest that makes the site installable, with its icons at `/icon-192.png`, `/icon-512.png`, `/icon-maskable.png` and `/apple-touch-icon.png`, all drawn at build time. No service worker; see `docs/pwa.md` |
 
 A deck remembers what its reader has seen. Opening a card marks it, and on a phone so does
-stopping on it in the swipeable row. A meter above the deck counts the marks. They live in
+stopping on it in the swipeable row. A line above the deck counts the marks. They live in
 the reader's localStorage, per edition, for 14 days (`app/(site)/deck-reader.tsx`). A card the
 day's wire rewrites loses its mark, because its text is new.
 

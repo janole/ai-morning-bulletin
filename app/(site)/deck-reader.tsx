@@ -18,6 +18,8 @@ export type DeckReaderProps = {
     marks: string[];
     /** What the deck holds, "5 stories and 3 finds": the meter line's lead, shown without JavaScript too. */
     tally: string;
+    /** What ends the meter line: the wire's "Updated 18:07" link, on a day that has one. */
+    note?: ReactNode;
     /** The server-rendered `<ol>` of cards. */
     children: ReactNode;
 };
@@ -27,7 +29,7 @@ export type DeckReaderProps = {
  * row they are.
  *
  * Progressive enhancement over a deck that works without it. The cards are server-rendered
- * and passed in as children; this adds a "3 of 7 seen" meter to the tally line above them, a tick on each
+ * and passed in as children; this adds "3 of 7 seen" to the tally line above them, a tick on each
  * seen card, and below 44rem the dots and arrows of a swipeable row. Without JavaScript
  * none of it renders, and the deck is the same snap row and grid.
  *
@@ -39,7 +41,7 @@ export type DeckReaderProps = {
  * kept per edition in sessionStorage and restored on mount, so Back from a story page
  * returns to the card the reader left; see `deck-position.ts`.
  */
-export function DeckReader({ children, date, ids, marks, tally }: DeckReaderProps)
+export function DeckReader({ children, date, ids, marks, note, tally }: DeckReaderProps)
 {
     const box = useRef<HTMLDivElement>(null);
     const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false);
@@ -214,14 +216,11 @@ export function DeckReader({ children, date, ids, marks, tally }: DeckReaderProp
 
     return (
         <>
-            <p className={styles.meter}>
-                <span className={styles.meterText}>{mounted ? `${tally} · ${count === total ? `all ${total} seen` : `${count} of ${total} seen`}` : tally}</span>
-                {mounted && (
-                    <span aria-hidden="true" className={styles.meterTrack}>
-                        <span className={styles.meterFill} style={{ width: `${(count / Math.max(total, 1)) * 100}%` }} />
-                    </span>
-                )}
-            </p>
+            <div className={styles.meter}>
+                <span className={styles.meterTally}>{tally}</span>
+                {mounted && <span className={styles.meterSeen}>{count === total ? `all ${total} seen` : `${count} of ${total} seen`}</span>}
+                {note}
+            </div>
 
             <div ref={box}>{children}</div>
 
