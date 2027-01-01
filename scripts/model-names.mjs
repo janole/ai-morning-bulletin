@@ -59,6 +59,24 @@ export const NOT_A_MODEL = {
     "gemini 3.6 flash lite": "misreading",
     "gemini 3.7 flash lite": "misreading",
     "gemini 3.8 flash lite": "misreading",
+    "gemini 4": "family",
+    "gpt 5 family": "family",
+    // Speech, audio, image, video and embedding models: outside the registry's scope.
+    "gemini transcribe 1": "out of scope",
+    "gemini transcribe live 1": "out of scope",
+    "gemini live 1": "out of scope",
+    "duplex 1": "out of scope",
+    "gpt live 1.2": "out of scope",
+    "lyria 4": "out of scope",
+    "nano banana 3": "out of scope",
+    "muse video 2": "out of scope",
+    "happywan": "out of scope",
+    "mistral multimodal embed": "out of scope",
+    "cellgemma": "out of scope",                // predicts cell responses; not general-purpose
+    "gemini decision 2": "out of scope",        // scores options, writes no text (GitHub issue #4)
+    "o 3": "out of scope",                      // deprecated before it had a file (GitHub issue #24)
+    "openai eim 1": "out of scope",             // an internal experiment, never released
+    "next olmo": "out of scope",                // Ai2 is not one of the registry's makers
 };
 
 /** A row's cells, trimmed, or null when the line is not a table body row. */
@@ -111,7 +129,7 @@ export function modelNames(cell)
     const names = [];
     let previous = null;
 
-    for (const part of name.split(/\s+[/+]\s+/))
+    for (const part of name.split(/\s+[/+&]\s+/))
     {
         for (const expanded of expand(part.trim(), previous)) names.push(expanded);
         previous = names.at(-1);
