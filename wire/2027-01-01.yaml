@@ -1,0 +1,11 @@
+updates:
+  - time: "13:04"
+    items:
+      - story: china-ai-law-npc-draft
+        status: escalating
+        line: "China published its first comprehensive draft AI Law for public comment, placing 'critical AI' systems under government control with penalties up to 10 million yuan."
+        url: https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77
+        kind: policy
+        headline: "China publishes draft AI law, placing 'critical AI' under state control"
+        why: "Beijing's first comprehensive AI law text defines the systems it can shut down, starting a public comment period."
+        analysis: "The draft's 'critical AI' tier — systems with a foundational role across industries — is China's answer to the risk-graded frameworks the EU and US have built, and it lands the same day the US Export Controls Modernization Act took effect. Its countermeasures provision, letting Beijing retaliate against foreign tech curbs, is the legislative counterpart to the chip ban that became statute hours earlier. The comment period through January 29 gives industry and foreign providers a window to shape a law. Read with the US state-law cluster and Greece's child-safety ban, three regulatory fronts went live in one morning, and the Chinese draft is the one whose terms are still open."

@@ -1,0 +1,32 @@
+wire: wire/2027-01-01.yaml
+update: 13:04
+run: .sessions/01MB8J7B7ZFK1PTHXMKYMC5V7S.jsonl
+cards:
+  - story: china-ai-law-npc-draft
+    url: https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77
+    published: corrected
+    check:
+      story: china-ai-law-npc-draft
+      verdict: correct
+      source: read
+      pages:
+        - url: https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77
+          shows: China released a draft proposal Friday (Jan 1, 2027) for a new comprehensive AI law; defines 'critical AI' as systems with a significant foundational role across multiple industries and domains, to be controlled by the central government; government can order 'shutdown or destruction of AI' in extreme cases; public comment period open; companies and individuals may face legal penalties including fines. Does NOT mention 10 million yuan, January 29, extraterritorial application, or a countermeasures provision in the draft law.
+        - url: https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures
+          shows: Based on the published full text. Confirms biggest fine is 10 million yuan for particularly serious cases; public can comment until 29 January; Article 71 lets Beijing block or restrict foreign countries that impose discriminatory limits on Chinese AI (countermeasures provision); law covers foreign companies that offer AI inside China (territorial, not extraterritorial); US chip law takes effect this weekend. Does not say the law applies extraterritorially.
+        - url: https://pasqualepillitteri.it/en/news/49352/china-unveils-draft-of-its-first-artificial-intelligence-law
+          shows: Confirms this would be China's first general/framework AI law (81 articles, 6 chapters); draft unveiled Dec 28 2026 at first reading. Written before full text was published, so notes 10 million yuan fines belong to the Cybersecurity Law (later corrected by TNW based on full text). Says services offered to the Chinese public are covered including from abroad, which is territorial not extraterritorial.
+      changes:
+        - field: analysis
+          before: a law that applies extraterritorially
+          after: a law
+      reason: Every claim is confirmed by the AP page or confirming sources except 'applies extraterritorially' in the analysis. All three pages describe the law as covering AI services offered inside China, including by foreign companies, which is territorial application, not extraterritorial. The 10 million yuan fine and January 29 comment period are confirmed by TNW (based on the published full text). 'First comprehensive' is confirmed by Pasquale Pillitteri. The countermeasures provision (Article 71) is confirmed by TNW. Background claims about the US Export Controls Modernization Act, the US state-law cluster and Greece's child-safety ban are confirmed by the morning edition.
+    draft:
+      story: china-ai-law-npc-draft
+      status: escalating
+      line: China published its first comprehensive draft AI Law for public comment, placing 'critical AI' systems under government control with penalties up to 10 million yuan.
+      url: https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77
+      kind: policy
+      headline: China publishes draft AI law, placing 'critical AI' under state control
+      why: Beijing's first comprehensive AI law text defines the systems it can shut down, starting a public comment period.
+      analysis: The draft's 'critical AI' tier — systems with a foundational role across industries — is China's answer to the risk-graded frameworks the EU and US have built, and it lands the same day the US Export Controls Modernization Act took effect. Its countermeasures provision, letting Beijing retaliate against foreign tech curbs, is the legislative counterpart to the chip ban that became statute hours earlier. The comment period through January 29 gives industry and foreign providers a window to shape a law that applies extraterritorially. Read with the US state-law cluster and Greece's child-safety ban, three regulatory fronts went live in one morning, and the Chinese draft is the one whose terms are still open.
