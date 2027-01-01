@@ -1,7 +1,7 @@
 {
   "source": "https://models.dev/api.json",
-  "date": "2026-12-31",
-  "fetched": "2026-12-31T12:14:20.531Z",
+  "date": "2027-01-01",
+  "fetched": "2027-01-01T12:43:49.910Z",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -5135,102 +5135,6 @@
       "doc": "https://platform.kimi.ai/docs/api/chat",
       "maker": "moonshot",
       "models": [
-        {
-          "id": "kimi-k2.6",
-          "name": "Kimi K2.6",
-          "family": "kimi",
-          "canonical_model_id": "moonshotai/kimi-k2.6",
-          "status": "deprecated",
-          "release_date": "2026-04-20",
-          "last_updated": "2026-04-20",
-          "knowledge": "2025-01",
-          "open_weights": true,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "video"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 262144
-          },
-          "cost": {
-            "input": 0.95,
-            "output": 4,
-            "cache_read": 0.16
-          }
-        },
-        {
-          "id": "kimi-k2.7-code",
-          "name": "Kimi K2.7 Code",
-          "family": "kimi-code",
-          "canonical_model_id": "moonshotai/kimi-k2.7-code",
-          "status": "deprecated",
-          "release_date": "2026-06-12",
-          "last_updated": "2026-06-12",
-          "knowledge": "2025-01",
-          "open_weights": true,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "video"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 262144
-          },
-          "cost": {
-            "input": 0.95,
-            "output": 4,
-            "cache_read": 0.19
-          }
-        },
-        {
-          "id": "kimi-k2.7-code-highspeed",
-          "name": "Kimi K2.7 Code HighSpeed",
-          "family": "kimi-code",
-          "canonical_model_id": "moonshotai/kimi-k2.7-code-highspeed",
-          "status": "deprecated",
-          "release_date": "2026-06-12",
-          "last_updated": "2026-06-12",
-          "knowledge": "2025-01",
-          "open_weights": true,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "video"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 262144
-          },
-          "cost": {
-            "input": 1.9,
-            "output": 8,
-            "cache_read": 0.38
-          }
-        },
         {
           "id": "kimi-k3",
           "name": "Kimi K3",
@@ -13424,6 +13328,7 @@
           "name": "Hy3",
           "family": "hy",
           "canonical_model_id": "tencent/hy3",
+          "status": "deprecated",
           "release_date": "2026-07-06",
           "last_updated": "2026-07-06",
           "open_weights": true,
