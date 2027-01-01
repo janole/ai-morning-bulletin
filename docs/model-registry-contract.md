@@ -150,6 +150,17 @@ date-stamped name, and it does not start a new interval in the cycle panel. If a
 changes a priced or measured field, the field gets the new value and the new source.
 Spec history comes from the committed gateway snapshots, not from extra ids.
 
+**An upgraded checkpoint under the same API id is a dated snapshot too** (decided
+2027-01-01). DeepSeek V4.1 Flash 1214 has different weights from the September release, and
+DeepSeek calls it "an upgraded release", but it keeps the version number and answers to the
+same API id, `deepseek-flash`. It is an alias, as 1017 is. Its benchmark runs therefore count
+for the model. A new version number makes a new model, even when it takes over an API id:
+Hy4.1 flash answers to `hy4-flash` and has its own file.
+
+**A quantized build is an alias of the model it was made from** (decided 2027-01-01): the same
+model stored at lower precision, such as Muse Glimmer 1.5 INT4. Its benchmark runs count for
+the base model, whose rank uses the best run.
+
 The extract's `ALIASES` table in `scripts/extract-models.mjs` is the starting list. It
 carries a reason on each line, and three of its merges are judgement calls for the seed to
 confirm: `Luna` (2026-08-22) into GPT-5.6 Luna, `Mythos (Preview)` into Mythos 5, and
@@ -178,8 +189,8 @@ release event in its line.
 **A faster or cheaper way to call the same model is not a variant.** The archive lists
 `GPT-5.6 Sol Ultrafast` as if it were a model, but OpenAI's API changelog (2026-08-13)
 calls Ultrafast "a new API service tier for GPT-5.6 Sol": same weights, served faster. It
-is an alias, like a dated snapshot. The test is whether the maker describes different
-weights; a tier, a mode or a hosting partner does not make a model.
+is an alias, like a dated snapshot. Apart from the two cases under `aliases`, the test is
+whether the maker describes different weights; a tier, a mode or a hosting partner does not make a model.
 
 ### `tier`
 
@@ -381,7 +392,7 @@ to `MAKERS` in `scripts/snapshot-models.mjs`, which fetches that maker's catalog
 | `stepfun` | StepFun | StepFun |
 | `tencent` | Tencent | Tencent |
 | `thinkingmachines` | Thinking Machines | Thinking Machines, Thinking Machines Lab |
-| `xai` | xAI | xAI |
+| `xai` | xAI | xAI, SpaceX Super Intelligence, SpaceXSI |
 | `xiaomi` | Xiaomi | Xiaomi |
 | `zai` | Z.ai | z.ai, Z.ai, Z.AI, Zhipu, Zhipu / z.ai, Z.ai / Zhipu |
 
@@ -432,7 +443,11 @@ a line is an edit to this table.
 | `minimax` | minimax | MiniMax H3 |
 | `step` | stepfun | Step 5 Preview |
 | `hy` | tencent | Hy3, Hy4 preview |
+| `hy-flash` | tencent | Hy4 Flash, Hy4.1 flash |
 | `mimo` | xiaomi | MiMo v2.5, v2.6 |
+
+Two lines wait for a second member (decided 2027-01-01): `gpt-ada` (OpenAI, GPT-Ada) and
+`kimi-flash` (Moonshot AI, Kimi K3.2 Flash). Until then those models have `line: none`.
 
 Left open on purpose: whether Gemini 4 Argon starts a line or continues `gemini-pro`, and
 where Alibaba's sized Qwen releases (`Qwen 3.8 27B`, `Qwen3.8-2.4T`) belong. Both need the
