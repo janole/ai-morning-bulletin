@@ -1,0 +1,12 @@
+updates:
+  - time: "13:04"
+    items:
+      - story: eu-ai-copyright-overhaul
+        status: new
+        title: "EU plans a copyright overhaul for AI training data"
+        line: "EU tech commissioner Henna Virkkunen told the FT Brussels plans to overhaul EU copyright law to ensure rights holders get fair compensation when AI firms train on their work."
+        url: https://thenextweb.com/news/eu-copyright-law-ai-companies-pay-creators
+        kind: policy
+        headline: "EU's Virkkunen plans a copyright overhaul for AI training"
+        why: "The Commission would rewrite EU copyright rules so rights holders can charge AI labs for training data."
+        analysis: "Virkkunen's commitment puts the EU on a collision course with the AI labs that built their training pipelines on the CDSM Directive's opt-out regime, and it reframes the data-access fight the ledger tracked through the Authors Guild case and Meta's $100-million-a-year news licensing. A spring 2027 proposal would turn the copyright question from opt-out mechanics to a licensing mandate, marking Brussels's clearest commitment yet to making AI labs pay for training data. Read with the European firms dropping US models, Brussels presses on the data side what the access ban pressed on the model side, and the open question is whether a licensing mandate accelerates the shift to open weights or synthetic data."

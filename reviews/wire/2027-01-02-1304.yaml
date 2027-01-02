@@ -1,0 +1,18 @@
+wire: wire/2027-01-02.yaml
+update: 13:04
+run: .sessions/01MBB4MCQAHP8KES13TJAQVJDQ.jsonl
+cards:
+  - story: eu-ai-copyright-overhaul
+    url: https://thenextweb.com/news/eu-copyright-law-ai-companies-pay-creators
+    published: kept
+    check:
+      story: eu-ai-copyright-overhaul
+      verdict: keep
+      source: read
+      pages:
+        - url: https://thenextweb.com/news/eu-copyright-law-ai-companies-pay-creators
+          shows: Published January 2, 2027. EU tech chief Henna Virkkunen told the FT that creators must be paid fairly when AI companies use their work. The Commission wants to change EU copyright law, with a proposal due in spring, listed in the 2027 work programme for April to June. The 2019 EU rule lets companies copy and analyse work if the owner has not refused (opt-out), and AI companies rely on it. Thirteen EU countries asked the Commission to act in December, seeking a clear opt-out standard, more openness, easier licensing and a new right to payment. Creators' groups oppose a downstream payment, wanting authorisation upstream. Confirms the line (Virkkunen told the FT, Brussels plans to change copyright law, fair compensation when AI trains on their work), the headline, the why (Commission would rewrite rules so rights holders can charge for training data), and the analysis's spring 2027 proposal, CDSM opt-out regime, and shift to licensing. The analysis's references to 'European firms dropping US models' and 'the access ban' are confirmed in the 2027-01-02 bulletin (story european-firms-drop-us-models, which cites the June 2026 Fable and Mythos access ban).
+        - url: https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12
+          shows: Published December 25, 2026. Meta is spending 'somewhere north of $100 million' a year on news licensing for AI, per a December 23 court filing in the Entrepreneur Media copyright case. One deal fetched $11.2 million a year for real-time AI use plus $4.39 million for archive training. Confirms the analysis's reference to 'Meta's $100-million-a-year news licensing' as a data-access fight over AI training content.
+        - url: https://authorsguild.org/advocacy/artificial-intelligence/authors-guild-v-openai/
+          shows: Updated November 24, 2026. Authors Guild v. OpenAI is a class-action copyright lawsuit filed September 19, 2023, alleging OpenAI infringed copyrights by training GPT models on copyrighted books without permission. The case is in multi-district litigation before Judge Stein in SDNY, with summary judgment motions briefed in fall 2026 and a hearing expected in early 2027. Confirms the analysis's reference to 'the Authors Guild case' as a data-access fight over AI training data.
