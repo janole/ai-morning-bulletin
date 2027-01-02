@@ -42,6 +42,14 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   `topics`, after the edition page. The six month headlines are picked by hand in
   `MONTH_LEADS`. `year-link.tsx` is the front page's link, shown while the newest edition is
   dated 2027-01-07 or earlier; from 2027-01-08 it is dead code and can go, with `linksToYear`.
+- `app/(site)/(legal)/` — the German legal notice at `/impressum/` and privacy notice at
+  `/datenschutz/`, with English versions at `/en/imprint/` and `/en/privacy/`. Only local and CI builds
+  include these routes. The colophon omits them. Each translation has its own static page so the language
+  switch works without scripts or saved preferences. The article sets its own language
+  inside the English site layout. The group's layout keeps all four URLs on `noindex`
+  independently of the site setting. Pagefind ignores the notices. Keep these paths out
+  of any future sitemap. The Pages workflow moves the route group outside the checkout
+  before building and receives no contact secrets (see [Contact details for GitHub Pages](pipelines.md#contact-details-for-github-pages)).
 - `app/(site)/search/` — `/search/`, the Pagefind search the docs shell's box used to be. The
   index is written by `postbuild` and only covers what sits inside `data-pagefind-body`: an
   edition's `<article>`.

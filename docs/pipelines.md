@@ -99,6 +99,47 @@ acceptable only because it is catalogue data, never prose. In practice: **pull b
 committing an edition**, or the push is rejected.
 
 
+## Contact details for GitHub Pages
+
+The source of the legal drafts is public in the repository. The Pages workflow moves
+`app/(site)/(legal)` into the runner’s temporary directory before building, then checks
+the export for draft routes and links before upload. No contact secrets are passed to
+the build. Local builds and CI still compile all four pages with placeholders. Open
+`/impressum/` or `/datenschutz/` directly to preview the drafts and switch languages.
+
+The following repository secrets are reserved for a future release. Configuring them
+alone does not publish the details.
+
+| Secret | Value |
+| --- | --- |
+| `LEGAL_ADDRESS` | Postal address without the publisher’s name. Enter real line breaks between street, postal code and city, and country. Include any required delivery line. |
+| `LEGAL_EMAIL` | One monitored email address, without a display name or `mailto:` prefix. |
+| `LEGAL_FAX` | Monitored fax number starting with `+` and country code. Spaces and hyphens are optional. Omit the domestic trunk prefix. |
+
+The server component in `app/(site)/(legal)/contact.tsx` prints the publisher’s public name
+once above the address. It uses the same values for both languages. These secrets keep
+contact details out of Git history. The deployed HTML and Next.js page data contain the
+values in plain text. Anyone who can access a build artifact can read them too.
+
+For local review, leave all three fields unset to show highlighted placeholders. To test
+the layout with sample data, put these fictional values in the worktree’s ignored
+`.env.local` and restart the dev server or rebuild.
+
+```dotenv
+LEGAL_ADDRESS="Musterstraße 1
+12345 Musterstadt
+Deutschland"
+LEGAL_EMAIL="contact@example.invalid"
+LEGAL_FAX="+49 30 000-12345"
+```
+
+A partial configuration fails the preview build. Before publishing, resolve the marked
+questions in both languages and remove the draft badges. In one reviewed change, restore
+the routes in the Pages build, add footer links, and pass the three secrets with
+`REQUIRE_LEGAL_CONTACT=true` to the main-branch Pages build step only. Replace the
+absence check with a check that all four pages have `noindex`, email and fax links,
+and no draft badges or highlighted review notes. Keep the site-wide `noindex` in place.
+
 ## The agent config
 
 The full versions of the config traps that `AGENTS.md`'s **Known traps** keeps short.

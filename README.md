@@ -7,9 +7,14 @@ published as a static archive: `/` lists every edition, `/YYYY-MM-DD/` is one of
 `site.config.ts` keeps it out of search indexes until the Impressum and
 Datenschutzerklärung are in place. Do not announce the URL before flipping it.
 
-The repository is private; the **site is not**. GitHub serves a Pages site from a
-private repository to anyone with the URL — private publishing needs an organization
-on Enterprise Cloud. The repository setting hides the source, nothing more.
+The local legal drafts open in German at `/impressum/` and `/datenschutz/`. The language
+switch opens `/en/imprint/` and `/en/privacy/`. The marked details still need review
+before publication. GitHub Pages excludes all four routes and the footer has no legal links. See
+[the Pages contact settings](docs/pipelines.md#contact-details-for-github-pages) for the
+local preview instructions and the three secrets reserved for publication.
+
+The repository and GitHub Pages site are public. Keep personal contact values out of
+source files and Git history. Anyone can read them in the legal pages once deployed.
 
 ```bash
 pnpm install
