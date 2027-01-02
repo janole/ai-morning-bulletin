@@ -10,3 +10,9 @@ updates:
         headline: "EU's Virkkunen plans a copyright overhaul for AI training"
         why: "The Commission would rewrite EU copyright rules so rights holders can charge AI labs for training data."
         analysis: "Virkkunen's commitment puts the EU on a collision course with the AI labs that built their training pipelines on the CDSM Directive's opt-out regime, and it reframes the data-access fight the ledger tracked through the Authors Guild case and Meta's $100-million-a-year news licensing. A spring 2027 proposal would turn the copyright question from opt-out mechanics to a licensing mandate, marking Brussels's clearest commitment yet to making AI labs pay for training data. Read with the European firms dropping US models, Brussels presses on the data side what the access ban pressed on the model side, and the open question is whether a licensing mandate accelerates the shift to open weights or synthetic data."
+  - time: "18:03"
+    items:
+      - story: spacexsi-grok-5-beta
+        status: escalating
+        line: "SpaceXSI expanded Grok 5 beta access from 1,000 to 10,000 users on January 1, Elon Musk announced."
+        url: https://teslanorth.com/2027/01/02/grok-5-beta-expands-10000-users/
