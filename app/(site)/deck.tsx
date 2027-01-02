@@ -8,7 +8,6 @@ import { CARD_KIND_LABELS, CARD_STATUS_LABELS, findsSpans, type StoryCard } from
 import { LedMark } from "./deck-led-mark";
 import { restoreScript } from "./deck-position";
 import { DeckReader } from "./deck-reader";
-import { seenId } from "./deck-seen";
 import { mergeWire } from "./deck-wire";
 import { spreadMotifs, spreadTones, StoryArt } from "./story-art";
 import { StoryOpening } from "./story-opening";
@@ -17,7 +16,7 @@ import { WireBand, type WireBandProps, WireNote } from "./wire";
 /** The finds card shows the first few; the rest are one tap away on `/finds/`. */
 const FINDS_ON_CARD = 3;
 
-/** The finds card's `data-story`: it is counted and marked like a story card. */
+/** The finds card's `data-story`: it is counted like a story card. */
 const FINDS_ID = "finds";
 
 /** What the morning front needs from an edition. */
@@ -51,8 +50,8 @@ export type EditionFrontProps = {
  * and its links live; the source link sits in the card's foot so a reader can go straight
  * to it. On a phone the deck is a row that snaps card by card and ends on a card that hands
  * over to the full edition; from 44rem up it is a grid with the lead across two columns.
- * It needs no JavaScript: scroll snapping is the browser's. `DeckReader` adds the seen
- * marks, the meter and the phone row's dots and arrows on top.
+ * It needs no JavaScript: scroll snapping is the browser's. `DeckReader` adds the
+ * phone row's dots and arrows on top.
  *
  * The deck changes during the day: `mergeWire` adds, rewrites and reorders cards from the
  * day's wire. The date over it and the edition's headline stay the morning's.
@@ -69,7 +68,6 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
     const tones = spreadTones(drawn);
     const Headline = level;
     const ids = [...cards.map((card) => card.story), ...(finds.length > 0 ? [FINDS_ID] : [])];
-    const marks = [...cards.map((card) => seenId(card.story, card.changedAt)), ...(finds.length > 0 ? [FINDS_ID] : [])];
     const count = ids.length;
     const findsSpan = findsSpans(cards.length);
     const tally = finds.length > 0 ? `${plural(cards.length, "story", "stories")} and ${plural(Math.min(finds.length, FINDS_ON_CARD), "find", "finds")}` : plural(cards.length, "story", "stories");
@@ -89,16 +87,15 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
                 </Headline>
             </header>
 
-            <DeckReader date={date} ids={ids} marks={marks} note={wire && <WireNote updates={wire.updates} />} tally={tally}>
+            <DeckReader date={date} ids={ids} note={wire && <WireNote updates={wire.updates} />} tally={tally}>
                 <ol className={styles.deck}>
                     {cards.map((card, index) => (
-                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-mark={seenId(card.story, card.changedAt)} data-story={card.story} data-tone={tones.get(card.story)} data-topic={card.kind} key={card.story}>
+                        <li className={`${styles.card} ${index === 0 ? styles.lead : ""}`} data-story={card.story} data-tone={tones.get(card.story)} data-topic={card.kind} key={card.story}>
                             <p className={styles.kicker}>
                                 <span className={styles.kind}>{CARD_KIND_LABELS[card.kind]}</span>
                                 <span className={`${styles.chip} ${card.status === "escalating" ? styles.chipMoving : ""}`}>{CARD_STATUS_LABELS[card.status]}</span>
                                 {card.moved && <a className={`${styles.chip} ${styles.chipWire}`} href="#wire">{`${card.moved.label} ${card.moved.time}`}</a>}
                                 {card.ledUntil && <LedMark until={card.ledUntil} />}
-                                <SeenMark />
                             </p>
                             <h3 className={styles.cardHeadline}>
                                 {/* The headline's link covers the whole card (see `.open` in the
@@ -116,8 +113,8 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
                     ))}
 
                     {finds.length > 0 && (
-                        <li className={`${styles.card} ${styles.findsCard} ${findsSpan.three === 3 ? styles.findsWide : ""}`} data-mark={FINDS_ID} data-story={FINDS_ID} data-topic="finds" style={{ "--finds-span-three": findsSpan.three, "--finds-span-two": findsSpan.two } as CSSProperties}>
-                            <p className={styles.kicker}><span className={styles.kind}>Finds</span><SeenMark /></p>
+                        <li className={`${styles.card} ${styles.findsCard} ${findsSpan.three === 3 ? styles.findsWide : ""}`} data-story={FINDS_ID} data-topic="finds" style={{ "--finds-span-three": findsSpan.three, "--finds-span-two": findsSpan.two } as CSSProperties}>
+                            <p className={styles.kicker}><span className={styles.kind}>Finds</span></p>
                             <h3 className={styles.cardHeadline}>Worth a look</h3>
                             <ul className={styles.findList}>
                                 {finds.slice(0, FINDS_ON_CARD).map((find) => (
@@ -165,10 +162,4 @@ export function EditionFront({ cards: morning, date, finds, fullEdition, headlin
 function plural(count: number, one: string, many: string): string
 {
     return `${count} ${count === 1 ? one : many}`;
-}
-
-/** The tick a seen card shows; hidden until `DeckReader` marks the card. */
-function SeenMark()
-{
-    return <span className={styles.seenMark}>✓ Seen</span>;
 }

@@ -99,6 +99,45 @@ acceptable only because it is catalogue data, never prose. In practice: **pull b
 committing an edition**, or the push is rejected.
 
 
+## Contact details for GitHub Pages
+
+The Pages build prints the publisher's address, email and fax number on the four legal pages
+from three repository secrets. Only the build step receives them, with
+`REQUIRE_LEGAL_CONTACT=true`, so a missing or malformed value fails the deploy instead of
+publishing a placeholder. **That also stops the morning edition from deploying**, so check
+the next deploy after changing a secret. Local builds and CI have no secrets and show
+placeholders.
+
+The pages are live but unfinished, so a check before the upload fails the deploy when any
+other page links to them, or when one of them lacks `noindex`, the email link or the fax link.
+
+| Secret | Value |
+| --- | --- |
+| `LEGAL_ADDRESS` | Postal address without the publisher’s name. Enter real line breaks between street, postal code and city, and country. Include any required delivery line. |
+| `LEGAL_EMAIL` | One monitored email address, without a display name or `mailto:` prefix. |
+| `LEGAL_FAX` | Monitored fax number starting with `+` and country code. Spaces and hyphens are optional. Omit the domestic trunk prefix. |
+
+The server component in `app/(site)/(legal)/contact.tsx` prints the publisher’s public name
+once above the address. It uses the same values for both languages. These secrets keep
+contact details out of Git history. The deployed HTML and Next.js page data contain the
+values in plain text. Anyone who can access a build artifact can read them too.
+
+For local review, leave all three fields unset to show highlighted placeholders. To test
+the layout with sample data, put these fictional values in the worktree’s ignored
+`.env.local` and restart the dev server or rebuild.
+
+```dotenv
+LEGAL_ADDRESS="Musterstraße 1
+12345 Musterstadt
+Deutschland"
+LEGAL_EMAIL="contact@example.invalid"
+LEGAL_FAX="+49 30 000-12345"
+```
+
+A partial configuration fails the preview build. To finish the pages, settle the highlighted
+questions in both languages, remove the draft badges, add the footer links, and drop the
+link check from the workflow. Keep the `noindex` checks.
+
 ## The agent config
 
 The full versions of the config traps that `AGENTS.md`'s **Known traps** keeps short.

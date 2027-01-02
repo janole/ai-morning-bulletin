@@ -67,7 +67,7 @@ export function StoryOpening()
                 return;
             }
 
-            // The link's own handler leaves a prevented click alone; the seen mark still counts it.
+            // The link's own handler leaves a prevented click alone.
             event.preventDefault();
             growInto(card, () => router.push(`/stories/${link.dataset.opens}/`));
         };

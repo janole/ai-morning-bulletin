@@ -7,9 +7,13 @@ published as a static archive: `/` lists every edition, `/YYYY-MM-DD/` is one of
 `site.config.ts` keeps it out of search indexes until the Impressum and
 Datenschutzerklärung are in place. Do not announce the URL before flipping it.
 
-The repository is private; the **site is not**. GitHub serves a Pages site from a
-private repository to anyone with the URL — private publishing needs an organization
-on Enterprise Cloud. The repository setting hides the source, nothing more.
+The legal pages are published as unlinked drafts: German at `/impressum/` and
+`/datenschutz/`, English at `/en/imprint/` and `/en/privacy/`. No other page links to them
+until their highlighted details are settled. Their contact details come from three
+repository secrets; see [the Pages contact settings](docs/pipelines.md#contact-details-for-github-pages).
+
+The repository and GitHub Pages site are public. Keep personal contact values out of
+source files and Git history. Anyone can read them in the legal pages once deployed.
 
 ```bash
 pnpm install
@@ -83,11 +87,6 @@ in `docs/model-leaderboard-references.md`; the combined score built from them is
 | `/stories/<id>/` | One story, in the card deck's design: the latest card's headline and why-line (else the story's title, else its ledger line), a derived state, and for a thread a fact row, a strip of one tick per edition, where it stands and a timeline with carry runs folded and absences shown. A story reported once reads as an opened card. Its sources and the other stories of its edition sit in a rail. Folded by `storyThreads` in `scripts/story-index.mjs`, laid out by `app/(site)/story-view.ts`. Opens on a block of its topic's colour with a drawing; see `docs/story-design.md` |
 | `/feed.xml` | The Atom feed: the newest 30 editions, each with its summary and links to its page and its `.md` source. Advertised in every page's `<head>` and by the colophon's Subscribe link. The wire is not in it |
 | `/manifest.webmanifest` | The web app manifest that makes the site installable, with its icons at `/icon-192.png`, `/icon-512.png`, `/icon-maskable.png` and `/apple-touch-icon.png`, all drawn at build time. No service worker; see `docs/pwa.md` |
-
-A deck remembers what its reader has seen. Opening a card marks it, and on a phone so does
-stopping on it in the swipeable row. A line above the deck counts the marks. They live in
-the reader's localStorage, per edition, for 14 days (`app/(site)/deck-reader.tsx`). A card the
-day's wire rewrites loses its mark, because its text is new.
 
 The nine HTML surfaces render one design, the Swiss theme in `theme/swiss/`. `docs/theme-contract.md`
 says what the theme owns and what a page owns; read it before moving anything visual.

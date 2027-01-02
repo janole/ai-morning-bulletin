@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { markCards, wireUpdates } from "../../scripts/wire.mjs";
 import { CARD_KINDS, type StoryCard } from "./deck-data";
-import { parseSeen, seenId } from "./deck-seen";
 import { DECK_LIMIT, mergeWire } from "./deck-wire";
 
 const morning = (count: number): StoryCard[] => Array.from({ length: count }, (_, index) => ({
@@ -132,27 +131,6 @@ describe("mergeWire", () =>
         // The same new story twice in one update, and a day whose edition has no cards.
         expect(ids(merge(cards, ["13:02", [full("a"), full("a")]]))).toEqual(["m1", "a", "m2", "m3"]);
         expect(merge([], ["13:02", [full("a")]])).toEqual([]);
-    });
-});
-
-describe("a card's seen mark", () =>
-{
-    const marks = (cards: ReturnType<typeof mergeWire>) => cards.map((card) => seenId(card.story, card.changedAt));
-    const all = JSON.stringify(marks(merge(morning(3))));
-
-    it("clears when the wire rewrites the card, and again when it does so later", () =>
-    {
-        const once = marks(merge(morning(3), ["13:02", [rewrite("m2")]]));
-        const twice = marks(merge(morning(3), ["13:02", [rewrite("m2")]], ["18:03", [rewrite("m2")]]));
-
-        expect([...parseSeen(all, once)]).toEqual(["m1", "m3"]);
-        expect([...parseSeen(JSON.stringify(once), twice)]).toEqual(["m1", "m3"]);
-    });
-
-    it("stays when a plain line moves the story or another card takes the lead", () =>
-    {
-        expect(parseSeen(all, marks(merge(morning(3), ["13:02", [plain("m2")]]))).size).toBe(3);
-        expect([...parseSeen(all, marks(merge(morning(3), ["13:02", [full("a", { lead: true })]])))]).toEqual(["m1", "m2", "m3"]);
     });
 });
 

@@ -314,7 +314,6 @@ of `/` and of the day's page from the edition's cards and the day's updates, in 
   that says "Led until 13:02" on hover, tap or focus.
 - The deck holds ten cards. Past that, the last card still as the morning wrote it leaves
   the deck and stays in the edition. A card the wire rewrote or that led is not the one to go.
-- A new or rewritten text clears the reader's seen mark on that card. A plain line does not.
 - The story page prints the wire card's `headline`, `why` and `analysis` as it does a
   morning card's.
 - A malformed item that slips past `doctor:wire` shows as its plain line. The comment on
