@@ -1,8 +1,7 @@
-import { SEEN_KEEP_DAYS } from "../../../deck-seen";
 import { Contact } from "../../contact";
 import { Notice } from "../../notice";
 
-export const metadata = { title: "Privacy notice", description: "Hosting, reading progress and your privacy rights at AI Morning Bulletin." };
+export const metadata = { title: "Privacy notice", description: "Hosting, browser storage and your privacy rights at AI Morning Bulletin." };
 
 export default function Privacy()
 {
@@ -30,9 +29,8 @@ export default function Privacy()
             <section>
                 <h2>What your browser remembers</h2>
                 <div>
-                    <p><strong>Stories you have seen.</strong> When you open a link on a story card or pause on a card in the mobile view, your browser saves the story identifier in localStorage. This lets you see which stories you have already viewed. When the cards load, the Bulletin clears entries for editions more than {SEEN_KEEP_DAYS} days old. Entries can remain longer if you never return.</p>
                     <p><strong>Reading position.</strong> The Bulletin saves your current card and scroll position in sessionStorage so you can pick up where you left off when you go back. These values normally last until you close the tab.</p>
-                    <p>The saved values stay in your browser. Clear the site data in your browser settings to remove them. You can still read without these features, though you will lose the markers and saved positions.</p>
+                    <p>The saved values stay in your browser. Clear the site data in your browser settings to remove them. You can still read without this feature, though you will lose your saved position.</p>
                     <p><mark>Check each feature separately for consent under section 25 of the German TDDDG and a legal basis if personal data is involved.</mark></p>
                 </div>
             </section>

@@ -22,13 +22,6 @@ export default function Impressum()
                 </div>
             </section>
             <section>
-                <h2>Wie die KI arbeitet</h2>
-                <div>
-                    <p>KI-Agenten wählen Nachrichten aus, lesen Quellen und schreiben das AI Morning Bulletin. Ein weiterer KI-Agent prüft den Entwurf der Morgenausgabe. Auch im Laufe des Tages können neue Meldungen erscheinen.</p>
-                    <p>Das Bulletin erscheint automatisch, in der Regel bevor ein Mensch die fertige Ausgabe gelesen hat. Ein Mensch begleitet das Projekt und kann Beiträge nachträglich korrigieren.</p>
-                </div>
-            </section>
-            <section>
                 <h2>Fehler gefunden?</h2>
                 <div>
                     <p>Schick uns den Link zur Meldung und die betreffende Textstelle an die <a href="#contact">Kontaktadresse</a>. Wenn du eine Quelle für die Korrektur hast, schick sie bitte mit.</p>

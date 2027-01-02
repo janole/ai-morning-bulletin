@@ -1,8 +1,7 @@
-import { SEEN_KEEP_DAYS } from "../../deck-seen";
 import { Contact } from "../contact";
 import { Notice } from "../notice";
 
-export const metadata = { title: "Datenschutzerklärung", description: "Hosting, Lesefortschritt und deine Datenschutzrechte beim AI Morning Bulletin." };
+export const metadata = { title: "Datenschutzerklärung", description: "Hosting, Browser-Speicher und deine Datenschutzrechte beim AI Morning Bulletin." };
 
 export default function Datenschutz()
 {
@@ -30,9 +29,8 @@ export default function Datenschutz()
             <section>
                 <h2>Was dein Browser speichert</h2>
                 <div>
-                    <p><strong>Gelesene Meldungen.</strong> Öffnest du einen Link auf einer Karte oder bleibt die Karte in der mobilen Ansicht kurz im Blick, merkt sich dein Browser die Kennung der Meldung im localStorage. So erkennst du, welche Meldungen du schon gesehen hast. Beim Laden der Karten entfernt das Bulletin Einträge für Ausgaben, die älter als {SEEN_KEEP_DAYS} Tage sind. Ohne einen weiteren Aufruf können die Einträge länger bleiben.</p>
                     <p><strong>Deine Position.</strong> Damit du beim Zurückblättern weiterlesen kannst, speichert das Bulletin die aktuelle Karte und die Scrollposition im sessionStorage. Diese Daten bleiben in der Regel bis zum Schließen des Tabs erhalten.</p>
-                    <p>Die gespeicherten Werte bleiben in deinem Browser. Über die Website-Daten in den Browsereinstellungen kannst du sie löschen. Du kannst auch ohne diese Funktionen lesen. Dann fehlen dir Markierungen und gespeicherte Positionen.</p>
+                    <p>Die gespeicherten Werte bleiben in deinem Browser. Über die Website-Daten in den Browsereinstellungen kannst du sie löschen. Du kannst auch ohne diese Funktion lesen. Dann fehlt dir die gespeicherte Position.</p>
                     <p><mark>Für jede Funktion gesondert prüfen, ob § 25 TDDDG eine Einwilligung erfordert und welche Rechtsgrundlage bei Personenbezug gilt.</mark></p>
                 </div>
             </section>

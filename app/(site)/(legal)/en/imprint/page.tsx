@@ -22,13 +22,6 @@ export default function Imprint()
                 </div>
             </section>
             <section>
-                <h2>How we use AI</h2>
-                <div>
-                    <p>AI agents select stories, read sources and write AI Morning Bulletin. Another AI agent reviews the draft morning edition. New stories may appear throughout the day.</p>
-                    <p>The Bulletin publishes automatically, usually before anyone has read the finished edition. A human oversees the project and can correct stories once they appear.</p>
-                </div>
-            </section>
-            <section>
                 <h2>Found an error?</h2>
                 <div>
                     <p>Email the story link and the passage in question to the <a href="#contact">contact address</a>. If you have a source for the correction, please include it.</p>

@@ -7,11 +7,11 @@ import styles from "./notice.module.css";
 
 const notices = {
     de: {
-        imprint: { href: "/impressum/", title: "Impressum", intro: "Wer das Bulletin herausgibt, wie es entsteht und wohin du Korrekturen schicken kannst." },
+        imprint: { href: "/impressum/", title: "Impressum", intro: "Wer das Bulletin herausgibt und wohin du Korrekturen schicken kannst." },
         privacy: { href: "/datenschutz/", title: "Datenschutz", intro: "Welche Daten GitHub erhält, was dein Browser speichert und welche Rechte du hast." },
     },
     en: {
-        imprint: { href: "/en/imprint/", title: "Legal notice", intro: "Who publishes the Bulletin, how each edition comes together and where to send corrections." },
+        imprint: { href: "/en/imprint/", title: "Legal notice", intro: "Who publishes the Bulletin and where to send corrections." },
         privacy: { href: "/en/privacy/", title: "Privacy", intro: "What GitHub receives, what your browser remembers and how to exercise your rights." },
     },
 };

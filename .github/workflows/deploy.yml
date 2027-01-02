@@ -44,22 +44,30 @@ jobs:
       # basePath and metadataBase are derived from GITHUB_REPOSITORY, which Actions
       # sets for us — see site-base-path.mjs. Nothing to configure per repository.
       # `postbuild` indexes the exported HTML with Pagefind.
-      - name: Build without the draft legal pages
-        run: |
-          # Keep the entire route group out of Next's HTML, page data and bundles.
-          mv 'app/(site)/(legal)' "$RUNNER_TEMP/legal-drafts"
-          pnpm run build
+      - name: Build
+        env:
+          LEGAL_ADDRESS: ${{ secrets.LEGAL_ADDRESS }}
+          LEGAL_EMAIL: ${{ secrets.LEGAL_EMAIL }}
+          LEGAL_FAX: ${{ secrets.LEGAL_FAX }}
+          REQUIRE_LEGAL_CONTACT: "true"
+        run: pnpm run build
 
-      - name: Check that the legal drafts are absent
+      # Prints page names only: the log is public.
+      - name: Check the unlinked legal pages
         run: |
           for page in impressum datenschutz en/imprint en/privacy; do
-            if test -e "out/$page" || test -e "out/$page.html" || test -e "out/$page.txt"; then
-              echo "::error::Unexpected legal draft at /$page/"
-              exit 1
-            fi
+            file="out/$page/index.html"
+            for needle in '<meta name="robots" content="noindex' 'href="mailto:' 'href="fax:'; do
+              if ! grep -qF "$needle" "$file"; then
+                echo "::error::/$page/ is missing $needle"
+                exit 1
+              fi
+            done
           done
-          if grep -rlE --include='*.html' 'href="/([^"/]+/)?(impressum|datenschutz|en/imprint|en/privacy)/?([?#][^"]*)?"' out; then
-            echo "::error::A page links to an unpublished legal draft."
+          # The four pages link to each other; until they are finished, nothing else may.
+          if find out -name '*.html' -not -path 'out/impressum/*' -not -path 'out/datenschutz/*' -not -path 'out/en/*' -print0 \
+            | xargs -0 grep -lE 'href="/([^"/]+/)?(impressum|datenschutz|en/imprint|en/privacy)/?([?#][^"]*)?"'; then
+            echo "::error::A page links to an unfinished legal page."
             exit 1
           fi
 

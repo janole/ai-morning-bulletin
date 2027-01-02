@@ -101,14 +101,15 @@ committing an edition**, or the push is rejected.
 
 ## Contact details for GitHub Pages
 
-The source of the legal drafts is public in the repository. The Pages workflow moves
-`app/(site)/(legal)` into the runner’s temporary directory before building, then checks
-the export for draft routes and links before upload. No contact secrets are passed to
-the build. Local builds and CI still compile all four pages with placeholders. Open
-`/impressum/` or `/datenschutz/` directly to preview the drafts and switch languages.
+The Pages build prints the publisher's address, email and fax number on the four legal pages
+from three repository secrets. Only the build step receives them, with
+`REQUIRE_LEGAL_CONTACT=true`, so a missing or malformed value fails the deploy instead of
+publishing a placeholder. **That also stops the morning edition from deploying**, so check
+the next deploy after changing a secret. Local builds and CI have no secrets and show
+placeholders.
 
-The following repository secrets are reserved for a future release. Configuring them
-alone does not publish the details.
+The pages are live but unfinished, so a check before the upload fails the deploy when any
+other page links to them, or when one of them lacks `noindex`, the email link or the fax link.
 
 | Secret | Value |
 | --- | --- |
@@ -133,12 +134,9 @@ LEGAL_EMAIL="contact@example.invalid"
 LEGAL_FAX="+49 30 000-12345"
 ```
 
-A partial configuration fails the preview build. Before publishing, resolve the marked
-questions in both languages and remove the draft badges. In one reviewed change, restore
-the routes in the Pages build, add footer links, and pass the three secrets with
-`REQUIRE_LEGAL_CONTACT=true` to the main-branch Pages build step only. Replace the
-absence check with a check that all four pages have `noindex`, email and fax links,
-and no draft badges or highlighted review notes. Keep the site-wide `noindex` in place.
+A partial configuration fails the preview build. To finish the pages, settle the highlighted
+questions in both languages, remove the draft badges, add the footer links, and drop the
+link check from the workflow. Keep the `noindex` checks.
 
 ## The agent config
 
