@@ -108,8 +108,8 @@ publishing a placeholder. **That also stops the morning edition from deploying**
 the next deploy after changing a secret. Local builds and CI have no secrets and show
 placeholders.
 
-The pages are live but unfinished, so a check before the upload fails the deploy when any
-other page links to them, or when one of them lacks `noindex`, the email link or the fax link.
+A check before the upload fails the deploy when a legal page lacks `noindex`, the email link
+or the fax link, still shows a highlighted placeholder, or is missing from the footer.
 
 | Secret | Value |
 | --- | --- |
@@ -134,9 +134,9 @@ LEGAL_EMAIL="contact@example.invalid"
 LEGAL_FAX="+49 30 000-12345"
 ```
 
-A partial configuration fails the preview build. To finish the pages, settle the highlighted
-questions in both languages, remove the draft badges, add the footer links, and drop the
-link check from the workflow. Keep the `noindex` checks.
+A partial configuration fails the preview build. When the site starts storing something new
+in the browser, or the host or mail provider changes, update the privacy notice in both
+languages and the date in `app/(site)/(legal)/notice.tsx` in the same change.
 
 ## The agent config
 

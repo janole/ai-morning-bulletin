@@ -11,14 +11,13 @@ export default function Impressum()
                 <h2>Anbieter und Kontakt</h2>
                 <div>
                     <Contact lang="de" />
-                    <p>Angaben nach § 18 Abs. 1 Medienstaatsvertrag (MStV) und, soweit anwendbar, § 5 Digitale-Dienste-Gesetz (DDG).</p>
+                    <p>Angaben nach § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Abs. 1 Medienstaatsvertrag (MStV).</p>
                 </div>
             </section>
             <section>
                 <h2>Redaktionelle Verantwortung</h2>
                 <div>
-                    <p>Für die täglichen Ausgaben, die Meldungen im Tagesverlauf und das Archiv ist als Verantwortlicher nach § 18 Abs. 2 MStV Jan Ole Suhr vorgesehen. Es gilt die oben genannte Anschrift.</p>
-                    <p><mark>Redaktionelle Verantwortung vor Veröffentlichung bestätigen.</mark></p>
+                    <p>Verantwortlich nach § 18 Abs. 2 MStV für die täglichen Ausgaben, die Meldungen im Tagesverlauf und das Archiv ist Jan Ole Suhr, Anschrift wie oben.</p>
                 </div>
             </section>
             <section>

@@ -17,6 +17,8 @@ export function Colophon()
             <p className={styles.disclosure}>{site.disclosure}</p>
             <span>{site.name}</span>
             <span className={styles.colophonLinks}>
+                <a href={assetPath("/impressum/")} hrefLang="de" lang="de">Impressum</a>
+                <a href={assetPath("/datenschutz/")} hrefLang="de" lang="de">Datenschutz</a>
                 <a href={assetPath("/feed.xml")} type="application/atom+xml">Subscribe</a>
             </span>
             <span>{site.footer}</span>

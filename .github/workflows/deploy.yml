@@ -53,7 +53,7 @@ jobs:
         run: pnpm run build
 
       # Prints page names only: the log is public.
-      - name: Check the unlinked legal pages
+      - name: Check the legal pages
         run: |
           for page in impressum datenschutz en/imprint en/privacy; do
             file="out/$page/index.html"
@@ -64,12 +64,16 @@ jobs:
               fi
             done
           done
-          # The four pages link to each other; until they are finished, nothing else may.
-          if find out -name '*.html' -not -path 'out/impressum/*' -not -path 'out/datenschutz/*' -not -path 'out/en/*' -print0 \
-            | xargs -0 grep -lE 'href="/([^"/]+/)?(impressum|datenschutz|en/imprint|en/privacy)/?([?#][^"]*)?"'; then
-            echo "::error::A page links to an unfinished legal page."
+          if grep -lF '<mark>' out/impressum/index.html out/datenschutz/index.html out/en/imprint/index.html out/en/privacy/index.html; then
+            echo "::error::A legal page still shows a highlighted placeholder."
             exit 1
           fi
+          for page in impressum datenschutz; do
+            if ! grep -qE "href=\"/([^\"/]+/)?$page/\"" out/index.html; then
+              echo "::error::The footer does not link to /$page/"
+              exit 1
+            fi
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

@@ -11,14 +11,13 @@ export default function Imprint()
                 <h2>Publisher and contact</h2>
                 <div>
                     <Contact lang="en" />
-                    <p>Publisher details under section 18(1) of the German Interstate Media Treaty (MStV) and, where applicable, section 5 of the German Digital Services Act (DDG).</p>
+                    <p>Publisher details under section 5 of the German Digital Services Act (DDG) and section 18(1) of the German Interstate Media Treaty (MStV).</p>
                 </div>
             </section>
             <section>
                 <h2>Editorial responsibility</h2>
                 <div>
-                    <p>The proposed person responsible for the daily editions, updates throughout the day and the archive under section 18(2) MStV is Jan Ole Suhr at the address above.</p>
-                    <p><mark>Confirm editorial responsibility before publication.</mark></p>
+                    <p>Jan Ole Suhr, at the address above, is responsible under section 18(2) MStV for the daily editions, updates throughout the day and the archive.</p>
                 </div>
             </section>
             <section>

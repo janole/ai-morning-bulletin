@@ -43,8 +43,8 @@ There were three until Plan 011 moved the bulletins out of the Nextra docs theme
   `MONTH_LEADS`. `year-link.tsx` is the front page's link, shown while the newest edition is
   dated 2027-01-07 or earlier; from 2027-01-08 it is dead code and can go, with `linksToYear`.
 - `app/(site)/(legal)/` — the German legal notice at `/impressum/` and privacy notice at
-  `/datenschutz/`, with English versions at `/en/imprint/` and `/en/privacy/`. They are
-  deployed as drafts that no other page links to. Each translation has its own static page so
+  `/datenschutz/`, with English versions at `/en/imprint/` and `/en/privacy/`. The
+  footer links the two German pages, which link to the English ones. Each translation has its own static page so
   the language switch works without scripts or saved preferences. The article sets its own
   language inside the English site layout. The group's layout keeps all four URLs on `noindex`
   independently of the site setting. Pagefind ignores the notices. Keep these paths out of any
