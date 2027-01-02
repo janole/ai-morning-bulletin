@@ -18,9 +18,9 @@ export default function Privacy()
             <section>
                 <h2>Hosting on GitHub Pages</h2>
                 <div>
-                    <p>We host this website on GitHub Pages. GitHub’s privacy statement names GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, and GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, the Netherlands.</p>
+                    <p>We host this website on GitHub Pages. The providers are GitHub, Inc. (USA) and GitHub B.V. (Netherlands).</p>
                     <p>When you visit this website, GitHub processes the connection data needed to deliver it, including your IP address. GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs and stores IP addresses for security purposes</a> whether or not you are signed in to GitHub.</p>
-                    <p>How long GitHub keeps the data depends on the purpose of processing and any legal retention requirements. GitHub’s documentation gives no fixed retention period for GitHub Pages access logs.</p>
+                    <p>GitHub gives no fixed retention period for these access logs. It depends on the purpose of processing and any legal retention requirements.</p>
                     <p>Our legal basis for providing this website is our legitimate interest in running it securely and reliably (Article&nbsp;6(1)(f)&nbsp;GDPR).</p>
                     <p>GitHub may also process personal data in the United States. GitHub is certified under the EU-U.S. Data Privacy Framework. The <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en">European Commission’s adequacy decision</a> applies to transfers covered by this certification (Article&nbsp;45&nbsp;GDPR).</p>
                     <p>For more information, see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
@@ -31,28 +31,24 @@ export default function Privacy()
                 <div>
                     <p><strong>Reading position.</strong> The Bulletin saves your current card and scroll position in sessionStorage so you can pick up where you left off when you go back. These values normally last until you close the tab.</p>
                     <p>The saved values stay in your browser. Clear the site data in your browser settings to remove them. You can still read without this feature, though you will lose your saved position.</p>
-                    <p><mark>Check each feature separately for consent under section 25 of the German TDDDG and a legal basis if personal data is involved.</mark></p>
-                </div>
-            </section>
-            <section>
-                <h2>Search and sources</h2>
-                <div>
-                    <p>Search downloads parts of the index from GitHub Pages and runs in your browser. We do not send your search terms to a search service or to the AI agents that write the Bulletin.</p>
-                    <p>When you follow a source link, your browser connects to the linked website. That provider’s privacy notice applies there.</p>
+                    <p>We use the position only so that going back returns you to the same place. Storing it is strictly necessary for that (section&nbsp;25(2) no.&nbsp;2 of the German TDDDG).</p>
                 </div>
             </section>
             <section>
                 <h2>Email, fax and post</h2>
                 <div>
-                    <p>Contacting us is optional. When you write to us by email, fax or post, we use the contact details you supply and the contents of your message to reply and investigate reported errors. Your message passes through the providers handling delivery. We have a legitimate interest in both activities (Article 6(1)(f) GDPR). We need a return address to reply.</p>
-                    <p><mark>Confirm email, fax and postal providers, possible international transfers and deletion periods.</mark></p>
+                    <p>When you write to us by email, fax or post, we use your contact details and the contents of your message to reply and investigate reported errors. We have a legitimate interest in doing so (Article&nbsp;6(1)(f)&nbsp;GDPR).</p>
+                    <p>Our mailbox is hosted by IONOS SE in Germany. Faxes and letters reach us through the telecoms or postal service that carries them.</p>
+                    <p>We delete your message once your request has been dealt with, unless the law requires us to keep it or we need it for legal claims.</p>
                 </div>
             </section>
             <section>
                 <h2>Your rights</h2>
                 <div>
                     <p>You can request access to your data and a copy of it (Article 15 GDPR). Where the legal conditions apply, you can have data corrected or erased, restrict processing and receive your data in a portable format (Articles 16–18 and 20 GDPR).</p>
-                    <p>Use the <a href="#contact">contact address</a> to exercise these rights. You can withdraw any consent you have given at any time. Withdrawal does not affect the lawfulness of processing before you withdrew consent.</p>
+                    <p>Use the <a href="#contact">contact address</a> to exercise these rights.</p>
+                    <p>If you believe the processing of your data violates the GDPR, you can complain directly to a data protection authority (Article 77 GDPR). In particular, you can contact one in the EU country where you live, work or believe the violation occurred.</p>
+                    <p>The German Data Protection Conference maintains a <a href="https://www.datenschutzkonferenz-online.de/datenschutzaufsichtsbehoerden.html">directory of German supervisory authorities</a>.</p>
                 </div>
             </section>
             <section>
@@ -60,13 +56,6 @@ export default function Privacy()
                 <div>
                     <p><strong>Where we rely on legitimate interests, you can object to processing at any time on grounds relating to your particular situation (Article 21(1) GDPR).</strong></p>
                     <p>Tell us your reasons using the <a href="#contact">contact address</a>. We will stop processing the data unless we can show compelling legitimate grounds that outweigh your interests, rights and freedoms, or we need the data to establish, exercise or defend legal claims.</p>
-                </div>
-            </section>
-            <section>
-                <h2>Making a complaint</h2>
-                <div>
-                    <p>If you believe the processing of your data violates the GDPR, you can complain directly to a data protection authority (Article 77 GDPR). In particular, you can contact one in the EU country where you live, work or believe the violation occurred.</p>
-                    <p>The German Data Protection Conference maintains a <a href="https://www.datenschutzkonferenz-online.de/datenschutzaufsichtsbehoerden.html">directory of German supervisory authorities</a>.</p>
                 </div>
             </section>
         </Notice>

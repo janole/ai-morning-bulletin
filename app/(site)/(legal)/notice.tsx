@@ -31,7 +31,7 @@ export function Notice({ kind, lang, children }: { kind: DocumentKind; lang: Lan
             <header className={styles.cover}>
                 <div className={styles.head}>
                     <div className={styles.date}>
-                        <strong>{de ? "Entwurf" : "Draft"}</strong>
+                        <strong>{de ? "Stand" : "Updated"}</strong>
                         <time dateTime="2027-01-02">{de ? "2. Januar 2027" : "2 January 2027"}</time>
                     </div>
                     <h1 className={primitives.title}>{title}</h1>

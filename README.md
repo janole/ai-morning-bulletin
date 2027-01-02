@@ -3,14 +3,13 @@
 Daily AI news, written by AI, loosely supervised by a human. One bulletin per morning,
 published as a static archive: `/` lists every edition, `/YYYY-MM-DD/` is one of them.
 
-**This site is not published yet.** It builds and deploys, but `noindex` in
-`site.config.ts` keeps it out of search indexes until the Impressum and
-Datenschutzerklärung are in place. Do not announce the URL before flipping it.
+**This site is not announced yet.** It is public, but `noindex` in `site.config.ts` keeps it
+out of search indexes until the operator decides to lift it.
 
-The legal pages are published as unlinked drafts: German at `/impressum/` and
-`/datenschutz/`, English at `/en/imprint/` and `/en/privacy/`. No other page links to them
-until their highlighted details are settled. Their contact details come from three
-repository secrets; see [the Pages contact settings](docs/pipelines.md#contact-details-for-github-pages).
+The footer links the Impressum (legal notice) at `/impressum/` and the privacy notice at
+`/datenschutz/`. Each has an English version, at `/en/imprint/` and `/en/privacy/`. Their
+contact details come from three repository secrets; see
+[the Pages contact settings](docs/pipelines.md#contact-details-for-github-pages).
 
 The repository and GitHub Pages site are public. Keep personal contact values out of
 source files and Git history. Anyone can read them in the legal pages once deployed.
